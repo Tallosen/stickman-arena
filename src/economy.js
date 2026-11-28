@@ -1,5 +1,39 @@
 "use strict";
 const ECONOMY_PRICES = {heal:6, reroll:5, range:[16,40]};
+// The workshop nut is the same sprite in the wallet, prices and combat notices.
+let partsStamp;
+function drawPartsToken(ctx,x,y,size){
+  if(!partsStamp){
+    const tile=document.createElement('canvas');tile.width=tile.height=64;
+    const g=tile.getContext('2d');g.scale(2,2);g.lineJoin='round';
+    const outline=(points,fill,edge)=>{
+      g.beginPath();g.moveTo(points[0],points[1]);
+      for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
+      g.closePath();g.fillStyle=fill;g.fill();
+      if(edge){g.lineWidth=1.8;g.strokeStyle=edge;g.stroke();}
+    };
+    outline([2,12,10,3,23,3,30,12,29,21,21,29,9,29,2,22],'#ba7535','#5c3823');
+    outline([2,12,10,3,23,3,30,12,23,22,10,22],'#edb95b','#664329');
+    outline([4,12,11,5,21,5,18,8,12,8],'#ffe5a6');
+    outline([11,11,15,8,20,9,22,13,18,17,13,17,10,14],'#77502f','#6c4528');
+    outline([12,14,15,11,19,11,20,13,17,16,14,16],'#fae7b9');
+    partsStamp=tile;
+  }
+  ctx.drawImage(partsStamp,x,y,size,size);
+}
+function partsLabel(amount){
+  const tens=amount%100,units=amount%10;
+  const unit=tens>=11&&tens<=14?'деталей':units===1?'деталь':units>=2&&units<=4?'детали':'деталей';
+  return gameText(amount+' '+unit,amount+(amount===1?' part':' parts'));
+}
+function createPartsBadge(amount,gain=false){
+  const badge=document.createElement('span'),image=document.createElement('canvas'),number=document.createElement('span');
+  badge.className='parts-badge';badge.setAttribute('role','img');
+  badge.setAttribute('aria-label',(gain?'+':'')+partsLabel(amount));
+  image.width=image.height=48;image.setAttribute('aria-hidden','true');drawPartsToken(image.getContext('2d'),0,0,48);
+  number.textContent=(gain?'+':'')+amount;number.setAttribute('aria-hidden','true');
+  badge.appendChild(image);badge.appendChild(number);return badge;
+}
 function freshRunEconomy(){
   return {earned:0,spent:0,rerolls:0,banked:0,settled:false,stages:[],bags:[],caravan:null};
 }

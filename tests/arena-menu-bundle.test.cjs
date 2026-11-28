@@ -156,13 +156,13 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
   button.onclick();await tick();assert.notEqual(button.getAttribute('aria-pressed'),old);
   button.onclick();await tick();assert.equal(button.getAttribute('aria-pressed'),old);
  }
- document.activeElement=el('visual-lowFX');
+ document.activeElement=el('settingsCreditsTitle');
  const previousLanguage=settings.language();el('menuLanguagestart').onclick();assert(!settings.close(),'Language child owns close');
  el('chooseLanguageEn').onclick();await tick();assert(settings.isOpen());assert(el('languageDialog').classList.contains('hidden'));
  const mute=el('menuSoundstart').attrs['aria-pressed'];el('menuSoundstart').onclick();await tick();assert.notEqual(el('menuSoundstart').attrs['aria-pressed'],mute);el('menuSoundstart').onclick();await tick();api.language(previousLanguage);await tick();
  const settingsKeys=events.keydown.find(f=>String(f).includes('if(!settingsOpen()||languageMenuOpen())return;'));let settingsStopped=false;
  settingsKeys({key:'Tab',preventDefault:noop,stopImmediatePropagation(){settingsStopped=true;}});assert(settingsStopped);
- assert(el('settingsClose').focused,'Last comfort control must wrap focus to Close');
+ assert(el('settingsClose').focused,'Last settings control must wrap focus to Close');
  settingsKeys({key:'Escape',preventDefault:noop,stopImmediatePropagation:noop});assert(!settings.isOpen());assert(el('settingsLaunchstart').focused);
  assert(!settings.open('pause'),'Hidden pause menu cannot open settings');
  const hiddenPreference=el('visual-lowFX').getAttribute('aria-pressed');el('visual-lowFX').onclick();assert.equal(el('visual-lowFX').getAttribute('aria-pressed'),hiddenPreference,'Hidden settings changed preference');

@@ -78,8 +78,11 @@ function drawBossLootNotice(g){
  g.beginPath();g.roundRect(x,y,w,116,13);g.fill();g.stroke();
  g.fillStyle='#eedcb4';g.beginPath();g.roundRect(x+9,y+30,38,38,9);g.fill();g.drawImage(n.icon,x+10,y+31,36,36);
  const wrap=(text,xx,yy,width,step)=>{if(typeof hudWrappedText==='function')hudWrappedText(g,text,xx,yy,width,step);else g.fillText(text,xx,yy,width);};
- const header=n.header||bossText('ТРОФЕЙ · ','TROPHY · ')+n.stage+(n.parts?bossText(' · +8 деталей',' · +8 parts'):'');
- g.textAlign='left';g.fillStyle='#947035';g.font='800 10px system-ui';g.fillText(header,x+10,y+18,w-20);
+ const header=n.header||bossText('ТРОФЕЙ · ','TROPHY · ')+n.stage;
+ g.textAlign='left';g.fillStyle='#7d5b2b';g.font='800 11px system-ui';g.fillText(header,x+10,y+18,w-(n.parts?61:20));
+ if(n.parts&&typeof drawPartsToken==='function'){
+  drawPartsToken(g,x+w-44,y+5,17);g.fillStyle='#69431e';g.textAlign='right';g.fillText('+'+n.parts,x+w-10,y+18);g.textAlign='left';
+ }
  g.fillStyle='#493624';g.font='800 13px system-ui';wrap(n.title,x+54,y+43,w-64,16);
  g.font='700 11px system-ui';g.fillStyle='#72552f';wrap(n.impact||bossText('Все запасы заполнены','All supplies are full'),x+10,y+81,w-20,13);
  g.fillStyle='#88765a';g.font='10px system-ui';g.fillText(n.category,x+10,y+108,w-20);g.restore();

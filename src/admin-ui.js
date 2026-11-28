@@ -4,6 +4,7 @@ let adminOwner=null,adminNodes=null,adminResetArmed=false;
 const adminAllowed=()=>DRAGON_ADMIN_ENABLED&&typeof Playables!=='undefined'&&Playables.testStorage===true&&!Playables.cloud&&!Playables.blocked;
 const adminPanelOpen=()=>!!adminOwner;
 function adminConflict(){
+ if(typeof tradingAtCaravan==='function'&&tradingAtCaravan())return true;
  if(typeof rankingOpen==='function'&&rankingOpen())return true;
  if(typeof bossLootLocked==='function'&&bossLootLocked())return true;
  if(typeof arenaEnding!=='undefined'&&arenaEnding)return true;

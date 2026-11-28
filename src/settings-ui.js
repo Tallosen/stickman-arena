@@ -33,7 +33,9 @@ function refreshSettingsLabels(){
  el('settingsPhoneText').textContent=ru?'Движение — удерживай палец на арене и веди его; отпусти, чтобы остановиться.\nПредмет — кнопка справа внизу.\nУльта — кнопка молнии при полном заряде.\nСпособности — раскрой кнопку над предметом и выбери одну из трёх.\nПауза — кнопка Ⅱ.':'Move — hold and drag a finger on the arena; release to stop.\nItem — the bottom-right button.\nUltimate — the lightning button when fully charged.\nAbilities — expand the button above the item and choose one of three.\nPause — the Ⅱ button.';
  el('settingsAutoFire').textContent=ru?'Прицеливание и стрельба автоматические. Способности расходуют сохранённые заряды.':'Aiming and shooting are automatic. Abilities spend saved charges.';
  el('settingsVisualTitle').textContent=ru?'Комфорт боя':'Combat comfort';
- el('settingsVisualHint').textContent=ru?'Меняется только изображение. Урон, скорость боя и предупреждения об атаках сохраняются.':'Visuals only. Damage, combat speed and attack warnings stay unchanged.';
+ el('settingsCreditsTitle').textContent=ru?'Об озвучке':'Audio credits';
+ el('settingsAudioCredits').textContent=ru?'Авторские звуковые эффекты и записи из библиотек CC0. Источники указаны в AUDIO_CREDITS.md.':'Original sound effects and recordings from CC0 libraries. Sources are listed in AUDIO_CREDITS.md.';
+ el('settingsVisualHint').textContent=ru?'Если бой подтормаживает, включи облегчённые эффекты.':'If combat slows down, turn on lighter effects.';
  for(const [key,ruName,enName] of [['shake','Тряска камеры','Camera shake'],['reduceFlash','Меньше вспышек','Reduced flashes'],['lowFX','Облегчённые эффекты','Lighter effects']]){
   const button=el('visual-'+key);button.textContent=(ru?ruName:enName)+' · '+(visualSettings[key]?(ru?'Вкл':'On'):(ru?'Выкл':'Off'));
   button.setAttribute('aria-pressed',String(visualSettings[key]));button.disabled=visualSettingsReadOnly;
@@ -74,9 +76,9 @@ function initSettingsUI(){
   e.stopImmediatePropagation();
   if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();closeSettings();}
   if(e.key==='Tab'||e.code==='Tab'){
-   e.preventDefault();const ids=['settingsClose','menuLanguage'+settingsOwner.origin,'menuSound'+settingsOwner.origin,'visual-shake','visual-reduceFlash','visual-lowFX'];
+   e.preventDefault();const ids=['settingsClose','menuLanguage'+settingsOwner.origin,'menuSound'+settingsOwner.origin,'visual-shake','visual-reduceFlash','visual-lowFX','settingsPhoneTitle','settingsPCTitle','settingsCreditsTitle'];
    const nodes=ids.map(id=>document.getElementById(id)).filter(b=>!b.disabled),i=nodes.indexOf(document.activeElement);
-   nodes[(i+(e.shiftKey?-1:1)+nodes.length)%nodes.length].focus({preventScroll:true});
+   nodes[(i+(e.shiftKey?-1:1)+nodes.length)%nodes.length].focus();
   }
  },true);
  refreshSettingsLabels();

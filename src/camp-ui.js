@@ -37,7 +37,7 @@ Object.assign(CAMP_TEXT,{
  trialReward:['Праздничное оформление + цвет плаща «Тлеющий огонь»','Festival decorations + Ember cape colour'],
  campFinale:['Все 8 заданий: павильон чемпиона, золотая корона и праздничные огни. Только внешний вид.','All 8 quests: champion pavilion, golden crown and festive lights. Cosmetic only.']
 });
-const CAMP_SECTIONS=[['campGoals','tasks'],['campEquipment','equipment'],['campTrials','trials'],['campWorkshop','workshop']];
+const CAMP_SECTIONS=[['campGoals','tasks','journal'],['campEquipment','equipment','arsenal'],['campTrials','trials','trial'],['campWorkshop','workshop','workshop']];
 CAMP_TEXT.workshop=['Мастерская','Workshop'];
 Object.assign(CAMP_TEXT,{
  equipment:['Арсенал и облик','Arsenal & appearance'],loadout:['Ветка оружия','Weapon branch'],styles:['Облик плаща','Cape appearance'],
@@ -140,9 +140,14 @@ function campCapeIcon(style){
  const c=campNode('canvas');c.width=160;c.height=80;c.setAttribute('aria-hidden','true');const g=c.getContext('2d');
  g.vackyStableSketch=true;g.save();g.translate(80,9);g.scale(1.65,1.65);paintCampCape(g,style);g.restore();return c;
 }
+function resetCampScroll(){
+ const panel=document.getElementById('campPanel'),page=document.getElementById('campPageScroll');
+ if(panel)panel.scrollTop=0;
+ if(page)page.scrollTop=0;
+}
 function switchCampEquipment(view){
  if(!campPanelActive||campActiveSection!=='campEquipment'||!['weapons','appearance'].includes(view)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
- campEquipmentView=view;renderCampPanel();document.getElementById('campPanel').scrollTop=0;
+ campEquipmentView=view;renderCampPanel();resetCampScroll();
  document.getElementById('campEquipment-'+view)?.focus({preventScroll:true});return true;
 }
 let campPanelActive=false,campReturnFocus=null,campActiveSection='campGoals';
@@ -159,7 +164,9 @@ function refreshCampMenu(){
  document.getElementById('campDockNav').setAttribute('aria-label',campText('title'));
  document.getElementById('campEquipmentLabel').textContent=campText('equipment');
  document.getElementById('campTrialsLabel').textContent=campText('trials');
- document.getElementById('campDockProgress').textContent=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length+'/8 '+campText('earned');
+ const progress=document.getElementById('campDockProgress'),earned=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length;
+ progress.textContent=earned+'/'+CAMP_GOALS.length;
+ progress.setAttribute('aria-label',earned+'/'+CAMP_GOALS.length+' '+campText('earned'));
  if(typeof refreshRangeDock==='function')refreshRangeDock();
  document.getElementById('campNextGoal').textContent=campGoalText(campNextGoal());
  document.getElementById('campMenuStatus').textContent=campStatus();
@@ -177,7 +184,7 @@ function openCampPanel(section='campGoals'){
  campEquipmentView='weapons';campExpandedGoal=null;arsenalPreviewLevel=0;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
- document.getElementById('campPanel').scrollTop=0;
+ resetCampScroll();
  if(['campEquipment','campTrials','campWorkshop'].includes(section)){
   document.getElementById(section)?.focus({preventScroll:true});
  }else document.getElementById('campTitle').focus({preventScroll:true});return true;
@@ -185,7 +192,7 @@ function openCampPanel(section='campGoals'){
 function switchCampSection(section){
  if(!campPanelActive||!CAMP_SECTIONS.some(([id])=>id===section)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
  if(campActiveSection==='campWorkshop'&&section!==campActiveSection&&typeof leaveCampRange==='function')leaveCampRange();
- campActiveSection=section;renderCampPanel();document.getElementById('campPanel').scrollTop=0;
+ campActiveSection=section;renderCampPanel();resetCampScroll();
  document.getElementById('campNav-'+section)?.focus({preventScroll:true});return true;
 }
 function closeCampPanel(){
@@ -199,24 +206,29 @@ function campIcon(kind,key){
 }
 function renderCampPanel(){
  arsenalPreviewShot=null;arsenalPreviewLast=-Infinity;
- const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0;
+ const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
  const focusedId=document.getElementById('campContent').contains(document.activeElement)?document.activeElement.id:null;
- document.getElementById('campTitle').textContent=campText(CAMP_SECTIONS.find(([id])=>id===campActiveSection)[1]);
+ const [,sectionLabel,route]=CAMP_SECTIONS.find(([id])=>id===campActiveSection);
+ document.getElementById('campTitle').textContent=campText(sectionLabel);
+ const stamp=document.getElementById('campTitleIcon');if(stamp)stamp.className='camp-route-icon route-'+route;
  document.getElementById('btnCloseCamp').textContent='×';document.getElementById('btnCloseCamp').setAttribute('aria-label',campText('close'));
  const root=document.getElementById('campContent');root.innerHTML='';
  document.getElementById('campDialog').setAttribute('dir',typeof uiLanguage!=='undefined'&&uiLanguage==='ar'?'rtl':'ltr');
  const nav=campNode('nav',undefined,'camp-section-nav');nav.setAttribute('aria-label',campText('title'));root.appendChild(nav);
- for(const [id,key] of CAMP_SECTIONS){
-  const button=campNode('button',campText(key));button.id='campNav-'+id;button.type='button';
+ for(const [id,key,route] of CAMP_SECTIONS){
+  const button=campNode('button');button.id='campNav-'+id;button.type='button';
+  const symbol=campNode('span',undefined,'camp-route-icon route-'+route);symbol.setAttribute('aria-hidden','true');
+  button.appendChild(symbol);button.appendChild(campNode('span',campText(key),'camp-route-label'));
   button.setAttribute('aria-pressed',String(id===campActiveSection));button.setAttribute('aria-controls','campSectionContent');
   button.onclick=()=>{if(document.getElementById(button.id)===button)switchCampSection(id);};nav.appendChild(button);
  }
- const warning=campNode('p',campStatus(),'camp-save-warning');warning.setAttribute('role','status');root.appendChild(warning);
+ const page=campNode('div',undefined,'camp-page-scroll');page.id='campPageScroll';root.appendChild(page);
+ const warning=campNode('p',campStatus(),'camp-save-warning');warning.setAttribute('role','status');page.appendChild(warning);
  if(campSaveError&&!campReadOnly){
   const retry=campNode('button',campText('retrySave'),'menu-secondary');retry.id='campRetrySave';retry.type='button';
-  retry.onclick=()=>{retryCampSave();refreshCampMenu();(document.getElementById('campRetrySave')||document.getElementById('btnCloseCamp'))?.focus({preventScroll:true});};root.appendChild(retry);
+  retry.onclick=()=>{retryCampSave();refreshCampMenu();(document.getElementById('campRetrySave')||document.getElementById('btnCloseCamp'))?.focus({preventScroll:true});};page.appendChild(retry);
  }
- const content=campNode('section',undefined,'camp-section-content');content.id='campSectionContent';content.setAttribute('aria-labelledby',campActiveSection);root.appendChild(content);
+ const content=campNode('section',undefined,'camp-section-content');content.id='campSectionContent';content.setAttribute('aria-labelledby',campActiveSection);page.appendChild(content);
  const heading=(id,text)=>{const h=campNode('h3',text,'camp-sr-only');h.id=id;h.tabIndex=-1;content.appendChild(h);};
  const kitBar=text=>{const bar=campNode('div',undefined,'camp-kit-bar');bar.appendChild(campNode('span',campText('nextRunShort')));bar.appendChild(campNode('strong',text));content.appendChild(bar);};
  if(campActiveSection==='campGoals'){
@@ -296,6 +308,7 @@ function renderCampPanel(){
  }
  if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
  if(panel)panel.scrollTop=scroll;
+ page.scrollTop=pageScroll;
 }
 let resultExitPending=false;
 function leaveRunResult(action){
@@ -341,7 +354,9 @@ function renderCampResult(id){
  const root=document.getElementById(id);if(!root)return;root.innerHTML='';
  if(P.economy?.settled){
    const {earned,spent,banked}=P.economy;
-   root.appendChild(campNode('strong',bossText('В лагерь доставлено: ','Delivered to camp: ')+'+'+banked+bossText(' дет.',' parts'),'parts-receipt'));
+   const receipt=campNode('div',undefined,'camp-delivery');
+   receipt.appendChild(campNode('span',bossText('Доставлено в лагерь','Delivered to camp')));
+   receipt.appendChild(createPartsBadge(banked,true));root.appendChild(receipt);
    if(spent)root.appendChild(campNode('p',bossText('Собрано: ','Found: ')+earned+bossText(' · Потрачено у каравана: ',' · Spent at caravan: ')+spent,'camp-explainer'));
  }
  root.appendChild(campNode('strong',P.testRun?campText('test'):campStatus()?campText('journal'):campText('saved')));

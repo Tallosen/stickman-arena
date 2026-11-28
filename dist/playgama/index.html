@@ -148,7 +148,23 @@
 
 
   .main-menu-shell #btnRestart{background:transparent;color:#897454;border:1px solid #bfad8d;box-shadow:none;min-height:44px;font-size:12px;letter-spacing:.02em}
-  #pauseStats{font-size:11px;color:#907550;opacity:1}
+  .parts-badge{display:inline-flex;align-items:center;justify-content:center;gap:.28em;white-space:nowrap;vertical-align:middle;color:#62401e;font:800 14px/1.1 system-ui;font-variant-numeric:tabular-nums;direction:ltr}
+  .parts-badge>canvas{display:inline-block;flex:0 0 auto;width:1.45em;height:1.45em;max-width:none;pointer-events:none}
+  #pause.overlay{padding: max(66px,calc(env(safe-area-inset-top) + 58px)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(52,45,34,.59);overscroll-behavior:contain;touch-action:pan-y;justify-content:safe center}
+  #pause .pause-sheet{align-self:center;width:min(420px,100%);flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px;border:2px solid #795f3e;border-radius:21px;background:#fcf3e2;box-shadow:0 4px 0 #523c25,0 14px 32px #34251038;text-align:start}
+  .pause-sheet .pause-heading,.pause-sheet #pauseStats,.pause-sheet #pauseWallet,.pause-sheet .pause-resume{grid-column:1/-1}
+  .pause-heading{display:flex;align-items:center;gap:12px}.pause-heading::before{content:'';flex:0 0 26px;height:28px;border-block:3px solid transparent;background:linear-gradient(90deg,#b96c2d 0 8px,transparent 8px 14px,#b96c2d 14px 22px) no-repeat center;background-size:22px 18px}
+  .pause-heading h2{font:850 25px/1.15 system-ui;margin:0}.pause-heading small{margin-inline-start:auto;max-width:50%;font:700 12px/1.2 system-ui;color:#766247}.pause-heading small:empty,.pause-sheet .menu-language-status:empty{display:none}
+  #pauseStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:2px 0 0;padding:10px 0;border-block:1px solid #d7c5a3;gap:6px;text-align:start}
+  #pauseStats dt{color:#705a3f;font:650 12px/1.3 system-ui;overflow-wrap:anywhere}#pauseStats dd{margin:3px 0 0;color:#473521;font:800 18px/1.1 system-ui;font-variant-numeric:tabular-nums}
+  #pauseWallet{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:38px;padding:0 3px 2px;color:#5b4833;font:700 14px/1.3 system-ui}#pauseWallet .parts-badge{font-size:17px}
+  #pause .pause-sheet .primary-menu-action{width:100%;align-self:stretch;min-width:0}
+  #pause .pause-sheet .primary-menu-action>.btn{width:100%;min-height:46px;padding:9px 6px;font-size:12px;line-height:1.2;letter-spacing:.025em}
+  #pause .pause-sheet #btnResume{min-height:52px;background:#bc571a;border:1px solid #934316;box-shadow:0 3px 0 #7d3b16;font-size:16px}
+  #pause .pause-sheet #btnRestart{color:#795336;background:#fff9ef;border-color:#c8ac8b}
+  @media(max-width:520px) and (min-height:480px){#pause.overlay{justify-content:flex-end;padding-bottom:max(64px,calc(env(safe-area-inset-bottom) + 52px))}#pause .pause-sheet{padding:16px}}
+  @media(max-height:500px) and (min-aspect-ratio:6/5){#pause.overlay{padding-block:max(58px,calc(env(safe-area-inset-top) + 52px)) max(12px,env(safe-area-inset-bottom))}#pause .pause-sheet{width:min(640px,100%);grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:13px 16px;column-gap:20px;row-gap:8px}.pause-sheet .pause-heading,.pause-sheet #pauseStats,.pause-sheet #pauseWallet{grid-column:1}.pause-sheet .pause-resume,.pause-sheet .primary-menu-action{grid-column:2}.pause-sheet .pause-heading,.pause-sheet .pause-resume{grid-row:1}.pause-sheet #pauseStats,.pause-sheet .pause-home{grid-row:2}.pause-sheet #pauseWallet,.pause-sheet .pause-restart{grid-row:3}}
+  body:has(> :is(#campDialog,#settingsDialog,#languageDialog,#gameHelp,#levelup,#bossReward,#caravanShop,#tutorial,#rankingDialog,#runConfirm):not(.hidden)) #adminLaunch{visibility:hidden}
   .menu-build-info{display:flex;align-items:center;justify-content:center;gap:7px;align-self:center;justify-self:center;max-width:100%;margin-top:10px;padding:6px 0 2px;color:#88765d;font:10px/1.5 system-ui;letter-spacing:.04em;white-space:nowrap}
   #verTag{position:static;font:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums}
   #start .menu-camp-hint{font-size:11px;color:#8a7659;max-width:100%;margin-top:-5px}
@@ -332,6 +348,91 @@
   .camp-overview{padding:12px 14px;border:1px solid #d7c39f;border-radius:13px;background:#f2e6cb;white-space:pre-line;font-size:12px;line-height:1.6}
   @media(max-width:370px){#start .camp-dock-button{gap:4px;font-size:10px}#start .camp-dock-button svg{width:16px;height:16px;flex-basis:16px}}
   @media(max-height:540px) and (min-width:600px){#menuScene{max-height:78dvh}}
+.route-journal{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22M6%205h12v16H5V5h3m1-2h6v4H9z%22%2F%3E%3Cpath%20d%3D%22m8%2011%201%201%202-2m2%201h2m-7%205%201%201%202-2m2%201h2%22%2F%3E%3C%2Fsvg%3E")}
+.route-arsenal{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22m8%204%204%202%204-2%206%206-4%203-2-2v10H8V11l-2%202-4-3z%22%2F%3E%3Cpath%20d%3D%22m9%204%203%205%203-5m-3%206v7%22%2F%3E%3C%2Fsvg%3E")}
+.route-trial{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22m12%202%208%203v6c0%205-5%209-8%2011-3-2-8-6-8-11V5z%22%2F%3E%3Cpath%20d%3D%22m13%207-4%206h4l-2%205%205-7h-4z%22%2F%3E%3C%2Fsvg%3E")}
+.route-workshop{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22M14%205a5%205%200%200%200-6%206l-5%205a2.5%202.5%200%200%200%204%204l5-5a5%205%200%200%200%206-6l-3%203-3-3z%22%2F%3E%3Cpath%20d%3D%22m6%2017-1%201%22%2F%3E%3C%2Fsvg%3E")}
+  .camp-route-icon{display:inline-block;flex-shrink:0;width:22px;height:22px;background:currentColor;-webkit-mask:var(--camp-engraving) center/contain no-repeat;mask:var(--camp-engraving) center/contain no-repeat}
+  #start .camp-dock{width:min(450px,100%)}
+  #start .camp-dock>header{flex-wrap:nowrap;align-items:center;gap:10px;padding:0 2px;margin:0 0 7px}
+  .camp-dock-name,.camp-page-title{display:flex;align-items:center;gap:9px;min-width:0}
+  .camp-dock-name strong{font:750 14px/1.15 system-ui;color:#4f4735}
+  #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
+  #campDockBalance{flex-shrink:0}
+  #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #start .camp-dock-button,#start #btnCampWorkshop.camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
+  #start .camp-dock-button .camp-route-icon{color:#536849}
+  #start .camp-dock-button:nth-child(2) .camp-route-icon{color:#745a3b}
+  #start .camp-dock-button:nth-child(3) .camp-route-icon{color:#705a7d}
+  #start .camp-dock-button:nth-child(4) .camp-route-icon{color:#366b66}
+  #start .camp-dock.is-complete .camp-dock-button{border-color:#b28a49;background:linear-gradient(#fff9e9,#f2dfa9)}
+  #start .camp-dock-button:active,#start #btnCampWorkshop.camp-dock-button:active{box-shadow:none}
+  .camp-page-title .camp-route-icon{width:31px;height:31px;color:#5d7657}
+  #campPanel .camp-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #campPanel .camp-section-nav button{display:flex;justify-content:center;align-items:center;gap:5px}
+  #campPanel .camp-section-nav button[aria-pressed="true"]{color:#fff9e8;background:#415b49;border-color:#344b3e;box-shadow:inset 0 1px 0 #ffffff26}
+  #campPanel .camp-route-label{font:inherit}
+  #campPanel .camp-page-scroll{min-width:0;min-height:0}
+  .camp-delivery{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:fit-content;max-width:100%;padding:8px 12px;margin:0 auto 10px;border:1px solid #bcac88;border-radius:12px;background:#ede7ce;color:#354d3d;font:750 14px/1.3 system-ui}
+  @media(max-width:600px), (max-height:500px) and (max-width:980px){
+   #campDialog{place-items:end center;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:max(8px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));background:#2e332bbd}
+   #campPanel{display:flex;flex-direction:column;width:100%;max-width:650px;height:min(740px,100%);max-height:100%;padding:0;overflow:hidden;border:1px solid #937f5e;border-bottom:none;border-radius:22px 22px 0 0;background:#fbf2e0}
+   #campPanel>header{position:static;flex:0 0 auto;padding:6px 12px 6px 16px;border-bottom:1px solid #bdad8d;background:linear-gradient(110deg,#f6e8ca,#fdf5e5)}
+   #campPanel h2{font:800 clamp(18px,5vw,23px)/1.2 system-ui;letter-spacing:-.025em;color:#413d2d}
+   #btnCloseCamp{display:grid;place-items:center;border-radius:12px;font-size:22px;line-height:1;color:#514c3a}
+   #campContent{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+   #campPanel .camp-page-scroll{order:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding:0 clamp(8px,3.4vw,16px) 16px}
+   #campPanel .camp-section-nav{order:1;flex:0 0 auto;gap:3px;margin:0;padding:5px 4px max(6px,env(safe-area-inset-bottom));border:0;border-top:1px solid #bdad8d;background:#f1e6ce}
+   #campPanel .camp-section-nav button{flex-direction:column;min-height:49px;gap:2px;padding:4px 1px;border:1px solid transparent;border-radius:10px;background:transparent;color:#655a44;box-shadow:none;font:720 11px/1.2 system-ui}
+   #campPanel .camp-section-nav .camp-route-icon{width:20px;height:20px}
+   #campPanel .camp-section-content{padding-top:12px}
+   #campPanel .camp-quest-toggle{grid-template-columns:40px minmax(0,1fr) 16px;gap:9px;padding:7px 10px;min-height:61px}
+   #campPanel .camp-quest-toggle>canvas{width:39px;height:39px}
+   #campPanel .camp-quest-toggle strong{font-size:13px}
+   #campPanel .camp-quest-toggle>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:7px}
+   #campPanel .camp-quest-toggle progress{grid-column:1/-1;grid-row:2;margin:5px 0 0}
+   #campPanel .camp-quest-toggle small{grid-column:2;grid-row:1;font:650 11px/1.25 system-ui;color:#6d6049}
+   #campPanel .camp-options .camp-option:disabled{color:#665c50}
+   #campPanel .camp-choice-status.is-locked{color:#6c604f}
+   #campPanel .camp-progress-track{margin-top:5px}
+   #campPanel .camp-quest-detail{font-size:13px}
+   #campPanel .camp-reward-label{font-size:12px;color:#735026}
+   #campPanel .camp-trial-option{min-height:110px}
+   #settingsDialog{padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));background:#2e332bbd}
+   #settingsCard{max-height:100%;min-height:0;padding:0 13px 15px;scrollbar-width:thin}
+   #settingsCard>header{position:sticky;top:0;z-index:1;min-height:55px;padding:5px 2px;border-bottom:1px solid #cdbb98;background:#fff4de}
+   #settingsCard .visual-settings button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+   #settingsCard .visual-settings button::after{content:"";display:block;flex:0 0 32px;height:19px;border:1px solid #a99673;border-radius:14px;background:radial-gradient(circle at 8px 50%,#fffaf0 5px,transparent 6px),#bbac92}
+   #settingsCard .visual-settings button[aria-pressed=true]::after{background:radial-gradient(circle at 23px 50%,#fffaf0 5px,transparent 6px),#597559;border-color:#476b4e}
+   #over{padding:max(9px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));touch-action:pan-y}
+   #over .camp-result-panel{padding:14px;border-radius:17px}
+   #over .camp-result-panel #overHero{width:min(210px,58vw)}
+   #over .camp-result-actions{gap:7px;display:grid;grid-template-columns:1fr 1fr}
+   #over .camp-result-actions button{min-width:0;min-height:48px;padding:8px;line-height:1.2}
+  }
+  @media(max-width:500px){
+   #campPanel .camp-achievements{grid-template-columns:1fr;gap:6px}
+   #campPanel .camp-progress-card{margin-bottom:9px}
+  }
+  @media(max-width:340px){
+   #campPanel .camp-section-nav button,#start .camp-dock-nav .camp-dock-button{font-size:10px}
+   #campPanel .camp-page-scroll{padding-inline:5px}
+  }
+  @media(max-height:500px) and (min-width:501px) and (max-width:980px){
+   #campDialog{place-items:stretch center;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+   #campPanel{height:100%;max-width:860px;border:1px solid #937f5e;border-radius:15px}
+   #campPanel>header{padding:3px 6px 3px 12px}
+   #campContent{flex-direction:row}
+   #campPanel .camp-section-nav{order:0;display:flex;flex-direction:column;width:92px;gap:2px;padding:4px;border:0;border-inline-end:1px solid #bdad8d;overflow-y:auto}
+   #campPanel .camp-section-nav button{flex:1 0 auto;min-height:43px}
+   #campPanel .camp-page-scroll{order:1;padding:0 10px 10px}
+   #campPanel .camp-section-content{padding-top:7px}
+   #campPanel .camp-progress-card{grid-template-columns:42px minmax(0,1fr);padding:6px 10px;margin-bottom:7px}
+   #campPanel .camp-progress-card>canvas{width:42px;height:42px}
+   #campPanel .camp-trial-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+   #campPanel .camp-trial-option{min-height:94px;padding:6px 3px}
+  }
   #start .menu-settings,#pause .menu-settings{display:none}
   .settings-launch{position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(72px + env(safe-area-inset-right));z-index:24;display:flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;background:#fff8e9;border:1px solid #b6a082;border-radius:14px;color:#655035;font:700 12px system-ui;box-shadow:0 2px 0 #d8c8ac;cursor:pointer;touch-action:manipulation}.settings-launch svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
   .settings-overlay{position:fixed;inset:0;z-index:63;display:grid;place-items:center;background:#30251b88;padding:16px;touch-action:pan-y}.settings-overlay.hidden{display:none}
@@ -360,16 +461,119 @@
 </style>
 <style>
 .parts-receipt{display:block;color:#356b58;font-size:15px}
-#caravanCounter{position:fixed;z-index:7;box-sizing:border-box;border:2px solid #927a50;border-radius:13px;background:#fff3d9;color:#533e29;padding:7px;box-shadow:0 3px 0 #927a5055;font:700 12px system-ui;text-align:center}
+/* Live trade starts with one small target. The full counter opens on request. */
+#caravanCounter{position:fixed;z-index:7}
 #caravanCounter[hidden],#levelReroll[hidden],body.sniper-cinematic #caravanCounter,body.dragon-finale #caravanCounter{display:none}
-#caravanCounter>div{display:flex;gap:5px;margin-top:4px}#caravanCounter button,#levelReroll,#btnCampWorkshop{font:700 12px system-ui;min-height:44px;color:#344e42;background:#e3e6ce;border:1px solid #759078;border-radius:9px;cursor:pointer}
-#caravanCounter button{flex:1;min-width:0;padding:2px}#caravanCounter button:disabled{color:#746b59;background:#f3e6cb;border-color:#cab795}
-#levelReroll{padding:5px 18px;flex-shrink:0}#btnCampWorkshop{margin-inline-start:auto;padding:3px 9px}
+#caravanOpen,#caravanClose,#levelReroll,#btnCampWorkshop{cursor:pointer;touch-action:manipulation;font-family:inherit;min-height:44px}
+#caravanOpen{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 11px;border:2px solid #304d42;border-radius:12px;background:#fcf2d9;color:#304d42;font-size:14px;font-weight:800;box-shadow:0 3px 0 #304d426e}
+#caravanOpen>span:last-child{font-size:20px;line-height:1}
+.cart-awning{display:inline-block;position:relative;width:26px;height:24px;flex:none;background:linear-gradient(#866643,#866643) 3px 12px/3px 10px no-repeat,linear-gradient(#866643,#866643) 20px 12px/3px 10px no-repeat,linear-gradient(#b98b4b,#b98b4b) center 19px/24px 4px no-repeat}
+.cart-awning::before{content:"";position:absolute;inset:1px 0 auto;height:10px;transform:skew(-6deg);border:1.5px solid #405d4c;border-radius:3px 3px 4px 4px;background:repeating-linear-gradient(90deg,#578476 0 5px,#f4dfae 5px 10px)}
+.trading-at-caravan #pause,.trading-at-caravan #gameGuideBtn{visibility:hidden}
+#caravanShop,#levelup,#bossReward{z-index:51;background:#2c2c2b91;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.caravan-sheet,.level-sheet{width:min(440px,100%);max-height:100%;min-height:0;border:1.5px solid #907957;border-radius:19px;background:#fbf1da;color:#3e362a;box-shadow:0 5px 0 #4a3b263d,0 14px 38px #27251b30;text-align:left}
+.caravan-sheet{padding:15px;overflow-y:auto;overscroll-behavior:contain}
+.caravan-sheet header,.level-sheet header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0 1px 11px;border-bottom:1px solid #d7c8a6}
+.caravan-sheet h2,.level-sheet h2{font:800 21px/1.15 system-ui;letter-spacing:-.025em}
+.caravan-sheet h2:focus,.level-sheet h2:focus{outline:none}
+#caravanWallet{margin-inline-start:auto}
+.caravan-goods{display:grid;gap:7px}
+.caravan-goods button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:64px;width:100%;padding:7px 11px;border:1.5px solid #b69b70;background:#fff9e9;border-radius:12px;color:#473a29;font:inherit;text-align:start;cursor:pointer;touch-action:manipulation}
+.trade-icon{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:10px}
+.trade-icon-heal{background:#f1d9c5}.trade-icon-heal::before{content:"";width:26px;height:20px;border:2px solid #714c38;border-radius:5px;background:linear-gradient(#be5b44,#be5b44) center/4px 13px no-repeat,linear-gradient(#be5b44,#be5b44) center/13px 4px no-repeat,#fff2d5}
+.trade-icon-reroll{background:#dae3dc}.trade-icon-reroll::before,.trade-icon-reroll::after{content:"";position:absolute;width:14px;height:20px;border:2px solid #425d54;border-radius:4px;transform:translate(-3px,-1px) rotate(-12deg);background:#d9bd82}
+.trade-icon-reroll::after{transform:translate(4px,1px) rotate(9deg);background:linear-gradient(#658b7c,#658b7c) center/7px 3px no-repeat,#fdf2d9}
+.trade-copy{display:grid;gap:3px}.trade-copy strong{font-size:15px;line-height:1.2}.trade-copy small{color:#6c604d;font-size:12px;line-height:1.2}
+.caravan-goods button:disabled{cursor:default;background:#eee5d0;border-color:#cbbda3}.trade-sold{color:#39694d;font-size:21px;font-weight:800}.caravan-goods button[data-sold=true] .trade-icon{opacity:.65}
+#caravanClose,#levelup #levelReroll{width:100%;border-radius:10px;font-size:14px;font-weight:800}
+#caravanClose{margin-top:12px;color:#fff7e7;background:#426451;border:1px solid #355240;box-shadow:0 2px 0 #354a3866}
+#caravanShop button:focus-visible,#caravanOpen:focus-visible,#levelReroll:focus-visible{outline:3px solid #2e8391;outline-offset:-3px}
+#caravanShop button:not(:disabled):active,#caravanOpen:active,#levelReroll:active{background-color:#e6d5ae;color:#3c382a}
+.level-sheet{padding:15px;display:flex;flex-direction:column}
+.level-sheet header{flex-wrap:wrap;gap:4px 12px;flex:none}.level-sheet h2{color:#90521f}
+.level-sheet .tag{margin-inline-start:auto;font:600 13px/1.3 system-ui;letter-spacing:0;opacity:1;color:#655b48}
+#levelup .cards{width:100%;max-height:none;gap:7px;min-height:0;padding:2px 2px 4px}
+#levelup .card{min-height:63px;gap:11px;padding:6px 11px;border:1px solid #bca47b;border-radius:12px;background:#fffaed;box-shadow:0 2px 0 #c9b897}
+#levelup .card.rare{background:#f5edfa;border-color:#ad89bf;box-shadow:0 2px 0 #c3a9cb}
+#levelup .card.gold{background:#f9eabe;border-color:#b99842;box-shadow:0 2px 0 #c4ac68}
+#levelup .card canvas{width:40px;height:48px;background:#f0e5cc;border-radius:8px}
+#levelup .card.rare canvas{background:#e9deef}#levelup .card.gold canvas{background:#eddb9c}
+#levelup .card b{font-size:15px;line-height:1.22}
+#levelup .card .upgrade-rank{font-size:10px;white-space:nowrap;opacity:1;color:#8c632b;letter-spacing:-.04em}
+#levelup .card .upgrade-effect{display:block;font:500 12px/1.3 system-ui;opacity:1;color:#6a5b47;margin-top:2px}
+#levelup #levelReroll{flex:none;margin-top:10px;padding:5px 14px;background:#e2eadc;border:1px solid #8b9b7b;color:#34513d}
+#btnCampWorkshop{font:700 12px system-ui;color:#344e42;background:#e3e6ce;border:1px solid #759078;border-radius:9px;margin-inline-start:auto;padding:3px 9px}
+@media(max-width:600px),(max-height:500px){
+ #bossReward .boss-reward-panel{width:min(440px,100%);max-height:100%;padding:14px;border-radius:19px;box-shadow:0 5px 0 #4a3b263d,0 14px 38px #27251b30}
+ #bossReward .boss-reward-heading{gap:10px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #d7c8a6}
+ #bossReward .boss-reward-medal{width:43px;height:43px;flex-basis:43px}
+ #bossReward .boss-reward-heading h2{font-size:21px}
+ #bossReward .boss-reward-stage{font-size:10px;margin:0 0 2px;letter-spacing:.035em}
+ #bossRewardHint{opacity:1;margin:3px 0 0;line-height:1.35;color:#645542}
+ #bossRewardChoices{gap:7px}
+ #bossReward .boss-reward-choice{grid-template-columns:51px minmax(0,1fr);gap:12px;min-height:66px;padding:8px;border-width:1px 1px 1px 4px;border-radius:12px;touch-action:pan-y pinch-zoom}
+ #bossReward .boss-reward-art{width:47px;height:46px;border-radius:9px}
+ #bossReward .boss-reward-art canvas{width:43px;height:43px}
+ #bossReward .boss-reward-value{padding:2px 4px;font-size:10px;bottom:-3px;right:-3px}
+ #bossReward .boss-reward-choice strong{font-size:14px}
+ #bossReward .boss-reward-impact{font-size:12px;line-height:1.3;margin-top:3px;color:#64543c}
+ #bossReward .boss-reward-choice[data-kind=supply] .boss-reward-category,#bossReward .boss-reward-choice[data-kind=supply] .boss-reward-desc,#bossReward .boss-reward-arrow,#bossRewardFooter{display:none}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #levelup,#bossReward,#caravanShop{justify-content:flex-end;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-height:500px) and (min-width:500px){
+ #levelup .level-sheet,#bossReward .boss-reward-panel{width:min(660px,100%);padding:10px}
+ #levelup .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+ #levelup .card{min-height:60px;padding:4px 8px}
+ #levelup .level-sheet header{padding:0 2px 7px;margin-bottom:6px}
+ #levelup #levelReroll{margin-top:7px}
+ #bossRewardChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bossReward .boss-reward-choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+ #bossReward .boss-reward-heading{margin-bottom:7px;padding-bottom:7px}
+ .caravan-sheet{width:min(560px,100%);padding:10px 13px}.caravan-goods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .caravan-goods button{grid-template-columns:36px minmax(0,1fr) auto;padding:7px;gap:6px}.trade-icon{width:36px;height:36px}
+}
+@media(max-width:350px){.level-sheet,.caravan-sheet{padding:10px}.level-sheet .tag{font-size:12px}#levelup .card{gap:8px}}
 .camp-dock header{flex-wrap:wrap}.camp-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 .range-board{width:100%;padding:0;line-height:0;overflow:hidden;border-radius:14px;border:1px solid #b19567;background:#f1e4c8;cursor:crosshair}
 .range-board canvas{width:100%;height:auto;pointer-events:none}.range-board:disabled{opacity:.72;cursor:default}
 .range-status{font-weight:700;color:#476a56;font-variant-numeric:tabular-nums}.range-board:focus-visible{outline:3px solid #d47731}
 @media(max-width:490px){.camp-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Workshop bench: the blueprint is replaced by the playable range as it is built. */
+.range-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "board" "controls";gap:10px}
+.range-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:10px;row-gap:4px}
+.range-heading>strong{color:#393b30;font:800 clamp(16px,3vw,20px)/1.2 system-ui}
+.range-balance{display:inline-flex;align-items:center;gap:7px;color:#665842;font:650 12px/1.2 system-ui}
+.range-layout .range-board{grid-area:board;align-self:center;min-width:0;display:block;width:100%;margin:0;padding:0;overflow:hidden;border:2px solid #756950;border-radius:12px;background:#ded0ad;box-shadow:0 2px 0 #8a78573b;line-height:0;touch-action:pan-y;cursor:crosshair}
+.range-layout .range-board:disabled{opacity:1;border-color:#395750;background:#2f504d;cursor:default}
+.range-layout .range-board:active{transform:none}
+.range-board canvas{display:block;width:100%;height:auto}
+.range-controls{grid-area:controls;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:center}
+.range-controls .range-status{min-height:1.36em;margin:0;color:#5b614f;text-align:start;font:650 13px/1.36 system-ui;font-variant-numeric:tabular-nums}
+.range-action,.range-clock{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:0;padding:8px 12px;border-radius:11px;font:750 15px/1.2 system-ui}
+.range-action{border:1.5px solid #385247;background:#416354;box-shadow:0 2px 0 #293e32;color:#fff8e7;cursor:pointer;touch-action:manipulation}
+#rangeBuild{justify-content:space-between;text-align:start}
+.range-action:disabled{color:#695e49;background:#e5d9bd;border-color:#bfad8b;box-shadow:none;cursor:default}
+.range-action .parts-badge{flex:none;padding:4px 8px;border-radius:7px;background:#f8e9c9;color:#583a21}
+@media(max-width:600px) and (min-height:501px){#campPanel:has(.range-layout){height:auto;max-height:min(740px,100%)}}
+#settingsCard .settings-fold{margin-top:6px;border-top:1px solid #cfbc98}
+.settings-fold summary{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;color:#5e4d35;font:700 14px system-ui}
+.settings-fold summary::-webkit-details-marker{display:none}
+.settings-fold summary::after{content:'';width:7px;height:7px;border:solid #826c48;border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:5px}
+.settings-fold[open] summary::after{transform:rotate(225deg)}
+.settings-fold p{padding-bottom:11px}#settingsCard .settings-fold p{font-size:13px}
+.settings-fold summary:focus-visible{outline:2px solid #367c77;outline-offset:-3px}
+.range-clock{border:1px solid #999f7b;background:#e6e8ce;color:#3b5648}
+.range-clock strong{min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.range-meter{height:7px;flex:1;border-radius:6px;background:#bfc6a7;overflow:hidden}
+.range-meter i{display:block;width:100%;height:100%;background:#526f56;transform-origin:left center}
+#rangeStart[hidden],.range-clock[hidden]{display:none}
+@media(min-width:540px) and (max-height:520px){
+  .range-layout{grid-template-columns:minmax(240px,1.6fr) minmax(138px,1fr);grid-template-areas:"heading heading" "board controls";gap:6px 12px}
+  .range-controls{gap:8px}.range-heading>strong{font-size:16px}
+}
+@media(max-width:340px){.range-balance{gap:4px;font-size:11px}.range-heading{column-gap:6px}.range-action{font-size:14px}}
 </style>
 </head>
 <body>
@@ -417,10 +621,9 @@
   <div id="settingsControlsstart" class="settings-controls"></div><div id="settingsControlspause" class="settings-controls hidden"></div>
   <p id="settingsSoundState" role="status"></p><p class="menu-language-status" data-language-status role="status"></p>
   <div class="settings-input-card"><h3 id="settingsVisualTitle"></h3><div class="visual-settings"><button id="visual-shake" type="button" aria-pressed="true"></button><button id="visual-reduceFlash" type="button" aria-pressed="false"></button><button id="visual-lowFX" type="button" aria-pressed="false"></button></div><p id="settingsVisualHint"></p><p id="settingsVisualStatus" role="status"></p></div>
-  <div class="settings-input-card"><h3 id="settingsPCTitle"></h3><p id="settingsPCText"></p></div>
-  <div class="settings-input-card"><h3 id="settingsPhoneTitle"></h3><p id="settingsPhoneText"></p></div>
-  <p id="settingsAutoFire"></p>
-  <p id="settingsAudioCredits" style="font-size:11px;line-height:1.5;overflow-wrap:anywhere">Audio: original procedural designs and credited CC0 libraries. Details: AUDIO_CREDITS.md in source. No user-provided recordings are included.</p>
+  <details class="settings-fold" name="inputGuide"><summary id="settingsPhoneTitle"></summary><p id="settingsPhoneText"></p><p id="settingsAutoFire"></p></details>
+  <details class="settings-fold" name="inputGuide"><summary id="settingsPCTitle"></summary><p id="settingsPCText"></p></details>
+  <details class="settings-fold"><summary id="settingsCreditsTitle"></summary><p id="settingsAudioCredits"></p></details>
  </div>
 </section>
 <div id="start" class="overlay">
@@ -433,11 +636,12 @@
   <p class="menu-camp-hint" data-i18n="campHint">Нажми на героя, собаку, стенд или сундук</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span><button id="btnCampWorkshop" type="button" aria-haspopup="dialog" aria-controls="campDialog">Мастерская</button></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
-    <button id="btnCamp" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 7h21v28H9V7h6m2-2h9v6h-9z"/><path d="m14 18 2 2 4-4m-6 10 2 2 4-4m4-6h4m-4 8h4"/></svg><strong id="campMenuLabel">Задания</strong><span class="camp-dock-arrow" aria-hidden="true">›</span></button>
-    <button id="btnCampEquipment" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m13 6 7 4 7-4 9 9-6 5-3-4v19H13V16l-3 4-6-5z"/><path d="M20 11v17m-6-5h12"/></svg><strong id="campEquipmentLabel">Снаряжение</strong><span class="camp-dock-arrow" aria-hidden="true">›</span></button>
-    <button id="btnCampTrials" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 33 9v11c0 7-6 12-13 16C13 32 7 27 7 20V9z"/><path d="m22 11-8 11h6l-2 7 8-12h-6z"/></svg><strong id="campTrialsLabel">Испытания</strong><span class="camp-dock-arrow" aria-hidden="true">›</span></button>
+    <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
+    <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
+    <button id="btnCampTrials" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-trial" aria-hidden="true"></span><strong id="campTrialsLabel">Испытания</strong></button>
+    <button id="btnCampWorkshop" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-workshop" aria-hidden="true"></span><strong id="campWorkshopLabel">Мастерская</strong></button>
    </nav>
    <p id="campNextGoal" class="camp-dock-goal"></p>
    <small id="campLoadoutSummary"></small><p id="campMenuStatus" class="camp-save-warning" role="status"></p>
@@ -450,19 +654,27 @@
 <div class="menu-settings"><div class="menu-icon-controls"><button type="button" class="language-pill" id="menuLanguagestart" data-language aria-label="Язык / Language" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false"><span aria-hidden="true">🌐</span><span data-language-name>Русский</span></button><button type="button" class="round-setting sound-setting" id="menuSoundstart" data-sound aria-label="Выключить звук" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m4 3 17 18"/></svg></button></div></div><p class="menu-language-status" data-language-status role="status"></p>
  </div>
 </div>
-<div id="caravanCounter" hidden aria-live="polite"><strong id="caravanWallet"></strong><div><button id="cart-heal" type="button"></button><button id="cart-reroll" type="button"></button></div></div>
-<div id="levelup" class="overlay hidden">
-  <h2 id="levelTitle">НОВЫЙ УРОВЕНЬ</h2><div class="tag" id="queueTag"></div><div class="cards" id="cards"></div><button type="button" id="levelReroll" hidden></button>
+<div id="caravanCounter" hidden><button id="caravanOpen" type="button" aria-haspopup="dialog" aria-controls="caravanShop"><span class="cart-awning" aria-hidden="true"></span><span id="caravanPrompt"></span><span aria-hidden="true">›</span></button></div>
+<section id="caravanShop" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="caravanTitle">
+ <div class="caravan-sheet">
+  <header><span class="cart-awning" aria-hidden="true"></span><h2 id="caravanTitle" tabindex="-1"></h2><span id="caravanWallet"></span></header>
+  <div class="caravan-goods"><button id="cart-heal" type="button"></button><button id="cart-reroll" type="button"></button></div>
+  <button id="caravanClose" type="button"></button>
+ </div>
+</section>
+<div id="levelup" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelTitle" aria-describedby="queueTag">
+ <div class="level-sheet"><header><h2 id="levelTitle" tabindex="-1">НОВЫЙ УРОВЕНЬ</h2><div class="tag" id="queueTag"></div></header><div class="cards" id="cards"></div><button type="button" id="levelReroll" hidden></button></div>
 </div>
-<div id="pause" class="overlay hidden">
+<div id="pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
  <button id="settingsLaunchpause" class="settings-launch" type="button" aria-haspopup="dialog" aria-controls="settingsDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 1-2h4l1 2 3 2 2 1v4l-2 2 1 3-2 3-3-1-2 3H9l-1-3-3-1-2-3 2-3V7l3-1z"/><circle cx="12" cy="11" r="3"/></svg><span data-i18n="settings">Настройки</span></button>
- <div class="main-menu-shell">
-  <div class="menu-eyebrow">STICKMAN ARENA</div><h2 data-i18n="pause">Пауза</h2>
-  <p id="pauseStats"></p>
-  <div class="menu-action-row primary-menu-action"><button class="btn" id="btnResume"><span class="play-symbol" aria-hidden="true">▶</span><span data-i18n="resume">ПРОДОЛЖИТЬ</span></button></div>
+ <div class="main-menu-shell pause-sheet">
+  <header class="pause-heading"><h2 id="pauseTitle" data-i18n="pause">Пауза</h2><small id="pauseMode"></small></header>
+  <dl id="pauseStats"><div><dt data-i18n="stage">Стадия</dt><dd id="pauseStage"></dd></div><div><dt data-i18n="level">Уровень</dt><dd id="pauseLevel"></dd></div><div><dt id="pauseTimeLabel">Время</dt><dd id="pauseTime"></dd></div><div><dt data-i18n="defeated">Побеждено</dt><dd id="pauseDefeated"></dd></div></dl>
+  <div id="pauseWallet"><span id="pauseWalletLabel"></span><span id="pauseWalletBalance"></span></div>
+  <div class="menu-action-row primary-menu-action pause-resume"><button class="btn" id="btnResume"><span class="play-symbol" aria-hidden="true">▶</span><span data-i18n="resume">ПРОДОЛЖИТЬ</span></button></div>
 
-  <div class="menu-action-row primary-menu-action"><button class="btn menu-secondary" id="btnMainMenu" data-i18n="mainMenu">В ГЛАВНОЕ МЕНЮ</button></div>
-  <div class="menu-action-row primary-menu-action"><button class="btn" id="btnRestart" data-i18n="restart">ЗАНОВО</button></div>
+  <div class="menu-action-row primary-menu-action pause-home"><button class="btn menu-secondary" id="btnMainMenu" data-i18n="mainMenu">В ГЛАВНОЕ МЕНЮ</button></div>
+  <div class="menu-action-row primary-menu-action pause-restart"><button class="btn" id="btnRestart" data-i18n="restart">ЗАНОВО</button></div>
 <div class="menu-settings"><div class="menu-icon-controls"><button type="button" class="language-pill" id="menuLanguagepause" data-language aria-label="Язык / Language" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false"><span aria-hidden="true">🌐</span><span data-language-name>Русский</span></button><button type="button" class="round-setting sound-setting" id="menuSoundpause" data-sound aria-label="Выключить звук" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m4 3 17 18"/></svg></button></div></div><p class="menu-language-status" data-language-status role="status"></p>
  </div>
 </div>
@@ -489,7 +701,7 @@
 <div id="over" class="overlay hidden">
 <div class="camp-result-panel"><h2 id="overTitle">Забег окончен</h2><canvas id="overHero" width="420" height="245" aria-hidden="true"></canvas><p id="stats"></p><p id="overScoreStatus" role="status" style="font-size:13px;line-height:1.5;font-weight:700"></p><div id="overProgress" class="camp-result-progress"></div><button class="menu-secondary" id="btnOverRanking">🏆 Рейтинг / Leaderboard</button><div class="camp-result-actions"><button class="btn" id="btnOverRetry">ЕЩЁ ЗАБЕГ</button><button class="menu-secondary" id="btnOverMenu">В лагерь</button></div></div>
 </div>
-<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
+<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
 
 <section id="runConfirm" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="runConfirmTitle" aria-describedby="runConfirmHint"><div class="run-confirm-panel"><h2 id="runConfirmTitle"></h2><p id="runConfirmStats"></p><p id="runConfirmHint"></p><div class="run-confirm-actions"><button id="btnCancelNewRun" class="menu-secondary" type="button"></button><button id="btnConfirmNewRun" class="btn" type="button"></button></div></div></section>
 <script>
@@ -2490,7 +2702,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.209";
+const VERSION = "0.210";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -2864,6 +3076,40 @@ function drawCampMilestones(g,time){
 /* ===== economy.js ===== */
 "use strict";
 const ECONOMY_PRICES = {heal:6, reroll:5, range:[16,40]};
+// The workshop nut is the same sprite in the wallet, prices and combat notices.
+let partsStamp;
+function drawPartsToken(ctx,x,y,size){
+  if(!partsStamp){
+    const tile=document.createElement('canvas');tile.width=tile.height=64;
+    const g=tile.getContext('2d');g.scale(2,2);g.lineJoin='round';
+    const outline=(points,fill,edge)=>{
+      g.beginPath();g.moveTo(points[0],points[1]);
+      for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
+      g.closePath();g.fillStyle=fill;g.fill();
+      if(edge){g.lineWidth=1.8;g.strokeStyle=edge;g.stroke();}
+    };
+    outline([2,12,10,3,23,3,30,12,29,21,21,29,9,29,2,22],'#ba7535','#5c3823');
+    outline([2,12,10,3,23,3,30,12,23,22,10,22],'#edb95b','#664329');
+    outline([4,12,11,5,21,5,18,8,12,8],'#ffe5a6');
+    outline([11,11,15,8,20,9,22,13,18,17,13,17,10,14],'#77502f','#6c4528');
+    outline([12,14,15,11,19,11,20,13,17,16,14,16],'#fae7b9');
+    partsStamp=tile;
+  }
+  ctx.drawImage(partsStamp,x,y,size,size);
+}
+function partsLabel(amount){
+  const tens=amount%100,units=amount%10;
+  const unit=tens>=11&&tens<=14?'деталей':units===1?'деталь':units>=2&&units<=4?'детали':'деталей';
+  return gameText(amount+' '+unit,amount+(amount===1?' part':' parts'));
+}
+function createPartsBadge(amount,gain=false){
+  const badge=document.createElement('span'),image=document.createElement('canvas'),number=document.createElement('span');
+  badge.className='parts-badge';badge.setAttribute('role','img');
+  badge.setAttribute('aria-label',(gain?'+':'')+partsLabel(amount));
+  image.width=image.height=48;image.setAttribute('aria-hidden','true');drawPartsToken(image.getContext('2d'),0,0,48);
+  number.textContent=(gain?'+':'')+amount;number.setAttribute('aria-hidden','true');
+  badge.appendChild(image);badge.appendChild(number);return badge;
+}
 function freshRunEconomy(){
   return {earned:0,spent:0,rerolls:0,banked:0,settled:false,stages:[],bags:[],caravan:null};
 }
@@ -5174,14 +5420,15 @@ let userPaused = false;
 const levelOpen = () => !document.getElementById("levelup").classList.contains("hidden");
 
 function refreshPauseStats(){
- if(typeof uiLabel==="function"){
-  document.getElementById("pauseStats").textContent=`${uiLabel("stage")} ${P.stage}/${RUN_STAGES} · ${uiLabel("level")} ${P.lvl} · ${formatRunTime(P.runMs)} · ${uiLabel("defeated")}: ${score}`;
-  if(typeof campText==='function')document.getElementById('pauseStats').textContent+='\n'+campText(P.trial||'normal');
-  if(typeof economyWallet==='function')document.getElementById('pauseStats').textContent+=bossText(' · Детали в рюкзаке: ',' · Parts carried: ')+economyWallet();
-  return;
- }
- const english=typeof uiLanguage!=="undefined"&&uiLanguage==="en";
- document.getElementById("pauseStats").textContent=english?`STAGE ${P.stage}/${RUN_STAGES} · LV ${P.lvl} · ${formatRunTime(P.runMs)} · ${score} defeated`:`СТАДИЯ ${P.stage}/${RUN_STAGES} · УР. ${P.lvl} · ${formatRunTime(P.runMs)} · лопнул ${score}`;
+ const field=id=>document.getElementById(id);
+ field('pauseStage').textContent=P.stage+'/'+RUN_STAGES;
+ field('pauseLevel').textContent=P.lvl;
+ field('pauseTime').textContent=formatRunTime(P.runMs);
+ field('pauseDefeated').textContent=score;
+ field('pauseTimeLabel').textContent=gameText('Время','Time');
+ field('pauseMode').textContent=P.trial&&P.trial!=='normal'?campText(P.trial):'';
+ field('pauseWalletLabel').textContent=gameText('Детали в рюкзаке','Parts carried');
+ const balance=field('pauseWalletBalance');balance.replaceChildren();balance.appendChild(createPartsBadge(economyWallet()));
 }
 function pauseGame() {
   if(typeof runSaveAction==='function'&&!runSaveDepth)return runSaveAction(()=>pauseGame(),true);
@@ -7203,8 +7450,11 @@ function drawBossLootNotice(g){
  g.beginPath();g.roundRect(x,y,w,116,13);g.fill();g.stroke();
  g.fillStyle='#eedcb4';g.beginPath();g.roundRect(x+9,y+30,38,38,9);g.fill();g.drawImage(n.icon,x+10,y+31,36,36);
  const wrap=(text,xx,yy,width,step)=>{if(typeof hudWrappedText==='function')hudWrappedText(g,text,xx,yy,width,step);else g.fillText(text,xx,yy,width);};
- const header=n.header||bossText('ТРОФЕЙ · ','TROPHY · ')+n.stage+(n.parts?bossText(' · +8 деталей',' · +8 parts'):'');
- g.textAlign='left';g.fillStyle='#947035';g.font='800 10px system-ui';g.fillText(header,x+10,y+18,w-20);
+ const header=n.header||bossText('ТРОФЕЙ · ','TROPHY · ')+n.stage;
+ g.textAlign='left';g.fillStyle='#7d5b2b';g.font='800 11px system-ui';g.fillText(header,x+10,y+18,w-(n.parts?61:20));
+ if(n.parts&&typeof drawPartsToken==='function'){
+  drawPartsToken(g,x+w-44,y+5,17);g.fillStyle='#69431e';g.textAlign='right';g.fillText('+'+n.parts,x+w-10,y+18);g.textAlign='left';
+ }
  g.fillStyle='#493624';g.font='800 13px system-ui';wrap(n.title,x+54,y+43,w-64,16);
  g.font='700 11px system-ui';g.fillStyle='#72552f';wrap(n.impact||bossText('Все запасы заполнены','All supplies are full'),x+10,y+81,w-20,13);
  g.fillStyle='#88765a';g.font='10px system-ui';g.fillText(n.category,x+10,y+108,w-20);g.restore();
@@ -7797,7 +8047,7 @@ function gainXP(amount) {
 function card(box, icon, title, sub, cb, rarity) {
   const el = document.createElement("button");el.type="button";
   el.className = rarity === "gold" ? "card gold" : rarity ? "card rare" : "card";
-  el.innerHTML = `<canvas width="40" height="52"></canvas><div><b>${title}</b><span>${sub}</span></div>`;
+  el.innerHTML = `<canvas width="40" height="52" aria-hidden="true"></canvas><div><b>${title}</b><span class="upgrade-effect">${sub}</span></div>`;
   icon(el.querySelector("canvas").getContext("2d"));
   // One shared latch per offer: a touch's compatibility click or another card
   // cannot spend the same level twice, including while the next offer is queued.
@@ -7833,6 +8083,13 @@ function card(box, icon, title, sub, cb, rarity) {
   box.appendChild(el);
 }
 const heroIcon = gear => g => drawHero(g, 18, 50, 1, 0, gear, .62, -.2, 0);
+function upgradeArt(key,gear){
+  if(typeof spoly!=='function'||typeof drawBossRewardIcon!=='function')return heroIcon(gear);
+  return g=>{
+    g.save();g.translate(0,6);
+    drawBossRewardIcon(g,{kind:'gear',key,level:gear[key]},40);g.restore();
+  };
+}
 const petIcon = (type, lvl) => g => {
   // The boar's tail and new snout must both fit the 40px choice illustration.
   if(type==='boar'){g.save();g.translate(18,38);g.scale(.64,.64);drawPet(g,0,0,type,lvl,1,0,{menuScene:true});g.restore();}
@@ -7919,7 +8176,7 @@ function offerCards(savedOffer=null,previousOffer=null) {
       const ty = P.pet ? P.pet.type : pendingPet;
       const lv = P.pet ? P.pet.lvl + 1 : 1;
       const isRare = !!PETS[ty].rare && !P.pet;
-      const title = `${PETS[ty].name} ${"★".repeat(lv)}` +
+      const title = `${PETS[ty].name} <span class="upgrade-rank">${"★".repeat(lv)}</span>` +
                     (isRare ? ' <span class="rr">'+gameText('РЕДКИЙ','RARE')+'</span>' : "");
       card(box, petIcon(ty, lv), title,
         P.pet ? gameText("Питомец становится сильнее","Your pet grows stronger") : PETS[ty].desc, () => {
@@ -7931,13 +8188,13 @@ function offerCards(savedOffer=null,previousOffer=null) {
     }
     const g = { ...P.gear, _w: P.wtype }; g[key]++;
     const nm = key === "gun" ? weaponFormName(P.wtype,g.gun) : GEAR[key].name;
-    card(box, heroIcon(g), `${nm} ${"★".repeat(g[key])}`, GEAR[key].desc, () => {
+    card(box, upgradeArt(key,g), `${nm} <span class="upgrade-rank">${"★".repeat(g[key])}</span>`, GEAR[key].desc, () => {
       P.gear[key]++; applyGear(); P.hp = Math.min(P.hpMax, P.hp + 1); close();
     });
   }
   document.getElementById("queueTag").textContent =
     queuedLevels > 1 ? gameText(`ещё уровней в очереди: ${queuedLevels - 1}`,`more levels queued: ${queuedLevels - 1}`) :
-    gameText(`ПРОКАЧКА ${buildUpgradeCount()}/${FULL_BUILD_CHOICES} · выбери усиление`,`UPGRADES ${buildUpgradeCount()}/${FULL_BUILD_CHOICES} · choose a boost`);
+    gameText('Выбери усиление','Choose an upgrade');
   const reroll=document.getElementById('levelReroll');
   if(reroll){
     const tokens=P.economy?.rerolls||0,alternative=pool.some(key=>!pick.includes(key))||!P.pet;
@@ -7948,7 +8205,17 @@ function offerCards(savedOffer=null,previousOffer=null) {
       runSaveAction(()=>{box.cardChoice.accepted=true;P.economy.rerolls--;offerCards(null,offer);},true);
     };
   }
-  document.getElementById("levelup").classList.remove("hidden");
+  const dialog=document.getElementById("levelup");
+  dialog.classList.remove("hidden");
+  dialog.onkeydown=e=>{
+    e.stopPropagation();
+    if(e.key!=='Tab')return;
+    const buttons=[...dialog.querySelectorAll('button:not(:disabled):not([hidden])')];
+    const first=buttons[0],last=buttons[buttons.length-1];
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===title)){e.preventDefault();last?.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+  };
+  title?.focus?.({preventScroll:true});
 }
 
 
@@ -7962,7 +8229,7 @@ function maybeSpawnCaravan(bag){
 }
 function caravanInReach(){
   const stall=P.economy?.caravan;
-  return !!stall&&running&&!paused&&!ult.on&&!dragonFinale&&!P.abilityMenuOpen&&!bossLootLocked()&&
+  return !!stall&&running&&(!paused||tradingAtCaravan())&&!ult.on&&!dragonFinale&&!P.abilityMenuOpen&&!bossLootLocked()&&
     !Playables.blocked&&Math.hypot(P.x-stall.x,P.y-stall.y)<=112;
 }
 function canBuyCaravanItem(kind){
@@ -7991,25 +8258,102 @@ function drawCaravan(g){
   if(!stall.reroll){g.save();g.translate(15,-30);g.rotate(-.15);board(-6,-8,12,15,2,'#edcd88');g.fillStyle='#47766b';g.fillRect(-3,-4,6,3);g.restore();}
   g.restore();
 }
-let caravanDisplayKey='';
-function syncCaravanUI(){
-  const panel=document.getElementById('caravanCounter');if(!panel)return;
-  if(!caravanInReach()||hudNoticePriority()!=='caravan'){if(!panel.hidden)panel.hidden=true;caravanDisplayKey='';return;}
-  const q=arenaHUDLayout().notice,stall=P.economy.caravan;
-  const key=[q.x,q.y,q.w,uiLanguage,economyWallet(),P.hp,P.hpMax,stall.heal,stall.reroll,heroBuildComplete()].join('|');
-  if(key===caravanDisplayKey)return;caravanDisplayKey=key;
-  panel.style.left=q.x+'px';panel.style.top=q.y+'px';panel.style.width=q.w+'px';panel.hidden=false;
-  document.getElementById('caravanWallet').textContent=gameText('Караван · детали: ','Caravan · parts: ')+economyWallet();
-  for(const kind of ['heal','reroll']){
-    const btn=document.getElementById('cart-'+kind),label=kind==='heal'?gameText('Лечение +2','Heal +2'):gameText('Перевыбор','Redraw');
-    btn.textContent=label+' · '+(stall[kind]?'✓':ECONOMY_PRICES[kind]);btn.disabled=!canBuyCaravanItem(kind);
-    btn.title=kind==='heal'?gameText('Восстановить до 2 сердец (F)','Restore up to 2 hearts (F)'):gameText('Сменить карты при повышении уровня (R)','Redraw an upgrade offer (R)');
-  }
-}
+let tradingStall=null,caravanDisplayKey='';
+const caravanPanel=document.getElementById('caravanShop');
 const caravanCounter=document.getElementById('caravanCounter');
-if(caravanCounter){
-  for(const event of ['pointerdown','pointermove'])caravanCounter.addEventListener(event,e=>{e.stopPropagation();pointer.active=false;});
-  for(const kind of ['heal','reroll'])document.getElementById('cart-'+kind).onclick=()=>buyCaravanItem(kind);
+function tradingAtCaravan(){
+  return !!tradingStall&&tradingStall===P.economy?.caravan&&running&&paused&&userPaused;
+}
+function openCaravan(){
+  if(!caravanInReach()||hudNoticePriority()!=='caravan')return;
+  pauseGame();
+  if(!userPaused)return;
+  pointer.active=false;
+  tradingStall=P.economy.caravan;
+  document.body.classList.add('trading-at-caravan');
+  caravanPanel.classList.remove('hidden');
+  syncCaravanUI();
+  document.getElementById('caravanTitle').focus?.({preventScroll:true});
+}
+function closeCaravan(returnToBattle){
+  if(!tradingStall||(returnToBattle&&Playables.blocked))return;
+  const resume=returnToBattle&&tradingAtCaravan();
+  tradingStall=null;caravanDisplayKey='';
+  document.body.classList.remove('trading-at-caravan');
+  caravanPanel.classList.add('hidden');
+  if(resume)resumeGame();
+  else if(userPaused&&running){refreshPauseStats();document.getElementById('btnResume').focus?.({preventScroll:true});}
+  pointer.active=false;
+  syncCaravanUI();
+  if(resume&&!caravanCounter.hidden)document.getElementById('caravanOpen').focus?.({preventScroll:true});
+}
+function updateCaravanGood(kind){
+  const button=document.getElementById('cart-'+kind),heal=kind==='heal',bought=tradingStall[kind];
+  const title=heal?gameText('Перевязка','Bandage'):gameText('Сменить карты','Redraw cards');
+  const sold=gameText('Куплено','Bought'),cost=ECONOMY_PRICES[kind];
+  const usable=heal?P.hp<P.hpMax:canRedrawGear();
+  let detail=heal?gameText('До двух сердец','Recover up to 2 hearts'):gameText('На следующем уровне','At your next level');
+  if(bought)detail=heal?gameText('Здоровье восстановлено','Health restored'):gameText('Перевыбор в запасе','Redraw stored');
+  else if(!usable)detail=heal?gameText('Здоровье полное','Full health'):gameText('Других карт нет','No other cards');
+  else if(economyWallet()<cost)detail=gameText('Не хватает деталей','Need more parts');
+  const icon=document.createElement('span');icon.className='trade-icon trade-icon-'+kind;icon.setAttribute('aria-hidden','true');
+  const copy=document.createElement('span');copy.className='trade-copy';
+  const name=document.createElement('strong');name.textContent=title;copy.appendChild(name);
+  const hint=document.createElement('small');hint.textContent=detail;copy.appendChild(hint);
+  const price=bought?document.createElement('span'):createPartsBadge(cost);
+  if(bought){price.className='trade-sold';price.textContent='✓';}
+  button.replaceChildren();for(const node of [icon,copy,price])button.appendChild(node);
+  button.dataset.sold=String(bought);
+  button.disabled=bought||!usable||economyWallet()<cost;
+  button.setAttribute('aria-label',[title,detail,bought?sold:partsLabel(cost)].join('. '));
+}
+function syncCaravanUI(){
+  if(!caravanCounter)return;
+  if(tradingStall&&!tradingAtCaravan()){closeCaravan(false);return;}
+  const shop=tradingAtCaravan();
+  if(!shop&&(!caravanInReach()||hudNoticePriority()!=='caravan')){
+    if(!caravanCounter.hidden)caravanCounter.hidden=true;
+    caravanDisplayKey='';return;
+  }
+  const q=arenaHUDLayout().notice,stall=P.economy.caravan;
+  const key=[shop,q.x,q.y,q.w,uiLanguage,economyWallet(),P.hp,P.hpMax,stall.heal,stall.reroll,canRedrawGear()].join('|');
+  if(key===caravanDisplayKey)return;
+  caravanDisplayKey=key;caravanCounter.hidden=shop;
+  if(!shop){
+    caravanCounter.style.left=q.x+'px';caravanCounter.style.top=q.y+'px';caravanCounter.style.maxWidth=q.w+'px';
+    document.getElementById('caravanPrompt').textContent=gameText('Торговать','Trade');
+    return;
+  }
+  document.getElementById('caravanTitle').textContent=gameText('Караван','Caravan');
+  const wallet=document.getElementById('caravanWallet');
+  wallet.replaceChildren();wallet.appendChild(createPartsBadge(economyWallet()));
+  wallet.setAttribute('aria-label',gameText('В рюкзаке','Carried parts')+' · '+economyWallet());
+  document.getElementById('caravanClose').textContent=gameText('Вернуться в бой','Return to battle');
+  updateCaravanGood('heal');updateCaravanGood('reroll');
+}
+if(caravanCounter&&caravanPanel){
+  for(const event of ['pointerdown','pointermove']){
+    caravanCounter.addEventListener(event,e=>{e.stopPropagation();pointer.active=false;});
+    caravanPanel.addEventListener(event,e=>{e.stopPropagation();pointer.active=false;});
+  }
+  document.getElementById('caravanOpen').onclick=openCaravan;
+  document.getElementById('caravanClose').onclick=()=>closeCaravan(true);
+  for(const kind of ['heal','reroll']){
+    const button=document.getElementById('cart-'+kind);
+    button.onclick=()=>{if(tradingAtCaravan()&&buyCaravanItem(kind)&&document.activeElement===button)document.getElementById('caravanClose').focus?.({preventScroll:true});};
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&tradingStall)closeCaravan(false);});
+  document.addEventListener('keydown',e=>{
+    if(!tradingAtCaravan())return;
+    e.stopPropagation();
+    if(e.key==='Escape'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)closeCaravan(true);return;}
+    if(e.code==='KeyF'||e.code==='KeyR'){e.preventDefault();if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)buyCaravanItem(e.code==='KeyF'?'heal':'reroll');return;}
+    if(e.key!=='Tab')return;
+    const controls=[...caravanPanel.querySelectorAll('button:not(:disabled)')],first=controls[0],last=controls[controls.length-1];
+    if(!first)return;
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===document.getElementById('caravanTitle'))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  },true);
   addEventListener('keydown',e=>{
     if(caravanCounter.hidden||e.repeat||e.altKey||e.metaKey||e.ctrlKey||!['KeyF','KeyR'].includes(e.code))return;
     e.preventDefault();buyCaravanItem(e.code==='KeyF'?'heal':'reroll');
@@ -10644,6 +10988,7 @@ function finishTutorial(skip=false){
  tutorialNextAt=performance.now()+6500;saveTutorial();
 }
 function tickTutorial(now){
+ if(typeof tradingAtCaravan==='function'&&tradingAtCaravan())return;
  if(typeof settingsOpen==='function'&&settingsOpen())return;
  if(typeof adminPanelOpen==='function'&&adminPanelOpen())return;
  if(typeof languageMenuOpen==="function"&&languageMenuOpen())return;
@@ -10715,7 +11060,7 @@ Object.assign(CAMP_TEXT,{
  trialReward:['Праздничное оформление + цвет плаща «Тлеющий огонь»','Festival decorations + Ember cape colour'],
  campFinale:['Все 8 заданий: павильон чемпиона, золотая корона и праздничные огни. Только внешний вид.','All 8 quests: champion pavilion, golden crown and festive lights. Cosmetic only.']
 });
-const CAMP_SECTIONS=[['campGoals','tasks'],['campEquipment','equipment'],['campTrials','trials'],['campWorkshop','workshop']];
+const CAMP_SECTIONS=[['campGoals','tasks','journal'],['campEquipment','equipment','arsenal'],['campTrials','trials','trial'],['campWorkshop','workshop','workshop']];
 CAMP_TEXT.workshop=['Мастерская','Workshop'];
 Object.assign(CAMP_TEXT,{
  equipment:['Арсенал и облик','Arsenal & appearance'],loadout:['Ветка оружия','Weapon branch'],styles:['Облик плаща','Cape appearance'],
@@ -10818,9 +11163,14 @@ function campCapeIcon(style){
  const c=campNode('canvas');c.width=160;c.height=80;c.setAttribute('aria-hidden','true');const g=c.getContext('2d');
  g.vackyStableSketch=true;g.save();g.translate(80,9);g.scale(1.65,1.65);paintCampCape(g,style);g.restore();return c;
 }
+function resetCampScroll(){
+ const panel=document.getElementById('campPanel'),page=document.getElementById('campPageScroll');
+ if(panel)panel.scrollTop=0;
+ if(page)page.scrollTop=0;
+}
 function switchCampEquipment(view){
  if(!campPanelActive||campActiveSection!=='campEquipment'||!['weapons','appearance'].includes(view)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
- campEquipmentView=view;renderCampPanel();document.getElementById('campPanel').scrollTop=0;
+ campEquipmentView=view;renderCampPanel();resetCampScroll();
  document.getElementById('campEquipment-'+view)?.focus({preventScroll:true});return true;
 }
 let campPanelActive=false,campReturnFocus=null,campActiveSection='campGoals';
@@ -10837,7 +11187,9 @@ function refreshCampMenu(){
  document.getElementById('campDockNav').setAttribute('aria-label',campText('title'));
  document.getElementById('campEquipmentLabel').textContent=campText('equipment');
  document.getElementById('campTrialsLabel').textContent=campText('trials');
- document.getElementById('campDockProgress').textContent=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length+'/8 '+campText('earned');
+ const progress=document.getElementById('campDockProgress'),earned=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length;
+ progress.textContent=earned+'/'+CAMP_GOALS.length;
+ progress.setAttribute('aria-label',earned+'/'+CAMP_GOALS.length+' '+campText('earned'));
  if(typeof refreshRangeDock==='function')refreshRangeDock();
  document.getElementById('campNextGoal').textContent=campGoalText(campNextGoal());
  document.getElementById('campMenuStatus').textContent=campStatus();
@@ -10855,7 +11207,7 @@ function openCampPanel(section='campGoals'){
  campEquipmentView='weapons';campExpandedGoal=null;arsenalPreviewLevel=0;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
- document.getElementById('campPanel').scrollTop=0;
+ resetCampScroll();
  if(['campEquipment','campTrials','campWorkshop'].includes(section)){
   document.getElementById(section)?.focus({preventScroll:true});
  }else document.getElementById('campTitle').focus({preventScroll:true});return true;
@@ -10863,7 +11215,7 @@ function openCampPanel(section='campGoals'){
 function switchCampSection(section){
  if(!campPanelActive||!CAMP_SECTIONS.some(([id])=>id===section)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
  if(campActiveSection==='campWorkshop'&&section!==campActiveSection&&typeof leaveCampRange==='function')leaveCampRange();
- campActiveSection=section;renderCampPanel();document.getElementById('campPanel').scrollTop=0;
+ campActiveSection=section;renderCampPanel();resetCampScroll();
  document.getElementById('campNav-'+section)?.focus({preventScroll:true});return true;
 }
 function closeCampPanel(){
@@ -10877,24 +11229,29 @@ function campIcon(kind,key){
 }
 function renderCampPanel(){
  arsenalPreviewShot=null;arsenalPreviewLast=-Infinity;
- const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0;
+ const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
  const focusedId=document.getElementById('campContent').contains(document.activeElement)?document.activeElement.id:null;
- document.getElementById('campTitle').textContent=campText(CAMP_SECTIONS.find(([id])=>id===campActiveSection)[1]);
+ const [,sectionLabel,route]=CAMP_SECTIONS.find(([id])=>id===campActiveSection);
+ document.getElementById('campTitle').textContent=campText(sectionLabel);
+ const stamp=document.getElementById('campTitleIcon');if(stamp)stamp.className='camp-route-icon route-'+route;
  document.getElementById('btnCloseCamp').textContent='×';document.getElementById('btnCloseCamp').setAttribute('aria-label',campText('close'));
  const root=document.getElementById('campContent');root.innerHTML='';
  document.getElementById('campDialog').setAttribute('dir',typeof uiLanguage!=='undefined'&&uiLanguage==='ar'?'rtl':'ltr');
  const nav=campNode('nav',undefined,'camp-section-nav');nav.setAttribute('aria-label',campText('title'));root.appendChild(nav);
- for(const [id,key] of CAMP_SECTIONS){
-  const button=campNode('button',campText(key));button.id='campNav-'+id;button.type='button';
+ for(const [id,key,route] of CAMP_SECTIONS){
+  const button=campNode('button');button.id='campNav-'+id;button.type='button';
+  const symbol=campNode('span',undefined,'camp-route-icon route-'+route);symbol.setAttribute('aria-hidden','true');
+  button.appendChild(symbol);button.appendChild(campNode('span',campText(key),'camp-route-label'));
   button.setAttribute('aria-pressed',String(id===campActiveSection));button.setAttribute('aria-controls','campSectionContent');
   button.onclick=()=>{if(document.getElementById(button.id)===button)switchCampSection(id);};nav.appendChild(button);
  }
- const warning=campNode('p',campStatus(),'camp-save-warning');warning.setAttribute('role','status');root.appendChild(warning);
+ const page=campNode('div',undefined,'camp-page-scroll');page.id='campPageScroll';root.appendChild(page);
+ const warning=campNode('p',campStatus(),'camp-save-warning');warning.setAttribute('role','status');page.appendChild(warning);
  if(campSaveError&&!campReadOnly){
   const retry=campNode('button',campText('retrySave'),'menu-secondary');retry.id='campRetrySave';retry.type='button';
-  retry.onclick=()=>{retryCampSave();refreshCampMenu();(document.getElementById('campRetrySave')||document.getElementById('btnCloseCamp'))?.focus({preventScroll:true});};root.appendChild(retry);
+  retry.onclick=()=>{retryCampSave();refreshCampMenu();(document.getElementById('campRetrySave')||document.getElementById('btnCloseCamp'))?.focus({preventScroll:true});};page.appendChild(retry);
  }
- const content=campNode('section',undefined,'camp-section-content');content.id='campSectionContent';content.setAttribute('aria-labelledby',campActiveSection);root.appendChild(content);
+ const content=campNode('section',undefined,'camp-section-content');content.id='campSectionContent';content.setAttribute('aria-labelledby',campActiveSection);page.appendChild(content);
  const heading=(id,text)=>{const h=campNode('h3',text,'camp-sr-only');h.id=id;h.tabIndex=-1;content.appendChild(h);};
  const kitBar=text=>{const bar=campNode('div',undefined,'camp-kit-bar');bar.appendChild(campNode('span',campText('nextRunShort')));bar.appendChild(campNode('strong',text));content.appendChild(bar);};
  if(campActiveSection==='campGoals'){
@@ -10974,6 +11331,7 @@ function renderCampPanel(){
  }
  if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
  if(panel)panel.scrollTop=scroll;
+ page.scrollTop=pageScroll;
 }
 let resultExitPending=false;
 function leaveRunResult(action){
@@ -11019,7 +11377,9 @@ function renderCampResult(id){
  const root=document.getElementById(id);if(!root)return;root.innerHTML='';
  if(P.economy?.settled){
    const {earned,spent,banked}=P.economy;
-   root.appendChild(campNode('strong',bossText('В лагерь доставлено: ','Delivered to camp: ')+'+'+banked+bossText(' дет.',' parts'),'parts-receipt'));
+   const receipt=campNode('div',undefined,'camp-delivery');
+   receipt.appendChild(campNode('span',bossText('Доставлено в лагерь','Delivered to camp')));
+   receipt.appendChild(createPartsBadge(banked,true));root.appendChild(receipt);
    if(spent)root.appendChild(campNode('p',bossText('Собрано: ','Found: ')+earned+bossText(' · Потрачено у каравана: ',' · Spent at caravan: ')+spent,'camp-explainer'));
  }
  root.appendChild(campNode('strong',P.testRun?campText('test'):campStatus()?campText('journal'):campText('saved')));
@@ -11080,105 +11440,258 @@ function initCampUI(){
 "use strict";
 const RANGE_DURATION=20000;
 let rangeSession=null,rangeBoard=null;
+
 function refreshRangeDock(){
-  const b=document.getElementById('btnCampWorkshop');
-  if(b)b.textContent=gameText('Мастерская · ','Workshop · ')+economyCampBalance()+gameText(' дет.',' parts');
+  const label=document.getElementById('campWorkshopLabel');
+  const balance=document.getElementById('campDockBalance');
+  if(label)label.textContent=gameText('Мастерская','Workshop');
+  if(balance){
+    balance.replaceChildren();
+    balance.appendChild(createPartsBadge(economyCampBalance()));
+  }
 }
-function leaveCampRange(){rangeSession=null;rangeBoard=null;}
+
+function leaveCampRange(){
+  rangeBoard?.observer?.disconnect();
+  rangeSession=null;
+  rangeBoard=null;
+}
+
 function pauseCampRangeClock(){if(rangeSession)rangeSession.last=null;}
 document.addEventListener('visibilitychange',pauseCampRangeClock);
+
 function newRangeSession(){
-  return {playing:false,finished:false,elapsed:0,hits:0,shots:0,last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352};
+  return {playing:false,finished:false,elapsed:0,hits:0,shots:0,last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352,showAim:false};
 }
+
 function targetAtRange(s){
-  return {x:s.playing?350+Math.sin(s.elapsed/870+s.hits*.61)*108:352,y:110,r:28};
+  const x=s.playing?350+Math.sin(s.elapsed/870)*106:352;
+  return {x,y:110,r:rangeBoard?.radius||32};
 }
+
 function paintTarget(g,x,y,r){
-  g.save();g.strokeStyle='#6a533a';g.lineWidth=4;scircle(g,x,y,r,'#cf975d');
-  g.lineWidth=1.5;scircle(g,x,y,r*.77,'#ffedc3');scircle(g,x,y,r*.5,'#be6742');scircle(g,x,y,r*.23,'#f5d89d');g.restore();
+  g.save();
+  g.strokeStyle='#5c4333';g.lineWidth=3;
+  scircle(g,x,y+2,r,'#a16e42');
+  scircle(g,x,y,r,'#f0d2a0');
+  g.lineWidth=1.5;g.strokeStyle='#a76c49';
+  scircle(g,x,y,r*.78,'#bb5e3b');
+  scircle(g,x,y,r*.54,'#fbdfab');
+  scircle(g,x,y,r*.30,'#bb5e3b');
+  g.restore();
 }
+
 function drawCampRangeStand(g,x,y,tier,time){
   g.save();g.translate(x,y);g.strokeStyle='#755a40';g.lineWidth=4;
   g.fillStyle='#75674f22';g.beginPath();g.ellipse(0,4,43,8,0,0,7);g.fill();
   for(const side of [-1,1])sline(g,side*26,-29,side*31,3);
-  if(tier){sline(g,-37,-28,37,-28);const offset=tier===2?Math.sin(time*1.5)*13:0;sline(g,offset,-28,offset,-45);paintTarget(g,offset,-50,19);
-    if(tier===2){g.fillStyle='#527971';g.fillRect(-30,-27,60,4);}}
-  else{g.fillStyle='#ead7b2';g.fillRect(-33,-37,66,27);g.strokeRect(-33,-37,66,27);g.fillStyle='#826c48';g.font='bold 17px system-ui';g.textAlign='center';g.fillText('⚒',0,-17);}
+  if(tier){
+    sline(g,-37,-28,37,-28);
+    const offset=tier===2?Math.sin(time*1.5)*13:0;
+    sline(g,offset,-28,offset,-45);paintTarget(g,offset,-50,19);
+    if(tier===2){g.fillStyle='#527971';g.fillRect(-30,-27,60,4);}
+  }else{
+    g.fillStyle='#ead7b2';g.fillRect(-33,-37,66,27);g.strokeRect(-33,-37,66,27);
+    g.strokeStyle='#6b7767';g.lineWidth=2;
+    for(const radius of [8,4])scircle(g,0,-24,radius);
+    sline(g,-14,-24,-5,-24);sline(g,5,-24,14,-24);sline(g,0,-32,0,-37);
+  }
   g.restore();
 }
+
+function makeRangeBackdrop(tier){
+  const canvas=campNode('canvas');canvas.width=520;canvas.height=210;
+  const g=canvas.getContext('2d');
+  g.lineJoin='round';g.lineCap='round';g.vackyStableSketch=true;
+  if(!tier){
+    g.fillStyle='#2f504d';g.fillRect(0,0,520,210);
+    g.strokeStyle='#45645e';g.lineWidth=1;g.beginPath();
+    for(let x=0;x<=520;x+=20){g.moveTo(x,0);g.lineTo(x,210);}
+    for(let y=0;y<=210;y+=20){g.moveTo(0,y);g.lineTo(520,y);}
+    g.stroke();
+    // Chalk front and side elevations of the target shown in the finished range.
+    g.strokeStyle='#adc5ad';g.lineWidth=2;
+    for(const [x,radius] of [[178,57],[361,14]]){
+      sline(g,x-7,119,x-14,173);sline(g,x+7,119,x+15,173);
+      sline(g,x-29,174,x+30,174);
+      for(const scale of [1,.74,.47,.20]){
+        g.beginPath();g.ellipse(x,83,radius*scale,54*scale,-.04,0,Math.PI*2);g.stroke();
+      }
+    }
+    g.strokeStyle='#edd09a';g.lineWidth=1.4;
+    sline(g,92,30,92,174);sline(g,86,34,98,27);sline(g,86,178,98,171);
+    sline(g,114,190,242,190);sline(g,119,185,112,195);sline(g,244,185,237,195);
+    g.setLineDash([4,5]);g.strokeStyle='#83a69c';
+    sline(g,108,83,401,83);sline(g,178,12,178,168);sline(g,239,31,374,31);sline(g,226,135,380,135);
+    return canvas;
+  }
+  const sky=g.createLinearGradient(0,0,0,196);
+  sky.addColorStop(0,'#efdbc0');sky.addColorStop(1,'#fae9ca');g.fillStyle=sky;g.fillRect(0,0,520,210);
+  g.fillStyle='#efd097';g.beginPath();g.arc(411,51,29,0,7);g.fill();
+  g.strokeStyle='#b7b893';g.lineWidth=1.2;
+  spoly(g,[[-5,130],[-5,100],[48,87],[88,99],[164,61],[220,86],[291,57],[347,83],[404,78],[462,49],[526,70],[526,155]],'#bfbea0');
+  g.strokeStyle='#a9ae8d';
+  spoly(g,[[-3,134],[-3,118],[71,101],[137,112],[209,91],[287,101],[366,82],[415,102],[526,75],[526,143]],'#afb291');
+  g.fillStyle='#d5c095';g.fillRect(0,126,520,84);
+  g.fillStyle='#e6d2a5';g.beginPath();g.moveTo(0,158);g.quadraticCurveTo(236,121,520,144);g.lineTo(520,210);g.lineTo(0,210);g.fill();
+  g.strokeStyle='#ab9774';g.lineWidth=2;sline(g,-5,183,526,183);g.strokeStyle='#dcc69e';sline(g,-8,189,526,189);
+  g.strokeStyle='#b29f79';g.lineWidth=1.4;
+  for(const [x,y] of [[24,157],[144,166],[191,146],[303,173],[474,165]]){sline(g,x-3,y-3,x,y);sline(g,x,y,x+2,y-5);}
+  if(tier===2){
+    g.strokeStyle='#806c4f';g.lineWidth=5;sline(g,219,167,491,167);
+    g.lineWidth=2;g.strokeStyle='#bea778';sline(g,219,166,491,166);
+    for(const x of [221,489]){g.strokeStyle='#806c4f';sline(g,x,168,x,174);}
+  }
+  return canvas;
+}
+
 function renderCampRange(content){
+  rangeBoard?.observer?.disconnect();
   if(!rangeSession)rangeSession=newRangeSession();
   const tier=economyRangeTier(),balance=economyCampBalance();
-  const top=campNode('div',undefined,'camp-kit-bar');top.appendChild(campNode('strong',gameText('Оружейный тир','Shooting range')));
-  top.appendChild(campNode('span',balance+gameText(' дет.',' parts')));content.appendChild(top);
-  const button=campNode('button',undefined,'range-board');button.type='button';button.id='rangeBoard';button.disabled=tier===0;
-  button.setAttribute('aria-label',gameText('Выстрелить в мишень. Стрелки — прицел, пробел — выстрел','Shoot the target. Arrow keys to aim, Space to fire'));
-  const canvas=campNode('canvas');canvas.width=520;canvas.height=210;canvas.setAttribute('aria-hidden','true');button.appendChild(canvas);content.appendChild(button);
-  const status=campNode('p',undefined,'range-status');status.id='rangeStatus';content.appendChild(status);
-  rangeBoard={button,canvas,status};
+  const layout=campNode('div',undefined,'range-layout');
+  const top=campNode('div',undefined,'range-heading');
+  top.appendChild(campNode('strong',gameText('Оружейный тир','Shooting range')));
+  const purse=campNode('span',undefined,'range-balance');
+  purse.appendChild(campNode('span',gameText('Детали лагеря','Camp parts')));
+  purse.appendChild(createPartsBadge(balance));top.appendChild(purse);
+  layout.appendChild(top);content.appendChild(layout);
+
+  const button=campNode('button',undefined,'range-board');
+  button.type='button';button.id='rangeBoard';button.disabled=tier===0;
+  button.setAttribute('aria-label',tier?gameText('Выстрелить. Стрелки — прицел, пробел — выстрел','Shoot. Arrow keys to aim, Space to fire'):gameText('Чертёж тира','Shooting range blueprint'));
+  const canvas=campNode('canvas');canvas.width=520;canvas.height=210;
+  canvas.setAttribute('aria-hidden','true');button.appendChild(canvas);layout.appendChild(button);
+  const controls=campNode('div',undefined,'range-controls');
+  const status=campNode('p',undefined,'range-status');status.id='rangeStatus';
+  controls.appendChild(status);layout.appendChild(controls);
+  rangeBoard={button,canvas,status,radius:32,backdrop:makeRangeBackdrop(tier)};
+
+  // Keep a fingertip-sized bullseye when the sketch fits a narrow screen.
+  const sizeTarget=()=>{
+    if(rangeBoard?.button!==button)return;
+    const width=canvas.getBoundingClientRect().width;
+    if(width>0)rangeBoard.radius=Math.max(29,Math.min(56,23*520/width));
+    tickCampRange(performance.now(),true);
+  };
+  if(typeof ResizeObserver==='function'){
+    rangeBoard.observer=new ResizeObserver(sizeTarget);rangeBoard.observer.observe(canvas);
+  }
+  let touch=null;
+  button.onpointerdown=e=>{
+    touch=e.isPrimary&&e.pointerType==='touch'?{x:e.clientX,y:e.clientY,time:performance.now(),target:targetAtRange(rangeSession)}:null;
+  };
+  button.onpointercancel=()=>{touch=null;};
   button.onclick=e=>{
+    if(rangeBoard?.button!==button)return;
     const r=canvas.getBoundingClientRect(),keyboard=!e||e.detail===0;
-    shootAtRange(keyboard?rangeSession.aim:(e.clientX-r.left)*520/r.width,keyboard?110:(e.clientY-r.top)*210/r.height);
+    const start=touch;touch=null;
+    if(start&&!keyboard&&(performance.now()-start.time>650||Math.hypot(e.clientX-start.x,e.clientY-start.y)>14))return;
+    const x=keyboard?rangeSession.aim:((start?.x??e.clientX)-r.left)*520/r.width;
+    const y=keyboard?110:((start?.y??e.clientY)-r.top)*210/r.height;
+    shootAtRange(x,y,start?.target,keyboard);
   };
   if(tier<2){
-    const cost=ECONOMY_PRICES.range[tier],buy=campNode('button',
-      (tier?gameText('Подвижные мишени','Moving targets'):gameText('Построить тир','Build range'))+' · '+cost+gameText(' дет.',' parts'),'menu-secondary');
+    const cost=ECONOMY_PRICES.range[tier],buy=campNode('button',undefined,'range-action');
     buy.id='rangeBuild';buy.type='button';buy.disabled=balance<cost||campReadOnly;
-    buy.onclick=()=>{if(document.getElementById(buy.id)!==buy||!campPanelActive)return;
+    const label=tier?gameText('Подвижные мишени','Moving targets'):gameText('Построить тир','Build range');
+    buy.appendChild(campNode('span',label));buy.appendChild(createPartsBadge(cost));
+    buy.onclick=()=>{
+      if(document.getElementById(buy.id)!==buy||!campPanelActive)return;
       const ok=buyRangeTier(tier);refreshCampMenu();
-      if(ok){menuScenePainted=false;document.getElementById('rangeBoard')?.focus();}};
-    content.appendChild(buy);
-    if(!tier)content.appendChild(campNode('p',gameText('Детали из забега попадут сюда после победы или поражения.','Parts arrive here after a win or a defeat.'),'camp-footnote'));
+      if(ok){menuScenePainted=false;document.getElementById('rangeBoard')?.focus({preventScroll:true});}
+    };
+    controls.appendChild(buy);
   }else{
-    const start=campNode('button',gameText('Серия на 20 секунд','20-second round'),'menu-secondary');start.id='rangeStart';start.type='button';content.appendChild(start);
-    start.onclick=()=>{if(Playables.blocked||rangeSession?.playing||!campPanelActive||campActiveSection!=='campWorkshop')return;
-      rangeSession=newRangeSession();rangeSession.playing=true;rangeSession.last=performance.now();start.hidden=true;button.focus();tickCampRange(performance.now(),true);};
+    const start=campNode('button',gameText('Начать серию · 20 с','Start round · 20 s'),'range-action');
+    start.id='rangeStart';start.type='button';controls.appendChild(start);
+    start.onclick=()=>{
+      if(Playables.blocked||rangeSession?.playing||!campPanelActive||campActiveSection!=='campWorkshop')return;
+      rangeSession=newRangeSession();rangeSession.playing=true;rangeSession.last=performance.now();
+      start.hidden=true;button.focus({preventScroll:true});tickCampRange(performance.now(),true);
+    };
     start.hidden=rangeSession.playing;
+    const clock=campNode('div',undefined,'range-clock');
+    const remaining=campNode('strong');clock.appendChild(remaining);
+    const meter=campNode('span',undefined,'range-meter');const fill=campNode('i');
+    meter.appendChild(fill);clock.appendChild(meter);controls.appendChild(clock);
+    meter.setAttribute('aria-hidden','true');clock.hidden=!rangeSession.playing;
+    Object.assign(rangeBoard,{start,clock,remaining,fill});
   }
-  tickCampRange(performance.now(),true);
+  sizeTarget();
 }
-function shootAtRange(x,y){
+
+function shootAtRange(x,y,pressedTarget,keyboard=false){
   const s=rangeSession,now=performance.now();
   if(!s||!rangeBoard||!campPanelActive||campActiveSection!=='campWorkshop'||!economyRangeTier()||Playables.blocked||document.hidden)return;
   tickCampRange(now);
   if(s.finished||now-s.lastShot<180)return;
-  const target=targetAtRange(s),hit=Math.hypot(target.x-x,target.y-y)<=target.r;
-  s.lastShot=now;s.shots++;s.hits+=Number(hit);s.impact={x,y,hit};s.aim=Math.max(235,Math.min(478,x));
+  const target=pressedTarget||targetAtRange(s),hit=Math.hypot(target.x-x,target.y-y)<=target.r;
+  s.lastShot=now;s.shots++;s.hits+=Number(hit);s.impact={x,y,hit};
+  s.showAim=keyboard;s.aim=Math.max(220,Math.min(485,x));
   const w=campProfile.weapon;soundCue(w==='sniper'?'arrow':w==='basic'?'rifle':w,null,.7);
   tickCampRange(now,true);
 }
+
 function handleCampRangeKey(e){
   if(!rangeSession||document.activeElement!==rangeBoard?.button||!['ArrowLeft','ArrowRight'].includes(e.key))return false;
-  e.preventDefault();rangeSession.aim=Math.max(235,Math.min(478,rangeSession.aim+(e.key==='ArrowLeft'?-12:12)));tickCampRange(performance.now(),true);return true;
+  e.preventDefault();rangeSession.showAim=true;
+  rangeSession.aim=Math.max(220,Math.min(485,rangeSession.aim+(e.key==='ArrowLeft'?-12:12)));
+  tickCampRange(performance.now(),true);return true;
 }
+
+function paintRangePractice(g,s,tier,now){
+  const target=targetAtRange(s),age=now-s.lastShot;
+  g.lineCap='round';g.lineWidth=5;g.strokeStyle='#786549';
+  sline(g,target.x,target.y+12,target.x,tier===2?163:172);
+  if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#aca78c');}
+  else{sline(g,target.x-11,173,target.x+11,173);}
+  paintTarget(g,target.x,target.y,target.r);
+  const weapon=campProfile.weapon,scale=1.76,hx=76,hy=169;
+  drawHero(g,hx,hy,1,.24,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:0,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},scale,0,age<90?1:0,{yaw:.18,headYaw:.15});
+  if(s.showAim){
+    g.strokeStyle='#284e48';g.lineWidth=1.8;
+    const x=s.aim;sline(g,x-10,110,x-4,110);sline(g,x+4,110,x+10,110);sline(g,x,100,x,106);sline(g,x,114,x,120);
+  }
+  if(!s.impact||age>=340)return;
+  const impact=s.impact;
+  g.globalAlpha=Math.max(0,1-age/340);
+  if(age<125){
+    const tip=gunMuzzlePoint(weapon,0),anchor=heroRestWeaponAnchor(weapon,0,1,0,1);
+    const fromX=hx+(anchor[0]+6.5+tip.x*1.3)*scale,fromY=hy+(anchor[1]+tip.y*1.3)*scale;
+    g.strokeStyle=weapon==='laser'?'#4ba2ad':'#a07b49';g.lineWidth=2;sline(g,fromX,fromY,impact.x,impact.y);
+  }
+  g.strokeStyle=impact.hit?'#fff5c8':'#775d47';g.lineWidth=3;g.beginPath();g.arc(impact.x,impact.y,5+age/22,0,7);g.stroke();
+}
+
 function tickCampRange(now,force=false){
-  const s=rangeSession;if(!s||!rangeBoard)return;
+  const s=rangeSession,board=rangeBoard;if(!s||!board)return;
   if(document.hidden||Playables.blocked){s.last=null;return;}
   if(s.playing){
     if(s.last!==null)s.elapsed+=Math.max(0,now-s.last);s.last=now;
     if(s.elapsed>=RANGE_DURATION){
       s.elapsed=RANGE_DURATION;s.playing=false;s.finished=true;force=true;recordRangeBest(s.hits);
-      const start=document.getElementById('rangeStart');if(start)start.hidden=false;
     }
   }
   if(!force&&(!s.playing&&now-s.lastShot>500&&s.lastPaint>s.lastShot+350||now-s.lastPaint<32))return;
   s.lastPaint=now;
-  const tier=economyRangeTier(),g=rangeBoard.canvas.getContext('2d'),target=targetAtRange(s);
-  g.save();g.fillStyle='#f1e4c8';g.fillRect(0,0,520,210);g.lineCap='round';
-  g.strokeStyle='#d3bd94';g.lineWidth=2;for(const y of [160,170])sline(g,10,y,510,y);
-  g.lineWidth=5;g.strokeStyle='#806542';sline(g,target.x,132,target.x,164);paintTarget(g,target.x,target.y,target.r);
-  const weapon=campProfile.weapon;
-  drawHero(g,74,166,1,0,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:0,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},1.7,0,now-s.lastShot<100?1:0);
-  if(tier){
-    g.strokeStyle='#416f68';g.lineWidth=1.6;const x=s.aim;sline(g,x-8,110,x-3,110);sline(g,x+3,110,x+8,110);sline(g,x,102,x,106);sline(g,x,114,x,118);
-    if(s.impact&&now-s.lastShot<350){const impact=s.impact;g.globalAlpha=Math.max(0,1-(now-s.lastShot)/350);
-      g.strokeStyle=impact.hit?'#b77722':'#81765e';g.lineWidth=2;sline(g,102,111,impact.x,impact.y);g.beginPath();g.arc(impact.x,impact.y,7+(now-s.lastShot)/35,0,7);g.stroke();}
+  const tier=economyRangeTier(),g=board.canvas.getContext('2d');
+  g.save();g.vackyStableSketch=true;g.drawImage(board.backdrop,0,0);
+  if(tier)paintRangePractice(g,s,tier,now);g.restore();
+  let value;
+  if(!tier)value=gameText('2 детали за стадию · 8 за рюкзак босса','2 parts per wave · 8 per boss pack');
+  else if(s.finished)value=gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots+gameText(' · Рекорд тира: ',' · Range best: ')+campProfile.rangeBest;
+  else if(s.shots||s.playing)value=gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots;
+  else value=gameText('Коснись мишени, чтобы выстрелить.','Tap the target to shoot.');
+  if(board.status.textContent!==value)board.status.textContent=value;
+  if(board.start){
+    board.start.hidden=s.playing;board.clock.hidden=!s.playing;
+    if(s.playing){
+      const remaining=Math.ceil((RANGE_DURATION-s.elapsed)/1000)+gameText(' с',' s');
+      if(board.remaining.textContent!==remaining)board.remaining.textContent=remaining;
+      board.fill.style.transform='scaleX('+Math.max(0,1-s.elapsed/RANGE_DURATION)+')';
+    }
   }
-  g.restore();
-  const value=!tier?gameText('Чертёж · неподвижная мишень','Blueprint · stationary target'):
-    s.finished?gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots+gameText(' · Рекорд тира: ',' · Range best: ')+campProfile.rangeBest:
-    (s.playing?Math.ceil((RANGE_DURATION-s.elapsed)/1000)+gameText(' с · ',' s · '):gameText('Тренировка · ','Practice · '))+gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots;
-  if(rangeBoard.status.textContent!==value)rangeBoard.status.textContent=value;
 }
 
 /* ===== ranking.js ===== */
@@ -11450,6 +11963,7 @@ let adminOwner=null,adminNodes=null,adminResetArmed=false;
 const adminAllowed=()=>DRAGON_ADMIN_ENABLED&&typeof Playables!=='undefined'&&Playables.testStorage===true&&!Playables.cloud&&!Playables.blocked;
 const adminPanelOpen=()=>!!adminOwner;
 function adminConflict(){
+ if(typeof tradingAtCaravan==='function'&&tradingAtCaravan())return true;
  if(typeof rankingOpen==='function'&&rankingOpen())return true;
  if(typeof bossLootLocked==='function'&&bossLootLocked())return true;
  if(typeof arenaEnding!=='undefined'&&arenaEnding)return true;
@@ -11687,7 +12201,9 @@ function refreshSettingsLabels(){
  el('settingsPhoneText').textContent=ru?'Движение — удерживай палец на арене и веди его; отпусти, чтобы остановиться.\nПредмет — кнопка справа внизу.\nУльта — кнопка молнии при полном заряде.\nСпособности — раскрой кнопку над предметом и выбери одну из трёх.\nПауза — кнопка Ⅱ.':'Move — hold and drag a finger on the arena; release to stop.\nItem — the bottom-right button.\nUltimate — the lightning button when fully charged.\nAbilities — expand the button above the item and choose one of three.\nPause — the Ⅱ button.';
  el('settingsAutoFire').textContent=ru?'Прицеливание и стрельба автоматические. Способности расходуют сохранённые заряды.':'Aiming and shooting are automatic. Abilities spend saved charges.';
  el('settingsVisualTitle').textContent=ru?'Комфорт боя':'Combat comfort';
- el('settingsVisualHint').textContent=ru?'Меняется только изображение. Урон, скорость боя и предупреждения об атаках сохраняются.':'Visuals only. Damage, combat speed and attack warnings stay unchanged.';
+ el('settingsCreditsTitle').textContent=ru?'Об озвучке':'Audio credits';
+ el('settingsAudioCredits').textContent=ru?'Авторские звуковые эффекты и записи из библиотек CC0. Источники указаны в AUDIO_CREDITS.md.':'Original sound effects and recordings from CC0 libraries. Sources are listed in AUDIO_CREDITS.md.';
+ el('settingsVisualHint').textContent=ru?'Если бой подтормаживает, включи облегчённые эффекты.':'If combat slows down, turn on lighter effects.';
  for(const [key,ruName,enName] of [['shake','Тряска камеры','Camera shake'],['reduceFlash','Меньше вспышек','Reduced flashes'],['lowFX','Облегчённые эффекты','Lighter effects']]){
   const button=el('visual-'+key);button.textContent=(ru?ruName:enName)+' · '+(visualSettings[key]?(ru?'Вкл':'On'):(ru?'Выкл':'Off'));
   button.setAttribute('aria-pressed',String(visualSettings[key]));button.disabled=visualSettingsReadOnly;
@@ -11728,9 +12244,9 @@ function initSettingsUI(){
   e.stopImmediatePropagation();
   if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();closeSettings();}
   if(e.key==='Tab'||e.code==='Tab'){
-   e.preventDefault();const ids=['settingsClose','menuLanguage'+settingsOwner.origin,'menuSound'+settingsOwner.origin,'visual-shake','visual-reduceFlash','visual-lowFX'];
+   e.preventDefault();const ids=['settingsClose','menuLanguage'+settingsOwner.origin,'menuSound'+settingsOwner.origin,'visual-shake','visual-reduceFlash','visual-lowFX','settingsPhoneTitle','settingsPCTitle','settingsCreditsTitle'];
    const nodes=ids.map(id=>document.getElementById(id)).filter(b=>!b.disabled),i=nodes.indexOf(document.activeElement);
-   nodes[(i+(e.shiftKey?-1:1)+nodes.length)%nodes.length].focus({preventScroll:true});
+   nodes[(i+(e.shiftKey?-1:1)+nodes.length)%nodes.length].focus();
   }
  },true);
  refreshSettingsLabels();
@@ -11863,7 +12379,15 @@ function drawTopHUD(g,width,p) {
   if(full){g.fillStyle='#f8f3e7';g.textAlign='center';g.font='800 7px system-ui';g.fillText('MAX',barX+barW/2,barY+6.5);}
   const done=isBossStage(p.stage),cx=R.x+12;
   g.textAlign='left';g.fillStyle=done?'#287e94':INK;g.font='900 11px system-ui';
-  g.fillText((done?hudText('БОСС ','BOSS '):hudText('СТАДИЯ ','STAGE '))+p.stage+' / '+RUN_STAGES,cx,R.y+20,R.w-24);
+  const showParts=!!p.economy&&typeof drawPartsToken==='function';
+  g.fillText((done?hudText('БОСС ','BOSS '):hudText('СТАДИЯ ','STAGE '))+p.stage+' / '+RUN_STAGES,cx,R.y+20,R.w-(showParts?54:24));
+  if(showParts){
+    const funds=p.economy.settled?0:p.economy.earned-p.economy.spent;
+    g.textAlign='right';g.font='800 12px system-ui';g.fillStyle='#69431e';
+    const count=String(funds),edge=R.x+R.w-9;
+    drawPartsToken(g,edge-g.measureText(count).width-17,R.y+7,15);
+    g.fillText(count,edge,R.y+20);g.textAlign='left';
+  }
   g.fillStyle='#88735a';g.font='700 8px system-ui';
   const tempo=typeof stageTempo==='function'?stageTempo(p.stage,p.stageMs).phase:'steady';
   const ru=typeof uiLanguage==='undefined'||uiLanguage==='ru';
@@ -11911,8 +12435,14 @@ function hud() {
     const q=layout.notice,cx=q.x+q.w/2;
     ctx.beginPath();ctx.roundRect(q.x,q.y,q.w,68,14);ctx.fill();ctx.stroke();
     ctx.fillStyle="#d2691e";ctx.font="900 "+(layout.compact?17:22)+"px system-ui";ctx.fillText(hudText("СТАДИЯ ","STAGE ")+P.stage+" / "+RUN_STAGES,cx,q.y+29,q.w-16);
-    const subtitle=P.stageParts>0?hudText('За стадию: +','Wave cleared: +')+P.stageParts+hudText(' детали',' parts'):hudText('НОВАЯ ВОЛНА','NEW WAVE');
-    ctx.fillStyle=INK;ctx.font="700 11px system-ui";ctx.fillText(subtitle,cx,q.y+49,q.w-16);ctx.restore();
+    ctx.fillStyle=INK;ctx.font="700 12px system-ui";
+    if(P.stageParts>0&&typeof drawPartsToken==='function'){
+      const label=hudText('За стадию','Wave cleared'),coins='+'+P.stageParts;
+      const labelW=ctx.measureText(label).width,countW=ctx.measureText(coins).width,start=cx-(labelW+countW+27)/2;
+      ctx.textAlign='left';ctx.fillText(label,start,q.y+50);
+      drawPartsToken(ctx,start+labelW+6,q.y+36,17);ctx.fillText(coins,start+labelW+26,q.y+50);
+    }else ctx.fillText(hudText('НОВАЯ ВОЛНА','NEW WAVE'),cx,q.y+49,q.w-16);
+    ctx.restore();
   }
   radar(); ultGauge(); syncHUD();
 }

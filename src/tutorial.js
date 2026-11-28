@@ -88,6 +88,7 @@ function finishTutorial(skip=false){
  tutorialNextAt=performance.now()+6500;saveTutorial();
 }
 function tickTutorial(now){
+ if(typeof tradingAtCaravan==='function'&&tradingAtCaravan())return;
  if(typeof settingsOpen==='function'&&settingsOpen())return;
  if(typeof adminPanelOpen==='function'&&adminPanelOpen())return;
  if(typeof languageMenuOpen==="function"&&languageMenuOpen())return;

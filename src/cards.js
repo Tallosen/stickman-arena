@@ -5,7 +5,7 @@
 function card(box, icon, title, sub, cb, rarity) {
   const el = document.createElement("button");el.type="button";
   el.className = rarity === "gold" ? "card gold" : rarity ? "card rare" : "card";
-  el.innerHTML = `<canvas width="40" height="52"></canvas><div><b>${title}</b><span>${sub}</span></div>`;
+  el.innerHTML = `<canvas width="40" height="52" aria-hidden="true"></canvas><div><b>${title}</b><span class="upgrade-effect">${sub}</span></div>`;
   icon(el.querySelector("canvas").getContext("2d"));
   // One shared latch per offer: a touch's compatibility click or another card
   // cannot spend the same level twice, including while the next offer is queued.
@@ -41,6 +41,13 @@ function card(box, icon, title, sub, cb, rarity) {
   box.appendChild(el);
 }
 const heroIcon = gear => g => drawHero(g, 18, 50, 1, 0, gear, .62, -.2, 0);
+function upgradeArt(key,gear){
+  if(typeof spoly!=='function'||typeof drawBossRewardIcon!=='function')return heroIcon(gear);
+  return g=>{
+    g.save();g.translate(0,6);
+    drawBossRewardIcon(g,{kind:'gear',key,level:gear[key]},40);g.restore();
+  };
+}
 const petIcon = (type, lvl) => g => {
   // The boar's tail and new snout must both fit the 40px choice illustration.
   if(type==='boar'){g.save();g.translate(18,38);g.scale(.64,.64);drawPet(g,0,0,type,lvl,1,0,{menuScene:true});g.restore();}
@@ -127,7 +134,7 @@ function offerCards(savedOffer=null,previousOffer=null) {
       const ty = P.pet ? P.pet.type : pendingPet;
       const lv = P.pet ? P.pet.lvl + 1 : 1;
       const isRare = !!PETS[ty].rare && !P.pet;
-      const title = `${PETS[ty].name} ${"★".repeat(lv)}` +
+      const title = `${PETS[ty].name} <span class="upgrade-rank">${"★".repeat(lv)}</span>` +
                     (isRare ? ' <span class="rr">'+gameText('РЕДКИЙ','RARE')+'</span>' : "");
       card(box, petIcon(ty, lv), title,
         P.pet ? gameText("Питомец становится сильнее","Your pet grows stronger") : PETS[ty].desc, () => {
@@ -139,13 +146,13 @@ function offerCards(savedOffer=null,previousOffer=null) {
     }
     const g = { ...P.gear, _w: P.wtype }; g[key]++;
     const nm = key === "gun" ? weaponFormName(P.wtype,g.gun) : GEAR[key].name;
-    card(box, heroIcon(g), `${nm} ${"★".repeat(g[key])}`, GEAR[key].desc, () => {
+    card(box, upgradeArt(key,g), `${nm} <span class="upgrade-rank">${"★".repeat(g[key])}</span>`, GEAR[key].desc, () => {
       P.gear[key]++; applyGear(); P.hp = Math.min(P.hpMax, P.hp + 1); close();
     });
   }
   document.getElementById("queueTag").textContent =
     queuedLevels > 1 ? gameText(`ещё уровней в очереди: ${queuedLevels - 1}`,`more levels queued: ${queuedLevels - 1}`) :
-    gameText(`ПРОКАЧКА ${buildUpgradeCount()}/${FULL_BUILD_CHOICES} · выбери усиление`,`UPGRADES ${buildUpgradeCount()}/${FULL_BUILD_CHOICES} · choose a boost`);
+    gameText('Выбери усиление','Choose an upgrade');
   const reroll=document.getElementById('levelReroll');
   if(reroll){
     const tokens=P.economy?.rerolls||0,alternative=pool.some(key=>!pick.includes(key))||!P.pet;
@@ -156,6 +163,16 @@ function offerCards(savedOffer=null,previousOffer=null) {
       runSaveAction(()=>{box.cardChoice.accepted=true;P.economy.rerolls--;offerCards(null,offer);},true);
     };
   }
-  document.getElementById("levelup").classList.remove("hidden");
+  const dialog=document.getElementById("levelup");
+  dialog.classList.remove("hidden");
+  dialog.onkeydown=e=>{
+    e.stopPropagation();
+    if(e.key!=='Tab')return;
+    const buttons=[...dialog.querySelectorAll('button:not(:disabled):not([hidden])')];
+    const first=buttons[0],last=buttons[buttons.length-1];
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===title)){e.preventDefault();last?.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+  };
+  title?.focus?.({preventScroll:true});
 }
 

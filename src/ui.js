@@ -124,7 +124,15 @@ function drawTopHUD(g,width,p) {
   if(full){g.fillStyle='#f8f3e7';g.textAlign='center';g.font='800 7px system-ui';g.fillText('MAX',barX+barW/2,barY+6.5);}
   const done=isBossStage(p.stage),cx=R.x+12;
   g.textAlign='left';g.fillStyle=done?'#287e94':INK;g.font='900 11px system-ui';
-  g.fillText((done?hudText('БОСС ','BOSS '):hudText('СТАДИЯ ','STAGE '))+p.stage+' / '+RUN_STAGES,cx,R.y+20,R.w-24);
+  const showParts=!!p.economy&&typeof drawPartsToken==='function';
+  g.fillText((done?hudText('БОСС ','BOSS '):hudText('СТАДИЯ ','STAGE '))+p.stage+' / '+RUN_STAGES,cx,R.y+20,R.w-(showParts?54:24));
+  if(showParts){
+    const funds=p.economy.settled?0:p.economy.earned-p.economy.spent;
+    g.textAlign='right';g.font='800 12px system-ui';g.fillStyle='#69431e';
+    const count=String(funds),edge=R.x+R.w-9;
+    drawPartsToken(g,edge-g.measureText(count).width-17,R.y+7,15);
+    g.fillText(count,edge,R.y+20);g.textAlign='left';
+  }
   g.fillStyle='#88735a';g.font='700 8px system-ui';
   const tempo=typeof stageTempo==='function'?stageTempo(p.stage,p.stageMs).phase:'steady';
   const ru=typeof uiLanguage==='undefined'||uiLanguage==='ru';
@@ -172,8 +180,14 @@ function hud() {
     const q=layout.notice,cx=q.x+q.w/2;
     ctx.beginPath();ctx.roundRect(q.x,q.y,q.w,68,14);ctx.fill();ctx.stroke();
     ctx.fillStyle="#d2691e";ctx.font="900 "+(layout.compact?17:22)+"px system-ui";ctx.fillText(hudText("СТАДИЯ ","STAGE ")+P.stage+" / "+RUN_STAGES,cx,q.y+29,q.w-16);
-    const subtitle=P.stageParts>0?hudText('За стадию: +','Wave cleared: +')+P.stageParts+hudText(' детали',' parts'):hudText('НОВАЯ ВОЛНА','NEW WAVE');
-    ctx.fillStyle=INK;ctx.font="700 11px system-ui";ctx.fillText(subtitle,cx,q.y+49,q.w-16);ctx.restore();
+    ctx.fillStyle=INK;ctx.font="700 12px system-ui";
+    if(P.stageParts>0&&typeof drawPartsToken==='function'){
+      const label=hudText('За стадию','Wave cleared'),coins='+'+P.stageParts;
+      const labelW=ctx.measureText(label).width,countW=ctx.measureText(coins).width,start=cx-(labelW+countW+27)/2;
+      ctx.textAlign='left';ctx.fillText(label,start,q.y+50);
+      drawPartsToken(ctx,start+labelW+6,q.y+36,17);ctx.fillText(coins,start+labelW+26,q.y+50);
+    }else ctx.fillText(hudText('НОВАЯ ВОЛНА','NEW WAVE'),cx,q.y+49,q.w-16);
+    ctx.restore();
   }
   radar(); ultGauge(); syncHUD();
 }

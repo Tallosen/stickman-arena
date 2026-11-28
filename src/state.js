@@ -159,14 +159,15 @@ let userPaused = false;
 const levelOpen = () => !document.getElementById("levelup").classList.contains("hidden");
 
 function refreshPauseStats(){
- if(typeof uiLabel==="function"){
-  document.getElementById("pauseStats").textContent=`${uiLabel("stage")} ${P.stage}/${RUN_STAGES} · ${uiLabel("level")} ${P.lvl} · ${formatRunTime(P.runMs)} · ${uiLabel("defeated")}: ${score}`;
-  if(typeof campText==='function')document.getElementById('pauseStats').textContent+='\n'+campText(P.trial||'normal');
-  if(typeof economyWallet==='function')document.getElementById('pauseStats').textContent+=bossText(' · Детали в рюкзаке: ',' · Parts carried: ')+economyWallet();
-  return;
- }
- const english=typeof uiLanguage!=="undefined"&&uiLanguage==="en";
- document.getElementById("pauseStats").textContent=english?`STAGE ${P.stage}/${RUN_STAGES} · LV ${P.lvl} · ${formatRunTime(P.runMs)} · ${score} defeated`:`СТАДИЯ ${P.stage}/${RUN_STAGES} · УР. ${P.lvl} · ${formatRunTime(P.runMs)} · лопнул ${score}`;
+ const field=id=>document.getElementById(id);
+ field('pauseStage').textContent=P.stage+'/'+RUN_STAGES;
+ field('pauseLevel').textContent=P.lvl;
+ field('pauseTime').textContent=formatRunTime(P.runMs);
+ field('pauseDefeated').textContent=score;
+ field('pauseTimeLabel').textContent=gameText('Время','Time');
+ field('pauseMode').textContent=P.trial&&P.trial!=='normal'?campText(P.trial):'';
+ field('pauseWalletLabel').textContent=gameText('Детали в рюкзаке','Parts carried');
+ const balance=field('pauseWalletBalance');balance.replaceChildren();balance.appendChild(createPartsBadge(economyWallet()));
 }
 function pauseGame() {
   if(typeof runSaveAction==='function'&&!runSaveDepth)return runSaveAction(()=>pauseGame(),true);

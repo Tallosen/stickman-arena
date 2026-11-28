@@ -147,7 +147,23 @@
 
 
   .main-menu-shell #btnRestart{background:transparent;color:#897454;border:1px solid #bfad8d;box-shadow:none;min-height:44px;font-size:12px;letter-spacing:.02em}
-  #pauseStats{font-size:11px;color:#907550;opacity:1}
+  .parts-badge{display:inline-flex;align-items:center;justify-content:center;gap:.28em;white-space:nowrap;vertical-align:middle;color:#62401e;font:800 14px/1.1 system-ui;font-variant-numeric:tabular-nums;direction:ltr}
+  .parts-badge>canvas{display:inline-block;flex:0 0 auto;width:1.45em;height:1.45em;max-width:none;pointer-events:none}
+  #pause.overlay{padding: max(66px,calc(env(safe-area-inset-top) + 58px)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(52,45,34,.59);overscroll-behavior:contain;touch-action:pan-y;justify-content:safe center}
+  #pause .pause-sheet{align-self:center;width:min(420px,100%);flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px;border:2px solid #795f3e;border-radius:21px;background:#fcf3e2;box-shadow:0 4px 0 #523c25,0 14px 32px #34251038;text-align:start}
+  .pause-sheet .pause-heading,.pause-sheet #pauseStats,.pause-sheet #pauseWallet,.pause-sheet .pause-resume{grid-column:1/-1}
+  .pause-heading{display:flex;align-items:center;gap:12px}.pause-heading::before{content:'';flex:0 0 26px;height:28px;border-block:3px solid transparent;background:linear-gradient(90deg,#b96c2d 0 8px,transparent 8px 14px,#b96c2d 14px 22px) no-repeat center;background-size:22px 18px}
+  .pause-heading h2{font:850 25px/1.15 system-ui;margin:0}.pause-heading small{margin-inline-start:auto;max-width:50%;font:700 12px/1.2 system-ui;color:#766247}.pause-heading small:empty,.pause-sheet .menu-language-status:empty{display:none}
+  #pauseStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:2px 0 0;padding:10px 0;border-block:1px solid #d7c5a3;gap:6px;text-align:start}
+  #pauseStats dt{color:#705a3f;font:650 12px/1.3 system-ui;overflow-wrap:anywhere}#pauseStats dd{margin:3px 0 0;color:#473521;font:800 18px/1.1 system-ui;font-variant-numeric:tabular-nums}
+  #pauseWallet{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:38px;padding:0 3px 2px;color:#5b4833;font:700 14px/1.3 system-ui}#pauseWallet .parts-badge{font-size:17px}
+  #pause .pause-sheet .primary-menu-action{width:100%;align-self:stretch;min-width:0}
+  #pause .pause-sheet .primary-menu-action>.btn{width:100%;min-height:46px;padding:9px 6px;font-size:12px;line-height:1.2;letter-spacing:.025em}
+  #pause .pause-sheet #btnResume{min-height:52px;background:#bc571a;border:1px solid #934316;box-shadow:0 3px 0 #7d3b16;font-size:16px}
+  #pause .pause-sheet #btnRestart{color:#795336;background:#fff9ef;border-color:#c8ac8b}
+  @media(max-width:520px) and (min-height:480px){#pause.overlay{justify-content:flex-end;padding-bottom:max(64px,calc(env(safe-area-inset-bottom) + 52px))}#pause .pause-sheet{padding:16px}}
+  @media(max-height:500px) and (min-aspect-ratio:6/5){#pause.overlay{padding-block:max(58px,calc(env(safe-area-inset-top) + 52px)) max(12px,env(safe-area-inset-bottom))}#pause .pause-sheet{width:min(640px,100%);grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:13px 16px;column-gap:20px;row-gap:8px}.pause-sheet .pause-heading,.pause-sheet #pauseStats,.pause-sheet #pauseWallet{grid-column:1}.pause-sheet .pause-resume,.pause-sheet .primary-menu-action{grid-column:2}.pause-sheet .pause-heading,.pause-sheet .pause-resume{grid-row:1}.pause-sheet #pauseStats,.pause-sheet .pause-home{grid-row:2}.pause-sheet #pauseWallet,.pause-sheet .pause-restart{grid-row:3}}
+  body:has(> :is(#campDialog,#settingsDialog,#languageDialog,#gameHelp,#levelup,#bossReward,#caravanShop,#tutorial,#rankingDialog,#runConfirm):not(.hidden)) #adminLaunch{visibility:hidden}
   .menu-build-info{display:flex;align-items:center;justify-content:center;gap:7px;align-self:center;justify-self:center;max-width:100%;margin-top:10px;padding:6px 0 2px;color:#88765d;font:10px/1.5 system-ui;letter-spacing:.04em;white-space:nowrap}
   #verTag{position:static;font:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums}
   #start .menu-camp-hint{font-size:11px;color:#8a7659;max-width:100%;margin-top:-5px}
@@ -331,6 +347,91 @@
   .camp-overview{padding:12px 14px;border:1px solid #d7c39f;border-radius:13px;background:#f2e6cb;white-space:pre-line;font-size:12px;line-height:1.6}
   @media(max-width:370px){#start .camp-dock-button{gap:4px;font-size:10px}#start .camp-dock-button svg{width:16px;height:16px;flex-basis:16px}}
   @media(max-height:540px) and (min-width:600px){#menuScene{max-height:78dvh}}
+.route-journal{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22M6%205h12v16H5V5h3m1-2h6v4H9z%22%2F%3E%3Cpath%20d%3D%22m8%2011%201%201%202-2m2%201h2m-7%205%201%201%202-2m2%201h2%22%2F%3E%3C%2Fsvg%3E")}
+.route-arsenal{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22m8%204%204%202%204-2%206%206-4%203-2-2v10H8V11l-2%202-4-3z%22%2F%3E%3Cpath%20d%3D%22m9%204%203%205%203-5m-3%206v7%22%2F%3E%3C%2Fsvg%3E")}
+.route-trial{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22m12%202%208%203v6c0%205-5%209-8%2011-3-2-8-6-8-11V5z%22%2F%3E%3Cpath%20d%3D%22m13%207-4%206h4l-2%205%205-7h-4z%22%2F%3E%3C%2Fsvg%3E")}
+.route-workshop{--camp-engraving:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%22M14%205a5%205%200%200%200-6%206l-5%205a2.5%202.5%200%200%200%204%204l5-5a5%205%200%200%200%206-6l-3%203-3-3z%22%2F%3E%3Cpath%20d%3D%22m6%2017-1%201%22%2F%3E%3C%2Fsvg%3E")}
+  .camp-route-icon{display:inline-block;flex-shrink:0;width:22px;height:22px;background:currentColor;-webkit-mask:var(--camp-engraving) center/contain no-repeat;mask:var(--camp-engraving) center/contain no-repeat}
+  #start .camp-dock{width:min(450px,100%)}
+  #start .camp-dock>header{flex-wrap:nowrap;align-items:center;gap:10px;padding:0 2px;margin:0 0 7px}
+  .camp-dock-name,.camp-page-title{display:flex;align-items:center;gap:9px;min-width:0}
+  .camp-dock-name strong{font:750 14px/1.15 system-ui;color:#4f4735}
+  #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
+  #campDockBalance{flex-shrink:0}
+  #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #start .camp-dock-button,#start #btnCampWorkshop.camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
+  #start .camp-dock-button .camp-route-icon{color:#536849}
+  #start .camp-dock-button:nth-child(2) .camp-route-icon{color:#745a3b}
+  #start .camp-dock-button:nth-child(3) .camp-route-icon{color:#705a7d}
+  #start .camp-dock-button:nth-child(4) .camp-route-icon{color:#366b66}
+  #start .camp-dock.is-complete .camp-dock-button{border-color:#b28a49;background:linear-gradient(#fff9e9,#f2dfa9)}
+  #start .camp-dock-button:active,#start #btnCampWorkshop.camp-dock-button:active{box-shadow:none}
+  .camp-page-title .camp-route-icon{width:31px;height:31px;color:#5d7657}
+  #campPanel .camp-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #campPanel .camp-section-nav button{display:flex;justify-content:center;align-items:center;gap:5px}
+  #campPanel .camp-section-nav button[aria-pressed="true"]{color:#fff9e8;background:#415b49;border-color:#344b3e;box-shadow:inset 0 1px 0 #ffffff26}
+  #campPanel .camp-route-label{font:inherit}
+  #campPanel .camp-page-scroll{min-width:0;min-height:0}
+  .camp-delivery{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:fit-content;max-width:100%;padding:8px 12px;margin:0 auto 10px;border:1px solid #bcac88;border-radius:12px;background:#ede7ce;color:#354d3d;font:750 14px/1.3 system-ui}
+  @media(max-width:600px), (max-height:500px) and (max-width:980px){
+   #campDialog{place-items:end center;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:max(8px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));background:#2e332bbd}
+   #campPanel{display:flex;flex-direction:column;width:100%;max-width:650px;height:min(740px,100%);max-height:100%;padding:0;overflow:hidden;border:1px solid #937f5e;border-bottom:none;border-radius:22px 22px 0 0;background:#fbf2e0}
+   #campPanel>header{position:static;flex:0 0 auto;padding:6px 12px 6px 16px;border-bottom:1px solid #bdad8d;background:linear-gradient(110deg,#f6e8ca,#fdf5e5)}
+   #campPanel h2{font:800 clamp(18px,5vw,23px)/1.2 system-ui;letter-spacing:-.025em;color:#413d2d}
+   #btnCloseCamp{display:grid;place-items:center;border-radius:12px;font-size:22px;line-height:1;color:#514c3a}
+   #campContent{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+   #campPanel .camp-page-scroll{order:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding:0 clamp(8px,3.4vw,16px) 16px}
+   #campPanel .camp-section-nav{order:1;flex:0 0 auto;gap:3px;margin:0;padding:5px 4px max(6px,env(safe-area-inset-bottom));border:0;border-top:1px solid #bdad8d;background:#f1e6ce}
+   #campPanel .camp-section-nav button{flex-direction:column;min-height:49px;gap:2px;padding:4px 1px;border:1px solid transparent;border-radius:10px;background:transparent;color:#655a44;box-shadow:none;font:720 11px/1.2 system-ui}
+   #campPanel .camp-section-nav .camp-route-icon{width:20px;height:20px}
+   #campPanel .camp-section-content{padding-top:12px}
+   #campPanel .camp-quest-toggle{grid-template-columns:40px minmax(0,1fr) 16px;gap:9px;padding:7px 10px;min-height:61px}
+   #campPanel .camp-quest-toggle>canvas{width:39px;height:39px}
+   #campPanel .camp-quest-toggle strong{font-size:13px}
+   #campPanel .camp-quest-toggle>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:7px}
+   #campPanel .camp-quest-toggle progress{grid-column:1/-1;grid-row:2;margin:5px 0 0}
+   #campPanel .camp-quest-toggle small{grid-column:2;grid-row:1;font:650 11px/1.25 system-ui;color:#6d6049}
+   #campPanel .camp-options .camp-option:disabled{color:#665c50}
+   #campPanel .camp-choice-status.is-locked{color:#6c604f}
+   #campPanel .camp-progress-track{margin-top:5px}
+   #campPanel .camp-quest-detail{font-size:13px}
+   #campPanel .camp-reward-label{font-size:12px;color:#735026}
+   #campPanel .camp-trial-option{min-height:110px}
+   #settingsDialog{padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));background:#2e332bbd}
+   #settingsCard{max-height:100%;min-height:0;padding:0 13px 15px;scrollbar-width:thin}
+   #settingsCard>header{position:sticky;top:0;z-index:1;min-height:55px;padding:5px 2px;border-bottom:1px solid #cdbb98;background:#fff4de}
+   #settingsCard .visual-settings button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+   #settingsCard .visual-settings button::after{content:"";display:block;flex:0 0 32px;height:19px;border:1px solid #a99673;border-radius:14px;background:radial-gradient(circle at 8px 50%,#fffaf0 5px,transparent 6px),#bbac92}
+   #settingsCard .visual-settings button[aria-pressed=true]::after{background:radial-gradient(circle at 23px 50%,#fffaf0 5px,transparent 6px),#597559;border-color:#476b4e}
+   #over{padding:max(9px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));touch-action:pan-y}
+   #over .camp-result-panel{padding:14px;border-radius:17px}
+   #over .camp-result-panel #overHero{width:min(210px,58vw)}
+   #over .camp-result-actions{gap:7px;display:grid;grid-template-columns:1fr 1fr}
+   #over .camp-result-actions button{min-width:0;min-height:48px;padding:8px;line-height:1.2}
+  }
+  @media(max-width:500px){
+   #campPanel .camp-achievements{grid-template-columns:1fr;gap:6px}
+   #campPanel .camp-progress-card{margin-bottom:9px}
+  }
+  @media(max-width:340px){
+   #campPanel .camp-section-nav button,#start .camp-dock-nav .camp-dock-button{font-size:10px}
+   #campPanel .camp-page-scroll{padding-inline:5px}
+  }
+  @media(max-height:500px) and (min-width:501px) and (max-width:980px){
+   #campDialog{place-items:stretch center;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+   #campPanel{height:100%;max-width:860px;border:1px solid #937f5e;border-radius:15px}
+   #campPanel>header{padding:3px 6px 3px 12px}
+   #campContent{flex-direction:row}
+   #campPanel .camp-section-nav{order:0;display:flex;flex-direction:column;width:92px;gap:2px;padding:4px;border:0;border-inline-end:1px solid #bdad8d;overflow-y:auto}
+   #campPanel .camp-section-nav button{flex:1 0 auto;min-height:43px}
+   #campPanel .camp-page-scroll{order:1;padding:0 10px 10px}
+   #campPanel .camp-section-content{padding-top:7px}
+   #campPanel .camp-progress-card{grid-template-columns:42px minmax(0,1fr);padding:6px 10px;margin-bottom:7px}
+   #campPanel .camp-progress-card>canvas{width:42px;height:42px}
+   #campPanel .camp-trial-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+   #campPanel .camp-trial-option{min-height:94px;padding:6px 3px}
+  }
   #start .menu-settings,#pause .menu-settings{display:none}
   .settings-launch{position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(72px + env(safe-area-inset-right));z-index:24;display:flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;background:#fff8e9;border:1px solid #b6a082;border-radius:14px;color:#655035;font:700 12px system-ui;box-shadow:0 2px 0 #d8c8ac;cursor:pointer;touch-action:manipulation}.settings-launch svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
   .settings-overlay{position:fixed;inset:0;z-index:63;display:grid;place-items:center;background:#30251b88;padding:16px;touch-action:pan-y}.settings-overlay.hidden{display:none}
@@ -359,16 +460,119 @@
 </style>
 <style>
 .parts-receipt{display:block;color:#356b58;font-size:15px}
-#caravanCounter{position:fixed;z-index:7;box-sizing:border-box;border:2px solid #927a50;border-radius:13px;background:#fff3d9;color:#533e29;padding:7px;box-shadow:0 3px 0 #927a5055;font:700 12px system-ui;text-align:center}
+/* Live trade starts with one small target. The full counter opens on request. */
+#caravanCounter{position:fixed;z-index:7}
 #caravanCounter[hidden],#levelReroll[hidden],body.sniper-cinematic #caravanCounter,body.dragon-finale #caravanCounter{display:none}
-#caravanCounter>div{display:flex;gap:5px;margin-top:4px}#caravanCounter button,#levelReroll,#btnCampWorkshop{font:700 12px system-ui;min-height:44px;color:#344e42;background:#e3e6ce;border:1px solid #759078;border-radius:9px;cursor:pointer}
-#caravanCounter button{flex:1;min-width:0;padding:2px}#caravanCounter button:disabled{color:#746b59;background:#f3e6cb;border-color:#cab795}
-#levelReroll{padding:5px 18px;flex-shrink:0}#btnCampWorkshop{margin-inline-start:auto;padding:3px 9px}
+#caravanOpen,#caravanClose,#levelReroll,#btnCampWorkshop{cursor:pointer;touch-action:manipulation;font-family:inherit;min-height:44px}
+#caravanOpen{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 11px;border:2px solid #304d42;border-radius:12px;background:#fcf2d9;color:#304d42;font-size:14px;font-weight:800;box-shadow:0 3px 0 #304d426e}
+#caravanOpen>span:last-child{font-size:20px;line-height:1}
+.cart-awning{display:inline-block;position:relative;width:26px;height:24px;flex:none;background:linear-gradient(#866643,#866643) 3px 12px/3px 10px no-repeat,linear-gradient(#866643,#866643) 20px 12px/3px 10px no-repeat,linear-gradient(#b98b4b,#b98b4b) center 19px/24px 4px no-repeat}
+.cart-awning::before{content:"";position:absolute;inset:1px 0 auto;height:10px;transform:skew(-6deg);border:1.5px solid #405d4c;border-radius:3px 3px 4px 4px;background:repeating-linear-gradient(90deg,#578476 0 5px,#f4dfae 5px 10px)}
+.trading-at-caravan #pause,.trading-at-caravan #gameGuideBtn{visibility:hidden}
+#caravanShop,#levelup,#bossReward{z-index:51;background:#2c2c2b91;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.caravan-sheet,.level-sheet{width:min(440px,100%);max-height:100%;min-height:0;border:1.5px solid #907957;border-radius:19px;background:#fbf1da;color:#3e362a;box-shadow:0 5px 0 #4a3b263d,0 14px 38px #27251b30;text-align:left}
+.caravan-sheet{padding:15px;overflow-y:auto;overscroll-behavior:contain}
+.caravan-sheet header,.level-sheet header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0 1px 11px;border-bottom:1px solid #d7c8a6}
+.caravan-sheet h2,.level-sheet h2{font:800 21px/1.15 system-ui;letter-spacing:-.025em}
+.caravan-sheet h2:focus,.level-sheet h2:focus{outline:none}
+#caravanWallet{margin-inline-start:auto}
+.caravan-goods{display:grid;gap:7px}
+.caravan-goods button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:64px;width:100%;padding:7px 11px;border:1.5px solid #b69b70;background:#fff9e9;border-radius:12px;color:#473a29;font:inherit;text-align:start;cursor:pointer;touch-action:manipulation}
+.trade-icon{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:10px}
+.trade-icon-heal{background:#f1d9c5}.trade-icon-heal::before{content:"";width:26px;height:20px;border:2px solid #714c38;border-radius:5px;background:linear-gradient(#be5b44,#be5b44) center/4px 13px no-repeat,linear-gradient(#be5b44,#be5b44) center/13px 4px no-repeat,#fff2d5}
+.trade-icon-reroll{background:#dae3dc}.trade-icon-reroll::before,.trade-icon-reroll::after{content:"";position:absolute;width:14px;height:20px;border:2px solid #425d54;border-radius:4px;transform:translate(-3px,-1px) rotate(-12deg);background:#d9bd82}
+.trade-icon-reroll::after{transform:translate(4px,1px) rotate(9deg);background:linear-gradient(#658b7c,#658b7c) center/7px 3px no-repeat,#fdf2d9}
+.trade-copy{display:grid;gap:3px}.trade-copy strong{font-size:15px;line-height:1.2}.trade-copy small{color:#6c604d;font-size:12px;line-height:1.2}
+.caravan-goods button:disabled{cursor:default;background:#eee5d0;border-color:#cbbda3}.trade-sold{color:#39694d;font-size:21px;font-weight:800}.caravan-goods button[data-sold=true] .trade-icon{opacity:.65}
+#caravanClose,#levelup #levelReroll{width:100%;border-radius:10px;font-size:14px;font-weight:800}
+#caravanClose{margin-top:12px;color:#fff7e7;background:#426451;border:1px solid #355240;box-shadow:0 2px 0 #354a3866}
+#caravanShop button:focus-visible,#caravanOpen:focus-visible,#levelReroll:focus-visible{outline:3px solid #2e8391;outline-offset:-3px}
+#caravanShop button:not(:disabled):active,#caravanOpen:active,#levelReroll:active{background-color:#e6d5ae;color:#3c382a}
+.level-sheet{padding:15px;display:flex;flex-direction:column}
+.level-sheet header{flex-wrap:wrap;gap:4px 12px;flex:none}.level-sheet h2{color:#90521f}
+.level-sheet .tag{margin-inline-start:auto;font:600 13px/1.3 system-ui;letter-spacing:0;opacity:1;color:#655b48}
+#levelup .cards{width:100%;max-height:none;gap:7px;min-height:0;padding:2px 2px 4px}
+#levelup .card{min-height:63px;gap:11px;padding:6px 11px;border:1px solid #bca47b;border-radius:12px;background:#fffaed;box-shadow:0 2px 0 #c9b897}
+#levelup .card.rare{background:#f5edfa;border-color:#ad89bf;box-shadow:0 2px 0 #c3a9cb}
+#levelup .card.gold{background:#f9eabe;border-color:#b99842;box-shadow:0 2px 0 #c4ac68}
+#levelup .card canvas{width:40px;height:48px;background:#f0e5cc;border-radius:8px}
+#levelup .card.rare canvas{background:#e9deef}#levelup .card.gold canvas{background:#eddb9c}
+#levelup .card b{font-size:15px;line-height:1.22}
+#levelup .card .upgrade-rank{font-size:10px;white-space:nowrap;opacity:1;color:#8c632b;letter-spacing:-.04em}
+#levelup .card .upgrade-effect{display:block;font:500 12px/1.3 system-ui;opacity:1;color:#6a5b47;margin-top:2px}
+#levelup #levelReroll{flex:none;margin-top:10px;padding:5px 14px;background:#e2eadc;border:1px solid #8b9b7b;color:#34513d}
+#btnCampWorkshop{font:700 12px system-ui;color:#344e42;background:#e3e6ce;border:1px solid #759078;border-radius:9px;margin-inline-start:auto;padding:3px 9px}
+@media(max-width:600px),(max-height:500px){
+ #bossReward .boss-reward-panel{width:min(440px,100%);max-height:100%;padding:14px;border-radius:19px;box-shadow:0 5px 0 #4a3b263d,0 14px 38px #27251b30}
+ #bossReward .boss-reward-heading{gap:10px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #d7c8a6}
+ #bossReward .boss-reward-medal{width:43px;height:43px;flex-basis:43px}
+ #bossReward .boss-reward-heading h2{font-size:21px}
+ #bossReward .boss-reward-stage{font-size:10px;margin:0 0 2px;letter-spacing:.035em}
+ #bossRewardHint{opacity:1;margin:3px 0 0;line-height:1.35;color:#645542}
+ #bossRewardChoices{gap:7px}
+ #bossReward .boss-reward-choice{grid-template-columns:51px minmax(0,1fr);gap:12px;min-height:66px;padding:8px;border-width:1px 1px 1px 4px;border-radius:12px;touch-action:pan-y pinch-zoom}
+ #bossReward .boss-reward-art{width:47px;height:46px;border-radius:9px}
+ #bossReward .boss-reward-art canvas{width:43px;height:43px}
+ #bossReward .boss-reward-value{padding:2px 4px;font-size:10px;bottom:-3px;right:-3px}
+ #bossReward .boss-reward-choice strong{font-size:14px}
+ #bossReward .boss-reward-impact{font-size:12px;line-height:1.3;margin-top:3px;color:#64543c}
+ #bossReward .boss-reward-choice[data-kind=supply] .boss-reward-category,#bossReward .boss-reward-choice[data-kind=supply] .boss-reward-desc,#bossReward .boss-reward-arrow,#bossRewardFooter{display:none}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #levelup,#bossReward,#caravanShop{justify-content:flex-end;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-height:500px) and (min-width:500px){
+ #levelup .level-sheet,#bossReward .boss-reward-panel{width:min(660px,100%);padding:10px}
+ #levelup .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+ #levelup .card{min-height:60px;padding:4px 8px}
+ #levelup .level-sheet header{padding:0 2px 7px;margin-bottom:6px}
+ #levelup #levelReroll{margin-top:7px}
+ #bossRewardChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bossReward .boss-reward-choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+ #bossReward .boss-reward-heading{margin-bottom:7px;padding-bottom:7px}
+ .caravan-sheet{width:min(560px,100%);padding:10px 13px}.caravan-goods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .caravan-goods button{grid-template-columns:36px minmax(0,1fr) auto;padding:7px;gap:6px}.trade-icon{width:36px;height:36px}
+}
+@media(max-width:350px){.level-sheet,.caravan-sheet{padding:10px}.level-sheet .tag{font-size:12px}#levelup .card{gap:8px}}
 .camp-dock header{flex-wrap:wrap}.camp-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 .range-board{width:100%;padding:0;line-height:0;overflow:hidden;border-radius:14px;border:1px solid #b19567;background:#f1e4c8;cursor:crosshair}
 .range-board canvas{width:100%;height:auto;pointer-events:none}.range-board:disabled{opacity:.72;cursor:default}
 .range-status{font-weight:700;color:#476a56;font-variant-numeric:tabular-nums}.range-board:focus-visible{outline:3px solid #d47731}
 @media(max-width:490px){.camp-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Workshop bench: the blueprint is replaced by the playable range as it is built. */
+.range-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "board" "controls";gap:10px}
+.range-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:10px;row-gap:4px}
+.range-heading>strong{color:#393b30;font:800 clamp(16px,3vw,20px)/1.2 system-ui}
+.range-balance{display:inline-flex;align-items:center;gap:7px;color:#665842;font:650 12px/1.2 system-ui}
+.range-layout .range-board{grid-area:board;align-self:center;min-width:0;display:block;width:100%;margin:0;padding:0;overflow:hidden;border:2px solid #756950;border-radius:12px;background:#ded0ad;box-shadow:0 2px 0 #8a78573b;line-height:0;touch-action:pan-y;cursor:crosshair}
+.range-layout .range-board:disabled{opacity:1;border-color:#395750;background:#2f504d;cursor:default}
+.range-layout .range-board:active{transform:none}
+.range-board canvas{display:block;width:100%;height:auto}
+.range-controls{grid-area:controls;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:center}
+.range-controls .range-status{min-height:1.36em;margin:0;color:#5b614f;text-align:start;font:650 13px/1.36 system-ui;font-variant-numeric:tabular-nums}
+.range-action,.range-clock{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:0;padding:8px 12px;border-radius:11px;font:750 15px/1.2 system-ui}
+.range-action{border:1.5px solid #385247;background:#416354;box-shadow:0 2px 0 #293e32;color:#fff8e7;cursor:pointer;touch-action:manipulation}
+#rangeBuild{justify-content:space-between;text-align:start}
+.range-action:disabled{color:#695e49;background:#e5d9bd;border-color:#bfad8b;box-shadow:none;cursor:default}
+.range-action .parts-badge{flex:none;padding:4px 8px;border-radius:7px;background:#f8e9c9;color:#583a21}
+@media(max-width:600px) and (min-height:501px){#campPanel:has(.range-layout){height:auto;max-height:min(740px,100%)}}
+#settingsCard .settings-fold{margin-top:6px;border-top:1px solid #cfbc98}
+.settings-fold summary{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;color:#5e4d35;font:700 14px system-ui}
+.settings-fold summary::-webkit-details-marker{display:none}
+.settings-fold summary::after{content:'';width:7px;height:7px;border:solid #826c48;border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:5px}
+.settings-fold[open] summary::after{transform:rotate(225deg)}
+.settings-fold p{padding-bottom:11px}#settingsCard .settings-fold p{font-size:13px}
+.settings-fold summary:focus-visible{outline:2px solid #367c77;outline-offset:-3px}
+.range-clock{border:1px solid #999f7b;background:#e6e8ce;color:#3b5648}
+.range-clock strong{min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.range-meter{height:7px;flex:1;border-radius:6px;background:#bfc6a7;overflow:hidden}
+.range-meter i{display:block;width:100%;height:100%;background:#526f56;transform-origin:left center}
+#rangeStart[hidden],.range-clock[hidden]{display:none}
+@media(min-width:540px) and (max-height:520px){
+  .range-layout{grid-template-columns:minmax(240px,1.6fr) minmax(138px,1fr);grid-template-areas:"heading heading" "board controls";gap:6px 12px}
+  .range-controls{gap:8px}.range-heading>strong{font-size:16px}
+}
+@media(max-width:340px){.range-balance{gap:4px;font-size:11px}.range-heading{column-gap:6px}.range-action{font-size:14px}}
 </style>
 </head>
 <body>
@@ -416,10 +620,9 @@
   <div id="settingsControlsstart" class="settings-controls"></div><div id="settingsControlspause" class="settings-controls hidden"></div>
   <p id="settingsSoundState" role="status"></p><p class="menu-language-status" data-language-status role="status"></p>
   <div class="settings-input-card"><h3 id="settingsVisualTitle"></h3><div class="visual-settings"><button id="visual-shake" type="button" aria-pressed="true"></button><button id="visual-reduceFlash" type="button" aria-pressed="false"></button><button id="visual-lowFX" type="button" aria-pressed="false"></button></div><p id="settingsVisualHint"></p><p id="settingsVisualStatus" role="status"></p></div>
-  <div class="settings-input-card"><h3 id="settingsPCTitle"></h3><p id="settingsPCText"></p></div>
-  <div class="settings-input-card"><h3 id="settingsPhoneTitle"></h3><p id="settingsPhoneText"></p></div>
-  <p id="settingsAutoFire"></p>
-  <p id="settingsAudioCredits" style="font-size:11px;line-height:1.5;overflow-wrap:anywhere">Audio: original procedural designs and credited CC0 libraries. Details: AUDIO_CREDITS.md in source. No user-provided recordings are included.</p>
+  <details class="settings-fold" name="inputGuide"><summary id="settingsPhoneTitle"></summary><p id="settingsPhoneText"></p><p id="settingsAutoFire"></p></details>
+  <details class="settings-fold" name="inputGuide"><summary id="settingsPCTitle"></summary><p id="settingsPCText"></p></details>
+  <details class="settings-fold"><summary id="settingsCreditsTitle"></summary><p id="settingsAudioCredits"></p></details>
  </div>
 </section>
 <div id="start" class="overlay">
@@ -432,11 +635,12 @@
   <p class="menu-camp-hint" data-i18n="campHint">Нажми на героя, собаку, стенд или сундук</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span><button id="btnCampWorkshop" type="button" aria-haspopup="dialog" aria-controls="campDialog">Мастерская</button></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
-    <button id="btnCamp" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 7h21v28H9V7h6m2-2h9v6h-9z"/><path d="m14 18 2 2 4-4m-6 10 2 2 4-4m4-6h4m-4 8h4"/></svg><strong id="campMenuLabel">Задания</strong><span class="camp-dock-arrow" aria-hidden="true">›</span></button>
-    <button id="btnCampEquipment" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m13 6 7 4 7-4 9 9-6 5-3-4v19H13V16l-3 4-6-5z"/><path d="M20 11v17m-6-5h12"/></svg><strong id="campEquipmentLabel">Снаряжение</strong><span class="camp-dock-arrow" aria-hidden="true">›</span></button>
-    <button id="btnCampTrials" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 33 9v11c0 7-6 12-13 16C13 32 7 27 7 20V9z"/><path d="m22 11-8 11h6l-2 7 8-12h-6z"/></svg><strong id="campTrialsLabel">Испытания</strong><span class="camp-dock-arrow" aria-hidden="true">›</span></button>
+    <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
+    <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
+    <button id="btnCampTrials" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-trial" aria-hidden="true"></span><strong id="campTrialsLabel">Испытания</strong></button>
+    <button id="btnCampWorkshop" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-workshop" aria-hidden="true"></span><strong id="campWorkshopLabel">Мастерская</strong></button>
    </nav>
    <p id="campNextGoal" class="camp-dock-goal"></p>
    <small id="campLoadoutSummary"></small><p id="campMenuStatus" class="camp-save-warning" role="status"></p>
@@ -449,19 +653,27 @@
 <div class="menu-settings"><div class="menu-icon-controls"><button type="button" class="language-pill" id="menuLanguagestart" data-language aria-label="Язык / Language" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false"><span aria-hidden="true">🌐</span><span data-language-name>Русский</span></button><button type="button" class="round-setting sound-setting" id="menuSoundstart" data-sound aria-label="Выключить звук" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m4 3 17 18"/></svg></button></div></div><p class="menu-language-status" data-language-status role="status"></p>
  </div>
 </div>
-<div id="caravanCounter" hidden aria-live="polite"><strong id="caravanWallet"></strong><div><button id="cart-heal" type="button"></button><button id="cart-reroll" type="button"></button></div></div>
-<div id="levelup" class="overlay hidden">
-  <h2 id="levelTitle">НОВЫЙ УРОВЕНЬ</h2><div class="tag" id="queueTag"></div><div class="cards" id="cards"></div><button type="button" id="levelReroll" hidden></button>
+<div id="caravanCounter" hidden><button id="caravanOpen" type="button" aria-haspopup="dialog" aria-controls="caravanShop"><span class="cart-awning" aria-hidden="true"></span><span id="caravanPrompt"></span><span aria-hidden="true">›</span></button></div>
+<section id="caravanShop" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="caravanTitle">
+ <div class="caravan-sheet">
+  <header><span class="cart-awning" aria-hidden="true"></span><h2 id="caravanTitle" tabindex="-1"></h2><span id="caravanWallet"></span></header>
+  <div class="caravan-goods"><button id="cart-heal" type="button"></button><button id="cart-reroll" type="button"></button></div>
+  <button id="caravanClose" type="button"></button>
+ </div>
+</section>
+<div id="levelup" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelTitle" aria-describedby="queueTag">
+ <div class="level-sheet"><header><h2 id="levelTitle" tabindex="-1">НОВЫЙ УРОВЕНЬ</h2><div class="tag" id="queueTag"></div></header><div class="cards" id="cards"></div><button type="button" id="levelReroll" hidden></button></div>
 </div>
-<div id="pause" class="overlay hidden">
+<div id="pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
  <button id="settingsLaunchpause" class="settings-launch" type="button" aria-haspopup="dialog" aria-controls="settingsDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 1-2h4l1 2 3 2 2 1v4l-2 2 1 3-2 3-3-1-2 3H9l-1-3-3-1-2-3 2-3V7l3-1z"/><circle cx="12" cy="11" r="3"/></svg><span data-i18n="settings">Настройки</span></button>
- <div class="main-menu-shell">
-  <div class="menu-eyebrow">STICKMAN ARENA</div><h2 data-i18n="pause">Пауза</h2>
-  <p id="pauseStats"></p>
-  <div class="menu-action-row primary-menu-action"><button class="btn" id="btnResume"><span class="play-symbol" aria-hidden="true">▶</span><span data-i18n="resume">ПРОДОЛЖИТЬ</span></button></div>
+ <div class="main-menu-shell pause-sheet">
+  <header class="pause-heading"><h2 id="pauseTitle" data-i18n="pause">Пауза</h2><small id="pauseMode"></small></header>
+  <dl id="pauseStats"><div><dt data-i18n="stage">Стадия</dt><dd id="pauseStage"></dd></div><div><dt data-i18n="level">Уровень</dt><dd id="pauseLevel"></dd></div><div><dt id="pauseTimeLabel">Время</dt><dd id="pauseTime"></dd></div><div><dt data-i18n="defeated">Побеждено</dt><dd id="pauseDefeated"></dd></div></dl>
+  <div id="pauseWallet"><span id="pauseWalletLabel"></span><span id="pauseWalletBalance"></span></div>
+  <div class="menu-action-row primary-menu-action pause-resume"><button class="btn" id="btnResume"><span class="play-symbol" aria-hidden="true">▶</span><span data-i18n="resume">ПРОДОЛЖИТЬ</span></button></div>
 
-  <div class="menu-action-row primary-menu-action"><button class="btn menu-secondary" id="btnMainMenu" data-i18n="mainMenu">В ГЛАВНОЕ МЕНЮ</button></div>
-  <div class="menu-action-row primary-menu-action"><button class="btn" id="btnRestart" data-i18n="restart">ЗАНОВО</button></div>
+  <div class="menu-action-row primary-menu-action pause-home"><button class="btn menu-secondary" id="btnMainMenu" data-i18n="mainMenu">В ГЛАВНОЕ МЕНЮ</button></div>
+  <div class="menu-action-row primary-menu-action pause-restart"><button class="btn" id="btnRestart" data-i18n="restart">ЗАНОВО</button></div>
 <div class="menu-settings"><div class="menu-icon-controls"><button type="button" class="language-pill" id="menuLanguagepause" data-language aria-label="Язык / Language" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false"><span aria-hidden="true">🌐</span><span data-language-name>Русский</span></button><button type="button" class="round-setting sound-setting" id="menuSoundpause" data-sound aria-label="Выключить звук" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m4 3 17 18"/></svg></button></div></div><p class="menu-language-status" data-language-status role="status"></p>
  </div>
 </div>
@@ -488,7 +700,7 @@
 <div id="over" class="overlay hidden">
 <div class="camp-result-panel"><h2 id="overTitle">Забег окончен</h2><canvas id="overHero" width="420" height="245" aria-hidden="true"></canvas><p id="stats"></p><p id="overScoreStatus" role="status" style="font-size:13px;line-height:1.5;font-weight:700"></p><div id="overProgress" class="camp-result-progress"></div><button class="menu-secondary" id="btnOverRanking">🏆 Рейтинг / Leaderboard</button><div class="camp-result-actions"><button class="btn" id="btnOverRetry">ЕЩЁ ЗАБЕГ</button><button class="menu-secondary" id="btnOverMenu">В лагерь</button></div></div>
 </div>
-<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
+<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
 
 <section id="runConfirm" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="runConfirmTitle" aria-describedby="runConfirmHint"><div class="run-confirm-panel"><h2 id="runConfirmTitle"></h2><p id="runConfirmStats"></p><p id="runConfirmHint"></p><div class="run-confirm-actions"><button id="btnCancelNewRun" class="menu-secondary" type="button"></button><button id="btnConfirmNewRun" class="btn" type="button"></button></div></div></section>
   <script src="src/playables.js"></script>

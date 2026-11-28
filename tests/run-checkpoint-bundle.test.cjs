@@ -146,7 +146,11 @@ async function economyJourney(mode){
  a.defeat();await tick();a.ready();assert(a.collect());await tick();assert.equal(a.wallet(),16);
  h=await boot(h.db,mode);a=h.api;await h.continue();a.approach();assert(!a.buy('invalid'));
  a.P.hp=a.P.hpMax;assert(!a.buy('heal'),'Full health costs nothing');assert.equal(a.wallet(),16);
- assert(a.buy('reroll'));assert(!a.buy('reroll'));await tick();
+ h.el('cart-reroll').onclick();assert.equal(a.wallet(),16,'A hidden shop button cannot charge');
+ h.el('caravanOpen').onclick();await tick();assert(a.active().userPaused);assert(!h.el('caravanShop').classList.contains('hidden'));
+ const shoppingTime=a.P.runMs;await h.frame(500);assert.equal(a.P.runMs,shoppingTime,'Reading a shop suspends combat');
+ h.el('cart-reroll').onclick();await tick();h.el('cart-reroll').onclick();assert.equal(a.wallet(),11);
+ h.el('caravanClose').onclick();await tick();assert(!a.active().paused);assert(h.el('caravanShop').classList.contains('hidden'));
  h=await boot(h.db,mode);a=h.api;await h.continue();assert.equal(a.wallet(),11);assert.equal(a.P.economy.rerolls,1);
  a.chooseLevel();await tick();const original=copy(a.levelOffer());const reroll=h.el('levelReroll');
  assert(!reroll.hidden);reroll.onclick();await tick();assert.equal(a.P.economy.rerolls,0);
