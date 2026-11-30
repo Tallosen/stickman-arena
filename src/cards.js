@@ -48,10 +48,11 @@ function upgradeArt(key,gear){
     drawBossRewardIcon(g,{kind:'gear',key,level:gear[key]},40);g.restore();
   };
 }
+const PET_CARD_FRAME={dog:[18,38,.64],cat:[16,37,.54],parrot:[21,37,.67],mole:[18,38,.78],boar:[18,38,.64],chicken:[20,39,.78]};
 const petIcon = (type, lvl) => g => {
-  // The boar's tail and new snout must both fit the 40px choice illustration.
-  if(type==='boar'){g.save();g.translate(18,38);g.scale(.64,.64);drawPet(g,0,0,type,lvl,1,0,{menuScene:true});g.restore();}
-  else drawPet(g,15,42,type,lvl,1,0,{saw:.6,aim:-.3,state:"up",bite:0});
+  const [x,y,scale]=PET_CARD_FRAME[type];
+  g.save();g.translate(x,y);g.scale(scale,scale);
+  drawPet(g,0,0,type,lvl,1,0,{state:'up',menuScene:true,aim:-.12,swipeT:type==='cat'?CAT_SWIPE_MS*.5:0});g.restore();
 };
 function rollPet() {
   const all = Object.keys(PETS);
@@ -136,8 +137,13 @@ function offerCards(savedOffer=null,previousOffer=null) {
       const isRare = !!PETS[ty].rare && !P.pet;
       const title = `${PETS[ty].name} <span class="upgrade-rank">${"★".repeat(lv)}</span>` +
                     (isRare ? ' <span class="rr">'+gameText('РЕДКИЙ','RARE')+'</span>' : "");
-      card(box, petIcon(ty, lv), title,
-        P.pet ? gameText("Питомец становится сильнее","Your pet grows stronger") : PETS[ty].desc, () => {
+      let detail=P.pet?gameText("Питомец становится сильнее","Your pet grows stronger"):PETS[ty].desc;
+      if(P.pet&&(ty==='dog'||ty==='cat')){
+        const key=ty==='dog'?'dogDmg':'catDmg',stats=petStats({type:ty,lvl:lv});
+        const label=ty==='dog'?gameText('Урон пули','Bullet damage'):gameText('Урон когтей','Claw damage');
+        detail=label+' '+petStats(P.pet)[key].toFixed(1)+' → '+stats[key].toFixed(1);
+      }
+      card(box, petIcon(ty, lv), title, detail, () => {
           if (P.pet) { P.pet.lvl++; P.pet.hpMax = petStats(P.pet).hp; P.pet.hp = P.pet.hpMax; }
           else { P.pet = makePet(ty); if (isRare) { SFX.chest(); (typeof Playables==='undefined'?setTimeout:Playables.delay)(() => SFX.level(), 160); } }
           close();

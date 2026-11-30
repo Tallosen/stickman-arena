@@ -185,6 +185,12 @@ async function economyJourney(mode){
  }
  const valid=await boot();valid.api.start();await tick();valid.api.seed();await tick();
  const baseline=JSON.parse(valid.api.record());
+ for(const type of ['dog','cat']){
+  const old=copy(baseline);Object.assign(old.pet,{type,lvl:3,hp:1,dead:0,cd:240});
+  const saved=await boot(new Map([[RUN_KEY,JSON.stringify(old)]]));const p=saved.api.P.pet;
+  assert.equal(p.type,type);assert.equal(p.hp,1);assert.equal(p.lvl,3);assert.equal(p.hpMax,type==='dog'?7:9);
+  assert.equal(p.reviveMs,type==='dog'?10000:8500);assert(!p.burstPending&&!p.swipeT);
+ }
  const legacy=copy(baseline),camp=copy(valid.api.camp());delete legacy.economy;delete camp.parts;delete camp.rangeTier;delete camp.rangeBest;
  const migrated=await boot(new Map([[RUN_KEY,JSON.stringify(legacy)],['vacky_arena_camp_v1',JSON.stringify(camp)]]));
  assert(migrated.api.active().menuHasRun);assert.equal(migrated.api.wallet(),0);assert.equal(migrated.api.camp().parts,0);assert.equal(migrated.api.camp().kills,camp.kills);

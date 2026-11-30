@@ -86,7 +86,9 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
   hit('Первый запуск с обучением');assert(api.tour());assert(!a.open(),'Cannot cover tutorial');api.finishTutorial(true);
   assert(a.open());const at=api.P.runMs;await frame(1000);assert.equal(api.P.runMs,at,'Admin pauses battle');
   a.close();assert(!api.isPaused());api.pauseGame();assert(a.open());a.close();assert(api.isPaused(),'Closing must preserve user pause');api.resumeGame();
-  assert(a.open());hit('Выдать кабана');assert.equal(api.P.pet.type,'boar');assert(api.P.testRun);assert(!api.isPaused());
+  for(const [label,type] of [['Выдать собаку · минипушка','dog'],['Выдать кота · когти','cat'],['Выдать кабана','boar'],['Выдать крота','mole'],['Выдать курицу','chicken'],['Выдать попугая','parrot']]){
+   assert(a.open());hit(label);assert.equal(api.P.pet.type,type);assert(api.P.testRun);assert(!api.isPaused());
+  }
   for(const [weapon,label] of [['minigun','Миниган'],['dropShotgun','Штурмовой дробовик'],['goldSniper','Золотая снайперка']]){
    assert(a.open());hit('Авиадроп · '+label);assert.equal(api.delivery().state,'flying');assert.equal(api.delivery().weapon,weapon);assert(api.P.testRun);assert(!api.isPaused());
    api.collectDelivery();assert.equal(api.P.wtype,weapon);assert.equal(api.P.gear.gun,0);

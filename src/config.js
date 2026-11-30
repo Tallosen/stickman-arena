@@ -1,7 +1,7 @@
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.210";
+const VERSION = "0.211";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -169,14 +169,16 @@ loadInventory();
 
 /* ── питомцы ──────────────────────────────────────────────── */
 const PETS = {
-  dog:    { get name(){return gameText("Собака","Dog");}, get desc(){return gameText("Защищает вблизи, быстро кусает","Defends you up close with quick bites");}, revive: 8500 },
-  cat:    { get name(){return gameText("Кошка","Cat");}, get desc(){return gameText("Точно стреляет на средней дистанции","Fires accurate shots at medium range");}, revive: 10000 },
+  dog:    { get name(){return gameText("Собака","Dog");}, get desc(){return gameText("Прикрывает героя очередями из минипушки","Guards your flank with two-shot cannon bursts");}, revive: 10000 },
+  cat:    { get name(){return gameText("Кот","Cat");}, get desc(){return gameText("Прыгает в ближний бой. Когти задевают соседнего врага","Pounces into melee. Claws can clip a second foe");}, revive: 8500 },
   parrot: { get name(){return gameText("Попугай","Parrot");}, get desc(){return gameText("Минирует путь, сдерживает толпу","Lays mines to hold back the crowd");}, revive: 10000 },
   mole:   { get name(){return gameText("Крот","Mole");}, get desc(){return gameText("Закрепляет зону огнём турелей","Holds an area with turret fire");}, revive: 10000 },
   boar:   { get name(){return gameText("Кабан","Boar");}, get desc(){return gameText("Прорывается к тяжёлым врагам и взрывается","Charges tough enemies and explodes");}, revive: 8500 },
   chicken:{ get name(){return gameText("Курица","Chicken");}, get desc(){return gameText("Редкий отряд: бойцы, подрывники и лекарь","A rare squad: fighters, bombers and a healer");}, rare: 1, revive: 8000 },
 };
 const PET_MAX = 5;
+const DOG_CANNON = {x:-8,y:-32,length:33,burstGap:140,recoilMs:105};
+const CAT_SWIPE_MS = 210;
 const RARE_PET_CHANCE = .04;   // 4% на новый редкий выбор; повтор подряд исключён в rollPet
 let turrets = [], eggs = [], chicks = [], pendingPet = null, pendingRare = null, lastPetRoll = null, queuedLevels = 0;
 
@@ -196,11 +198,11 @@ function petStats(p) {
   const power = 1 + Math.min(32, Math.max(0, (P.lvl || 1) - 1)) * .045;
   return {
     power,
-    hp: (p.type === 'boar' ? 8 : p.type === 'dog' ? 6 : 4) + l,
-    dogDmg:  (1.65 + .85 * l) * power,
-    dogCd:   650 - 40 * l,
-    catDmg:  (.9 + .50 * l) * power,
-    catCd:   510 - 38 * l,
+    hp: (p.type === 'boar' ? 8 : p.type === 'cat' ? 6 : 4) + l,
+    dogDmg:  (.99 + .48 * l) * power,
+    dogCd:   964 - 48 * l,
+    catDmg:  (2.12 + .67 * l) * power,
+    catCd:   660 - 38 * l,
     mineCap: 2 + Math.ceil(l / 2),
     mineDmg: (3.2 + 1.3 * l) * power,
     mineR:   68 + 5 * l,
@@ -219,7 +221,7 @@ function petStats(p) {
 function makePet(type) {
   const hp = petStats({type, lvl:1}).hp;
   return { type, lvl: 1, x: P.x + 40, y: P.y + 20, a: 0, face: 1, phase: 0,
-           cd: 0, drop: 0, state: "up", timer: 1400, saw: 0, aim: 0, bite: 0, recall: 0,
+           cd: 0, drop: 0, state: "up", timer: 1400, aim: 0, recall: 0,
            r: 11, hp, hpMax: hp, hurt: 0, dead: 0,
            reviveMs: PETS[type].revive || 12000 };
 }

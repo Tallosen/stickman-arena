@@ -100,6 +100,55 @@ function boarDetonate(p,S) {
   resetBoarAnimation(p);
 }
 
+function updateGunnerDog(p,S,k){
+  const homeX=P.x-P.face*44,homeY=P.y+16;
+  if(Math.hypot(homeX-p.x,homeY-p.y)>18)petMove(p,homeX,homeY,3.05,k);
+  const target=petNearest(p.x,p.y,255,335);
+  if(!target||Math.hypot(P.x-p.x,P.y-p.y)>205){p.aim=p.face>0?0:Math.PI;p.burstPending=false;return;}
+  if(Math.abs(target.x-p.x)>4)p.face=target.x>p.x?1:-1;
+  const pivotX=p.x+DOG_CANNON.x*p.face,pivotY=p.y+DOG_CANNON.y;
+  const dx=target.x-pivotX,dy=target.y-5-pivotY;
+  p.aim=Math.atan2(dy,dx);
+  // Both rounds share one cooldown. A saved or interrupted burst never banks extra rounds.
+  const secondAt=S.dogCd-DOG_CANNON.burstGap;
+  if(p.cd<=0){p.cd=S.dogCd;p.burstPending=true;}
+  else if(p.burstPending&&p.cd<=secondAt){p.burstPending=false;}
+  else return;
+  const reach=Math.min(DOG_CANNON.length,Math.hypot(dx,dy)),ux=Math.cos(p.aim),uy=Math.sin(p.aim);
+  shots.push({x:pivotX+ux*reach,y:pivotY+uy*reach,vx:ux*7.9,vy:uy*7.9,a:p.aim,life:620,dmg:S.dogDmg,kind:'mini',source:'pet'});
+  p.gunKick=DOG_CANNON.recoilMs;SFX.petShot?.(p.x);
+}
+function updateClawCat(p,S,k){
+  const target=petNearest(p.x,p.y,215,205);
+  p.pounce=0;
+  if(!target||Math.hypot(p.x-P.x,p.y-P.y)>220){
+    const homeX=P.x-P.face*35,homeY=P.y+18;
+    if(Math.hypot(p.x-homeX,p.y-homeY)>24)petMove(p,homeX,homeY,3.3,k);
+    return;
+  }
+  const distance=Math.hypot(target.x-p.x,target.y-p.y),standOff=target.r+15;
+  const dx=(target.x-p.x)/(distance||1),dy=(target.y-p.y)/(distance||1);
+  if(distance>standOff){
+    const leap=p.cd<=0&&distance<standOff+56&&petPathClear(p.x,p.y,target.x-dx*standOff,target.y-dy*standOff,p.r);
+    const startX=p.x,startY=p.y;
+    petMove(p,target.x-dx*standOff,target.y-dy*standOff,leap?5.3:3.65,k);
+    if(leap&&Math.hypot(p.x-startX,p.y-startY)>1)p.pounce=Math.sin(Math.PI*Math.min(1,(distance-standOff)/56));
+  }
+  if(Math.abs(target.x-p.x)>2)p.face=target.x>p.x?1:-1;
+  if(p.cd>0||Math.hypot(target.x-p.x,target.y-p.y)>target.r+20||!petPathClear(p.x,p.y,target.x,target.y,0))return;
+  p.aim=Math.atan2(target.y-p.y,target.x-p.x);p.swipeT=CAT_SWIPE_MS;p.swipeSide=-(p.swipeSide||-1);p.cd=S.catCd;
+  // A second target must actually be within the same forward paw sweep.
+  let extra=null,best=Infinity;
+  for(const e of enemies){
+    if(e===target||!petEnemyAlive(e))continue;
+    const ex=e.x-p.x,ey=e.y-p.y,d=Math.hypot(ex,ey);
+    if(d>e.r+22||d>=best||ex*Math.cos(p.aim)+ey*Math.sin(p.aim)<d*.45)continue;
+    if(petPathClear(p.x,p.y,e.x,e.y,0)){extra=e;best=d;}
+  }
+  hit(target,S.catDmg,p.x,p.y);if(extra)hit(extra,S.catDmg*.45,p.x,p.y);
+  SFX.slash?.(p.x);
+}
+
 function updatePet(dt, k) {
   const p = P.pet; if (!p) return;
   const S = petStats(p);
@@ -123,18 +172,19 @@ function updatePet(dt, k) {
     return;
   }
   if (p.hurt > 0) p.hurt -= dt;
-  p.saw += .5 * k; p.phase += .3 * k;
-  if (p.bite > 0) p.bite -= dt;
+  p.phase += .3 * k;
+  if(p.gunKick>0)p.gunKick=Math.max(0,p.gunKick-dt);
+  if(p.swipeT>0)p.swipeT=Math.max(0,p.swipeT-dt);
+  const companion=p.type==='dog'||p.type==='cat';
+  const startX=p.x,startY=p.y;
+  if(companion)p.walk=0;
   if (p.cd > 0) p.cd -= dt;
 
-  const nearest = (x, y, rng) => {
-    let b = null, bd = rng;
-    for (const e of enemies) { if(!petEnemyAlive(e))continue;const d = Math.hypot(e.x - x, e.y - y); if (d < bd) { bd = d; b = e; } }
-    return b;
-  };
   const flying = p.type === "parrot";
   if (p.recall > 0 && !(p.type==='mole'&&p.state==='down')) { // underground exit stays reserved
     p.recall -= dt;
+    if(p.type==='cat'){p.pounce=0;p.swipeT=0;}
+    if(p.type==='dog'){p.burstPending=false;p.gunKick=0;}
     const dx = P.x - p.x, dy = P.y - p.y, d = Math.hypot(dx, dy);
     if (d > 40) {
       const oldX=p.x,oldY=p.y;
@@ -142,6 +192,7 @@ function updatePet(dt, k) {
       if(p.type!=='boar'||Math.abs(dx)>1)p.face = dx > 0 ? 1 : -1;
       p.phase += .4 * k;
       if (!flying) pushOut(p);
+      if(companion)p.walk=Math.min(1,Math.hypot(p.x-startX,p.y-startY)/(3*k||1));
       if(p.type==='boar')trackBoarMovement(p,oldX,oldY,k,'idle');
       return;
     }
@@ -150,47 +201,9 @@ function updatePet(dt, k) {
   const goto = (tx,ty,sp) => petMove(p,tx,ty,sp,k,flying);
 
   if (p.type === "dog") {
-    // собака держится рядом с хозяином: дальше поводка не уходит
-    const LEASH = 200;
-    const homeX = P.x - P.face * 36, homeY = P.y + 20;
-    const fromOwner = Math.hypot(p.x - P.x, p.y - P.y);
-
-    let tg = null;
-    if (fromOwner < LEASH) {
-      let bd = 180;
-      for (const e of enemies) {
-        if(!petEnemyAlive(e))continue;
-        if (Math.hypot(e.x - P.x, e.y - P.y) > LEASH) continue;   // цель тоже должна быть рядом
-        const d = Math.hypot(e.x - p.x, e.y - p.y);
-        if (d < bd) { bd = d; tg = e; }
-      }
-    }
-
-    if (fromOwner > LEASH) {
-      goto(P.x, P.y, 3.1);                                        // отбежала — возвращается
-    } else if (tg) {
-      if(Math.hypot(tg.x-p.x,tg.y-p.y)>tg.r+13)goto(tg.x, tg.y, 3.7);
-      if (p.cd<=0 && Math.hypot(tg.x - p.x, tg.y - p.y) < tg.r + 19) {
-        hit(tg, S.dogDmg, p.x, p.y); p.cd = S.dogCd; p.bite = 220; SFX.bite(p.x);SFX.petVoice?.('dog',p.x);
-      }
-    } else if (Math.hypot(homeX - p.x, homeY - p.y) > 28) {
-      goto(homeX, homeY, 2.5);                                    // трусит у ноги
-    }
-
+    updateGunnerDog(p,S,k);
   } else if (p.type === "cat") {
-    const bx = P.x - P.face * 44, by = P.y + 16;
-    if (Math.hypot(bx - p.x, by - p.y) > 16) goto(bx, by, 3.0);
-    const tg = nearest(p.x, p.y, 250);
-    if (tg) {
-      p.aim = Math.atan2(tg.y - (p.y - 14), tg.x - p.x);
-      if (p.cd <= 0) {
-        p.cd = S.catCd; SFX.petShot?.(p.x);
-        shots.push({ x: p.x + Math.cos(p.aim) * 16, y: p.y - 14 + Math.sin(p.aim) * 16,
-                     vx: Math.cos(p.aim) * 7.6, vy: Math.sin(p.aim) * 7.6,
-                     a: p.aim, life: 620, dmg: S.catDmg, source:'pet' });
-      }
-    }
-
+    updateClawCat(p,S,k);
   } else if (p.type === "parrot") {
     p.a += .028 * k;
     goto(P.x + Math.cos(p.a) * 96, P.y - 30 + Math.sin(p.a) * 62, 4.2);
@@ -289,6 +302,8 @@ function updatePet(dt, k) {
   const underground=p.type==='mole'&&p.state==='down';
   if(!underground&&!flying)pushOut(p); // flying parrot and mole tunnel pass above/below rocks
 
+  if(companion)p.walk=Math.min(1,Math.hypot(p.x-startX,p.y-startY)/(3*k||1));
+
   // урон питомцу
   for (const e of underground?[]:enemies) {
     if(!petEnemyAlive(e))continue;
@@ -297,6 +312,8 @@ function updatePet(dt, k) {
       pops.push({ x: p.x, y: p.y - 28, txt: "-1", life: .9, col: "#c8402c" });
       if (p.hp <= 0) {
         p.dead = p.reviveMs; SFX.petDown?.(p.x);
+        if(p.type==='dog'){p.burstPending=false;p.gunKick=0;}
+        if(p.type==='cat'){p.pounce=0;p.swipeT=0;}
         if(p.type==='boar')resetBoarAnimation(p);
         for (let i = 0; i < 14; i++) {
           const a = Math.random() * 6.28, sp = rnd(.8, 2.6);

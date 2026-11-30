@@ -142,6 +142,10 @@ function initAdminUI(){
  button(grid,'Первый запуск с обучением',()=>adminStart(true),()=>!running);
  button(grid,'Завершить поражением',()=>adminBattle(()=>gameOver()),()=>running);
  button(grid,'Открыть задания / экипировку',adminViewCamp);
+ grid=group('Питомцы');
+ for(const [type,label] of [['dog','Выдать собаку · минипушка'],['cat','Выдать кота · когти'],['boar','Выдать кабана'],['mole','Выдать крота'],['chicken','Выдать курицу'],['parrot','Выдать попугая']]){
+  button(grid,label,()=>adminBattle(()=>{P.pet=makePet(type);pushOut(P.pet);}),()=>running);
+ }
  grid=group('Стадии и боссы','Переход пропускает предыдущих боссов без наград. «Победить босса» запускает обычную выдачу XP, награды и зачёт задания.');
  button(grid,'+ Стадия',()=>adminJump(P.stage+1),()=>running&&P.stage<20);
  for(const stage of [5,10,15,20])button(grid,'На стадию '+stage,()=>adminJump(stage),()=>running);
@@ -150,7 +154,6 @@ function initAdminUI(){
  grid=group('Герой, предметы и способности','Действие закрывает панель и возвращает в бой. Награды боссов зависят от здоровья, заряда ульты и уровня снаряжения.');
  button(grid,'+ Уровень / выбор улучшения',()=>adminBattle(()=>{P.xp=P.xpNext-1;gainXP();}),()=>running);
  button(grid,'Полный комплект + питомец',()=>adminBattle(()=>devLaunchFinale()),()=>running);
- button(grid,'Выдать кабана',()=>adminBattle(()=>{P.pet=makePet('boar');pushOut(P.pet);}),()=>running);
  button(grid,'Полное здоровье',()=>adminBattle(()=>{P.hp=P.hpMax;}),()=>running);
  button(grid,'Оставить 1 HP',()=>adminBattle(()=>{P.hp=1;}),()=>running);
  button(grid,'Зарядить ульту',()=>adminBattle(()=>{ult.charge=ULT_FULL;}),()=>running);

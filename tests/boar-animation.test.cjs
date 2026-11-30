@@ -28,12 +28,16 @@ for(const fuse of [40,250,600,930]){
 assert.equal(new Set(hashes).size,4);
 h.run(fs.readFileSync(path.join(root,'src/cards.js'),'utf8'));
 h.run(`const icon=document.createElement('canvas');icon.width=40;icon.height=52;
- petIcon('boar',1)(icon.getContext('2d'));
- const rgba=icon.getContext('2d').getImageData(0,0,40,52).data;
- let inkPixels=0;for(let y=0;y<52;y++)for(let x=0;x<40;x++){
-   const alpha=rgba[(y*40+x)*4+3];if(alpha>0)inkPixels++;
-   if(x===0||x===39||y===0||y===51)assert.equal(alpha,0,'Choice icon must not crop the new silhouette');
- }assert(inkPixels>200);
+ icon.width=80;icon.height=92;const cardCtx=icon.getContext('2d');cardCtx.translate(20,20);
+ for(const type of Object.keys(PETS))for(const lvl of [1,3,5]){
+   cardCtx.clearRect(-20,-20,80,92);petIcon(type,lvl)(cardCtx);
+   const pixels=cardCtx.getImageData(0,0,80,92).data;let ink=0;
+   for(let y=0;y<92;y++)for(let x=0;x<80;x++){
+     if(pixels[(y*80+x)*4+3]===0)continue;
+     assert(x>20&&x<59&&y>20&&y<71,'Cropped card art: '+type+' '+lvl);ink++;
+   }
+   assert(ink>150,'Empty companion card: '+type);
+ }
  const fill=ctx.fill.bind(ctx);let white=0;
  ctx.fill=function(...args){if(this.fillStyle.toLowerCase()==='#fff2c1')white++;return fill(...args);};
  visualFX=()=>false;drawBoarBlast(ctx,{x:150,y:140,max:106,life:.9,seed:1});assert(white>0);

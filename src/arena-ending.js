@@ -127,7 +127,7 @@ function drawArenaEnding(g){
  drawHero(g,0,0,1,0,s.gear,2.05,.48,0,pose,1);
  if(s.pet){
   const arrival=s.reduced?1:endingEase((progress-.17)/.34),x=-320+arrival*214,phase=arrival<1?s.age/65:0;
-  g.save();g.translate(x,19);g.scale(1.3,1.3);drawPet(g,0,0,s.pet.type,s.pet.lvl,1,phase,{state:'up',aim:0,bite:0,saw:0,menuTime:s.age/1000,menuHappy:1,menuScene:true});g.restore();
+  g.save();g.translate(x,19);g.scale(1.3,1.3);drawPet(g,0,0,s.pet.type,s.pet.lvl,1,phase,{state:'up',aim:0,menuTime:s.age/1000,menuHappy:1,menuScene:true});g.restore();
  }
  if(!s.reduced&&!(typeof visualSettings!=='undefined'&&visualSettings.lowFX)){
   // A few slow golden motes, not a blinding explosion or confetti wall.

@@ -578,7 +578,7 @@ function paintArenaCamp(g,w,h,time=0){
   if(p.type!=='parrot')shadow(p.x,p.y+4,15*p.scale,3*p.scale);
   const happy=p.type==='dog'?menuReactionWeight(menuReaction,'dog',time):0;
   g.save();g.translate(p.x,p.y+p.bob-happy*5);g.rotate(p.sniff*p.face*(p.type==='chicken'?.14:.065));g.scale(p.scale,p.scale);
-  drawPet(g,0,0,p.type,1,p.face,p.phase,{state:'up',aim:p.face>0?0:Math.PI,bite:0,saw:0,menuTime:time,menuHappy:happy,menuScene:true,menuPerch:p.perch||0});g.restore();
+  drawPet(g,0,0,p.type,1,p.face,p.phase,{state:'up',aim:p.face>0?0:Math.PI,menuTime:time,menuHappy:happy,menuScene:true,menuPerch:p.perch||0});g.restore();
   if(happy>.01){g.save();g.globalAlpha=happy;g.translate(p.x+18*p.face,p.y-62-happy*8);g.strokeStyle='#aa6451';g.lineWidth=1.8;
    g.beginPath();g.moveTo(0,4);g.bezierCurveTo(-18,-7,-5,-16,0,-8);g.bezierCurveTo(5,-16,18,-7,0,4);g.fillStyle='#dfa38b';g.fill();g.stroke();g.restore();}
  };

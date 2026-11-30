@@ -75,8 +75,10 @@ for(const mini of [false,true]){
 scene();P.pet=makePet('chicken');P.pet.drop=0;updatePet(16,1);
 assert(heard.some(x=>x[0]==='petVoice'&&x[1]==='chicken'));assert(!heard.some(x=>x[0]==='chirp'));
 heard=[];eggs=[{x:P.x,y:P.y,t:1,wob:0,kind:'yellow'}];updateFarm(16,1);assert.equal(heard.filter(x=>x[0]==='chirp').length,1);
-scene();P.pet=makePet('cat');spawn('basic');Object.assign(enemies.at(-1),{x:P.x+100,y:P.y,hp:1000});updatePet(16,1);
+scene();P.pet=makePet('dog');spawn('basic');Object.assign(enemies.at(-1),{x:P.x+100,y:P.y,hp:1000});updatePet(16,1);
 assert(heard.some(x=>x[0]==='petShot'));assert(!heard.some(x=>x[0]==='slash'));
+scene();P.pet=makePet('cat');spawn('basic');Object.assign(enemies.at(-1),{x:P.pet.x+26,y:P.pet.y,hp:1000});updatePet(16,1);
+assert(heard.some(x=>x[0]==='slash'));assert(!heard.some(x=>x[0]==='petShot'));assert.equal(shots.length,0);
 `);
 // Offline dense mix through the production scheduler/gain logic, strongest mono sum.
 const mix=audioHarness();

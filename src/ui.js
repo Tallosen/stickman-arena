@@ -322,7 +322,7 @@ function drawPetBadge() {
   g.globalAlpha = p.dead > 0 ? .22 : 1;
   g.translate(cc - 1, cc + 13); g.scale(.92, .92);
   drawPet(g, 0, 0, p.type, p.lvl, 1, p.dead > 0 ? 0 : p.phase * .5,
-          { saw: p.saw, aim: -.35, state: "up", bite: 0 });
+          { aim: -.16, state: "up", walk:0 });
   g.restore();
 
   // кольцо воскрешения

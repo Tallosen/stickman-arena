@@ -664,9 +664,11 @@ function draw() {
     drawMoleBurrow(ctx,P.pet);
     if (P.pet && P.pet.dead <= 0 && !(P.pet.hurt > 0 && Math.floor(t / 80) % 2 === 0)) {
       drawPet(ctx, P.pet.x, P.pet.y, P.pet.type, P.pet.lvl, P.pet.face, P.pet.phase, P.pet);
-      const w = P.pet.type==='mole'&&P.pet.state==='down'?0:22;
-      ctx.fillStyle = "rgba(43,38,32,.18)"; ctx.fillRect(P.pet.x - w / 2, P.pet.y - 40, w, 3.5);
-      ctx.fillStyle = "#4e8f4a"; ctx.fillRect(P.pet.x - w / 2, P.pet.y - 40, w * (P.pet.hp / P.pet.hpMax), 3.5);
+      if(P.pet.state!=='down'){
+        const barX=P.pet.x-11,barY=P.pet.y+11;
+        ctx.fillStyle="rgba(43,38,32,.18)";ctx.fillRect(barX,barY,22,3);
+        ctx.fillStyle="#4e8f4a";ctx.fillRect(barX,barY,22*P.pet.hp/P.pet.hpMax,3);
+      }
     }
     if (P.invT > 0) {
       ctx.globalAlpha = .45;
