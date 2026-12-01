@@ -4,17 +4,32 @@ const CAMP_KEY='vacky_arena_camp_v1';
 const CAMP_BOSSES=['bruiser','gunner','shaman','hunter'];
 const CAMP_TRIALS=['normal','rush','elites','bosses'];
 const CAMP_STYLES=['classic','tide','ember','ranger','royal','astral'];
+function weaponGoal(id,stat,target,reward){
+ return {id,stat,target,reward,value:p=>p.legacyWeaponGoals.includes(id)?target:p[stat]};
+}
 const CAMP_GOALS=[
- {id:'first',target:1,value:p=>p.bosses,reward:'shotgun'},
- {id:'ten',target:10,value:p=>p.stage,reward:'sniper'},
- {id:'crowd',target:500,value:p=>p.kills,reward:'laser'},
+ weaponGoal('first','bosses',3,'shotgun'),
+ weaponGoal('ten','midBossWins',3,'sniper'),
+ weaponGoal('crowd','kills',3500,'laser'),
  {id:'clear',target:1,value:p=>p.wins,reward:'banner'},
  {id:'collection',target:4,value:p=>p.bossTypes.length,reward:'trophies'},
  {id:'shotgun',target:10,value:p=>p.shotgunStage,reward:'tide'},
  {id:'clean',target:1,value:p=>p.clean,reward:'lantern'},
  {id:'trial',target:1,value:p=>Object.keys(p.trialWins).length,reward:'ember'}
 ];
-function blankCamp(){return {version:1,kills:0,bosses:0,stage:0,wins:0,shotgunStage:0,clean:0,bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',parts:0,rangeTier:0,rangeBest:0};}
+function blankCamp(){
+ return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
+  legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
+  parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
+}
+// Import only milestones earned under the old rules, never a preferred weapon alone.
+function oldWeaponGoals(p){
+ const earned=[];
+ if(p.bosses>=1)earned.push('first');
+ if(p.stage>=10)earned.push('ten');
+ if(p.kills>=500)earned.push('crowd');
+ return earned;
+}
 let campReadOnly=false,campSaveError=false;
 const campStore=()=>typeof Playables==='undefined'?localStorage:Playables.storage;
 function loadCamp(){
@@ -24,14 +39,16 @@ function loadCamp(){
   if(!raw){
    // Only a validated old clear-time record proves a real completed campaign.
    // bestStage alone may come from an old debug shortcut; never migrate it.
-   if(typeof meta!=='undefined'&&Number.isSafeInteger(meta.bestClearMs)&&meta.bestClearMs>0&&meta.bestClearMs<86400000){p.wins=1;p.bosses=4;p.stage=20;p.best.normal=meta.bestClearMs;}
+   if(typeof meta!=='undefined'&&Number.isSafeInteger(meta.bestClearMs)&&meta.bestClearMs>0&&meta.bestClearMs<86400000){
+    p.wins=1;p.bosses=4;p.stage=20;p.best.normal=meta.bestClearMs;p.legacyWeaponGoals=oldWeaponGoals(p);
+   }
    return p;
   }
-  const s=JSON.parse(raw);if(!s||s.version!==1||Array.isArray(s))throw Error('Unknown camp profile');
+  const s=JSON.parse(raw);if(!s||![1,2].includes(s.version)||Array.isArray(s))throw Error('Unknown camp profile');
   for(const k of ['kills','bosses','stage','wins','shotgunStage','clean']){
    if(!Number.isSafeInteger(s[k])||s[k]<0)throw Error('Invalid camp count');p[k]=Math.min(1e9,s[k]);
   }
-  for(const [key,max] of [['parts',1e9],['rangeTier',2],['rangeBest',1000]]){
+  for(const [key,max] of [['parts',1e9],['rangeTier',2],['rangeBest',1000],['rangeScoreBest',1e6]]){
    if(!Object.hasOwn(s,key))continue;
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
@@ -43,6 +60,15 @@ function loadCamp(){
    if(k!=='normal'&&s.trialWins[k]===true)p.trialWins[k]=true;
    if(Number.isSafeInteger(s.best[k])&&s.best[k]>0&&s.best[k]<86400000)p.best[k]=s.best[k];
   }
+  const earnedBeforeUpdate=oldWeaponGoals(p);
+  if(s.version===1){
+   p.legacyWeaponGoals=earnedBeforeUpdate;
+  }else{
+   if(!Number.isSafeInteger(s.midBossWins)||s.midBossWins<0||s.midBossWins>1e9)throw Error('Invalid stage-10 boss record');
+   const carried=s.legacyWeaponGoals;
+   if(!Array.isArray(carried)||carried.length>3||new Set(carried).size!==carried.length||!carried.every(id=>earnedBeforeUpdate.includes(id)))throw Error('Invalid legacy weapon grants');
+   p.legacyWeaponGoals=[...carried];p.midBossWins=s.midBossWins;
+  }
   if(Object.hasOwn(WEAPONS,s.weapon))p.weapon=s.weapon;
   if(p.weapon==='minigun'&&Object.hasOwn(WEAPONS,'laser'))p.weapon='laser';
   if(CAMP_STYLES.includes(s.style))p.style=s.style;
@@ -51,6 +77,7 @@ function loadCamp(){
   if(!campWeaponOpen(p.weapon,p))p.weapon='basic';
   if(!campStyleOpen(p.style,p))p.style='classic';
   if(!campUnlocked('clear',p))p.trial='normal';
+  if(typeof readCampWardrobe==='function')p.wardrobe=readCampWardrobe(s.wardrobe,p);
   return p;
  }catch(_){campReadOnly=true;return blankCamp();}
 }
@@ -101,7 +128,9 @@ function checkpointCamp(){
  const logs=typeof bossRunLog==='undefined'?[]:bossRunLog;
  const fresh=logs.filter(log=>!run.bosses.includes(log.stage));
  for(const log of fresh){
-  next.bosses++;if(CAMP_BOSSES.includes(log.id)&&!next.bossTypes.includes(log.id))next.bossTypes.push(log.id);
+  next.bosses=Math.min(1e9,next.bosses+1);
+  if(log.stage===10)next.midBossWins=Math.min(1e9,next.midBossWins+1);
+  if(CAMP_BOSSES.includes(log.id)&&!next.bossTypes.includes(log.id))next.bossTypes.push(log.id);
   if(log.clean)next.clean++;
  }
  if(P.runWon&&!run.won){

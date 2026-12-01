@@ -72,9 +72,9 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
    const comfortSounds=a.nodes().actions.filter(i=>/^Тихий эффект · /.test(i.button.textContent));assert.equal(comfortSounds.length,10);
    for(const item of comfortSounds)item.button.onclick();
   assert.equal(JSON.stringify({hp:api.P.hp,stage:api.P.stage,gear:api.P.gear,inventory:api.inventory,profile:a.profile()}),audioState,'Audio previews cannot change gameplay');assert.equal(writes,audioWrites,'Audio previews cannot save progress');assert(api.isPaused());
-  hit('Завершить все задания лагеря');assert.equal(a.profile().bossTypes.length,4);assert.equal(a.profile().kills,500);
+  hit('Завершить все задания лагеря');assert.equal(a.profile().bossTypes.length,4);assert.equal(a.profile().kills,3500);assert.equal(a.profile().midBossWins,3);
   assert(el('campDock').classList.contains('is-complete'));assert.equal(el('campDockTitle').textContent,'Лагерь чемпиона');
-  hit('Сбросить все задания лагеря');assert.equal(a.profile().kills,500,'Reset requires confirmation');
+  hit('Сбросить все задания лагеря');assert.equal(a.profile().kills,3500,'Reset requires confirmation');
   hit('Подтвердить сброс всех заданий');assert.equal(a.profile().kills,0);
   assert(!el('campDock').classList.contains('is-complete'));assert.equal(el('campDockTitle').textContent,'Мой лагерь');
   for(let step=1;step<=8;step++){

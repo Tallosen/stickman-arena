@@ -272,7 +272,7 @@
   .camp-section-nav button{min-width:0;min-height:44px;padding:7px 4px;border:1px solid #c1a781;border-radius:12px;background:#fff9ec;color:#725638;font:700 12px/1.25 system-ui;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #c4ad8740;overflow-wrap:anywhere}
   .camp-section-nav button[aria-pressed="true"]{background:#e9edda;border-color:#82905b;color:#354929;box-shadow:inset 0 -3px 0 #82905b3d}
   .camp-section-content{min-width:0;padding-top:10px}.camp-section-content>*{min-width:0}
-  .camp-equipment-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;margin:0 0 8px;border-radius:12px;background:#e9dcc1}
+  .camp-equipment-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;margin:0 0 8px;border-radius:12px;background:#e9dcc1}
   .camp-equipment-nav button{min-width:0;min-height:44px;padding:7px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#80664b;font:750 12px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
   .camp-equipment-nav button[aria-pressed="true"]{background:#fffaf0;border-color:#c8ae82;color:#523d24;box-shadow:0 2px 0 #a68b5e33}
   .camp-kit-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 12px;margin:3px 2px 9px;color:#7b6448;font:11px/1.4 system-ui}.camp-kit-bar>span:first-child{color:#94754d}.camp-kit-bar strong{font-size:11px;color:#6b4b27;overflow-wrap:anywhere}
@@ -360,6 +360,30 @@
   #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
   #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
   #campDockBalance{flex-shrink:0}
+  #start #campShopLaunch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:3px 9px;border:1px solid #aa8758;border-radius:12px;background:#fff2d6;color:#62492e;font:750 11px/1.1 system-ui;cursor:pointer;touch-action:manipulation}
+  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:12px;padding:8px;margin:6px 0 10px;background:#f0e2c6;border:1px solid #cbb48e;border-radius:14px}
+  .wardrobe-booth #wardrobePreview{display:block;width:100%;height:auto;max-height:210px;border-radius:9px;object-fit:contain;background:#dedeca}
+  .wardrobe-controls{display:grid;min-width:0;gap:5px;padding-inline-end:4px}.wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 12px system-ui;color:#675337}
+  .wardrobe-controls button,.wardrobe-slots button,.wardrobe-shelf button{font-family:inherit;min-height:44px;cursor:pointer;touch-action:manipulation}
+  .wardrobe-armour{border:1px solid #bca981;color:#594b33;background:#f9f0da;border-radius:9px;font-weight:650}.wardrobe-armour[aria-pressed=true]{color:#284b40;background:#d9e3cb;border-color:#78927c}
+  .wardrobe-buy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:#456b54;color:#fff8df;border:1px solid #365541;border-radius:9px;font-weight:750}.wardrobe-buy:disabled{background:#e2d5b9;color:#75664d;border-color:#bead90;cursor:default}
+  .wardrobe-status{min-height:1em;font:11px/1.25 system-ui;color:#634d31}
+  .wardrobe-slots{display:flex;gap:5px;margin:6px 0}.wardrobe-slots button{flex:1;min-width:0;background:#f9f0db;border:1px solid #c9b188;border-radius:9px;color:#625034;font-weight:700}.wardrobe-slots button[aria-pressed=true]{background:#e1e6ce;border-color:#738b68;color:#40563a}
+  .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.wardrobe-item{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:5px 3px;border:1px solid #c4a982;border-radius:11px;background:#fff8e9;color:#604831}.wardrobe-item[aria-pressed=true]{border:2px solid #8a6633;background:#f5e1ae;padding:4px 2px}.wardrobe-item[aria-pressed=true]::after{content:'✓';position:absolute;inset:4px 7px auto auto;font:800 12px system-ui;color:#54764d}
+  .wardrobe-item>canvas{display:block;width:min(88px,100%);height:auto}.wardrobe-item strong{font:720 12px/1.15 system-ui}.wardrobe-item small{min-height:15px;display:grid;align-items:center;font:10px/1.2 system-ui;color:#756145}.wardrobe-item.quest-piece{background:#eceedd}.wardrobe-item.quest-piece[aria-pressed=true]{background:#e2e7cb}
+  .wardrobe-item .parts-badge,.wardrobe-buy .parts-badge{font-size:11px}.wardrobe-item .parts-badge canvas,.wardrobe-buy .parts-badge canvas{width:15px;height:15px}
+  @media(min-width:575px){.wardrobe-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .wardrobe-buy:not(:disabled) .parts-badge{color:#fff3ce}
+  @media(orientation:landscape) and (max-height:500px){
+   #campPanel .wardrobe-page{display:grid;grid-template-columns:minmax(135px,.85fr) minmax(155px,1.15fr);gap:4px 8px;align-items:start}
+   .wardrobe-page .camp-equipment-nav{grid-column:1/-1;margin-bottom:2px}.wardrobe-page .wardrobe-booth{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:4px;gap:3px;position:sticky;top:0}
+   .wardrobe-booth #wardrobePreview{max-height:82px}.wardrobe-controls{gap:2px;padding:0}.wardrobe-wallet{font-size:10px}
+   .wardrobe-page .wardrobe-controls{grid-template-columns:1fr 1fr}.wardrobe-wallet,.wardrobe-status{grid-column:1/-1}
+   .wardrobe-page .wardrobe-slots{grid-column:2;grid-row:2;margin:0;gap:2px}.wardrobe-slots button{padding:1px 3px;font-size:11px}
+   .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+   .wardrobe-item>canvas{width:53px}.wardrobe-item strong{font-size:10px}.wardrobe-item small{font-size:9px}
+  }
+  @media(max-width:365px){.wardrobe-booth{gap:6px;padding:5px}.wardrobe-controls{padding:0}.wardrobe-item strong{font-size:11px}}
   #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   #start .camp-dock-button,#start #btnCampWorkshop.camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
   #start .camp-dock-button .camp-route-icon{color:#536849}
@@ -636,7 +660,7 @@
   <p class="menu-camp-hint" data-i18n="campHint">Нажми на героя, собаку, стенд или сундук</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="campShopLaunch" type="button" aria-haspopup="dialog" aria-controls="campDialog"><span id="campShopLabel">Магазин</span><span id="campDockBalance"></span></button></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
     <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
     <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
@@ -2651,7 +2675,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.211";
+const VERSION = "0.212";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -2876,6 +2900,149 @@ function makePet(type) {
            reviveMs: PETS[type].revive || 12000 };
 }
 
+/* ===== camp-wardrobe.js ===== */
+"use strict";
+// Saved item IDs are stable across languages. Only purchased pieces need an ownership record.
+const WARDROBE_SLOTS=['head','scarf','emblem'];
+const WARDROBE_ITEMS=[
+ {id:'plume',slot:'head',name:['Алое перо','Scarlet plume'],parts:28},
+ {id:'laurel',slot:'head',name:['Лавровый венок','Laurel wreath'],quest:'clear'},
+ {id:'pilot',slot:'head',name:['Очки пилота','Pilot goggles'],parts:62},
+ {id:'tricorn',slot:'head',name:['Треуголка','Tricorn'],parts:138},
+ {id:'kerchief',slot:'scarf',name:['Косынка','Neckerchief']},
+ {id:'ribbon',slot:'scarf',name:['Шёлковые ленты','Silk ribbons'],parts:16},
+ {id:'mantle',slot:'scarf',name:['Пелерина','Mantle'],quest:'collection'},
+ {id:'fur',slot:'scarf',name:['Меховой воротник','Fur collar'],parts:84},
+ {id:'bolt',slot:'emblem',name:['Молния','Lightning bolt']},
+ {id:'compass',slot:'emblem',name:['Компас стрелка','Marksman compass'],quest:'range'},
+ {id:'fox',slot:'emblem',name:['Лиса','Fox'],parts:44},
+ {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'}
+];
+const WARDROBE_SLOT_NAMES={head:['Голова','Head'],scarf:['Шея','Neck'],emblem:['Эмблема','Emblem']};
+function emptyWardrobe(){return {version:1,owned:[],look:{head:null,scarf:null,emblem:null}};}
+function wardrobeQuestMet(quest,profile){
+ return quest==='range'?profile.rangeBest>=12:campUnlocked(quest,profile);
+}
+function wardrobeOwned(item,wardrobe,profile){
+ if(item.quest)return wardrobeQuestMet(item.quest,profile);
+ return !item.parts||wardrobe.owned.includes(item.id);
+}
+function readCampWardrobe(raw,profile){
+ const w=emptyWardrobe();if(raw===undefined)return w;
+ if(!raw||raw.version!==1||!Array.isArray(raw.owned)||!raw.look||typeof raw.look!=='object'||Array.isArray(raw.look))throw Error('Invalid wardrobe');
+ const paid=WARDROBE_ITEMS.filter(item=>item.parts);
+ if(raw.owned.some(id=>!paid.some(item=>item.id===id))||new Set(raw.owned).size!==raw.owned.length)throw Error('Unknown purchase');
+ w.owned=raw.owned.slice();
+ for(const slot of WARDROBE_SLOTS){
+  const id=raw.look[slot];if(id==null)continue;
+  const item=WARDROBE_ITEMS.find(it=>it.id===id&&it.slot===slot);
+  if(!item)throw Error('Unknown outfit piece');
+  if(wardrobeOwned(item,w,profile))w.look[slot]=id;
+ }
+ return w;
+}
+function wardrobeQuote(look,profile){
+ if(!look||typeof look!=='object'||Array.isArray(look))return null;
+ const wardrobe=profile.wardrobe||emptyWardrobe(),purchases=[];
+ let cost=0,locked=null;
+ for(const slot of WARDROBE_SLOTS){
+  if(look[slot]===null)continue;
+  const item=WARDROBE_ITEMS.find(it=>it.id===look[slot]&&it.slot===slot);
+  if(!item)return null;
+  if(wardrobeOwned(item,wardrobe,profile))continue;
+  if(item.quest){locked=locked||item;continue;}
+  cost+=item.parts;purchases.push(item.id);
+ }
+ return {cost,locked,purchases,changed:WARDROBE_SLOTS.some(slot=>wardrobe.look[slot]!==look[slot])};
+}
+function saveWardrobeLook(look,displayedCost){
+ if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
+ const save=()=>{
+  const profile=campDraft||campProfile,prior=profile.wardrobe||emptyWardrobe(),offer=wardrobeQuote(look,profile);
+  if(!offer||offer.locked||offer.cost!==displayedCost||offer.cost>profile.parts||!offer.changed)return false;
+  const outfit=Object.fromEntries(WARDROBE_SLOTS.map(slot=>[slot,look[slot]]));
+  return saveCamp({...profile,parts:profile.parts-offer.cost,wardrobe:{version:1,owned:[...prior.owned,...offer.purchases],look:outfit}});
+ };
+ return typeof runSaveAction==='function'?runSaveAction(save,true):save();
+}
+function wardrobeCondition(quest,profile){
+ switch(quest){
+  case 'range':return gameText('Тир','Range')+' '+Math.min(12,profile.rangeBest)+' / 12';
+  case 'clear':return gameText('Победить финального босса','Defeat the final boss');
+  case 'trial':return gameText('Пройти испытание','Complete a trial');
+  case 'collection':return gameText('Виды боссов','Boss types')+' '+profile.bossTypes.length+' / 4';
+ }
+}
+let wardrobeDraft=null,wardrobeSlot='head',wardrobeArmoured=false,wardrobeSaved=false;
+function resetFittingRoom(){
+ wardrobeDraft=null;wardrobeSlot='head';wardrobeArmoured=false;wardrobeSaved=false;
+}
+function paintFittingRoom(canvas,look,armoured){
+ const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ g.clearRect(0,0,w,h);g.fillStyle='#dedeca';g.fillRect(0,0,w,h);
+ // Painted cloth and a wooden plinth echo the camp's equipment stand.
+ g.fillStyle='#ced3be';g.beginPath();g.moveTo(0,0);g.lineTo(w*.28,0);g.lineTo(w*.14,h*.78);g.lineTo(0,h*.84);g.fill();
+ g.fillStyle='#c2c9b2';g.beginPath();g.moveTo(w,0);g.lineTo(w*.82,0);g.lineTo(w*.88,h*.75);g.lineTo(w,h*.81);g.fill();
+ g.fillStyle='#e2d2b1';g.fillRect(0,h*.80,w,h*.21);
+ const cx=w*.50,base=h*.88;
+ g.fillStyle='#b89e79';g.beginPath();g.ellipse(cx,base+6,53,8,0,0,7);g.fill();
+ g.fillStyle='#eeddba';g.strokeStyle='#967953';g.lineWidth=2;g.beginPath();g.ellipse(cx,base+2,57,9,0,0,7);g.fill();g.stroke();
+ const gear={_look:look,_holstered:true,_noShadow:true,_w:'basic',_campStyle:campProfile.style,helm:armoured?3:0,jacket:armoured?3:0,gloves:armoured?2:0,boots:armoured?2:0,cape:armoured?2:0,gun:0};
+ drawHero(g,cx,base,1,.75,gear,1.88,0,0);
+}
+function renderWardrobe(content){
+ if(!wardrobeDraft)wardrobeDraft={...(campProfile.wardrobe||emptyWardrobe()).look};
+ const profile=campProfile,w=profile.wardrobe||emptyWardrobe(),offer=wardrobeQuote(wardrobeDraft,profile);
+ const current=button=>campPanelActive&&campActiveSection==='campEquipment'&&campEquipmentView==='wardrobe'&&document.getElementById(button.id)===button&&!(typeof Playables!=='undefined'&&Playables.blocked);
+ const button=(id,label,fn,cls)=>{
+  const b=campNode('button',label,cls);b.type='button';b.id=id;
+  b.onclick=()=>{if(current(b))fn();};return b;
+ };
+ const repaint=id=>{renderCampPanel();document.getElementById(id)?.focus({preventScroll:true});};
+ const booth=campNode('div',undefined,'wardrobe-booth');content.appendChild(booth);
+ const stage=campNode('canvas');stage.id='wardrobePreview';stage.width=244;stage.height=210;stage.setAttribute('role','img');
+ const chosen=WARDROBE_SLOTS.map(slot=>WARDROBE_ITEMS.find(it=>it.id===wardrobeDraft[slot])).filter(Boolean).map(it=>gameText(...it.name));
+ stage.setAttribute('aria-label',[gameText('Примерка','Outfit preview'),...chosen].join(' · '));booth.appendChild(stage);paintFittingRoom(stage,wardrobeDraft,wardrobeArmoured);
+ const controls=campNode('div',undefined,'wardrobe-controls');booth.appendChild(controls);
+ const wallet=campNode('div',undefined,'wardrobe-wallet');wallet.appendChild(campNode('span',gameText('В лагере','In camp')));wallet.appendChild(createPartsBadge(profile.parts));controls.appendChild(wallet);
+ const armor=button('wardrobeArmor',gameText('В броне','Show armour'),()=>{wardrobeArmoured=!wardrobeArmoured;repaint('wardrobeArmor');},'wardrobe-armour');
+ armor.setAttribute('aria-pressed',String(wardrobeArmoured));controls.appendChild(armor);
+ const label=offer.cost?gameText('Купить и надеть','Buy & wear'):gameText('Сохранить облик','Save outfit');
+ const save=button('wardrobeSave',label,()=>{
+  if(saveWardrobeLook(wardrobeDraft,offer.cost)){wardrobeSaved=true;menuScenePainted=false;refreshCampMenu();}
+  else {wardrobeSaved=false;renderCampPanel();}
+ },'wardrobe-buy');
+ if(offer.cost)save.appendChild(createPartsBadge(offer.cost));save.disabled=!offer.changed||!!offer.locked||offer.cost>profile.parts||campReadOnly||campSaveError;
+ controls.appendChild(save);
+ const status=campNode('small',undefined,'wardrobe-status');status.setAttribute('role','status');
+ if(offer.locked)status.textContent=offer.locked.quest==='range'?gameText('Попади 12 раз за одну серию тира','Land 12 hits in one timed round'):gameText('Задание','Quest')+' · '+wardrobeCondition(offer.locked.quest,profile);
+ else if(offer.cost>profile.parts)status.textContent=gameText('Не хватает ','Need ')+partsLabel(offer.cost-profile.parts);
+ else if(wardrobeSaved)status.textContent=gameText('✓ Облик сохранён','✓ Outfit saved');
+ else if(!offer.changed)status.textContent=gameText('Твой текущий облик','Your current outfit');
+ else status.textContent=gameText('Идёт примерка','Trying on');
+ controls.appendChild(status);
+ const slots=campNode('div',undefined,'wardrobe-slots');slots.setAttribute('role','group');slots.setAttribute('aria-label',gameText('Часть образа','Outfit slot'));content.appendChild(slots);
+ for(const slot of WARDROBE_SLOTS){
+  const id='wardrobeSlot-'+slot,b=button(id,gameText(...WARDROBE_SLOT_NAMES[slot]),()=>{wardrobeSlot=slot;repaint(id);});
+  b.setAttribute('aria-pressed',String(slot===wardrobeSlot));slots.appendChild(b);
+ }
+ const shelf=campNode('div',undefined,'wardrobe-shelf');content.appendChild(shelf);
+ for(const item of [null,...WARDROBE_ITEMS.filter(it=>it.slot===wardrobeSlot)]){
+  const key=item?.id||'none',id='wardrobeItem-'+key,selected=(item?.id||null)===wardrobeDraft[wardrobeSlot],name=item?gameText(...item.name):gameText('Без предмета','None');
+  const b=button(id,undefined,()=>{wardrobeDraft={...wardrobeDraft,[wardrobeSlot]:item?.id||null};wardrobeSaved=false;repaint(id);},'wardrobe-item');
+  b.setAttribute('aria-pressed',String(selected));const icon=campNode('canvas');icon.width=100;icon.height=58;icon.setAttribute('aria-hidden','true');
+  const g=icon.getContext('2d');if(item)drawWardrobeIcon(g,item.slot,item.id,50,29,42);
+  else {g.strokeStyle='#ab9a79';g.lineWidth=2;g.beginPath();g.arc(50,29,12,0,7);g.stroke();sline(g,43,36,57,22);}
+  b.appendChild(icon);b.appendChild(campNode('strong',name));
+  const tag=campNode('small');if(item&&item.id===w.look[item.slot])tag.textContent=gameText('Надето','Worn');
+  else if(item&&!wardrobeOwned(item,w,profile)){
+   if(item.quest){tag.textContent=wardrobeCondition(item.quest,profile);b.classList.add('quest-piece');}
+   else tag.appendChild(createPartsBadge(item.parts));
+  }else tag.textContent=item?gameText('В коллекции','Owned'):'—';
+  b.appendChild(tag);shelf.appendChild(b);
+ }
+}
+
 /* ===== camp-progress.js ===== */
 "use strict";
 // Separate, versioned profile: no dragon data, inventory or legacy perks are rewritten.
@@ -2883,17 +3050,32 @@ const CAMP_KEY='vacky_arena_camp_v1';
 const CAMP_BOSSES=['bruiser','gunner','shaman','hunter'];
 const CAMP_TRIALS=['normal','rush','elites','bosses'];
 const CAMP_STYLES=['classic','tide','ember','ranger','royal','astral'];
+function weaponGoal(id,stat,target,reward){
+ return {id,stat,target,reward,value:p=>p.legacyWeaponGoals.includes(id)?target:p[stat]};
+}
 const CAMP_GOALS=[
- {id:'first',target:1,value:p=>p.bosses,reward:'shotgun'},
- {id:'ten',target:10,value:p=>p.stage,reward:'sniper'},
- {id:'crowd',target:500,value:p=>p.kills,reward:'laser'},
+ weaponGoal('first','bosses',3,'shotgun'),
+ weaponGoal('ten','midBossWins',3,'sniper'),
+ weaponGoal('crowd','kills',3500,'laser'),
  {id:'clear',target:1,value:p=>p.wins,reward:'banner'},
  {id:'collection',target:4,value:p=>p.bossTypes.length,reward:'trophies'},
  {id:'shotgun',target:10,value:p=>p.shotgunStage,reward:'tide'},
  {id:'clean',target:1,value:p=>p.clean,reward:'lantern'},
  {id:'trial',target:1,value:p=>Object.keys(p.trialWins).length,reward:'ember'}
 ];
-function blankCamp(){return {version:1,kills:0,bosses:0,stage:0,wins:0,shotgunStage:0,clean:0,bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',parts:0,rangeTier:0,rangeBest:0};}
+function blankCamp(){
+ return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
+  legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
+  parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
+}
+// Import only milestones earned under the old rules, never a preferred weapon alone.
+function oldWeaponGoals(p){
+ const earned=[];
+ if(p.bosses>=1)earned.push('first');
+ if(p.stage>=10)earned.push('ten');
+ if(p.kills>=500)earned.push('crowd');
+ return earned;
+}
 let campReadOnly=false,campSaveError=false;
 const campStore=()=>typeof Playables==='undefined'?localStorage:Playables.storage;
 function loadCamp(){
@@ -2903,14 +3085,16 @@ function loadCamp(){
   if(!raw){
    // Only a validated old clear-time record proves a real completed campaign.
    // bestStage alone may come from an old debug shortcut; never migrate it.
-   if(typeof meta!=='undefined'&&Number.isSafeInteger(meta.bestClearMs)&&meta.bestClearMs>0&&meta.bestClearMs<86400000){p.wins=1;p.bosses=4;p.stage=20;p.best.normal=meta.bestClearMs;}
+   if(typeof meta!=='undefined'&&Number.isSafeInteger(meta.bestClearMs)&&meta.bestClearMs>0&&meta.bestClearMs<86400000){
+    p.wins=1;p.bosses=4;p.stage=20;p.best.normal=meta.bestClearMs;p.legacyWeaponGoals=oldWeaponGoals(p);
+   }
    return p;
   }
-  const s=JSON.parse(raw);if(!s||s.version!==1||Array.isArray(s))throw Error('Unknown camp profile');
+  const s=JSON.parse(raw);if(!s||![1,2].includes(s.version)||Array.isArray(s))throw Error('Unknown camp profile');
   for(const k of ['kills','bosses','stage','wins','shotgunStage','clean']){
    if(!Number.isSafeInteger(s[k])||s[k]<0)throw Error('Invalid camp count');p[k]=Math.min(1e9,s[k]);
   }
-  for(const [key,max] of [['parts',1e9],['rangeTier',2],['rangeBest',1000]]){
+  for(const [key,max] of [['parts',1e9],['rangeTier',2],['rangeBest',1000],['rangeScoreBest',1e6]]){
    if(!Object.hasOwn(s,key))continue;
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
@@ -2922,6 +3106,15 @@ function loadCamp(){
    if(k!=='normal'&&s.trialWins[k]===true)p.trialWins[k]=true;
    if(Number.isSafeInteger(s.best[k])&&s.best[k]>0&&s.best[k]<86400000)p.best[k]=s.best[k];
   }
+  const earnedBeforeUpdate=oldWeaponGoals(p);
+  if(s.version===1){
+   p.legacyWeaponGoals=earnedBeforeUpdate;
+  }else{
+   if(!Number.isSafeInteger(s.midBossWins)||s.midBossWins<0||s.midBossWins>1e9)throw Error('Invalid stage-10 boss record');
+   const carried=s.legacyWeaponGoals;
+   if(!Array.isArray(carried)||carried.length>3||new Set(carried).size!==carried.length||!carried.every(id=>earnedBeforeUpdate.includes(id)))throw Error('Invalid legacy weapon grants');
+   p.legacyWeaponGoals=[...carried];p.midBossWins=s.midBossWins;
+  }
   if(Object.hasOwn(WEAPONS,s.weapon))p.weapon=s.weapon;
   if(p.weapon==='minigun'&&Object.hasOwn(WEAPONS,'laser'))p.weapon='laser';
   if(CAMP_STYLES.includes(s.style))p.style=s.style;
@@ -2930,6 +3123,7 @@ function loadCamp(){
   if(!campWeaponOpen(p.weapon,p))p.weapon='basic';
   if(!campStyleOpen(p.style,p))p.style='classic';
   if(!campUnlocked('clear',p))p.trial='normal';
+  if(typeof readCampWardrobe==='function')p.wardrobe=readCampWardrobe(s.wardrobe,p);
   return p;
  }catch(_){campReadOnly=true;return blankCamp();}
 }
@@ -2980,7 +3174,9 @@ function checkpointCamp(){
  const logs=typeof bossRunLog==='undefined'?[]:bossRunLog;
  const fresh=logs.filter(log=>!run.bosses.includes(log.stage));
  for(const log of fresh){
-  next.bosses++;if(CAMP_BOSSES.includes(log.id)&&!next.bossTypes.includes(log.id))next.bossTypes.push(log.id);
+  next.bosses=Math.min(1e9,next.bosses+1);
+  if(log.stage===10)next.midBossWins=Math.min(1e9,next.midBossWins+1);
+  if(CAMP_BOSSES.includes(log.id)&&!next.bossTypes.includes(log.id))next.bossTypes.push(log.id);
   if(log.clean)next.clean++;
  }
  if(P.runWon&&!run.won){
@@ -3104,11 +3300,12 @@ function buyRangeTier(expectedTier){
   if(expectedTier!==next.rangeTier||cost===undefined||next.parts<cost)return false;
   return saveCamp({...next,parts:next.parts-cost,rangeTier:next.rangeTier+1});
 }
-function recordRangeBest(hits){
-  if(!Number.isSafeInteger(hits)||hits<1||hits>1000||Playables.blocked||campReadOnly)return false;
-  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits),true);
-  const next=campDraft||campProfile;
-  return hits>next.rangeBest&&saveCamp({...next,rangeBest:hits});
+function recordRangeBest(hits,points=0){
+  if(!Number.isSafeInteger(hits)||hits<1||hits>1000||!Number.isSafeInteger(points)||points<0||points>hits*6||Playables.blocked||campReadOnly)return false;
+  const next=campDraft||campProfile,rangeBest=Math.max(next.rangeBest,hits),rangeScoreBest=Math.max(next.rangeScoreBest||0,points);
+  if(rangeBest===next.rangeBest&&rangeScoreBest===(next.rangeScoreBest||0))return false;
+  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits,points),true);
+  return saveCamp({...next,rangeBest,rangeScoreBest});
 }
 
 /* ===== map-art.js ===== */
@@ -8864,14 +9061,114 @@ function drawCombatBackpack(g,face,level,Q,flashes,line,detail){
    иначе всё сливается в кашу.                                        */
 /* pose — необязательный набор точек, которым можно полностью
    переопределить позу. Нужен для ульты: там свои ключевые кадры. */
-function drawMenuHeroHead(g,Q,gear,skinLine,clothLine,detail){
+// Cosmetics use the same local anchors for shop illustrations and the game model.
+// Head pieces occupy the brow; the combat visor and gas filter remain visible below.
+function drawWardrobeHead(g,id,side=0,rear=0){
+  g.save();g.lineWidth=1.35;g.strokeStyle=INK;
+  if(id==='pilot'){
+    g.beginPath();g.moveTo(-9,-4);g.quadraticCurveTo(-10,-13,-2,-14);
+    g.quadraticCurveTo(8,-16,10,-6);g.lineTo(9,-3);g.lineTo(6,-4);
+    g.lineTo(-6,-4);g.lineTo(-7,1);g.quadraticCurveTo(-11,3,-10,-1);g.closePath();
+    g.fillStyle='#965d43';g.fill();g.stroke();
+    g.strokeStyle='#d2a774';g.lineWidth=1.05;sline(g,-3,-12,-4,-8);
+    g.strokeStyle=INK;g.lineWidth=1.15;
+    spoly(g,[[-9,-7],[9,-8],[9,-5],[-9,-4]],'#584239');
+    g.save();g.globalAlpha*=1-rear;g.translate(side*1.6,0);
+    for(const x of [-4,3]){
+      spoly(g,[[x-3,-8],[x+2,-8.5],[x+2.7,-6],[x+1.6,-4.4],[x-2.5,-4.7]],'#a6d9db');
+    }g.restore();
+  }else if(id==='laurel'){
+    g.strokeStyle='#795b35';g.lineWidth=1.65;
+    g.beginPath();g.moveTo(-10,-5);g.quadraticCurveTo(0,-1,10,-6);g.stroke();
+    for(const dir of [-1,1]){
+      g.save();g.scale(dir,1);
+      const leaves=[[3,-4,-.9],[6,-5,-.5],[9,-7,-.15]];
+      for(const [x,y,a] of leaves){
+        g.save();g.translate(x,y);g.rotate(a);
+        g.beginPath();g.moveTo(-.5,1);g.quadraticCurveTo(-3,-2,-1,-5.7);
+        g.quadraticCurveTo(2.8,-2,1,1);g.closePath();
+        g.fillStyle=x===6?'#ebbf61':'#d6a64c';g.strokeStyle='#664d31';g.lineWidth=1;g.fill();g.stroke();g.restore();
+      }g.restore();
+    }
+    g.fillStyle='#f4dd93';g.beginPath();g.arc(side*2,-3.3,1.3,0,Math.PI*2);g.fill();
+  }else if(id==='plume'){
+    spoly(g,[[-9,-6],[-1,-5],[9,-6.5],[9,-4],[-1,-2.5],[-9,-3]],'#557782');
+    g.beginPath();g.moveTo(-6,-5);g.quadraticCurveTo(-15,-9,-18,-21);
+    g.quadraticCurveTo(-12,-19,-10,-17);g.lineTo(-11,-20);
+    g.quadraticCurveTo(-1,-14,-6,-5);g.closePath();g.fillStyle='#b35344';g.fill();g.stroke();
+    g.strokeStyle='#f0bd83';g.lineWidth=1.05;sline(g,-14,-16,-7,-7);
+    g.strokeStyle='#56402e';scircle(g,-6.5,-5.5,1.65,'#d7ad64');
+  }else if(id==='tricorn'){
+    spoly(g,[[-9,-7],[-7,-14],[0,-17],[7,-14],[10,-7]],'#425766');
+    g.beginPath();g.moveTo(-14,-10);g.quadraticCurveTo(-8,-10,-4,-7);
+    g.lineTo(1+side,-13);g.lineTo(6,-8);g.lineTo(14,-11);
+    g.quadraticCurveTo(12,-5,8,-3.8);g.quadraticCurveTo(-2,-2.2,-11,-4.5);g.closePath();
+    g.fillStyle='#344956';g.fill();g.stroke();g.strokeStyle='#d9b677';g.lineWidth=1.1;
+    g.beginPath();g.moveTo(-12,-8.6);g.lineTo(-4,-5.7);g.lineTo(1+side,-11);g.lineTo(6,-6.5);g.lineTo(12,-9);g.stroke();
+    g.strokeStyle='#6c563e';g.lineWidth=.85;scircle(g,-7,-6,1.55,'#e1ba71');
+  }
+  g.restore();
+}
+function drawWardrobeScarf(g,id,wind=0,rear=0){
+  g.save();g.lineWidth=1.45;g.strokeStyle=INK;
+  if(id==='kerchief'){
+    spoly(g,[[-5,-1],[-13,2+wind],[-10,4+wind],[-14,7+wind],[-5,4]],'#a2533d');
+    spoly(g,[[-6,-2],[6,-2],[7,2],[2,8],[-4,3],[-7,2]],'#cc7150');
+    g.strokeStyle='#f1c291';g.lineWidth=.95;sline(g,-3,1,3,2);
+  }else if(id==='ribbon'){
+    g.beginPath();g.moveTo(-4,-1);g.quadraticCurveTo(-11,-2+wind,-20,3+wind);
+    g.lineTo(-17,5+wind);g.quadraticCurveTo(-8,1+wind,-4,3);g.closePath();g.fillStyle='#519997';g.fill();g.stroke();
+    spoly(g,[[-5,1],[-11,5+wind],[-15,12+wind],[-10,10+wind],[-4,3]],'#346e75');
+    spoly(g,[[-6,-2],[7,-2],[6,2],[-1,4],[-6,2]],'#6eb4a6');
+    g.fillStyle='#ebcc87';g.fillRect(-6,-.7,2.4,2.8);
+  }else if(id==='mantle'){
+    g.beginPath();g.moveTo(-5,-2);g.quadraticCurveTo(-11,0,-13,7);
+    g.lineTo(-6,10);g.lineTo(-3,6);g.lineTo(0,9);g.lineTo(4,5);g.lineTo(9,8);
+    g.lineTo(13,5);g.quadraticCurveTo(10,0,5,-2);g.quadraticCurveTo(0,2,-5,-2);
+    g.closePath();g.fillStyle='#eee0b9';g.fill();g.stroke();
+    g.strokeStyle='#997744';g.lineWidth=1.1;sline(g,-10,6,-6,7);sline(g,6,4,10,5);
+    g.fillStyle='#567f7c';g.beginPath();g.arc(0,2,1.8,0,Math.PI*2);g.fill();
+  }else if(id==='fur'){
+    spoly(g,[[-5,-3],[-9,-2],[-12,0],[-10,1],[-13,4],[-9,4],[-10,7],[-5,5],[-4,8],[0,6],[3,8],[5,4],[9,6],[8,3],[12,3],[10,0],[6,-3],[3,-1],[-1,0]],'#a0b7bc');
+    g.strokeStyle='#e2e8de';g.lineWidth=1.35;sline(g,-7,0,-8,2.5);sline(g,4,.2,6,1.8);
+    g.strokeStyle=INK;g.lineWidth=1;scircle(g,0,3.8,1.9,'#d9b36b');
+  }
+  g.restore();
+}
+function drawWardrobeEmblem(g,id){
+  g.save();g.lineWidth=1.2;g.strokeStyle=INK;
+  if(id==='compass'){
+    scircle(g,0,0,4.7,'#c79750');g.fillStyle='#344e55';g.beginPath();g.arc(0,0,3.25,0,7);g.fill();
+    spoly(g,[[-2,2.4],[-.65,-.6],[2.5,-2.8],[.8,1]],'#f7e5bf');
+  }else if(id==='bolt'){
+    spoly(g,[[-4.5,-3.8],[0,-5],[4.5,-3.8],[4,2],[0,5.4],[-4,2]],'#447b7a');
+    g.fillStyle='#ffcf70';g.beginPath();g.moveTo(.4,-3.7);g.lineTo(-2,1);g.lineTo(.1,.8);g.lineTo(-.6,3.9);g.lineTo(2.9,-1);g.lineTo(.9,-.9);g.closePath();g.fill();
+  }else if(id==='fox'){
+    spoly(g,[[-4.9,-5],[-1.3,-3],[1.3,-3],[4.9,-5],[4.5,1.2],[0,5.1],[-4.5,1.1]],'#bd7046');
+    g.fillStyle='#f7dfb3';g.beginPath();g.moveTo(-3.4,.1);g.lineTo(0,2);g.lineTo(3.4,.1);g.lineTo(0,4);g.closePath();g.fill();
+  }else if(id==='star'){
+    spoly(g,[[0,-5.3],[2,-2],[4.8,0],[2,2],[0,5.3],[-2,2],[-4.8,0],[-2,-2]],'#6677a3');
+    g.fillStyle='#f5df99';g.beginPath();g.moveTo(0,-3.5);g.lineTo(.9,-.8);g.lineTo(3,0);g.lineTo(.9,.8);g.lineTo(0,3.5);g.lineTo(-.9,.8);g.lineTo(-3,0);g.lineTo(-.9,-.8);g.closePath();g.fill();
+  }
+  g.restore();
+}
+// The item cards show actual worn artwork at a larger scale.
+function drawWardrobeIcon(g,slot,id,x,y,size){
+  g.save();g.translate(x,y);g.lineJoin='round';g.lineCap='round';
+  if(!id){g.strokeStyle='#a18f74';g.lineWidth=size*.065;sline(g,-size*.16,0,size*.16,0);}
+  else if(slot==='head'){g.scale(size/36,size/36);g.translate(id==='plume'?4:0,id==='laurel'?7:10);drawWardrobeHead(g,id);}
+  else if(slot==='scarf'){g.scale(size/35,size/35);g.translate(id==='ribbon'?5:0,-3);drawWardrobeScarf(g,id);}
+  else if(slot==='emblem'){g.scale(size/15,size/15);drawWardrobeEmblem(g,id);}
+  g.restore();
+}
+function drawMenuHeroHead(g,Q,gear,skinLine,clothLine,detail,cosmeticHead=null){
  const yaw=Q.headYaw??Q.yaw,side=Math.sin(yaw),rear=Math.max(0,-Math.cos(yaw)),visible=1-Math.min(1,rear*1.7);
  const helmet=TIER[Math.max(1,Math.min(4,gear.helm||4))],profile=Math.abs(side);
  g.save();g.translate(...Q.head);g.rotate(Q.headTilt||0);g.strokeStyle=INK;g.lineWidth=clothLine;
  // Opaque full-face armour. No skin, eyes, mouth or facial layer underneath.
  g.beginPath();g.moveTo(-9,-3);g.bezierCurveTo(-9.5,-8,-5,-11,0,-11.2);g.bezierCurveTo(5,-11,9.5,-8,9,-3);
  g.lineTo(8.1,6.2);g.lineTo(0,9);g.lineTo(-8.1,6.2);g.closePath();g.fillStyle=helmet;g.fill();g.stroke();
- spoly(g,[[-6,-9],[-6.8,-14],[-2,-11],[0,-16],[2,-11],[6.8,-14],[6,-9]],'#f4c95f');
+ if(!cosmeticHead)spoly(g,[[-6,-9],[-6.8,-14],[-2,-11],[0,-16],[2,-11],[6.8,-14],[6,-9]],'#f4c95f');
  g.strokeStyle='#fff0ab';g.lineWidth=1.1;sline(g,-5.5,-7.3,3,-8.4);
  const center=side*2.8,width=7.2-profile*2.7;
  g.save();g.globalAlpha*=visible;g.strokeStyle=INK;g.lineWidth=1.5;
@@ -8882,6 +9179,7 @@ function drawMenuHeroHead(g,Q,gear,skinLine,clothLine,detail){
  g.restore();
  g.strokeStyle='#a77627';g.lineWidth=1.2;sline(g,-7.8,2,-5.7,6);sline(g,7.8,2,5.7,6);
  if(rear>.01){g.save();g.globalAlpha*=rear;g.strokeStyle='#fff0ab';g.lineWidth=1.2;sline(g,0,-6,0,6);g.strokeStyle='#a77627';sline(g,-4,3,4,3);g.restore();}
+ if(cosmeticHead){g.translate(0,-1);drawWardrobeHead(g,cosmeticHead,side,rear);}
  g.restore();
 }
 function heroWeaponHoldPose(gear,aim,pose,face=1,muzzle=0){
@@ -8921,6 +9219,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
     if(!pose?.gunAt)Q={...Q,gunAt:heroRestWeaponAnchor(gear._w||'basic',gear.gun||0,gear.jacket,aim,face,Q.neck)};
     Q=heroWeaponHoldPose(gear,aim,Q,face,muzzle);
   }
+  const look=gear._look===undefined?(typeof campProfile==='undefined'?null:campProfile.wardrobe?.look):gear._look;
   const capeStyle=gear._campStyle||((typeof P!=='undefined'&&P.campStyle)||'classic');
   const capeColor=typeof campCapeColor==='function'?campCapeColor(capeStyle):null;
   g.save();
@@ -9052,6 +9351,19 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
     }
   }
 
+  if(look?.scarf||look?.emblem){
+    const yaw=Number.isFinite(Q.yaw)?Q.yaw:0,rear=Math.max(0,-Math.cos(yaw));
+    g.save();g.scale(face*(1-.18*Math.abs(Math.sin(yaw))),1);g.translate(0,Q.neck+.5);
+    if(look.scarf)drawWardrobeScarf(g,look.scarf,Math.sin(phase*.7)*1.6-(Q.lean||0)*6,rear);
+    if(look.emblem&&rear<.65){
+      const offset=gear.jacket?-3.2:0,depth=Math.min(13,(Q.hip-Q.neck)*.53);
+      g.globalAlpha*=1-Math.min(1,rear/.65);
+      g.strokeStyle='#74634b';g.lineWidth=1.2;
+      if(!gear.jacket){sline(g,-3,2,offset,depth-2);sline(g,3,2,offset,depth-2);}
+      g.translate(offset,depth);drawWardrobeEmblem(g,look.emblem);
+    }
+    g.restore();
+  }
   /* ── ЗАДНЯЯ РУКА И ПЕРЧАТКА ── */
   g.save(); g.scale(face, 1); g.strokeStyle = INK; g.lineWidth = gear._chem ? 8 : SK;
   if(Q.eb&&Q.sb){sline(g,...Q.sb,...Q.eb);sline(g,...Q.eb,...Q.ab);}
@@ -9087,7 +9399,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
   // For articulated menu poses, follow the actual head all the way inside it.
   if(Q.sf)sline(g,0,Q.neck,Q.head[0],Q.head[1]+6);
   else sline(g, 0, Q.neck, 0, Q.neck - 4);
-  if(Number.isFinite(Q.yaw)){drawMenuHeroHead(g,Q,gear,SK,CL,DT);g.restore();return;}
+  if(Number.isFinite(Q.yaw)){drawMenuHeroHead(g,Q,gear,SK,CL,DT,look?.head);g.restore();return;}
   g.save();
   if(Q.headTilt){g.translate(...Q.head);g.rotate(Q.headTilt);g.translate(-Q.head[0],-Q.head[1]);}
   scircle(g, Q.head[0], Q.head[1], 8.5, PAPER);
@@ -9136,7 +9448,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
       // Continuous opaque chin plate: no protruding, pale-outlined nasal strip.
       g.strokeStyle = L >= 4 ? '#896029' : '#594568'; g.lineWidth = DT * .7;
       for(let i=-1;i<=1;i++)sline(g,i*2.4,4.3,i*2.4,5.5);
-      if (L >= 4) {
+      if (L >= 4&&!look?.head) {
         g.strokeStyle = INK; g.lineWidth = CL;
         spoly(g, [[-2, -10], [0, -17], [3, -10], [8, -15], [6, -7], [-5, -7]], "#e08a2a");
         g.fillStyle = "#fff4c2"; g.beginPath(); g.arc(0, -9, 2, 0, 7); g.fill();
@@ -9152,6 +9464,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
     scircle(g, 7, 5, 4.2, "#59784b");
     g.strokeStyle = "#e8ef9d"; g.lineWidth = 1.2; sline(g, 5, 4, 9, 6); sline(g, 9, 4, 5, 6);
   }
+  if(look?.head){g.translate(0,gear._chem?-2:gear.helm?-.8:0);drawWardrobeHead(g,look.head,.65);}
   g.restore();
   g.restore();
   g.restore();
@@ -11150,6 +11463,17 @@ Object.assign(CAMP_TEXT,{
  normalMod:['20 стадий','20 stages'],rushMod:['+15% скорость врагов','+15% enemy speed'],elitesMod:['+30% элитных врагов','+30% elite spawns'],bossesMod:['+25% здоровье боссов','+25% boss health'],
  trialGate:['Испытания откроются после финального босса','Defeat the final boss to unlock trials']
 });
+Object.assign(CAMP_TEXT,{
+ wardrobe:['Магазин','Shop'],appearance:['Плащи','Capes'],
+ first:['Победи трёх боссов за любое число забегов','Defeat three bosses across any number of runs'],
+ ten:['Победи босса 10-й стадии в трёх разных забегах','Defeat the stage 10 boss in three different runs'],
+ crowd:['Победи 3 500 врагов за любое число забегов','Defeat 3,500 enemies across any number of runs'],
+ questFirst:['Охота на боссов','Boss hunt'],questTen:['Ветеран десятой стадии','Stage 10 veteran'],questCrowd:['Защитник лагеря','Camp defender'],
+ lockFirst:['Боссы','Bosses'],lockTen:['Босс 10-й стадии','Stage 10 boss'],lockCrowd:['Враги','Enemies'],
+ clearReward:['Знамёна, королевский плащ, лавровый венок и испытания','Standards, Royal cape, laurel wreath and trials'],
+ collectionReward:['Трофеи, плащ «Созвездия» и пелерина','Trophies, Constellations cape and mantle'],
+ trialReward:['Праздничный лагерь, плащ «Тлеющий огонь» и Полярная звезда','Festival camp, Ember cape and North Star']
+});
 const campWeaponLabel=w=>campText(({basic:'assaultShort',shotgun:'shotgunShort',sniper:'precisionShort',laser:'energyShort',minigun:'energyShort'})[w]||w);
 const campQuestLabel=id=>campText('quest'+id[0].toUpperCase()+id.slice(1));
 let campEquipmentView='weapons',campExpandedGoal=null;
@@ -11165,6 +11489,7 @@ function fireArsenalPreview(button,now=performance.now()){
 function drawArsenalPreview(now=0,force=false){
  if(campPanelActive&&campActiveSection==='campWorkshop'&&typeof tickCampRange==='function'){tickCampRange(now,force);return;}
  if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
+ if(campEquipmentView==='wardrobe')return;
  if(campEquipmentView==='appearance'){drawCampStylePreview(now,force);return;}
  const canvas=document.getElementById('arsenalPreview');if(!canvas||(!force&&now-arsenalPreviewLast<33))return;arsenalPreviewLast=now;
  const g=canvas.getContext('2d'),w=campProfile.weapon==='minigun'?'laser':campProfile.weapon,L=arsenalPreviewLevel;
@@ -11231,7 +11556,7 @@ function resetCampScroll(){
  if(page)page.scrollTop=0;
 }
 function switchCampEquipment(view){
- if(!campPanelActive||campActiveSection!=='campEquipment'||!['weapons','appearance'].includes(view)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
+ if(!campPanelActive||campActiveSection!=='campEquipment'||!['weapons','appearance','wardrobe'].includes(view)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
  campEquipmentView=view;renderCampPanel();resetCampScroll();
  document.getElementById('campEquipment-'+view)?.focus({preventScroll:true});return true;
 }
@@ -11248,6 +11573,7 @@ function refreshCampMenu(){
  document.getElementById('campDock').classList.toggle('is-complete',complete);
  document.getElementById('campDockNav').setAttribute('aria-label',campText('title'));
  document.getElementById('campEquipmentLabel').textContent=campText('equipment');
+ const shopLabel=document.getElementById('campShopLabel');if(shopLabel)shopLabel.textContent=campText('wardrobe');
  document.getElementById('campTrialsLabel').textContent=campText('trials');
  const progress=document.getElementById('campDockProgress'),earned=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length;
  progress.textContent=earned+'/'+CAMP_GOALS.length;
@@ -11260,13 +11586,14 @@ function refreshCampMenu(){
  document.getElementById('campLoadoutSummary').textContent=typeof menuHasRun!=='undefined'&&menuHasRun?campText('activeRun')+': '+weaponName(P.wtype)+' · '+campText(P.trial||'normal')+'\n'+next:next;
  if(campPanelActive)renderCampPanel();
 }
-function openCampPanel(section='campGoals'){
+function openCampPanel(section='campGoals',view='weapons'){
  if(typeof settingsOpen==='function'&&settingsOpen())return false;
  if(runConfirmOpen())return false;
  if(document.getElementById('start').classList.contains('hidden'))return false;
  if((typeof Playables!=='undefined'&&Playables.blocked)||tutorialOpen()||gameHelpOpen()||languageMenuActive||menuDeparture)return false;
  campReturnFocus=document.activeElement;campPanelActive=true;pointer.active=false;
- campEquipmentView='weapons';campExpandedGoal=null;arsenalPreviewLevel=0;
+ if(typeof resetFittingRoom==='function')resetFittingRoom();
+ campEquipmentView=section==='campEquipment'&&view==='wardrobe'?'wardrobe':'weapons';campExpandedGoal=null;arsenalPreviewLevel=0;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
  resetCampScroll();
@@ -11294,7 +11621,8 @@ function renderCampPanel(){
  const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
  const focusedId=document.getElementById('campContent').contains(document.activeElement)?document.activeElement.id:null;
  const [,sectionLabel,route]=CAMP_SECTIONS.find(([id])=>id===campActiveSection);
- document.getElementById('campTitle').textContent=campText(sectionLabel);
+ const inShop=campActiveSection==='campEquipment'&&campEquipmentView==='wardrobe';
+ document.getElementById('campTitle').textContent=campText(inShop?'wardrobe':sectionLabel);
  const stamp=document.getElementById('campTitleIcon');if(stamp)stamp.className='camp-route-icon route-'+route;
  document.getElementById('btnCloseCamp').textContent='×';document.getElementById('btnCloseCamp').setAttribute('aria-label',campText('close'));
  const root=document.getElementById('campContent');root.innerHTML='';
@@ -11330,7 +11658,8 @@ function renderCampPanel(){
   const b=campNode('button',undefined,'camp-quest-toggle');b.id='camp-goal-'+goal.id;b.type='button';b.setAttribute('aria-expanded',String(expanded));b.setAttribute('aria-controls','camp-goal-detail-'+goal.id);b.appendChild(campIcon(...art));
   const copy=campNode('div');copy.appendChild(campNode('strong',campQuestLabel(goal.id)));
   const progress=campNode('progress');progress.max=goal.target;progress.value=Math.min(goal.target,goal.value(campProfile));progress.setAttribute('aria-label',campText(goal.id));copy.appendChild(progress);
-  copy.appendChild(campNode('small',Math.min(goal.target,goal.value(campProfile))+' / '+goal.target));b.appendChild(copy);b.appendChild(campNode('span',unlocked?'✓':expanded?'−':'+','camp-quest-mark'));row.appendChild(b);
+  const retained=goal.stat&&campProfile.legacyWeaponGoals?.includes(goal.id)&&campProfile[goal.stat]<goal.target;
+  copy.appendChild(campNode('small',retained?gameText('Получено ранее','Previously earned'):Math.min(goal.target,goal.value(campProfile))+' / '+goal.target));b.appendChild(copy);b.appendChild(campNode('span',unlocked?'✓':expanded?'−':'+','camp-quest-mark'));row.appendChild(b);
   b.onclick=()=>{if(!campPanelActive||campActiveSection!=='campGoals'||document.getElementById(b.id)!==b||(typeof Playables!=='undefined'&&Playables.blocked))return;campExpandedGoal=expanded?null:goal.id;renderCampPanel();document.getElementById(b.id)?.focus({preventScroll:true});};
   const detail=campNode('div',undefined,'camp-quest-detail');detail.id='camp-goal-detail-'+goal.id;detail.hidden=!expanded;
   if(expanded){detail.appendChild(campNode('p',campText(goal.id)));detail.appendChild(campNode('span',campText('reward')+': '+campText(goal.id+'Reward'),'camp-reward-label'));}
@@ -11350,7 +11679,7 @@ function renderCampPanel(){
  if(campActiveSection==='campEquipment'){
  heading('campEquipment',campText('equipment'));
  const tabs=campNode('nav',undefined,'camp-equipment-nav');tabs.setAttribute('aria-label',campText('equipment'));
- for(const view of ['weapons','appearance']){const b=campNode('button',campText(view));b.id='campEquipment-'+view;b.type='button';b.setAttribute('aria-pressed',String(view===campEquipmentView));b.onclick=()=>{if(document.getElementById(b.id)===b)switchCampEquipment(view);};tabs.appendChild(b);}content.appendChild(tabs);
+ for(const view of ['weapons','wardrobe','appearance']){const b=campNode('button',campText(view));b.id='campEquipment-'+view;b.type='button';b.setAttribute('aria-pressed',String(view===campEquipmentView));b.onclick=()=>{if(document.getElementById(b.id)===b)switchCampEquipment(view);};tabs.appendChild(b);}content.appendChild(tabs);
  const selected=campProfile.weapon==='minigun'?'laser':campProfile.weapon;
  if(campEquipmentView==='weapons'){
  kitBar(campWeaponLabel(selected));
@@ -11365,14 +11694,18 @@ function renderCampPanel(){
  }
  const weapons=campNode('div',undefined,'camp-options camp-weapon-grid');weapons.setAttribute('aria-label',campText('loadout'));content.appendChild(weapons);
  for(const w of ARSENAL_BRANCHES){
-  choose(weapons,'weapon',w,campWeaponLabel(w),campWeaponOpen(w),campText({shotgun:'lockFirst',sniper:'lockTen',laser:'lockCrowd'}[w]),campWeaponIcon(w));
+  const goal=CAMP_GOALS.find(g=>g.reward===w),progress=goal?' '+Math.min(goal.target,goal.value(campProfile))+'/'+goal.target:'';
+  const reason=goal?campText({shotgun:'lockFirst',sniper:'lockTen',laser:'lockCrowd'}[w])+progress:'';
+  choose(weapons,'weapon',w,campWeaponLabel(w),campWeaponOpen(w),reason,campWeaponIcon(w));
  }
  content.appendChild(campNode('p',campText('evolveHint'),'camp-footnote'));
+ }else if(campEquipmentView==='wardrobe'){
+ content.classList.add('wardrobe-page');renderWardrobe(content);
  }else{
  kitBar(campText(campProfile.style));
  const preview=campNode('canvas');preview.id='campStylePreview';preview.width=520;preview.height=230;preview.className='camp-style-preview';preview.setAttribute('role','img');preview.setAttribute('aria-label',campText('appearance')+' · '+campText(campProfile.style));content.appendChild(preview);
  const styles=campNode('div',undefined,'camp-options camp-style-grid');styles.setAttribute('aria-label',campText('styles'));content.appendChild(styles);
- for(const s of CAMP_STYLES)choose(styles,'style',s,campText(s),campStyleOpen(s),campText(({tide:'lockShotgun',ember:'lockTrial',ranger:'lockFirst',royal:'lockClear',astral:'lockCollection'})[s]),campCapeIcon(s));
+ for(const s of CAMP_STYLES)choose(styles,'style',s,campText(s),campStyleOpen(s),s==='ranger'?gameText('3 босса','3 bosses'):campText(({tide:'lockShotgun',ember:'lockTrial',ranger:'lockFirst',royal:'lockClear',astral:'lockCollection'})[s]),campCapeIcon(s));
  content.appendChild(campNode('p',campText('capeHint'),'camp-footnote'));
  }
  drawArsenalPreview(0,true);
@@ -11475,6 +11808,7 @@ function initCampUI(){
  },true);
  document.getElementById('btnCamp').onclick=()=>openCampPanel('campGoals');
  document.getElementById('btnCampEquipment').onclick=()=>openCampPanel('campEquipment');
+ const shop=document.getElementById('campShopLaunch');if(shop)shop.onclick=()=>openCampPanel('campEquipment','wardrobe');
  document.getElementById('btnCampTrials').onclick=()=>openCampPanel('campTrials');
  const workshop=document.getElementById('btnCampWorkshop');if(workshop)workshop.onclick=()=>openCampPanel('campWorkshop');
  document.getElementById('btnCloseCamp').onclick=closeCampPanel;
@@ -11501,6 +11835,13 @@ function initCampUI(){
 /* ===== camp-range.js ===== */
 "use strict";
 const RANGE_DURATION=20000;
+const RANGE_LANES=[[352,110],[451,72],[253,126],[406,131],[277,67],[459,110],[342,80],[237,99]];
+const RANGE_DUEL_SIDES=[1,0,1,1,0,0,1,0];
+const RANGE_DRILLS=[
+  ['Всплывающие мишени','Pop-up targets'],
+  ['Подвижные мишени','Moving targets'],
+  ['Бей по звезде','Hit the star']
+];
 let rangeSession=null,rangeBoard=null;
 
 function refreshRangeDock(){
@@ -11523,23 +11864,49 @@ function pauseCampRangeClock(){if(rangeSession)rangeSession.last=null;}
 document.addEventListener('visibilitychange',pauseCampRangeClock);
 
 function newRangeSession(){
-  return {playing:false,finished:false,elapsed:0,hits:0,shots:0,last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352,showAim:false};
+  return {playing:false,finished:false,elapsed:0,hits:0,shots:0,points:0,streak:0,
+    last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352,aimY:110,showAim:false};
 }
 
-function targetAtRange(s){
-  const x=s.playing?350+Math.sin(s.elapsed/870)*106:352;
-  return {x,y:110,r:rangeBoard?.radius||32};
+function rangeDrill(s){
+  return s.playing?(s.elapsed<6500?0:s.elapsed<13000?1:2):0;
+}
+function rangeTargets(s){
+  const drill=rangeDrill(s),r=rangeBoard?.radius||32;
+  if(drill===2){
+    // Separate lanes stay at least two fingertip diameters apart on a phone.
+    const beat=Math.sin((s.elapsed-13000)/800);
+    const lanes=[{x:255+beat*10,y:107-beat*19,r},{x:437-beat*10,y:100+beat*19,r}];
+    const gold=RANGE_DUEL_SIDES[s.hits%RANGE_DUEL_SIDES.length];
+    return {drill,live:lanes[gold],decoy:lanes[1-gold]};
+  }
+  if(drill===1){
+    const t=(s.elapsed-6500)/800+s.hits*1.6;
+    return {drill,live:{x:350+Math.sin(t)*100,y:99+Math.sin(t*.8)*28,r}};
+  }
+  const [x,y]=RANGE_LANES[s.hits%RANGE_LANES.length];
+  return {drill,live:{x,y,r}};
 }
 
-function paintTarget(g,x,y,r){
+function paintTarget(g,x,y,r,kind='normal'){
   g.save();
   g.strokeStyle='#5c4333';g.lineWidth=3;
   scircle(g,x,y+2,r,'#a16e42');
   scircle(g,x,y,r,'#f0d2a0');
   g.lineWidth=1.5;g.strokeStyle='#a76c49';
-  scircle(g,x,y,r*.78,'#bb5e3b');
-  scircle(g,x,y,r*.54,'#fbdfab');
-  scircle(g,x,y,r*.30,'#bb5e3b');
+  if(kind==='decoy'){
+    scircle(g,x,y,r*.78,'#79867a');scircle(g,x,y,r*.55,'#b3b9a5');
+    g.strokeStyle='#46534e';g.lineWidth=r*.13;
+    sline(g,x-r*.24,y-r*.24,x+r*.24,y+r*.24);sline(g,x+r*.24,y-r*.24,x-r*.24,y+r*.24);
+  }else if(kind==='gold'){
+    scircle(g,x,y,r*.80,'#8c672d');scircle(g,x,y,r*.68,'#edc16a');
+    g.strokeStyle='#644c35';g.lineWidth=1.6;g.fillStyle='#71502f';g.beginPath();
+    for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,d=r*(i%2?.21:.44);
+      if(!i)g.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);else g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d);}
+    g.closePath();g.fill();g.stroke();
+  }else{
+    scircle(g,x,y,r*.78,'#bb5e3b');scircle(g,x,y,r*.54,'#fbdfab');scircle(g,x,y,r*.30,'#bb5e3b');
+  }
   g.restore();
 }
 
@@ -11619,6 +11986,10 @@ function renderCampRange(content){
   purse.appendChild(createPartsBadge(balance));top.appendChild(purse);
   layout.appendChild(top);content.appendChild(layout);
 
+  if(tier===2&&campProfile.rangeBest<12){
+    const prize=campNode('small',gameText('Компас стрелка · 12 попаданий за серию','Marksman compass · 12 hits in one round'),'camp-footnote');
+    layout.appendChild(prize);
+  }
   const button=campNode('button',undefined,'range-board');
   button.type='button';button.id='rangeBoard';button.disabled=tier===0;
   button.setAttribute('aria-label',tier?gameText('Выстрелить. Стрелки — прицел, пробел — выстрел','Shoot. Arrow keys to aim, Space to fire'):gameText('Чертёж тира','Shooting range blueprint'));
@@ -11641,7 +12012,7 @@ function renderCampRange(content){
   }
   let touch=null;
   button.onpointerdown=e=>{
-    touch=e.isPrimary&&e.pointerType==='touch'?{x:e.clientX,y:e.clientY,time:performance.now(),target:targetAtRange(rangeSession)}:null;
+    touch=e.isPrimary&&e.pointerType==='touch'?{x:e.clientX,y:e.clientY,time:performance.now(),frame:rangeBoard.frame}:null;
   };
   button.onpointercancel=()=>{touch=null;};
   button.onclick=e=>{
@@ -11650,13 +12021,13 @@ function renderCampRange(content){
     const start=touch;touch=null;
     if(start&&!keyboard&&(performance.now()-start.time>650||Math.hypot(e.clientX-start.x,e.clientY-start.y)>14))return;
     const x=keyboard?rangeSession.aim:((start?.x??e.clientX)-r.left)*520/r.width;
-    const y=keyboard?110:((start?.y??e.clientY)-r.top)*210/r.height;
-    shootAtRange(x,y,start?.target,keyboard);
+    const y=keyboard?rangeSession.aimY:((start?.y??e.clientY)-r.top)*210/r.height;
+    shootAtRange(x,y,start?.frame||rangeBoard.frame,keyboard);
   };
   if(tier<2){
     const cost=ECONOMY_PRICES.range[tier],buy=campNode('button',undefined,'range-action');
     buy.id='rangeBuild';buy.type='button';buy.disabled=balance<cost||campReadOnly;
-    const label=tier?gameText('Подвижные мишени','Moving targets'):gameText('Построить тир','Build range');
+    const label=tier?gameText('Открыть три рубежа','Unlock three drills'):gameText('Построить тир','Build range');
     buy.appendChild(campNode('span',label));buy.appendChild(createPartsBadge(cost));
     buy.onclick=()=>{
       if(document.getElementById(buy.id)!==buy||!campPanelActive)return;
@@ -11665,10 +12036,10 @@ function renderCampRange(content){
     };
     controls.appendChild(buy);
   }else{
-    const start=campNode('button',gameText('Начать серию · 20 с','Start round · 20 s'),'range-action');
+    const start=campNode('button',undefined,'range-action');
     start.id='rangeStart';start.type='button';controls.appendChild(start);
     start.onclick=()=>{
-      if(Playables.blocked||rangeSession?.playing||!campPanelActive||campActiveSection!=='campWorkshop')return;
+      if(rangeBoard?.start!==start||Playables.blocked||rangeSession?.playing||!campPanelActive||campActiveSection!=='campWorkshop')return;
       rangeSession=newRangeSession();rangeSession.playing=true;rangeSession.last=performance.now();
       start.hidden=true;button.focus({preventScroll:true});tickCampRange(performance.now(),true);
     };
@@ -11683,47 +12054,82 @@ function renderCampRange(content){
   sizeTarget();
 }
 
-function shootAtRange(x,y,pressedTarget,keyboard=false){
+function shootAtRange(x,y,frame,keyboard=false){
   const s=rangeSession,now=performance.now();
   if(!s||!rangeBoard||!campPanelActive||campActiveSection!=='campWorkshop'||!economyRangeTier()||Playables.blocked||document.hidden)return;
   tickCampRange(now);
-  if(s.finished||now-s.lastShot<180)return;
-  const target=pressedTarget||targetAtRange(s),hit=Math.hypot(target.x-x,target.y-y)<=target.r;
-  s.lastShot=now;s.shots++;s.hits+=Number(hit);s.impact={x,y,hit};
-  s.showAim=keyboard;s.aim=Math.max(220,Math.min(485,x));
+  if(s.finished||now-s.lastShot<180||!Number.isFinite(x+y))return;
+  // Judge a moving plate where it was drawn when touched. A held press cannot
+  // leak into the next drill, another round or a replacement target.
+  if(frame&&(frame.session!==s||frame.serial!==s.hits||frame.drill!==rangeDrill(s)))return;
+  const targets=frame||rangeTargets(s),target=targets.live;
+  const offset=Math.hypot(target.x-x,target.y-y),hit=offset<=target.r,center=hit&&offset<=target.r*.32;
+  const wrong=!hit&&targets.decoy&&Math.hypot(targets.decoy.x-x,targets.decoy.y-y)<=targets.decoy.r;
+  s.lastShot=now;s.shots++;s.streak=hit?s.streak+1:0;
+  const multiplier=Math.min(3,1+Math.floor(s.streak/3)),gain=hit?(center?2:1)*multiplier:0;
+  if(hit){s.hits++;s.points+=gain;}
+  s.impact={x,y,hit,center,wrong,gain,multiplier};
+  s.showAim=keyboard;s.aim=Math.max(0,Math.min(520,x));s.aimY=Math.max(0,Math.min(210,y));
   const w=campProfile.weapon;soundCue(w==='sniper'?'arrow':w==='basic'?'rifle':w,null,.7);
   tickCampRange(now,true);
 }
 
 function handleCampRangeKey(e){
-  if(!rangeSession||document.activeElement!==rangeBoard?.button||!['ArrowLeft','ArrowRight'].includes(e.key))return false;
+  if(!rangeSession||document.activeElement!==rangeBoard?.button||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return false;
   e.preventDefault();rangeSession.showAim=true;
-  rangeSession.aim=Math.max(220,Math.min(485,rangeSession.aim+(e.key==='ArrowLeft'?-12:12)));
+  const dx=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,dy=e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0;
+  rangeSession.aim=Math.max(195,Math.min(497,rangeSession.aim+dx));rangeSession.aimY=Math.max(44,Math.min(159,rangeSession.aimY+dy));
   tickCampRange(performance.now(),true);return true;
 }
 
 function paintRangePractice(g,s,tier,now){
-  const target=targetAtRange(s),age=now-s.lastShot;
-  g.lineCap='round';g.lineWidth=5;g.strokeStyle='#786549';
-  sline(g,target.x,target.y+12,target.x,tier===2?163:172);
-  if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#aca78c');}
-  else{sline(g,target.x-11,173,target.x+11,173);}
-  paintTarget(g,target.x,target.y,target.r);
+  const targets=rangeTargets(s),age=now-s.lastShot;
+  rangeBoard.frame={...targets,session:s,serial:s.hits};
+  const paintPlate=(target,kind)=>{
+    g.lineCap='round';g.lineWidth=4;g.strokeStyle='#786549';sline(g,target.x,target.y+12,target.x,tier===2?163:172);
+    if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#aca78c');}
+    else sline(g,target.x-11,173,target.x+11,173);
+    paintTarget(g,target.x,target.y,target.r,kind);
+  };
+  if(targets.decoy)paintPlate(targets.decoy,'decoy');
+  paintPlate(targets.live,targets.decoy?'gold':'normal');
   const weapon=campProfile.weapon,scale=1.76,hx=76,hy=169;
-  drawHero(g,hx,hy,1,.24,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:0,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},scale,0,age<90?1:0,{yaw:.18,headYaw:.15});
+  const point=age<325&&s.impact?s.impact:s.showAim?{x:s.aim,y:s.aimY}:targets.live;
+  const aim=Math.atan2(point.y-(hy-36*scale),Math.max(45,point.x-hx));
+  drawHero(g,hx,hy,1,.24,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:0,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},scale,aim,age<90?1:0,{yaw:.18,headYaw:.15});
   if(s.showAim){
     g.strokeStyle='#284e48';g.lineWidth=1.8;
-    const x=s.aim;sline(g,x-10,110,x-4,110);sline(g,x+4,110,x+10,110);sline(g,x,100,x,106);sline(g,x,114,x,120);
+    const x=s.aim,y=s.aimY;sline(g,x-10,y,x-4,y);sline(g,x+4,y,x+10,y);sline(g,x,y-10,x,y-4);sline(g,x,y+4,x,y+10);
   }
-  if(!s.impact||age>=340)return;
+  if(!s.impact||age>=460)return;
   const impact=s.impact;
-  g.globalAlpha=Math.max(0,1-age/340);
   if(age<125){
-    const tip=gunMuzzlePoint(weapon,0),anchor=heroRestWeaponAnchor(weapon,0,1,0,1);
-    const fromX=hx+(anchor[0]+6.5+tip.x*1.3)*scale,fromY=hy+(anchor[1]+tip.y*1.3)*scale;
+    const tip=gunMuzzlePoint(weapon,0),anchor=heroRestWeaponAnchor(weapon,0,1,aim,1);
+    const forward=6.5+tip.x*1.3,perp=tip.y*1.3,cs=Math.cos(aim),sn=Math.sin(aim);
+    const fromX=hx+(anchor[0]+cs*forward-sn*perp)*scale,fromY=hy+(anchor[1]+sn*forward+cs*perp)*scale;
     g.strokeStyle=weapon==='laser'?'#4ba2ad':'#a07b49';g.lineWidth=2;sline(g,fromX,fromY,impact.x,impact.y);
   }
-  g.strokeStyle=impact.hit?'#fff5c8':'#775d47';g.lineWidth=3;g.beginPath();g.arc(impact.x,impact.y,5+age/22,0,7);g.stroke();
+  g.globalAlpha=Math.min(1,Math.max(0,(460-age)/190));
+  if(age<200){
+    g.strokeStyle=impact.hit?'#fff5c8':'#775d47';g.lineWidth=2.5;
+    g.beginPath();g.arc(impact.x,impact.y,5+age/24,0,Math.PI*2);g.stroke();
+  }
+  const text=impact.hit?'+'+impact.gain:impact.wrong?gameText('Нужна ★','Aim for ★'):'×';
+  const x=Math.max(42,Math.min(477,impact.x)),y=Math.max(30,impact.y-17-Math.min(11,age/22));
+  g.font='900 20px system-ui';g.textAlign='center';g.strokeStyle='#fff4d8';g.lineWidth=4;g.strokeText(text,x,y);
+  g.fillStyle=impact.center?'#8b4f23':impact.hit?'#37564c':'#814d36';g.fillText(text,x,y);
+}
+
+function rangeStatus(s,tier){
+  if(!tier)return gameText('2 детали за стадию · 8 за рюкзак босса','2 parts per wave · 8 per boss pack');
+  if(s.finished){
+    return gameText('Очки ','Score ')+s.points+' · '+gameText('попадания ','hits ')+s.hits+'/'+s.shots+' · '+gameText('рекорд ','best ')+(campProfile.rangeScoreBest||0)+(s.compassUnlocked?gameText(' · Открыт компас стрелка!',' · Marksman compass unlocked!'):'');
+  }
+  if(s.playing)return gameText(...RANGE_DRILLS[rangeDrill(s)])+' · '+s.points+gameText(' очк.',' pts')+(s.streak>=3?' · ×'+Math.min(3,1+Math.floor(s.streak/3)):'');
+  if(s.shots)return gameText('Разминка · попадания ','Practice · hits ')+s.hits+'/'+s.shots;
+  if(tier===1)return gameText('Попади в центр. После попадания мишень меняет место.','Aim for the centre. Each hit reveals a new target.');
+  return campProfile.rangeScoreBest>0?gameText('Рекорд ','Best ')+campProfile.rangeScoreBest+gameText(' очк.',' pts')+' · '+gameText('Рекорд попаданий ','Most hits ')+campProfile.rangeBest
+    :campProfile.rangeBest>0?gameText('Рекорд попаданий ','Most hits ')+campProfile.rangeBest:gameText('Центр даёт 2 очка. Три попадания подряд — множитель.','Bullseyes give 2 points. Three hits in a row build a multiplier.');
 }
 
 function tickCampRange(now,force=false){
@@ -11732,21 +12138,21 @@ function tickCampRange(now,force=false){
   if(s.playing){
     if(s.last!==null)s.elapsed+=Math.max(0,now-s.last);s.last=now;
     if(s.elapsed>=RANGE_DURATION){
-      s.elapsed=RANGE_DURATION;s.playing=false;s.finished=true;force=true;recordRangeBest(s.hits);
+      const hadCompass=campProfile.rangeBest>=12;
+      s.elapsed=RANGE_DURATION;s.playing=false;s.finished=true;force=true;recordRangeBest(s.hits,s.points);
+      s.compassUnlocked=!hadCompass&&campProfile.rangeBest>=12;
     }
   }
-  if(!force&&(!s.playing&&now-s.lastShot>500&&s.lastPaint>s.lastShot+350||now-s.lastPaint<32))return;
+  if(!force&&(!s.playing&&now-s.lastShot>550&&s.lastPaint>=s.lastShot+460||now-s.lastPaint<32))return;
   s.lastPaint=now;
   const tier=economyRangeTier(),g=board.canvas.getContext('2d');
   g.save();g.vackyStableSketch=true;g.drawImage(board.backdrop,0,0);
   if(tier)paintRangePractice(g,s,tier,now);g.restore();
-  let value;
-  if(!tier)value=gameText('2 детали за стадию · 8 за рюкзак босса','2 parts per wave · 8 per boss pack');
-  else if(s.finished)value=gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots+gameText(' · Рекорд тира: ',' · Range best: ')+campProfile.rangeBest;
-  else if(s.shots||s.playing)value=gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots;
-  else value=gameText('Коснись мишени, чтобы выстрелить.','Tap the target to shoot.');
+  const value=rangeStatus(s,tier);
   if(board.status.textContent!==value)board.status.textContent=value;
   if(board.start){
+    const label=s.finished?gameText('Ещё серия · 20 с','Play again · 20 s'):gameText('Три рубежа · 20 с','Three drills · 20 s');
+    if(board.start.textContent!==label)board.start.textContent=label;
     board.start.hidden=s.playing;board.clock.hidden=!s.playing;
     if(s.playing){
       const remaining=Math.ceil((RANGE_DURATION-s.elapsed)/1000)+gameText(' с',' s');
@@ -12084,18 +12490,20 @@ function adminCampFixture(id){
  if(!adminAllowed()||adminConflict()||!['all','reset',...CAMP_GOALS.map(g=>g.id)].includes(id))return false;
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
- if(id==='reset')for(const key of ['parts','rangeTier','rangeBest'])next[key]=campProfile[key];
+ if(id==='reset'){
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest'])next[key]=campProfile[key];
+  if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
+ }
  const fill=key=>{
-  if(key==='first')next.bosses=Math.max(1,next.bosses);
-  if(key==='ten')next.stage=Math.max(10,next.stage);
-  if(key==='crowd')next.kills=Math.max(500,next.kills);
+  const goal=CAMP_GOALS.find(g=>g.id===key);
+  if(goal.stat)next[goal.stat]=Math.max(next[goal.stat],goal.target);
   if(key==='clear'){next.wins=Math.max(1,next.wins);next.stage=20;}
   if(key==='collection')next.bossTypes=[...CAMP_BOSSES];
   if(key==='shotgun')next.shotgunStage=Math.max(10,next.shotgunStage);
   if(key==='clean')next.clean=Math.max(1,next.clean);
   if(key==='trial'){next.wins=Math.max(1,next.wins);next.trialWins.rush=true;}
  };
- if(id==='all')CAMP_GOALS.forEach(g=>fill(g.id));else fill(id);
+ if(id==='all')CAMP_GOALS.forEach(g=>fill(g.id));else if(id!=='reset')fill(id);
  if(!saveCamp(next))return false;
  // An ended run must not repopulate cleared stage goals on the next start().
  if(id==='reset')P.campRun=null;

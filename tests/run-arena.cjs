@@ -62,7 +62,7 @@ names.push('pointer-cancellation','save-recovery','frame-timing','platform-relea
 names.push('boar-charge','boar-animation');
 names.push('hero-arm-reach');
 names.push('hero-shoulders');
-names.push('camp-presentation');
+names.push('camp-presentation','wardrobe-art','camp-range','wardrobe-shop');
 names.push('playables-transaction','run-checkpoint-bundle');
 names.push('gameplay-language','mobile-hud');
 const startedAt=new Date().toISOString(),before=fingerprint();

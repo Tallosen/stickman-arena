@@ -1,14 +1,14 @@
 {
-  "version": "0.211",
+  "version": "0.212",
   "artifactHashes": {
-    "dist/playgama/index.html": "9170eea0facc82f39e658739a5b9b795329b973e5abd3dbe60d43529c4dd49cf",
+    "dist/playgama/index.html": "c6066f889277ab8ffbaa7e1b6c2a85462dd06462fe12ad1e089603d991027e4b",
     "dist/playgama/playgama-bridge-config.json": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb",
-    "dist/StickmanArena_v0.211_QA.html": "d971296724d4bcc81a80383eac718508a5c7721287cfbc48df526fa79dcc5472"
+    "dist/StickmanArena_v0.212_QA.html": "a39e4720ce332338161726bb2e35ee969a1f355eda030cc8f09c49beb5ff9800"
   },
-  "startedAt": "2026-11-30T14:48:38.199Z",
-  "finishedAt": "2026-11-30T14:48:56.179Z",
+  "startedAt": "2026-12-01T02:22:22.179Z",
+  "finishedAt": "2026-12-01T02:22:36.056Z",
   "node": "v26.13.0",
-  "sourceFingerprint": "6f38221e6479149ea92bbf132ab71b5c884e37910050ecca396959cf06983899",
+  "sourceFingerprint": "e6792dce546f38cf897ed4d2c78cc86364474ceeea9e4132c5388995590a8c14",
   "sourceUnchanged": true,
   "exitCode": 0,
   "signal": null,
@@ -103,6 +103,9 @@
     "tests/hero-arm-reach.test.cjs",
     "tests/hero-shoulders.test.cjs",
     "tests/camp-presentation.test.cjs",
+    "tests/wardrobe-art.test.cjs",
+    "tests/camp-range.test.cjs",
+    "tests/wardrobe-shop.test.cjs",
     "tests/playables-transaction.test.cjs",
     "tests/run-checkpoint-bundle.test.cjs",
     "tests/gameplay-language.test.cjs",

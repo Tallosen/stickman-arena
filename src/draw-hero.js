@@ -441,14 +441,114 @@ function drawCombatBackpack(g,face,level,Q,flashes,line,detail){
    иначе всё сливается в кашу.                                        */
 /* pose — необязательный набор точек, которым можно полностью
    переопределить позу. Нужен для ульты: там свои ключевые кадры. */
-function drawMenuHeroHead(g,Q,gear,skinLine,clothLine,detail){
+// Cosmetics use the same local anchors for shop illustrations and the game model.
+// Head pieces occupy the brow; the combat visor and gas filter remain visible below.
+function drawWardrobeHead(g,id,side=0,rear=0){
+  g.save();g.lineWidth=1.35;g.strokeStyle=INK;
+  if(id==='pilot'){
+    g.beginPath();g.moveTo(-9,-4);g.quadraticCurveTo(-10,-13,-2,-14);
+    g.quadraticCurveTo(8,-16,10,-6);g.lineTo(9,-3);g.lineTo(6,-4);
+    g.lineTo(-6,-4);g.lineTo(-7,1);g.quadraticCurveTo(-11,3,-10,-1);g.closePath();
+    g.fillStyle='#965d43';g.fill();g.stroke();
+    g.strokeStyle='#d2a774';g.lineWidth=1.05;sline(g,-3,-12,-4,-8);
+    g.strokeStyle=INK;g.lineWidth=1.15;
+    spoly(g,[[-9,-7],[9,-8],[9,-5],[-9,-4]],'#584239');
+    g.save();g.globalAlpha*=1-rear;g.translate(side*1.6,0);
+    for(const x of [-4,3]){
+      spoly(g,[[x-3,-8],[x+2,-8.5],[x+2.7,-6],[x+1.6,-4.4],[x-2.5,-4.7]],'#a6d9db');
+    }g.restore();
+  }else if(id==='laurel'){
+    g.strokeStyle='#795b35';g.lineWidth=1.65;
+    g.beginPath();g.moveTo(-10,-5);g.quadraticCurveTo(0,-1,10,-6);g.stroke();
+    for(const dir of [-1,1]){
+      g.save();g.scale(dir,1);
+      const leaves=[[3,-4,-.9],[6,-5,-.5],[9,-7,-.15]];
+      for(const [x,y,a] of leaves){
+        g.save();g.translate(x,y);g.rotate(a);
+        g.beginPath();g.moveTo(-.5,1);g.quadraticCurveTo(-3,-2,-1,-5.7);
+        g.quadraticCurveTo(2.8,-2,1,1);g.closePath();
+        g.fillStyle=x===6?'#ebbf61':'#d6a64c';g.strokeStyle='#664d31';g.lineWidth=1;g.fill();g.stroke();g.restore();
+      }g.restore();
+    }
+    g.fillStyle='#f4dd93';g.beginPath();g.arc(side*2,-3.3,1.3,0,Math.PI*2);g.fill();
+  }else if(id==='plume'){
+    spoly(g,[[-9,-6],[-1,-5],[9,-6.5],[9,-4],[-1,-2.5],[-9,-3]],'#557782');
+    g.beginPath();g.moveTo(-6,-5);g.quadraticCurveTo(-15,-9,-18,-21);
+    g.quadraticCurveTo(-12,-19,-10,-17);g.lineTo(-11,-20);
+    g.quadraticCurveTo(-1,-14,-6,-5);g.closePath();g.fillStyle='#b35344';g.fill();g.stroke();
+    g.strokeStyle='#f0bd83';g.lineWidth=1.05;sline(g,-14,-16,-7,-7);
+    g.strokeStyle='#56402e';scircle(g,-6.5,-5.5,1.65,'#d7ad64');
+  }else if(id==='tricorn'){
+    spoly(g,[[-9,-7],[-7,-14],[0,-17],[7,-14],[10,-7]],'#425766');
+    g.beginPath();g.moveTo(-14,-10);g.quadraticCurveTo(-8,-10,-4,-7);
+    g.lineTo(1+side,-13);g.lineTo(6,-8);g.lineTo(14,-11);
+    g.quadraticCurveTo(12,-5,8,-3.8);g.quadraticCurveTo(-2,-2.2,-11,-4.5);g.closePath();
+    g.fillStyle='#344956';g.fill();g.stroke();g.strokeStyle='#d9b677';g.lineWidth=1.1;
+    g.beginPath();g.moveTo(-12,-8.6);g.lineTo(-4,-5.7);g.lineTo(1+side,-11);g.lineTo(6,-6.5);g.lineTo(12,-9);g.stroke();
+    g.strokeStyle='#6c563e';g.lineWidth=.85;scircle(g,-7,-6,1.55,'#e1ba71');
+  }
+  g.restore();
+}
+function drawWardrobeScarf(g,id,wind=0,rear=0){
+  g.save();g.lineWidth=1.45;g.strokeStyle=INK;
+  if(id==='kerchief'){
+    spoly(g,[[-5,-1],[-13,2+wind],[-10,4+wind],[-14,7+wind],[-5,4]],'#a2533d');
+    spoly(g,[[-6,-2],[6,-2],[7,2],[2,8],[-4,3],[-7,2]],'#cc7150');
+    g.strokeStyle='#f1c291';g.lineWidth=.95;sline(g,-3,1,3,2);
+  }else if(id==='ribbon'){
+    g.beginPath();g.moveTo(-4,-1);g.quadraticCurveTo(-11,-2+wind,-20,3+wind);
+    g.lineTo(-17,5+wind);g.quadraticCurveTo(-8,1+wind,-4,3);g.closePath();g.fillStyle='#519997';g.fill();g.stroke();
+    spoly(g,[[-5,1],[-11,5+wind],[-15,12+wind],[-10,10+wind],[-4,3]],'#346e75');
+    spoly(g,[[-6,-2],[7,-2],[6,2],[-1,4],[-6,2]],'#6eb4a6');
+    g.fillStyle='#ebcc87';g.fillRect(-6,-.7,2.4,2.8);
+  }else if(id==='mantle'){
+    g.beginPath();g.moveTo(-5,-2);g.quadraticCurveTo(-11,0,-13,7);
+    g.lineTo(-6,10);g.lineTo(-3,6);g.lineTo(0,9);g.lineTo(4,5);g.lineTo(9,8);
+    g.lineTo(13,5);g.quadraticCurveTo(10,0,5,-2);g.quadraticCurveTo(0,2,-5,-2);
+    g.closePath();g.fillStyle='#eee0b9';g.fill();g.stroke();
+    g.strokeStyle='#997744';g.lineWidth=1.1;sline(g,-10,6,-6,7);sline(g,6,4,10,5);
+    g.fillStyle='#567f7c';g.beginPath();g.arc(0,2,1.8,0,Math.PI*2);g.fill();
+  }else if(id==='fur'){
+    spoly(g,[[-5,-3],[-9,-2],[-12,0],[-10,1],[-13,4],[-9,4],[-10,7],[-5,5],[-4,8],[0,6],[3,8],[5,4],[9,6],[8,3],[12,3],[10,0],[6,-3],[3,-1],[-1,0]],'#a0b7bc');
+    g.strokeStyle='#e2e8de';g.lineWidth=1.35;sline(g,-7,0,-8,2.5);sline(g,4,.2,6,1.8);
+    g.strokeStyle=INK;g.lineWidth=1;scircle(g,0,3.8,1.9,'#d9b36b');
+  }
+  g.restore();
+}
+function drawWardrobeEmblem(g,id){
+  g.save();g.lineWidth=1.2;g.strokeStyle=INK;
+  if(id==='compass'){
+    scircle(g,0,0,4.7,'#c79750');g.fillStyle='#344e55';g.beginPath();g.arc(0,0,3.25,0,7);g.fill();
+    spoly(g,[[-2,2.4],[-.65,-.6],[2.5,-2.8],[.8,1]],'#f7e5bf');
+  }else if(id==='bolt'){
+    spoly(g,[[-4.5,-3.8],[0,-5],[4.5,-3.8],[4,2],[0,5.4],[-4,2]],'#447b7a');
+    g.fillStyle='#ffcf70';g.beginPath();g.moveTo(.4,-3.7);g.lineTo(-2,1);g.lineTo(.1,.8);g.lineTo(-.6,3.9);g.lineTo(2.9,-1);g.lineTo(.9,-.9);g.closePath();g.fill();
+  }else if(id==='fox'){
+    spoly(g,[[-4.9,-5],[-1.3,-3],[1.3,-3],[4.9,-5],[4.5,1.2],[0,5.1],[-4.5,1.1]],'#bd7046');
+    g.fillStyle='#f7dfb3';g.beginPath();g.moveTo(-3.4,.1);g.lineTo(0,2);g.lineTo(3.4,.1);g.lineTo(0,4);g.closePath();g.fill();
+  }else if(id==='star'){
+    spoly(g,[[0,-5.3],[2,-2],[4.8,0],[2,2],[0,5.3],[-2,2],[-4.8,0],[-2,-2]],'#6677a3');
+    g.fillStyle='#f5df99';g.beginPath();g.moveTo(0,-3.5);g.lineTo(.9,-.8);g.lineTo(3,0);g.lineTo(.9,.8);g.lineTo(0,3.5);g.lineTo(-.9,.8);g.lineTo(-3,0);g.lineTo(-.9,-.8);g.closePath();g.fill();
+  }
+  g.restore();
+}
+// The item cards show actual worn artwork at a larger scale.
+function drawWardrobeIcon(g,slot,id,x,y,size){
+  g.save();g.translate(x,y);g.lineJoin='round';g.lineCap='round';
+  if(!id){g.strokeStyle='#a18f74';g.lineWidth=size*.065;sline(g,-size*.16,0,size*.16,0);}
+  else if(slot==='head'){g.scale(size/36,size/36);g.translate(id==='plume'?4:0,id==='laurel'?7:10);drawWardrobeHead(g,id);}
+  else if(slot==='scarf'){g.scale(size/35,size/35);g.translate(id==='ribbon'?5:0,-3);drawWardrobeScarf(g,id);}
+  else if(slot==='emblem'){g.scale(size/15,size/15);drawWardrobeEmblem(g,id);}
+  g.restore();
+}
+function drawMenuHeroHead(g,Q,gear,skinLine,clothLine,detail,cosmeticHead=null){
  const yaw=Q.headYaw??Q.yaw,side=Math.sin(yaw),rear=Math.max(0,-Math.cos(yaw)),visible=1-Math.min(1,rear*1.7);
  const helmet=TIER[Math.max(1,Math.min(4,gear.helm||4))],profile=Math.abs(side);
  g.save();g.translate(...Q.head);g.rotate(Q.headTilt||0);g.strokeStyle=INK;g.lineWidth=clothLine;
  // Opaque full-face armour. No skin, eyes, mouth or facial layer underneath.
  g.beginPath();g.moveTo(-9,-3);g.bezierCurveTo(-9.5,-8,-5,-11,0,-11.2);g.bezierCurveTo(5,-11,9.5,-8,9,-3);
  g.lineTo(8.1,6.2);g.lineTo(0,9);g.lineTo(-8.1,6.2);g.closePath();g.fillStyle=helmet;g.fill();g.stroke();
- spoly(g,[[-6,-9],[-6.8,-14],[-2,-11],[0,-16],[2,-11],[6.8,-14],[6,-9]],'#f4c95f');
+ if(!cosmeticHead)spoly(g,[[-6,-9],[-6.8,-14],[-2,-11],[0,-16],[2,-11],[6.8,-14],[6,-9]],'#f4c95f');
  g.strokeStyle='#fff0ab';g.lineWidth=1.1;sline(g,-5.5,-7.3,3,-8.4);
  const center=side*2.8,width=7.2-profile*2.7;
  g.save();g.globalAlpha*=visible;g.strokeStyle=INK;g.lineWidth=1.5;
@@ -459,6 +559,7 @@ function drawMenuHeroHead(g,Q,gear,skinLine,clothLine,detail){
  g.restore();
  g.strokeStyle='#a77627';g.lineWidth=1.2;sline(g,-7.8,2,-5.7,6);sline(g,7.8,2,5.7,6);
  if(rear>.01){g.save();g.globalAlpha*=rear;g.strokeStyle='#fff0ab';g.lineWidth=1.2;sline(g,0,-6,0,6);g.strokeStyle='#a77627';sline(g,-4,3,4,3);g.restore();}
+ if(cosmeticHead){g.translate(0,-1);drawWardrobeHead(g,cosmeticHead,side,rear);}
  g.restore();
 }
 function heroWeaponHoldPose(gear,aim,pose,face=1,muzzle=0){
@@ -498,6 +599,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
     if(!pose?.gunAt)Q={...Q,gunAt:heroRestWeaponAnchor(gear._w||'basic',gear.gun||0,gear.jacket,aim,face,Q.neck)};
     Q=heroWeaponHoldPose(gear,aim,Q,face,muzzle);
   }
+  const look=gear._look===undefined?(typeof campProfile==='undefined'?null:campProfile.wardrobe?.look):gear._look;
   const capeStyle=gear._campStyle||((typeof P!=='undefined'&&P.campStyle)||'classic');
   const capeColor=typeof campCapeColor==='function'?campCapeColor(capeStyle):null;
   g.save();
@@ -629,6 +731,19 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
     }
   }
 
+  if(look?.scarf||look?.emblem){
+    const yaw=Number.isFinite(Q.yaw)?Q.yaw:0,rear=Math.max(0,-Math.cos(yaw));
+    g.save();g.scale(face*(1-.18*Math.abs(Math.sin(yaw))),1);g.translate(0,Q.neck+.5);
+    if(look.scarf)drawWardrobeScarf(g,look.scarf,Math.sin(phase*.7)*1.6-(Q.lean||0)*6,rear);
+    if(look.emblem&&rear<.65){
+      const offset=gear.jacket?-3.2:0,depth=Math.min(13,(Q.hip-Q.neck)*.53);
+      g.globalAlpha*=1-Math.min(1,rear/.65);
+      g.strokeStyle='#74634b';g.lineWidth=1.2;
+      if(!gear.jacket){sline(g,-3,2,offset,depth-2);sline(g,3,2,offset,depth-2);}
+      g.translate(offset,depth);drawWardrobeEmblem(g,look.emblem);
+    }
+    g.restore();
+  }
   /* ── ЗАДНЯЯ РУКА И ПЕРЧАТКА ── */
   g.save(); g.scale(face, 1); g.strokeStyle = INK; g.lineWidth = gear._chem ? 8 : SK;
   if(Q.eb&&Q.sb){sline(g,...Q.sb,...Q.eb);sline(g,...Q.eb,...Q.ab);}
@@ -664,7 +779,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
   // For articulated menu poses, follow the actual head all the way inside it.
   if(Q.sf)sline(g,0,Q.neck,Q.head[0],Q.head[1]+6);
   else sline(g, 0, Q.neck, 0, Q.neck - 4);
-  if(Number.isFinite(Q.yaw)){drawMenuHeroHead(g,Q,gear,SK,CL,DT);g.restore();return;}
+  if(Number.isFinite(Q.yaw)){drawMenuHeroHead(g,Q,gear,SK,CL,DT,look?.head);g.restore();return;}
   g.save();
   if(Q.headTilt){g.translate(...Q.head);g.rotate(Q.headTilt);g.translate(-Q.head[0],-Q.head[1]);}
   scircle(g, Q.head[0], Q.head[1], 8.5, PAPER);
@@ -713,7 +828,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
       // Continuous opaque chin plate: no protruding, pale-outlined nasal strip.
       g.strokeStyle = L >= 4 ? '#896029' : '#594568'; g.lineWidth = DT * .7;
       for(let i=-1;i<=1;i++)sline(g,i*2.4,4.3,i*2.4,5.5);
-      if (L >= 4) {
+      if (L >= 4&&!look?.head) {
         g.strokeStyle = INK; g.lineWidth = CL;
         spoly(g, [[-2, -10], [0, -17], [3, -10], [8, -15], [6, -7], [-5, -7]], "#e08a2a");
         g.fillStyle = "#fff4c2"; g.beginPath(); g.arc(0, -9, 2, 0, 7); g.fill();
@@ -729,6 +844,7 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
     scircle(g, 7, 5, 4.2, "#59784b");
     g.strokeStyle = "#e8ef9d"; g.lineWidth = 1.2; sline(g, 5, 4, 9, 6); sline(g, 9, 4, 5, 6);
   }
+  if(look?.head){g.translate(0,gear._chem?-2:gear.helm?-.8:0);drawWardrobeHead(g,look.head,.65);}
   g.restore();
   g.restore();
   g.restore();

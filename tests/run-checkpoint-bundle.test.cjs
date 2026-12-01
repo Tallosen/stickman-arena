@@ -15,6 +15,7 @@ const tick=async()=>{for(let i=0;i<40;i++)await Promise.resolve();};
 const copy=value=>JSON.parse(JSON.stringify(value));
 const exposed=`window.resumeTest={
  P,inventory,meta,start,gameOver,pauseGame,returnToMainMenu,requestRunRestart,confirmRunRestart,claimBossReward,
+ wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
  wallet:economyWallet,buy:buyCaravanItem,build:buyRangeTier,approach:()=>{const c=P.economy.caravan;P.x=c.x;P.y=c.y;bossLootNotices.length=0;P.stagePulse=0;syncHUD();},
  active:()=>({running,paused,userPaused,menuHasRun}),pending:()=>bossRewardPending,
  defeat:()=>{stageBoss.enemy.hp=0;stageBoss.enemy.rewarded=true;updateRunProgress(0);},
@@ -167,7 +168,16 @@ async function economyJourney(mode){
  console.log('PASS economy journey '+mode+': earn, restore stall, buy exactly once, reroll, save failure, settlement and permanent construction');
 }
 (async()=>{
- for(const mode of ['local','qa','playgama']){await exercise(mode);await economyJourney(mode);}
+ for(const mode of ['local','qa','playgama']){
+  await exercise(mode);await economyJourney(mode);
+  let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
+  const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
+  h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());
+  let control=await boot(before,mode);assert.equal(control.api.camp().parts,100);assert.equal(control.api.camp().wardrobe.owned.length,0);
+  h.fail(false);await h.retry();h=await boot(h.db,mode);assert.equal(h.api.camp().parts,56);
+  assert.deepEqual(copy(h.api.camp().wardrobe.look),look);assert.deepEqual(copy(h.api.camp().wardrobe.owned),['plume','ribbon']);
+  assert(!h.api.wear(look,44));assert.equal(h.api.camp().parts,56);
+ }
  // Real transition hooks, not just test-forced checkpoints. Saving must be
  // event-driven: walking for many frames must not rewrite the cloud record.
  for(const mode of ['local','qa','playgama']){

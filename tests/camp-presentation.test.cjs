@@ -43,7 +43,7 @@ const {h,document,el}=setup();
 const click=node=>{assert(node,'Missing button');assert.equal(typeof node.onclick,'function');return node.onclick({stopPropagation(){},preventDefault(){}});};
 const content=()=>el('campContent'),snapshot=()=>h.run('JSON.stringify({P,inventory,ult})');
 const openDetails=()=>content().querySelectorAll('.camp-quest-detail').filter(e=>!e.hidden);
-const full=`campProfile={...blankCamp(),kills:500,bosses:4,stage:20,wins:1,shotgunStage:10,clean:1,bossTypes:[...CAMP_BOSSES],trialWins:{rush:true},best:{normal:900000,rush:1000000}};`;
+const full=`campProfile={...blankCamp(),kills:3500,midBossWins:3,bosses:4,stage:20,wins:1,shotgunStage:10,clean:1,bossTypes:[...CAMP_BOSSES],trialWins:{rush:true},best:{normal:900000,rush:1000000}};`;
 
 for(const language of ['ru','en'])for(const complete of [false,true]){
  h.run(`closeCampPanel();uiLanguage=${JSON.stringify(language)};campReadOnly=false;campSaveError=false;campProfile=blankCamp();${complete?full:''}`);

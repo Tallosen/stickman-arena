@@ -63,18 +63,20 @@ function adminCampFixture(id){
  if(!adminAllowed()||adminConflict()||!['all','reset',...CAMP_GOALS.map(g=>g.id)].includes(id))return false;
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
- if(id==='reset')for(const key of ['parts','rangeTier','rangeBest'])next[key]=campProfile[key];
+ if(id==='reset'){
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest'])next[key]=campProfile[key];
+  if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
+ }
  const fill=key=>{
-  if(key==='first')next.bosses=Math.max(1,next.bosses);
-  if(key==='ten')next.stage=Math.max(10,next.stage);
-  if(key==='crowd')next.kills=Math.max(500,next.kills);
+  const goal=CAMP_GOALS.find(g=>g.id===key);
+  if(goal.stat)next[goal.stat]=Math.max(next[goal.stat],goal.target);
   if(key==='clear'){next.wins=Math.max(1,next.wins);next.stage=20;}
   if(key==='collection')next.bossTypes=[...CAMP_BOSSES];
   if(key==='shotgun')next.shotgunStage=Math.max(10,next.shotgunStage);
   if(key==='clean')next.clean=Math.max(1,next.clean);
   if(key==='trial'){next.wins=Math.max(1,next.wins);next.trialWins.rush=true;}
  };
- if(id==='all')CAMP_GOALS.forEach(g=>fill(g.id));else fill(id);
+ if(id==='all')CAMP_GOALS.forEach(g=>fill(g.id));else if(id!=='reset')fill(id);
  if(!saveCamp(next))return false;
  // An ended run must not repopulate cleared stage goals on the next start().
  if(id==='reset')P.campRun=null;

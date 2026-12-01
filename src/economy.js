@@ -77,9 +77,10 @@ function buyRangeTier(expectedTier){
   if(expectedTier!==next.rangeTier||cost===undefined||next.parts<cost)return false;
   return saveCamp({...next,parts:next.parts-cost,rangeTier:next.rangeTier+1});
 }
-function recordRangeBest(hits){
-  if(!Number.isSafeInteger(hits)||hits<1||hits>1000||Playables.blocked||campReadOnly)return false;
-  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits),true);
-  const next=campDraft||campProfile;
-  return hits>next.rangeBest&&saveCamp({...next,rangeBest:hits});
+function recordRangeBest(hits,points=0){
+  if(!Number.isSafeInteger(hits)||hits<1||hits>1000||!Number.isSafeInteger(points)||points<0||points>hits*6||Playables.blocked||campReadOnly)return false;
+  const next=campDraft||campProfile,rangeBest=Math.max(next.rangeBest,hits),rangeScoreBest=Math.max(next.rangeScoreBest||0,points);
+  if(rangeBest===next.rangeBest&&rangeScoreBest===(next.rangeScoreBest||0))return false;
+  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits,points),true);
+  return saveCamp({...next,rangeBest,rangeScoreBest});
 }

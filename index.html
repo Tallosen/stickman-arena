@@ -272,7 +272,7 @@
   .camp-section-nav button{min-width:0;min-height:44px;padding:7px 4px;border:1px solid #c1a781;border-radius:12px;background:#fff9ec;color:#725638;font:700 12px/1.25 system-ui;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #c4ad8740;overflow-wrap:anywhere}
   .camp-section-nav button[aria-pressed="true"]{background:#e9edda;border-color:#82905b;color:#354929;box-shadow:inset 0 -3px 0 #82905b3d}
   .camp-section-content{min-width:0;padding-top:10px}.camp-section-content>*{min-width:0}
-  .camp-equipment-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;margin:0 0 8px;border-radius:12px;background:#e9dcc1}
+  .camp-equipment-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;margin:0 0 8px;border-radius:12px;background:#e9dcc1}
   .camp-equipment-nav button{min-width:0;min-height:44px;padding:7px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#80664b;font:750 12px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
   .camp-equipment-nav button[aria-pressed="true"]{background:#fffaf0;border-color:#c8ae82;color:#523d24;box-shadow:0 2px 0 #a68b5e33}
   .camp-kit-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 12px;margin:3px 2px 9px;color:#7b6448;font:11px/1.4 system-ui}.camp-kit-bar>span:first-child{color:#94754d}.camp-kit-bar strong{font-size:11px;color:#6b4b27;overflow-wrap:anywhere}
@@ -360,6 +360,30 @@
   #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
   #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
   #campDockBalance{flex-shrink:0}
+  #start #campShopLaunch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:3px 9px;border:1px solid #aa8758;border-radius:12px;background:#fff2d6;color:#62492e;font:750 11px/1.1 system-ui;cursor:pointer;touch-action:manipulation}
+  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:12px;padding:8px;margin:6px 0 10px;background:#f0e2c6;border:1px solid #cbb48e;border-radius:14px}
+  .wardrobe-booth #wardrobePreview{display:block;width:100%;height:auto;max-height:210px;border-radius:9px;object-fit:contain;background:#dedeca}
+  .wardrobe-controls{display:grid;min-width:0;gap:5px;padding-inline-end:4px}.wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 12px system-ui;color:#675337}
+  .wardrobe-controls button,.wardrobe-slots button,.wardrobe-shelf button{font-family:inherit;min-height:44px;cursor:pointer;touch-action:manipulation}
+  .wardrobe-armour{border:1px solid #bca981;color:#594b33;background:#f9f0da;border-radius:9px;font-weight:650}.wardrobe-armour[aria-pressed=true]{color:#284b40;background:#d9e3cb;border-color:#78927c}
+  .wardrobe-buy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:#456b54;color:#fff8df;border:1px solid #365541;border-radius:9px;font-weight:750}.wardrobe-buy:disabled{background:#e2d5b9;color:#75664d;border-color:#bead90;cursor:default}
+  .wardrobe-status{min-height:1em;font:11px/1.25 system-ui;color:#634d31}
+  .wardrobe-slots{display:flex;gap:5px;margin:6px 0}.wardrobe-slots button{flex:1;min-width:0;background:#f9f0db;border:1px solid #c9b188;border-radius:9px;color:#625034;font-weight:700}.wardrobe-slots button[aria-pressed=true]{background:#e1e6ce;border-color:#738b68;color:#40563a}
+  .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.wardrobe-item{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:5px 3px;border:1px solid #c4a982;border-radius:11px;background:#fff8e9;color:#604831}.wardrobe-item[aria-pressed=true]{border:2px solid #8a6633;background:#f5e1ae;padding:4px 2px}.wardrobe-item[aria-pressed=true]::after{content:'✓';position:absolute;inset:4px 7px auto auto;font:800 12px system-ui;color:#54764d}
+  .wardrobe-item>canvas{display:block;width:min(88px,100%);height:auto}.wardrobe-item strong{font:720 12px/1.15 system-ui}.wardrobe-item small{min-height:15px;display:grid;align-items:center;font:10px/1.2 system-ui;color:#756145}.wardrobe-item.quest-piece{background:#eceedd}.wardrobe-item.quest-piece[aria-pressed=true]{background:#e2e7cb}
+  .wardrobe-item .parts-badge,.wardrobe-buy .parts-badge{font-size:11px}.wardrobe-item .parts-badge canvas,.wardrobe-buy .parts-badge canvas{width:15px;height:15px}
+  @media(min-width:575px){.wardrobe-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .wardrobe-buy:not(:disabled) .parts-badge{color:#fff3ce}
+  @media(orientation:landscape) and (max-height:500px){
+   #campPanel .wardrobe-page{display:grid;grid-template-columns:minmax(135px,.85fr) minmax(155px,1.15fr);gap:4px 8px;align-items:start}
+   .wardrobe-page .camp-equipment-nav{grid-column:1/-1;margin-bottom:2px}.wardrobe-page .wardrobe-booth{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:4px;gap:3px;position:sticky;top:0}
+   .wardrobe-booth #wardrobePreview{max-height:82px}.wardrobe-controls{gap:2px;padding:0}.wardrobe-wallet{font-size:10px}
+   .wardrobe-page .wardrobe-controls{grid-template-columns:1fr 1fr}.wardrobe-wallet,.wardrobe-status{grid-column:1/-1}
+   .wardrobe-page .wardrobe-slots{grid-column:2;grid-row:2;margin:0;gap:2px}.wardrobe-slots button{padding:1px 3px;font-size:11px}
+   .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+   .wardrobe-item>canvas{width:53px}.wardrobe-item strong{font-size:10px}.wardrobe-item small{font-size:9px}
+  }
+  @media(max-width:365px){.wardrobe-booth{gap:6px;padding:5px}.wardrobe-controls{padding:0}.wardrobe-item strong{font-size:11px}}
   #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   #start .camp-dock-button,#start #btnCampWorkshop.camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
   #start .camp-dock-button .camp-route-icon{color:#536849}
@@ -636,7 +660,7 @@
   <p class="menu-camp-hint" data-i18n="campHint">Нажми на героя, собаку, стенд или сундук</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="campShopLaunch" type="button" aria-haspopup="dialog" aria-controls="campDialog"><span id="campShopLabel">Магазин</span><span id="campDockBalance"></span></button></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
     <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
     <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
@@ -712,6 +736,7 @@
   <script type="text/vacky-module" src="src/language-packs.js"></script>
   <script type="text/vacky-module" src="src/localization.js"></script>
   <script type="text/vacky-module" src="src/config.js"></script>
+  <script type="text/vacky-module" src="src/camp-wardrobe.js"></script>
   <script type="text/vacky-module" src="src/camp-progress.js"></script>
   <script type="text/vacky-module" src="src/economy.js"></script>
   <script type="text/vacky-module" src="src/map-art.js"></script>

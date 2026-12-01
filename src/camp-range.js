@@ -1,5 +1,12 @@
 "use strict";
 const RANGE_DURATION=20000;
+const RANGE_LANES=[[352,110],[451,72],[253,126],[406,131],[277,67],[459,110],[342,80],[237,99]];
+const RANGE_DUEL_SIDES=[1,0,1,1,0,0,1,0];
+const RANGE_DRILLS=[
+  ['Всплывающие мишени','Pop-up targets'],
+  ['Подвижные мишени','Moving targets'],
+  ['Бей по звезде','Hit the star']
+];
 let rangeSession=null,rangeBoard=null;
 
 function refreshRangeDock(){
@@ -22,23 +29,49 @@ function pauseCampRangeClock(){if(rangeSession)rangeSession.last=null;}
 document.addEventListener('visibilitychange',pauseCampRangeClock);
 
 function newRangeSession(){
-  return {playing:false,finished:false,elapsed:0,hits:0,shots:0,last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352,showAim:false};
+  return {playing:false,finished:false,elapsed:0,hits:0,shots:0,points:0,streak:0,
+    last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352,aimY:110,showAim:false};
 }
 
-function targetAtRange(s){
-  const x=s.playing?350+Math.sin(s.elapsed/870)*106:352;
-  return {x,y:110,r:rangeBoard?.radius||32};
+function rangeDrill(s){
+  return s.playing?(s.elapsed<6500?0:s.elapsed<13000?1:2):0;
+}
+function rangeTargets(s){
+  const drill=rangeDrill(s),r=rangeBoard?.radius||32;
+  if(drill===2){
+    // Separate lanes stay at least two fingertip diameters apart on a phone.
+    const beat=Math.sin((s.elapsed-13000)/800);
+    const lanes=[{x:255+beat*10,y:107-beat*19,r},{x:437-beat*10,y:100+beat*19,r}];
+    const gold=RANGE_DUEL_SIDES[s.hits%RANGE_DUEL_SIDES.length];
+    return {drill,live:lanes[gold],decoy:lanes[1-gold]};
+  }
+  if(drill===1){
+    const t=(s.elapsed-6500)/800+s.hits*1.6;
+    return {drill,live:{x:350+Math.sin(t)*100,y:99+Math.sin(t*.8)*28,r}};
+  }
+  const [x,y]=RANGE_LANES[s.hits%RANGE_LANES.length];
+  return {drill,live:{x,y,r}};
 }
 
-function paintTarget(g,x,y,r){
+function paintTarget(g,x,y,r,kind='normal'){
   g.save();
   g.strokeStyle='#5c4333';g.lineWidth=3;
   scircle(g,x,y+2,r,'#a16e42');
   scircle(g,x,y,r,'#f0d2a0');
   g.lineWidth=1.5;g.strokeStyle='#a76c49';
-  scircle(g,x,y,r*.78,'#bb5e3b');
-  scircle(g,x,y,r*.54,'#fbdfab');
-  scircle(g,x,y,r*.30,'#bb5e3b');
+  if(kind==='decoy'){
+    scircle(g,x,y,r*.78,'#79867a');scircle(g,x,y,r*.55,'#b3b9a5');
+    g.strokeStyle='#46534e';g.lineWidth=r*.13;
+    sline(g,x-r*.24,y-r*.24,x+r*.24,y+r*.24);sline(g,x+r*.24,y-r*.24,x-r*.24,y+r*.24);
+  }else if(kind==='gold'){
+    scircle(g,x,y,r*.80,'#8c672d');scircle(g,x,y,r*.68,'#edc16a');
+    g.strokeStyle='#644c35';g.lineWidth=1.6;g.fillStyle='#71502f';g.beginPath();
+    for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,d=r*(i%2?.21:.44);
+      if(!i)g.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);else g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d);}
+    g.closePath();g.fill();g.stroke();
+  }else{
+    scircle(g,x,y,r*.78,'#bb5e3b');scircle(g,x,y,r*.54,'#fbdfab');scircle(g,x,y,r*.30,'#bb5e3b');
+  }
   g.restore();
 }
 
@@ -118,6 +151,10 @@ function renderCampRange(content){
   purse.appendChild(createPartsBadge(balance));top.appendChild(purse);
   layout.appendChild(top);content.appendChild(layout);
 
+  if(tier===2&&campProfile.rangeBest<12){
+    const prize=campNode('small',gameText('Компас стрелка · 12 попаданий за серию','Marksman compass · 12 hits in one round'),'camp-footnote');
+    layout.appendChild(prize);
+  }
   const button=campNode('button',undefined,'range-board');
   button.type='button';button.id='rangeBoard';button.disabled=tier===0;
   button.setAttribute('aria-label',tier?gameText('Выстрелить. Стрелки — прицел, пробел — выстрел','Shoot. Arrow keys to aim, Space to fire'):gameText('Чертёж тира','Shooting range blueprint'));
@@ -140,7 +177,7 @@ function renderCampRange(content){
   }
   let touch=null;
   button.onpointerdown=e=>{
-    touch=e.isPrimary&&e.pointerType==='touch'?{x:e.clientX,y:e.clientY,time:performance.now(),target:targetAtRange(rangeSession)}:null;
+    touch=e.isPrimary&&e.pointerType==='touch'?{x:e.clientX,y:e.clientY,time:performance.now(),frame:rangeBoard.frame}:null;
   };
   button.onpointercancel=()=>{touch=null;};
   button.onclick=e=>{
@@ -149,13 +186,13 @@ function renderCampRange(content){
     const start=touch;touch=null;
     if(start&&!keyboard&&(performance.now()-start.time>650||Math.hypot(e.clientX-start.x,e.clientY-start.y)>14))return;
     const x=keyboard?rangeSession.aim:((start?.x??e.clientX)-r.left)*520/r.width;
-    const y=keyboard?110:((start?.y??e.clientY)-r.top)*210/r.height;
-    shootAtRange(x,y,start?.target,keyboard);
+    const y=keyboard?rangeSession.aimY:((start?.y??e.clientY)-r.top)*210/r.height;
+    shootAtRange(x,y,start?.frame||rangeBoard.frame,keyboard);
   };
   if(tier<2){
     const cost=ECONOMY_PRICES.range[tier],buy=campNode('button',undefined,'range-action');
     buy.id='rangeBuild';buy.type='button';buy.disabled=balance<cost||campReadOnly;
-    const label=tier?gameText('Подвижные мишени','Moving targets'):gameText('Построить тир','Build range');
+    const label=tier?gameText('Открыть три рубежа','Unlock three drills'):gameText('Построить тир','Build range');
     buy.appendChild(campNode('span',label));buy.appendChild(createPartsBadge(cost));
     buy.onclick=()=>{
       if(document.getElementById(buy.id)!==buy||!campPanelActive)return;
@@ -164,10 +201,10 @@ function renderCampRange(content){
     };
     controls.appendChild(buy);
   }else{
-    const start=campNode('button',gameText('Начать серию · 20 с','Start round · 20 s'),'range-action');
+    const start=campNode('button',undefined,'range-action');
     start.id='rangeStart';start.type='button';controls.appendChild(start);
     start.onclick=()=>{
-      if(Playables.blocked||rangeSession?.playing||!campPanelActive||campActiveSection!=='campWorkshop')return;
+      if(rangeBoard?.start!==start||Playables.blocked||rangeSession?.playing||!campPanelActive||campActiveSection!=='campWorkshop')return;
       rangeSession=newRangeSession();rangeSession.playing=true;rangeSession.last=performance.now();
       start.hidden=true;button.focus({preventScroll:true});tickCampRange(performance.now(),true);
     };
@@ -182,47 +219,82 @@ function renderCampRange(content){
   sizeTarget();
 }
 
-function shootAtRange(x,y,pressedTarget,keyboard=false){
+function shootAtRange(x,y,frame,keyboard=false){
   const s=rangeSession,now=performance.now();
   if(!s||!rangeBoard||!campPanelActive||campActiveSection!=='campWorkshop'||!economyRangeTier()||Playables.blocked||document.hidden)return;
   tickCampRange(now);
-  if(s.finished||now-s.lastShot<180)return;
-  const target=pressedTarget||targetAtRange(s),hit=Math.hypot(target.x-x,target.y-y)<=target.r;
-  s.lastShot=now;s.shots++;s.hits+=Number(hit);s.impact={x,y,hit};
-  s.showAim=keyboard;s.aim=Math.max(220,Math.min(485,x));
+  if(s.finished||now-s.lastShot<180||!Number.isFinite(x+y))return;
+  // Judge a moving plate where it was drawn when touched. A held press cannot
+  // leak into the next drill, another round or a replacement target.
+  if(frame&&(frame.session!==s||frame.serial!==s.hits||frame.drill!==rangeDrill(s)))return;
+  const targets=frame||rangeTargets(s),target=targets.live;
+  const offset=Math.hypot(target.x-x,target.y-y),hit=offset<=target.r,center=hit&&offset<=target.r*.32;
+  const wrong=!hit&&targets.decoy&&Math.hypot(targets.decoy.x-x,targets.decoy.y-y)<=targets.decoy.r;
+  s.lastShot=now;s.shots++;s.streak=hit?s.streak+1:0;
+  const multiplier=Math.min(3,1+Math.floor(s.streak/3)),gain=hit?(center?2:1)*multiplier:0;
+  if(hit){s.hits++;s.points+=gain;}
+  s.impact={x,y,hit,center,wrong,gain,multiplier};
+  s.showAim=keyboard;s.aim=Math.max(0,Math.min(520,x));s.aimY=Math.max(0,Math.min(210,y));
   const w=campProfile.weapon;soundCue(w==='sniper'?'arrow':w==='basic'?'rifle':w,null,.7);
   tickCampRange(now,true);
 }
 
 function handleCampRangeKey(e){
-  if(!rangeSession||document.activeElement!==rangeBoard?.button||!['ArrowLeft','ArrowRight'].includes(e.key))return false;
+  if(!rangeSession||document.activeElement!==rangeBoard?.button||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return false;
   e.preventDefault();rangeSession.showAim=true;
-  rangeSession.aim=Math.max(220,Math.min(485,rangeSession.aim+(e.key==='ArrowLeft'?-12:12)));
+  const dx=e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,dy=e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0;
+  rangeSession.aim=Math.max(195,Math.min(497,rangeSession.aim+dx));rangeSession.aimY=Math.max(44,Math.min(159,rangeSession.aimY+dy));
   tickCampRange(performance.now(),true);return true;
 }
 
 function paintRangePractice(g,s,tier,now){
-  const target=targetAtRange(s),age=now-s.lastShot;
-  g.lineCap='round';g.lineWidth=5;g.strokeStyle='#786549';
-  sline(g,target.x,target.y+12,target.x,tier===2?163:172);
-  if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#aca78c');}
-  else{sline(g,target.x-11,173,target.x+11,173);}
-  paintTarget(g,target.x,target.y,target.r);
+  const targets=rangeTargets(s),age=now-s.lastShot;
+  rangeBoard.frame={...targets,session:s,serial:s.hits};
+  const paintPlate=(target,kind)=>{
+    g.lineCap='round';g.lineWidth=4;g.strokeStyle='#786549';sline(g,target.x,target.y+12,target.x,tier===2?163:172);
+    if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#aca78c');}
+    else sline(g,target.x-11,173,target.x+11,173);
+    paintTarget(g,target.x,target.y,target.r,kind);
+  };
+  if(targets.decoy)paintPlate(targets.decoy,'decoy');
+  paintPlate(targets.live,targets.decoy?'gold':'normal');
   const weapon=campProfile.weapon,scale=1.76,hx=76,hy=169;
-  drawHero(g,hx,hy,1,.24,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:0,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},scale,0,age<90?1:0,{yaw:.18,headYaw:.15});
+  const point=age<325&&s.impact?s.impact:s.showAim?{x:s.aim,y:s.aimY}:targets.live;
+  const aim=Math.atan2(point.y-(hy-36*scale),Math.max(45,point.x-hx));
+  drawHero(g,hx,hy,1,.24,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:0,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},scale,aim,age<90?1:0,{yaw:.18,headYaw:.15});
   if(s.showAim){
     g.strokeStyle='#284e48';g.lineWidth=1.8;
-    const x=s.aim;sline(g,x-10,110,x-4,110);sline(g,x+4,110,x+10,110);sline(g,x,100,x,106);sline(g,x,114,x,120);
+    const x=s.aim,y=s.aimY;sline(g,x-10,y,x-4,y);sline(g,x+4,y,x+10,y);sline(g,x,y-10,x,y-4);sline(g,x,y+4,x,y+10);
   }
-  if(!s.impact||age>=340)return;
+  if(!s.impact||age>=460)return;
   const impact=s.impact;
-  g.globalAlpha=Math.max(0,1-age/340);
   if(age<125){
-    const tip=gunMuzzlePoint(weapon,0),anchor=heroRestWeaponAnchor(weapon,0,1,0,1);
-    const fromX=hx+(anchor[0]+6.5+tip.x*1.3)*scale,fromY=hy+(anchor[1]+tip.y*1.3)*scale;
+    const tip=gunMuzzlePoint(weapon,0),anchor=heroRestWeaponAnchor(weapon,0,1,aim,1);
+    const forward=6.5+tip.x*1.3,perp=tip.y*1.3,cs=Math.cos(aim),sn=Math.sin(aim);
+    const fromX=hx+(anchor[0]+cs*forward-sn*perp)*scale,fromY=hy+(anchor[1]+sn*forward+cs*perp)*scale;
     g.strokeStyle=weapon==='laser'?'#4ba2ad':'#a07b49';g.lineWidth=2;sline(g,fromX,fromY,impact.x,impact.y);
   }
-  g.strokeStyle=impact.hit?'#fff5c8':'#775d47';g.lineWidth=3;g.beginPath();g.arc(impact.x,impact.y,5+age/22,0,7);g.stroke();
+  g.globalAlpha=Math.min(1,Math.max(0,(460-age)/190));
+  if(age<200){
+    g.strokeStyle=impact.hit?'#fff5c8':'#775d47';g.lineWidth=2.5;
+    g.beginPath();g.arc(impact.x,impact.y,5+age/24,0,Math.PI*2);g.stroke();
+  }
+  const text=impact.hit?'+'+impact.gain:impact.wrong?gameText('Нужна ★','Aim for ★'):'×';
+  const x=Math.max(42,Math.min(477,impact.x)),y=Math.max(30,impact.y-17-Math.min(11,age/22));
+  g.font='900 20px system-ui';g.textAlign='center';g.strokeStyle='#fff4d8';g.lineWidth=4;g.strokeText(text,x,y);
+  g.fillStyle=impact.center?'#8b4f23':impact.hit?'#37564c':'#814d36';g.fillText(text,x,y);
+}
+
+function rangeStatus(s,tier){
+  if(!tier)return gameText('2 детали за стадию · 8 за рюкзак босса','2 parts per wave · 8 per boss pack');
+  if(s.finished){
+    return gameText('Очки ','Score ')+s.points+' · '+gameText('попадания ','hits ')+s.hits+'/'+s.shots+' · '+gameText('рекорд ','best ')+(campProfile.rangeScoreBest||0)+(s.compassUnlocked?gameText(' · Открыт компас стрелка!',' · Marksman compass unlocked!'):'');
+  }
+  if(s.playing)return gameText(...RANGE_DRILLS[rangeDrill(s)])+' · '+s.points+gameText(' очк.',' pts')+(s.streak>=3?' · ×'+Math.min(3,1+Math.floor(s.streak/3)):'');
+  if(s.shots)return gameText('Разминка · попадания ','Practice · hits ')+s.hits+'/'+s.shots;
+  if(tier===1)return gameText('Попади в центр. После попадания мишень меняет место.','Aim for the centre. Each hit reveals a new target.');
+  return campProfile.rangeScoreBest>0?gameText('Рекорд ','Best ')+campProfile.rangeScoreBest+gameText(' очк.',' pts')+' · '+gameText('Рекорд попаданий ','Most hits ')+campProfile.rangeBest
+    :campProfile.rangeBest>0?gameText('Рекорд попаданий ','Most hits ')+campProfile.rangeBest:gameText('Центр даёт 2 очка. Три попадания подряд — множитель.','Bullseyes give 2 points. Three hits in a row build a multiplier.');
 }
 
 function tickCampRange(now,force=false){
@@ -231,21 +303,21 @@ function tickCampRange(now,force=false){
   if(s.playing){
     if(s.last!==null)s.elapsed+=Math.max(0,now-s.last);s.last=now;
     if(s.elapsed>=RANGE_DURATION){
-      s.elapsed=RANGE_DURATION;s.playing=false;s.finished=true;force=true;recordRangeBest(s.hits);
+      const hadCompass=campProfile.rangeBest>=12;
+      s.elapsed=RANGE_DURATION;s.playing=false;s.finished=true;force=true;recordRangeBest(s.hits,s.points);
+      s.compassUnlocked=!hadCompass&&campProfile.rangeBest>=12;
     }
   }
-  if(!force&&(!s.playing&&now-s.lastShot>500&&s.lastPaint>s.lastShot+350||now-s.lastPaint<32))return;
+  if(!force&&(!s.playing&&now-s.lastShot>550&&s.lastPaint>=s.lastShot+460||now-s.lastPaint<32))return;
   s.lastPaint=now;
   const tier=economyRangeTier(),g=board.canvas.getContext('2d');
   g.save();g.vackyStableSketch=true;g.drawImage(board.backdrop,0,0);
   if(tier)paintRangePractice(g,s,tier,now);g.restore();
-  let value;
-  if(!tier)value=gameText('2 детали за стадию · 8 за рюкзак босса','2 parts per wave · 8 per boss pack');
-  else if(s.finished)value=gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots+gameText(' · Рекорд тира: ',' · Range best: ')+campProfile.rangeBest;
-  else if(s.shots||s.playing)value=gameText('Попадания: ','Hits: ')+s.hits+'/'+s.shots;
-  else value=gameText('Коснись мишени, чтобы выстрелить.','Tap the target to shoot.');
+  const value=rangeStatus(s,tier);
   if(board.status.textContent!==value)board.status.textContent=value;
   if(board.start){
+    const label=s.finished?gameText('Ещё серия · 20 с','Play again · 20 s'):gameText('Три рубежа · 20 с','Three drills · 20 s');
+    if(board.start.textContent!==label)board.start.textContent=label;
     board.start.hidden=s.playing;board.clock.hidden=!s.playing;
     if(s.playing){
       const remaining=Math.ceil((RANGE_DURATION-s.elapsed)/1000)+gameText(' с',' s');

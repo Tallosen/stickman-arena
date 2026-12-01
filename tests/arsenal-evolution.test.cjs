@@ -21,7 +21,7 @@ enemies=[10,20,30].map(x=>({x:1000+x,y:1000,r:1,hp:100}));const oldHit=hit;hit=(
 makeHeroShot({x:1000,y:1000},0,10,'laser',{source:'hand'});updateHeroProjectiles(34,2);hit=oldHit;
 assert.deepEqual(enemies.map(e=>e.hp),[90,90,100]);assert.equal(shots.length,0);
 // Old unlocked minigun preference migrates to the energy path, preserving achievements.
-const veteran={...blankCamp(),weapon:'minigun',kills:777,bosses:4,stage:20,wins:2,shotgunStage:10,clean:1,bossTypes:[...CAMP_BOSSES],trialWins:{rush:true},style:'ember'};
+const veteran={...blankCamp(),version:1,weapon:'minigun',kills:777,bosses:4,stage:20,wins:2,shotgunStage:10,clean:1,bossTypes:[...CAMP_BOSSES],trialWins:{rush:true},style:'ember'};
 let writes=0;localStorage.getItem=()=>JSON.stringify(veteran);localStorage.setItem=()=>writes++;
 campProfile=loadCamp();assert.equal(writes,0);assert.equal(campProfile.weapon,'laser');assert.equal(campProfile.kills,777);assert.equal(campProfile.wins,2);
 for(const w of ARSENAL_BRANCHES){assert(campChoose('weapon',w));reset();assert.equal(P.wtype,w);assert.equal(P.gear.gun,0);}
