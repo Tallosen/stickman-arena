@@ -1,6 +1,6 @@
 {
   "name": "vacky-stickman-arena",
-  "version": "0.212.0",
+  "version": "0.213.0",
   "private": true,
   "description": "Stickman Arena development source and automated checks",
   "scripts": {

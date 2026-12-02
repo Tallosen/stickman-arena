@@ -171,18 +171,22 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
  if(cloud){system.pause();el('settingsLaunchstart').onclick();assert(!settings.isOpen(),'SDK suspension must block settings');system.resume();await tick();}
  assert(html.indexOf('class="camp-dock"')<html.indexOf('id="btnStart"'),'Preparation must precede Play');
  assert(el('campDockProgress').textContent.startsWith('0/8'));
- for(const [button,heading] of [['btnCampEquipment','campEquipment'],['btnCampTrials','campTrials']]){
-  el(button).onclick();assert(!el('campDialog').classList.contains('hidden'));assert(el(heading).focused,'Direct camp section not focused');
-  assert.equal(el('campNav-'+heading).getAttribute('aria-pressed'),'true');
-  assert(!el('campGoals'),'Quests must not render in other sections');
-  if(heading==='campEquipment'){assert(el('camp-weapon-sniper').disabled);assert(!el('camp-style-classic'));assert(el('campEquipment-appearance'));assert(!el('camp-trial-rush'));}
-  else{assert(el('camp-trial-rush').disabled);assert(!el('camp-weapon-sniper'));assert(!el('camp-style-classic'));}
-  el('btnCloseCamp').onclick();
+ const routes=[['btnCamp','campGoals'],['btnCampEquipment','campEquipment'],['campShopLaunch','campShop'],['btnCampTrials','campTrials'],['btnCampWorkshop','campWorkshop']];
+ const dock=html.match(/<[^>]+id="campDockNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];assert(dock,'Camp dock navigation missing');
+ assert.deepEqual(Array.from(dock.matchAll(/<button\b[^>]*\bid="([^"]+)"/g),m=>m[1]),routes.map(([button])=>button),'Home and in-dialog routes must have the same order');
+ for(const [button,heading] of routes.slice(1)){
+  document.activeElement=el(button);el(button).onclick();assert(!el('campDialog').classList.contains('hidden'));assert(el(heading).focused,'Direct camp section not focused');
+  assert.equal(el('campNav-'+heading).getAttribute('aria-pressed'),'true');assert(!el('campGoals'),'Quests must not render in other sections');
+  assert.equal(!!el('arsenalFire'),heading==='campEquipment');assert.equal(!!el('wardrobeSlot-cape'),heading==='campShop');
+  assert.equal(!!el('camp-trial-rush'),heading==='campTrials');
+  if(heading==='campEquipment')assert(el('camp-weapon-sniper').disabled);
+  if(heading==='campTrials')assert(el('camp-trial-rush').disabled);
+  el('btnCloseCamp').onclick();assert(el(button).focused,'Closing camp must return to the launcher');
  }
  assert.equal(JSON.stringify({P:api.P,meta:api.meta,inventory:api.inventory}),beforeCamp,'Camp navigation mutates gameplay');
  el('btnCamp').onclick();assert(!el('campDialog').classList.contains('hidden'));assert(el('campTitle').focused);
  assert.equal(el('campContent').querySelectorAll('*').filter(e=>e.tag==='article').length,8);
- assert.equal(el('campContent').querySelectorAll('*').find(e=>e.tag==='nav').children.length,4);
+ assert.deepEqual(el('campContent').querySelectorAll('*').find(e=>e.tag==='nav').children.map(e=>e.id),routes.map(([,id])=>'campNav-'+id));
  assert(!el('camp-weapon-sniper'));assert(!el('camp-trial-rush'));
  el('campPanel').scrollTop=250;el('campNav-campEquipment').onclick();
  assert.equal(el('campPanel').scrollTop,0);assert(!el('campGoals'));assert(el('campNav-campEquipment').focused);
@@ -190,9 +194,11 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
  document.activeElement=el('campNav-campEquipment');api.language('en');await tick();
  assert(el('camp-weapon-basic'));assert(!el('campGoals'));assert(el('campNav-campEquipment').focused,'Refresh lost navigation focus');
  assert.equal(el('campTitle').textContent,'Arsenal');
- assert(el('camp-weapon-laser'));assert(!el('camp-weapon-minigun'));assert(!el('camp-style-royal'));
- el('campEquipment-appearance').onclick();assert(el('camp-style-royal'));assert(el('camp-style-astral'));assert(!el('arsenalFire'));assert(!el('camp-weapon-basic'));
- el('campEquipment-weapons').onclick();assert(el('arsenalFire'));assert(!el('camp-style-royal'));
+ assert(el('camp-weapon-laser'));assert(!el('camp-weapon-minigun'));assert(!el('wardrobePreview'));
+ el('arsenal-level-3').onclick();el('campNav-campShop').onclick();assert(el('wardrobePreview'));assert(!el('arsenalFire'));assert(!el('camp-weapon-basic'));
+ el('wardrobeSlot-cape').onclick();assert(el('wardrobeItem-astral'));el('wardrobeItem-royal').onclick();
+ assert.equal(el('wardrobeItem-royal').getAttribute('aria-pressed'),'true');assert(el('wardrobeSave').disabled,'A fresh profile may only try on the royal cape');
+ el('campNav-campEquipment').onclick();assert(el('arsenalFire'));assert(!el('wardrobePreview'));assert.equal(el('arsenal-level-3').getAttribute('aria-pressed'),'true');
  const previewState=JSON.stringify({gear:api.P.gear,inventory:api.inventory,profile:box.testAdmin.profile()});
  for(let lv=0;lv<=4;lv++){el('arsenal-level-'+lv).onclick();assert.equal(el('arsenal-level-'+lv).attrs['aria-pressed'],'true');await frame(40);}
  assert(!el('arsenalListen'));assert.equal(el('arsenalFire').tag,'button');el('arsenalFire').onclick();assert.equal(JSON.stringify({gear:api.P.gear,inventory:api.inventory,profile:box.testAdmin.profile()}),previewState,'Preview changed real equipment, profile or stock');

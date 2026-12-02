@@ -132,7 +132,7 @@ function initAdminUI(){
  };
  let grid=group('Быстрая проверка лагеря','Все 8 заданий и их награды одним нажатием. Работает и во время забега: герой, снаряжение и текущий бой не меняются. Только QA-профиль.');
  button(grid,'Завершить все задания лагеря',()=>adminCampFixture('all'));
- button(grid,'Мастерская · +56 деталей',()=>runSaveAction(()=>{const next=campDraft||campProfile;const ok=saveCamp({...next,parts:Math.min(1e9,next.parts+56)});if(ok)refreshCampMenu();return ok;},true));
+ button(grid,'Лагерь · +56 деталей',()=>runSaveAction(()=>{const next=campDraft||campProfile;const ok=saveCamp({...next,parts:Math.min(1e9,next.parts+56)});if(ok)refreshCampMenu();return ok;},true));
  button(grid,'Выполнить следующее задание → лагерь',adminNextCampGoal,()=>!!campNextGoal());
  adminNodes.reset=button(grid,'Сбросить все задания лагеря',()=>{
   if(!adminResetArmed){adminResetArmed=true;return true;}

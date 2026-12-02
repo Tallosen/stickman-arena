@@ -36,7 +36,7 @@ function setup(){
  h.run(`let uiLanguage='ru',menuScenePainted=false,menuHasRun=false,menuDeparture=null,languageMenuActive=false;
  function tutorialOpen(){return false;}function gameHelpOpen(){return false;}function settingsOpen(){return false;}
  function soundCue(){};reset();`);
- for(const file of ['camp-progress','camp-ui'])h.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
+ for(const file of ['camp-wardrobe','camp-progress','economy','camp-ui'])h.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
  return {h,document,el:id=>document.getElementById(id)};
 }
 const {h,document,el}=setup();
@@ -48,7 +48,7 @@ const full=`campProfile={...blankCamp(),kills:3500,midBossWins:3,bosses:4,stage:
 for(const language of ['ru','en'])for(const complete of [false,true]){
  h.run(`closeCampPanel();uiLanguage=${JSON.stringify(language)};campReadOnly=false;campSaveError=false;campProfile=blankCamp();${complete?full:''}`);
  const before=snapshot();assert(h.run(`openCampPanel('campEquipment')`));
- assert.equal(h.run('campEquipmentView'),'weapons');assert(el('arsenalFire'));assert(!el('campStylePreview'));assert(!el('camp-style-classic'));
+ assert.equal(h.run('campActiveSection'),'campEquipment');assert(el('arsenalFire'));assert(!el('wardrobePreview'));assert(!el('wardrobeSlot-cape'));
  for(const weapon of ['basic','shotgun','sniper','laser']){
   const b=el('camp-weapon-'+weapon);assert(b?.querySelector('canvas'),'Weapon choices need an image');
   assert.equal(b.disabled,!complete&&weapon!=='basic');
@@ -63,18 +63,24 @@ for(const language of ['ru','en'])for(const complete of [false,true]){
  }
  assert(content().textContent.length<700,'Weapons view still reads like a long description');
  const oldFire=el('arsenalFire'),oldLevel=el('arsenal-level-0'),oldWeapon=el('camp-weapon-basic');
- click(el('campEquipment-appearance'));
- assert.equal(h.run('campEquipmentView'),'appearance');assert(el('campStylePreview'));assert(!el('arsenalFire'));assert(!el('camp-weapon-basic'));
- assert.equal(content().querySelectorAll('button').filter(b=>b.id?.startsWith('camp-style-')).length,6);
  const stored=h.run('JSON.stringify(campProfile)'),preview=h.run('arsenalPreviewLevel');
+ click(el('campNav-campShop'));
+ assert.equal(h.run('campActiveSection'),'campShop');assert(el('wardrobePreview'));assert(!el('arsenalFire'));assert(!el('camp-weapon-basic'));
  click(oldFire);click(oldLevel);click(oldWeapon);assert.equal(h.run('JSON.stringify(campProfile)'),stored);assert.equal(h.run('arsenalPreviewLevel'),preview);
- for(const style of ['classic','tide','ember','ranger','royal','astral']){
-  const b=el('camp-style-'+style);assert(b?.querySelector('canvas'));assert.equal(b.disabled,!complete&&style!=='classic');
-  if(b.disabled)assert(b.textContent.trim().length>5,'A locked cape needs a visible reason');
+ click(el('wardrobeSlot-cape'));
+ const capes=['classic','tide','ember','ranger','royal','astral'];
+ assert.equal(content().querySelectorAll('.wardrobe-item').length,capes.length);
+ for(const style of capes){
+  const b=el('wardrobeItem-'+style);assert(b?.querySelector('canvas'));assert(!b.disabled,'Every cape can be tried on');
+  if(!complete&&style!=='classic')assert(b.querySelector('small').textContent.trim().length>4,'Locked cape needs a visible quest condition');
  }
- assert(content().textContent.length<900,'Appearance view should not be another manual');
- const oldStyle=el('camp-style-classic');click(el('campNav-campGoals'));
- assert.equal(content().querySelectorAll('article').length,8);assert(!el('campStylePreview'));assert(!el('arsenalFire'));
+ click(el('wardrobeItem-royal'));assert.equal(el('wardrobeItem-royal').getAttribute('aria-pressed'),'true');
+ assert.equal(el('wardrobeSave').disabled,!complete,'Quest completion unlocks equipping the previewed cape');
+ assert.equal(h.run('JSON.stringify(campProfile)'),stored,'Trying on a cape changed the saved outfit');
+ const oldStyle=el('wardrobeItem-astral'),oldSave=el('wardrobeSave');
+ click(el('campNav-campEquipment'));assert.equal(el('arsenal-level-'+preview).getAttribute('aria-pressed'),'true','Browsing the shop lost the weapon tier preview');
+ click(el('campNav-campGoals'));
+ assert.equal(content().querySelectorAll('article').length,8);assert(!el('wardrobePreview'));assert(!el('arsenalFire'));
  const first=el('camp-goal-first'),ten=el('camp-goal-ten');assert(first&&ten);
  click(first);assert.equal(el('camp-goal-first').getAttribute('aria-expanded'),'true');
  assert.equal(openDetails().length,1);assert(openDetails()[0].textContent.length>10);
@@ -83,13 +89,14 @@ for(const language of ['ru','en'])for(const complete of [false,true]){
  click(el('camp-goal-ten'));assert.equal(el('camp-goal-ten').getAttribute('aria-expanded'),'true');
  assert.equal(el('camp-goal-first').getAttribute('aria-expanded'),'false');assert.equal(openDetails().length,1);
  const activeGoal=h.run('campExpandedGoal');click(first);assert.equal(h.run('campExpandedGoal'),activeGoal,'Detached quest button reopened a panel');
- click(oldStyle);assert.equal(h.run('JSON.stringify(campProfile)'),stored);
+ const oldDraft=h.run('JSON.stringify(wardrobeDraft)');click(oldStyle);click(oldSave);
+ assert.equal(h.run('JSON.stringify(wardrobeDraft)'),oldDraft);assert.equal(h.run('JSON.stringify(campProfile)'),stored);
  click(el('campNav-campTrials'));for(const mode of ['normal','rush','elites','bosses']){
   const b=el('camp-trial-'+mode);assert(b);assert.equal(b.disabled,!complete&&mode!=='normal');
   const amount={rush:'15',elites:'30',bosses:'25'}[mode];if(amount)assert(b.textContent.includes(amount),'Trial modifier is not visible');
  }
  assert.equal(snapshot(),before,'Browsing or previewing changed the current run');
- h.run('closeCampPanel();');assert(h.run(`openCampPanel('campEquipment')`));assert.equal(h.run('campEquipmentView'),'weapons');
+ h.run('closeCampPanel();');assert(h.run(`openCampPanel('campEquipment')`));assert.equal(h.run('campActiveSection'),'campEquipment');assert(el('arsenalFire'));
 }
 
 h.run(`closeCampPanel();${full}openCampPanel('campEquipment');`);
@@ -101,9 +108,9 @@ assert(h.run('campSaveError'));assert(content().querySelector('.camp-save-warnin
 h.box.failWrite=false;click(el('campRetrySave'));assert(!h.run('campSaveError'));assert.equal(h.run('campProfile.weapon'),'shotgun');
 h.run('campReadOnly=true;renderCampPanel();');assert(el('camp-weapon-basic').disabled);assert(content().querySelector('.camp-save-warning').textContent.length>15);assert(!el('campRetrySave'));
 h.run('campReadOnly=false;renderCampPanel();');h.box.Playables.blocked=true;
-const section=h.run('campEquipmentView'),profile=h.run('JSON.stringify(campProfile)');click(el('campEquipment-appearance'));click(el('camp-weapon-basic'));
-assert.equal(h.run('campEquipmentView'),section);assert.equal(h.run('JSON.stringify(campProfile)'),profile);h.box.Playables.blocked=false;
-const staleTab=el('campEquipment-appearance');h.run('closeCampPanel();');click(staleTab);assert.equal(h.run('campEquipmentView'),section,'Closed panel changed subtab');
+const section=h.run('campActiveSection'),profile=h.run('JSON.stringify(campProfile)');click(el('campNav-campShop'));click(el('camp-weapon-basic'));
+assert.equal(h.run('campActiveSection'),section);assert.equal(h.run('JSON.stringify(campProfile)'),profile);h.box.Playables.blocked=false;
+const staleTab=el('campNav-campShop');h.run('closeCampPanel();');click(staleTab);assert.equal(h.run('campActiveSection'),section,'Closed camp navigated to the shop');
 
 // Native rendering: the arrow starts at the rendered bow's muzzle, including
 // the rest-pose anchor introduced for reachable arms in 0.203.
@@ -111,7 +118,7 @@ const native=make({native:true,width:520,height:230});native.box.assert=assert;
 for(const file of ['camp-progress','camp-ui'])native.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
 const nativeGet=native.box.document.getElementById,fire={};native.box.testFire=fire;
 native.box.document.getElementById=id=>id==='arsenalPreview'?native.canvas:id==='arsenalFire'?fire:nativeGet(id);
-native.run(`reset();campPanelActive=true;campActiveSection='campEquipment';campEquipmentView='weapons';campProfile.weapon='sniper';arsenalPreviewLevel=0;
+native.run(`reset();campPanelActive=true;campActiveSection='campEquipment';campProfile.weapon='sniper';arsenalPreviewLevel=0;
 let gunMatrix=null,drawnTip=null,projectileLines=[];const oldGun=drawGunModel,oldLine=sline;
 drawGunModel=(g,...args)=>{gunMatrix=g.getTransform();const t=gunMuzzlePoint('sniper',0);drawnTip=[gunMatrix.a*t.x+gunMatrix.c*t.y+gunMatrix.e,gunMatrix.b*t.x+gunMatrix.d*t.y+gunMatrix.f];return oldGun(g,...args);};
 sline=(g,x1,y1,x2,y2)=>{if(g.strokeStyle==='#805b35'&&Math.abs(y1-y2)<1e-7)projectileLines.push([x1,y1,x2,y2]);return oldLine(g,x1,y1,x2,y2);};

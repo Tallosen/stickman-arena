@@ -12,7 +12,7 @@ let rangeSession=null,rangeBoard=null;
 function refreshRangeDock(){
   const label=document.getElementById('campWorkshopLabel');
   const balance=document.getElementById('campDockBalance');
-  if(label)label.textContent=gameText('Мастерская','Workshop');
+  if(label)label.textContent=gameText('Тир','Range');
   if(balance){
     balance.replaceChildren();
     balance.appendChild(createPartsBadge(economyCampBalance()));

@@ -4,6 +4,7 @@ const CAMP_KEY='vacky_arena_camp_v1';
 const CAMP_BOSSES=['bruiser','gunner','shaman','hunter'];
 const CAMP_TRIALS=['normal','rush','elites','bosses'];
 const CAMP_STYLES=['classic','tide','ember','ranger','royal','astral'];
+const CAMP_STYLE_GOALS={tide:'shotgun',ember:'trial',ranger:'first',royal:'clear',astral:'collection'};
 function weaponGoal(id,stat,target,reward){
  return {id,stat,target,reward,value:p=>p.legacyWeaponGoals.includes(id)?target:p[stat]};
 }
@@ -95,7 +96,7 @@ function retryCampSave(){
 }
 function campUnlocked(id,p=campProfile){const goal=CAMP_GOALS.find(g=>g.id===id);return !!goal&&goal.value(p)>=goal.target;}
 function campWeaponOpen(w,p=campProfile){const goal={shotgun:'first',sniper:'ten',minigun:'crowd',laser:'crowd'}[w];return w==='basic'||!!goal&&campUnlocked(goal,p);}
-function campStyleOpen(s,p=campProfile){const goal={tide:'shotgun',ember:'trial',ranger:'first',royal:'clear',astral:'collection'}[s];return s==='classic'||!!goal&&campUnlocked(goal,p);}
+function campStyleOpen(s,p=campProfile){const goal=CAMP_STYLE_GOALS[s];return s==='classic'||!!goal&&campUnlocked(goal,p);}
 function campNextGoal(){return CAMP_GOALS.find(g=>!campUnlocked(g.id))||null;}
 function saveCamp(next){
  if(campReadOnly)return false;
