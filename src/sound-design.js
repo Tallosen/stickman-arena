@@ -175,7 +175,7 @@ function playSound(name,x=null,custom=null,gain=1,useRecording=true,role=null){
    pan=a.createStereoPanner();pan.pan.value=Math.max(-.65,Math.min(.65,(x-P.x)/450));level.connect(pan);pan.connect(audioMaster);
   }else level.connect(audioMaster);
   let focusTarget=nominalGain,started=false,cleaned=false;
-  const voice={priority:spec.priority||0,group,peakBudget:nominalGain*peak,
+  const voice={priority:spec.priority||0,group,rangeMusic:role==='range-shot',peakBudget:nominalGain*peak,
    focus(active,time){
     const duck=active?(weaponVoice?.42:['impact','foley','blast','pet'].includes(group)?.72:1):1,target=nominalGain*duck;
     if(target===focusTarget)return;const falling=target<focusTarget;focusTarget=target;
@@ -196,4 +196,71 @@ function playDesignedNoise(d,v,cut,sweep){
 }
 function playDesignedChain(notes,ty,v){
  return playSound('level',null,null,Math.min(1,v/.065));
+}
+
+// Four bars in D minor. The pulse carries the lower register; only scored hits
+// play the lead line. Every event is started by the range clock or the player.
+const RANGE_MELODY=[62,65,69,67,65,69,72,69,67,69,74,72,69,67,65,62];
+const RANGE_BASS=[50,53,55,50];
+const RANGE_TIMBRES={
+ basic:{wave:'triangle',octave:1,partial:2,mix:.16,attack:.005,length:.26},
+ shotgun:{wave:'triangle',octave:.5,partial:2,mix:.38,attack:.006,length:.33},
+ sniper:{wave:'sine',octave:1,partial:3,mix:.16,attack:.008,length:.38},
+ laser:{wave:'sine',octave:1,partial:2.004,mix:.36,attack:.014,length:.43}
+};
+const RANGE_DOWNBEAT={wave:'sine',octave:1,partial:2,mix:.25,attack:.004,length:.16};
+const RANGE_BACKBEAT={wave:'triangle',octave:2,partial:2.5,mix:.18,attack:.004,length:.075};
+
+function playRangeTone(midi,timbre,gain){
+ if(!gameAudioAllowed()||(typeof document!=='undefined'&&document.hidden))return false;
+ const live=[...audioVoices];
+ if(live.length>=24||live.filter(v=>v.group==='range-music').length>=4)return false;
+ const reserved=live.reduce((sum,v)=>sum+(v.peakBudget||0),0);
+ const level=Math.min(gain,Math.max(0,.52-reserved));
+ if(level<.001)return false;
+ let context,envelope,cleaned=false;
+ const oscillators=[],weights=[];
+ const voice={group:'range-music',rangeMusic:true,priority:0,peakBudget:level,stop(){
+  for(const osc of oscillators){try{osc.stop();}catch(_){}}
+  clean();
+ }};
+ const clean=()=>{
+  if(cleaned)return;cleaned=true;audioVoices.delete(voice);
+  for(const node of [...oscillators,...weights])node.disconnect();
+  envelope?.disconnect();
+ };
+ try{
+  context=audio();const now=context.currentTime,end=now+timbre.length;
+  envelope=context.createGain();envelope.connect(audioMaster);
+  envelope.gain.setValueAtTime(0,now);
+  envelope.gain.linearRampToValueAtTime(level,now+timbre.attack);
+  envelope.gain.exponentialRampToValueAtTime(level*.001,end);
+  const hz=440*2**((midi-69)/12)*timbre.octave;
+  for(const [type,ratio,amount] of [[timbre.wave,1,1-timbre.mix],['sine',timbre.partial,timbre.mix]]){
+   const osc=context.createOscillator(),weight=context.createGain();oscillators.push(osc);weights.push(weight);
+   osc.type=type;osc.frequency.value=hz*ratio;weight.gain.value=amount;
+   osc.connect(weight);weight.connect(envelope);
+  }
+  oscillators[0].onended=clean;audioVoices.add(voice);
+  for(const osc of oscillators){osc.start(now);osc.stop(end);}
+  return true;
+ }catch(_){voice.stop();return false;}
+}
+function rangeMusicBeat(step){
+ if(!Number.isInteger(step))return false;
+ const index=(step%16+16)%16,beat=index%4,root=step<0?50:RANGE_BASS[Math.floor(index/4)];
+ return beat%2===0
+   ?playRangeTone(root+(beat===2?7:0),RANGE_DOWNBEAT,beat===0?.093:.064)
+   :playRangeTone(root+12,RANGE_BACKBEAT,.053);
+}
+function rangeMusicNote(step,weapon,quality){
+ if(!Number.isInteger(step)||step<0||step>=RANGE_MELODY.length||!Object.hasOwn(RANGE_TIMBRES,weapon)||!['perfect','good'].includes(quality))return false;
+ return playRangeTone(RANGE_MELODY[step],RANGE_TIMBRES[weapon],quality==='perfect'?.175:.135);
+}
+function rangeMusicShot(weapon,cueKey){
+ if(!Object.hasOwn(RANGE_TIMBRES,weapon)||!['rifle','minigun','shotgun','arrow','sniper','laser'].includes(cueKey)||(typeof document!=='undefined'&&document.hidden))return false;
+ return playSound(cueKey,null,null,.36,true,'range-shot');
+}
+function rangeMusicStop(){
+ for(const voice of [...audioVoices])if(voice.rangeMusic)voice.stop();
 }

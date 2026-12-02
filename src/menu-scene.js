@@ -311,7 +311,7 @@ if(typeof document!=='undefined'){
  canvas?.addEventListener('pointerup',e=>{
   const start=press;press=null;if(!start||start.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
-  if(kind==='workshop'){e.preventDefault();e.stopPropagation();openCampPanel('campWorkshop');return;}
+  if(kind==='workshop'){e.preventDefault();e.stopPropagation();openCampPanel('campEquipment','range');return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
  });
  canvas?.addEventListener('keydown',e=>{const kind=e.key==='ArrowLeft'?'rack':e.key==='ArrowRight'?'chest':e.key==='Enter'||e.key===' '?'hero':null;if(kind){e.preventDefault();e.stopPropagation();menuReact(kind);}});

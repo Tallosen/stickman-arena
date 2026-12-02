@@ -37,7 +37,7 @@ Object.assign(CAMP_TEXT,{
  trialReward:['Праздничное оформление + цвет плаща «Тлеющий огонь»','Festival decorations + Ember cape colour'],
  campFinale:['Все 8 заданий: павильон чемпиона, золотая корона и праздничные огни. Только внешний вид.','All 8 quests: champion pavilion, golden crown and festive lights. Cosmetic only.']
 });
-const CAMP_SECTIONS=[['campGoals','tasks','journal'],['campEquipment','equipment','arsenal'],['campShop','wardrobe','shop'],['campTrials','trials','trial'],['campWorkshop','workshop','workshop']];
+const CAMP_SECTIONS=[['campGoals','tasks','journal'],['campEquipment','equipment','arsenal'],['campShop','wardrobe','shop'],['campTrials','trials','trial']];
 CAMP_TEXT.workshop=['Тир','Range'];
 Object.assign(CAMP_TEXT,{
  equipment:['Арсенал и облик','Arsenal & appearance'],loadout:['Ветка оружия','Weapon branch'],styles:['Облик плаща','Cape appearance'],
@@ -78,10 +78,11 @@ Object.assign(CAMP_TEXT,{
 });
 const campWeaponLabel=w=>campText(({basic:'assaultShort',shotgun:'shotgunShort',sniper:'precisionShort',laser:'energyShort',minigun:'energyShort'})[w]||w);
 const campQuestLabel=id=>campText('quest'+id[0].toUpperCase()+id.slice(1));
-let campExpandedGoal=null;
+let campExpandedGoal=null,campArsenalView='weapons';
+function campRangeOpen(){return campPanelActive&&campActiveSection==='campEquipment'&&campArsenalView==='range';}
 let arsenalPreviewLevel=0,arsenalPreviewLast=-Infinity,arsenalPreviewShot=null;
 function fireArsenalPreview(button,now=performance.now()){
- if(!campPanelActive||campActiveSection!=='campEquipment'||document.getElementById('arsenalFire')!==button||(typeof Playables!=='undefined'&&Playables.blocked))return false;
+ if(!campPanelActive||campActiveSection!=='campEquipment'||campArsenalView!=='weapons'||document.getElementById('arsenalFire')!==button||(typeof Playables!=='undefined'&&Playables.blocked))return false;
  const w=campProfile.weapon==='minigun'?'laser':campProfile.weapon,L=arsenalPreviewLevel,stats=weaponStats(w,{gun:L,clip:0,scope:0},1);
  if(arsenalPreviewShot&&now-arsenalPreviewShot.at<Math.max(90,Math.min(260,stats.rate*.30)))return false;
  arsenalPreviewShot={at:now,w,L};
@@ -89,7 +90,7 @@ function fireArsenalPreview(button,now=performance.now()){
  soundCue(sound,null,.75);drawArsenalPreview(now,true);return true;
 }
 function drawArsenalPreview(now=0,force=false){
- if(campPanelActive&&campActiveSection==='campWorkshop'&&typeof tickCampRange==='function'){tickCampRange(now,force);return;}
+ if(campRangeOpen()&&typeof tickCampRange==='function'){tickCampRange(now,force);return;}
  if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
  const canvas=document.getElementById('arsenalPreview');if(!canvas||(!force&&now-arsenalPreviewLast<33))return;arsenalPreviewLast=now;
  const g=canvas.getContext('2d'),w=campProfile.weapon==='minigun'?'laser':campProfile.weapon,L=arsenalPreviewLevel;
@@ -168,25 +169,34 @@ function refreshCampMenu(){
  document.getElementById('campLoadoutSummary').textContent=typeof menuHasRun!=='undefined'&&menuHasRun?campText('activeRun')+': '+weaponName(P.wtype)+' · '+campText(P.trial||'normal')+'\n'+next:next;
  if(campPanelActive)renderCampPanel();
 }
-function openCampPanel(section='campGoals'){
+function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(typeof settingsOpen==='function'&&settingsOpen())return false;
  if(runConfirmOpen())return false;
  if(document.getElementById('start').classList.contains('hidden'))return false;
  if((typeof Playables!=='undefined'&&Playables.blocked)||tutorialOpen()||gameHelpOpen()||languageMenuActive||menuDeparture)return false;
  campReturnFocus=document.activeElement;campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
+ if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
+ campArsenalView=section==='campEquipment'&&arsenalView==='range'?'range':'weapons';
  campExpandedGoal=null;arsenalPreviewLevel=0;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
  resetCampScroll();
- const focusId=campActiveSection==='campGoals'?'campTitle':campActiveSection;
+ const focusId=campActiveSection==='campGoals'?'campTitle':campRangeOpen()?'campArsenal-range':campActiveSection;
  document.getElementById(focusId)?.focus({preventScroll:true});return true;
 }
 function switchCampSection(section){
  if(!campPanelActive||!CAMP_SECTIONS.some(([id])=>id===section)||(typeof Playables!=='undefined'&&Playables.blocked))return false;
- if(campActiveSection==='campWorkshop'&&section!==campActiveSection&&typeof leaveCampRange==='function')leaveCampRange();
+ if(campRangeOpen()&&section!==campActiveSection&&typeof leaveCampRange==='function')leaveCampRange();
  campActiveSection=section;renderCampPanel();resetCampScroll();
  document.getElementById('campNav-'+section)?.focus({preventScroll:true});return true;
+}
+function switchCampArsenal(view){
+ if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
+ if(view===campArsenalView)return;
+ if(campRangeOpen())leaveCampRange();
+ campArsenalView=view;renderCampPanel();resetCampScroll();
+ document.getElementById('campArsenal-'+view)?.focus({preventScroll:true});
 }
 function closeCampPanel(){
  if(typeof leaveCampRange==='function')leaveCampRange();
@@ -258,6 +268,16 @@ function renderCampPanel(){
  };
  if(campActiveSection==='campEquipment'){
  heading('campEquipment',campText('equipment'));
+ const tabs=campNode('nav',undefined,'camp-arsenal-tabs');tabs.setAttribute('aria-label',campText('equipment'));content.appendChild(tabs);
+ for(const [view,key,icon] of [['weapons','weapons','arsenal'],['range','workshop','workshop']]){
+  const tab=campNode('button');tab.id='campArsenal-'+view;tab.type='button';
+  const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');tab.appendChild(symbol);
+  tab.appendChild(campNode('span',campText(key)));tab.setAttribute('aria-pressed',String(view===campArsenalView));
+  tab.onclick=()=>{if(document.getElementById(tab.id)===tab)switchCampArsenal(view);};tabs.appendChild(tab);
+ }
+ }
+ if(campRangeOpen())renderCampRange(content);
+ if(campActiveSection==='campEquipment'&&campArsenalView==='weapons'){
  const selected=campProfile.weapon==='minigun'?'laser':campProfile.weapon;
  kitBar(campWeaponLabel(selected));
  const fire=campNode('button',undefined,'arsenal-fire');fire.type='button';fire.id='arsenalFire';fire.setAttribute('aria-label',weaponFormName(selected,arsenalPreviewLevel)+' · '+bossText('Выстрелить — Enter или пробел','Fire — Enter or Space'));
@@ -291,9 +311,6 @@ function renderCampPanel(){
   if(best)button.appendChild(campNode('small',campText('record')+' '+formatRunTime(best),'camp-trial-record'));
  }
  if(!campUnlocked('clear'))content.appendChild(campNode('p',campText('trialGate'),'camp-footnote'));
- }
- if(campActiveSection==='campWorkshop'&&typeof renderCampRange==='function'){
-  heading('campWorkshop',campText('workshop'));renderCampRange(content);
  }
  if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
  if(panel)panel.scrollTop=scroll;
@@ -381,7 +398,6 @@ function initCampUI(){
  document.getElementById('btnCampEquipment').onclick=()=>openCampPanel('campEquipment');
  const shop=document.getElementById('campShopLaunch');if(shop)shop.onclick=()=>openCampPanel('campShop');
  document.getElementById('btnCampTrials').onclick=()=>openCampPanel('campTrials');
- const workshop=document.getElementById('btnCampWorkshop');if(workshop)workshop.onclick=()=>openCampPanel('campWorkshop');
  document.getElementById('btnCloseCamp').onclick=closeCampPanel;
  document.getElementById('campDialog').addEventListener('click',e=>{if(e.target===e.currentTarget)closeCampPanel();});
  document.getElementById('btnOverMenu').onclick=showCampAfterRun;
@@ -392,7 +408,7 @@ function initCampUI(){
  document.addEventListener('keydown',e=>{
   if(!campPanelActive)return;e.stopPropagation();
   if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();closeCampPanel();return;}
-  if(campActiveSection==='campWorkshop'&&typeof handleCampRangeKey==='function'&&handleCampRangeKey(e))return;
+  if(campRangeOpen()&&typeof handleCampRangeKey==='function'&&handleCampRangeKey(e))return;
   if(e.key!=='Tab')return;
   const dialog=document.getElementById('campDialog'),nodes=[...dialog.querySelectorAll('button:not(:disabled)')],first=nodes[0],last=nodes[nodes.length-1];
   if(!nodes.length)return;

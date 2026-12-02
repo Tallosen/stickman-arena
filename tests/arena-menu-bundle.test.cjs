@@ -171,7 +171,7 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
  if(cloud){system.pause();el('settingsLaunchstart').onclick();assert(!settings.isOpen(),'SDK suspension must block settings');system.resume();await tick();}
  assert(html.indexOf('class="camp-dock"')<html.indexOf('id="btnStart"'),'Preparation must precede Play');
  assert(el('campDockProgress').textContent.startsWith('0/8'));
- const routes=[['btnCamp','campGoals'],['btnCampEquipment','campEquipment'],['campShopLaunch','campShop'],['btnCampTrials','campTrials'],['btnCampWorkshop','campWorkshop']];
+ const routes=[['btnCamp','campGoals'],['btnCampEquipment','campEquipment'],['campShopLaunch','campShop'],['btnCampTrials','campTrials']];
  const dock=html.match(/<[^>]+id="campDockNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];assert(dock,'Camp dock navigation missing');
  assert.deepEqual(Array.from(dock.matchAll(/<button\b[^>]*\bid="([^"]+)"/g),m=>m[1]),routes.map(([button])=>button),'Home and in-dialog routes must have the same order');
  for(const [button,heading] of routes.slice(1)){
@@ -179,7 +179,15 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
   assert.equal(el('campNav-'+heading).getAttribute('aria-pressed'),'true');assert(!el('campGoals'),'Quests must not render in other sections');
   assert.equal(!!el('arsenalFire'),heading==='campEquipment');assert.equal(!!el('wardrobeSlot-cape'),heading==='campShop');
   assert.equal(!!el('camp-trial-rush'),heading==='campTrials');
-  if(heading==='campEquipment')assert(el('camp-weapon-sniper').disabled);
+  if(heading==='campEquipment'){
+   assert(el('camp-weapon-sniper').disabled);assert(!el('campNav-campWorkshop'));assert(!el('rangeBoard'));
+   const oldOpenRange=el('campArsenal-range');oldOpenRange.onclick();
+   assert(el('rangeBoard'));assert(!el('arsenalFire'));assert.equal(el('campArsenal-range').getAttribute('aria-pressed'),'true');
+   assert.equal(el('campNav-campEquipment').getAttribute('aria-pressed'),'true');
+   assert.deepEqual(el('rangeWeapon').children.map(o=>o.value),['basic']);
+   el('campArsenal-weapons').onclick();oldOpenRange.onclick();
+   assert(el('arsenalFire'));assert(!el('rangeBoard'));
+  }
   if(heading==='campTrials')assert(el('camp-trial-rush').disabled);
   el('btnCloseCamp').onclick();assert(el(button).focused,'Closing camp must return to the launcher');
  }

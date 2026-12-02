@@ -268,7 +268,7 @@
   #btnCloseCamp{flex:0 0 44px;width:44px;min-height:44px;border:1px solid #b49a72;border-radius:50%;font-size:26px;background:#fff8e9;color:#5a452b;cursor:pointer;touch-action:manipulation}
   .camp-panel h3{font-size:17px;margin:18px 0 9px;color:#5a452b;scroll-margin-top:80px}.camp-explainer{font-size:12px;line-height:1.5;color:#806c53;margin:10px 0}
   .camp-panel .camp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .camp-section-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:10px 0;border-bottom:1px solid #dfcfad}
+  .camp-section-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:10px 0;border-bottom:1px solid #dfcfad}
   .camp-section-nav button{min-width:0;min-height:44px;padding:7px 4px;border:1px solid #c1a781;border-radius:12px;background:#fff9ec;color:#725638;font:700 12px/1.25 system-ui;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #c4ad8740;overflow-wrap:anywhere}
   .camp-section-nav button[aria-pressed="true"]{background:#e9edda;border-color:#82905b;color:#354929;box-shadow:inset 0 -3px 0 #82905b3d}
   .camp-section-content{min-width:0;padding-top:10px}.camp-section-content>*{min-width:0}
@@ -322,7 +322,7 @@
   #menuScene{max-height:40dvh}
   .camp-dock{width:min(540px,100%);align-self:center;justify-self:center;padding:14px 16px;border:1px solid #cbb58d;border-radius:18px;background:linear-gradient(130deg,#fff8e9e8,#efe5cdd9);box-shadow:0 4px 0 #bba17920,inset 0 1px 0 #fffdf4;text-align:start;min-width:0}
   .camp-dock>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12px;color:#725936}.camp-dock>header>strong{letter-spacing:.1em;text-transform:uppercase}.camp-dock>header>span{font-size:11px;color:#718055}
-  .camp-dock-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .camp-dock-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .camp-dock-button{position:relative;min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border:1px solid #c3ad88;border-radius:12px;background:#fffaf0;color:#5d482e;cursor:pointer;font:600 12px/1.25 system-ui;touch-action:manipulation;box-shadow:0 2px 0 #c8b28c55;transition:background .15s,transform .15s}
   .camp-dock-button svg{width:29px;height:29px;fill:#ffffff55;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.camp-dock-arrow{position:absolute;right:8px;top:8px;opacity:.4}.camp-dock-button strong{font-weight:750;white-space:nowrap}.camp-dock-button:active{transform:translateY(2px)}.camp-dock-button:focus-visible{outline:3px solid #39869a;outline-offset:3px}
   #start .camp-dock-goal{max-width:none;opacity:1;margin:11px 0 0;padding-top:10px;border-top:1px solid #d8c9ac;color:#756243;font-size:11px;text-align:start}
@@ -387,17 +387,16 @@
    .wardrobe-item>canvas{width:53px}.wardrobe-item strong{font-size:10px}.wardrobe-item small{font-size:9px}
   }
   @media(max-width:365px){.wardrobe-booth{gap:6px;padding:5px}.wardrobe-controls{padding:0}.wardrobe-item strong{font-size:11px}}
-  #start .camp-dock-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-  #start .camp-dock-button,#start #btnCampWorkshop.camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
+  #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #start .camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
   #start .camp-dock-button .camp-route-icon{color:#536849}
   #start .camp-dock-button .route-arsenal{color:#745a3b}
   #start .camp-dock-button .route-trial{color:#705a7d}
-  #start .camp-dock-button .route-workshop{color:#366b66}
   #start .camp-dock-button .route-shop{color:#945c2e}
   #start .camp-dock.is-complete .camp-dock-button{border-color:#b28a49;background:linear-gradient(#fff9e9,#f2dfa9)}
-  #start .camp-dock-button:active,#start #btnCampWorkshop.camp-dock-button:active{box-shadow:none}
+  #start .camp-dock-button:active{box-shadow:none}
   .camp-page-title .camp-route-icon{width:31px;height:31px;color:#5d7657}
-  #campPanel .camp-section-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #campPanel .camp-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
   #campPanel .camp-section-nav button{display:flex;justify-content:center;align-items:center;gap:5px}
   #campPanel .camp-section-nav button[aria-pressed="true"]{color:#fff9e8;background:#415b49;border-color:#344b3e;box-shadow:inset 0 1px 0 #ffffff26}
   #campPanel .camp-route-label{font:inherit}
@@ -503,7 +502,7 @@
 /* Live trade starts with one small target. The full counter opens on request. */
 #caravanCounter{position:fixed;z-index:7}
 #caravanCounter[hidden],#levelReroll[hidden],body.sniper-cinematic #caravanCounter,body.dragon-finale #caravanCounter{display:none}
-#caravanOpen,#caravanClose,#levelReroll,#btnCampWorkshop{cursor:pointer;touch-action:manipulation;font-family:inherit;min-height:44px}
+#caravanOpen,#caravanClose,#levelReroll{cursor:pointer;touch-action:manipulation;font-family:inherit;min-height:44px}
 #caravanOpen{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 11px;border:2px solid #304d42;border-radius:12px;background:#fcf2d9;color:#304d42;font-size:14px;font-weight:800;box-shadow:0 3px 0 #304d426e}
 #caravanOpen>span:last-child{font-size:20px;line-height:1}
 .cart-awning{display:inline-block;position:relative;width:26px;height:24px;flex:none;background:linear-gradient(#866643,#866643) 3px 12px/3px 10px no-repeat,linear-gradient(#866643,#866643) 20px 12px/3px 10px no-repeat,linear-gradient(#b98b4b,#b98b4b) center 19px/24px 4px no-repeat}
@@ -541,7 +540,6 @@
 #levelup .card .upgrade-rank{font-size:10px;white-space:nowrap;opacity:1;color:#8c632b;letter-spacing:-.04em}
 #levelup .card .upgrade-effect{display:block;font:500 12px/1.3 system-ui;opacity:1;color:#6a5b47;margin-top:2px}
 #levelup #levelReroll{flex:none;margin-top:10px;padding:5px 14px;background:#e2eadc;border:1px solid #8b9b7b;color:#34513d}
-#btnCampWorkshop{font:700 12px system-ui;color:#344e42;background:#e3e6ce;border:1px solid #759078;border-radius:9px;margin-inline-start:auto;padding:3px 9px}
 @media(max-width:600px),(max-height:500px){
  #bossReward .boss-reward-panel{width:min(440px,100%);max-height:100%;padding:14px;border-radius:19px;box-shadow:0 5px 0 #4a3b263d,0 14px 38px #27251b30}
  #bossReward .boss-reward-heading{gap:10px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #d7c8a6}
@@ -579,6 +577,21 @@
 .range-board canvas{width:100%;height:auto;pointer-events:none}.range-board:disabled{opacity:.72;cursor:default}
 .range-status{font-weight:700;color:#476a56;font-variant-numeric:tabular-nums}.range-board:focus-visible{outline:3px solid #d47731}
 /* Workshop bench: the blueprint is replaced by the playable range as it is built. */
+/* The arsenal's two destinations sit above the weapon or range controls. */
+.camp-arsenal-tabs{display:flex;gap:4px;width:fit-content;max-width:100%;margin:0 0 10px;padding:3px;background:#e9dcc2;border-radius:12px}
+.camp-arsenal-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:92px;padding:5px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#6c573b;font:720 13px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+.camp-arsenal-tabs button[aria-pressed=true]{border-color:#baa475;background:#fff8e7;color:#3f523e;box-shadow:0 1px 2px #8f78552e}
+.camp-arsenal-tabs .camp-route-icon{width:18px;height:18px}
+.range-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:0 0 10px}
+.range-loadout{display:flex;align-items:center;min-width:0;max-width:100%;flex:1 1 160px;gap:6px}
+.range-loadout label{font:650 12px/1.2 system-ui;color:#6c593e}
+.range-loadout select{min-height:44px;min-width:0;max-width:100%;flex:1 1 auto;padding:5px 6px;border:1px solid #b69f78;border-radius:9px;background:#fff9ec;color:#514631;font:700 12px/1.2 system-ui}
+.range-modes{display:flex;align-items:stretch;gap:3px}
+.range-modes button{min-height:44px;padding:5px 10px;border:1px solid #c6b28b;border-radius:9px;background:#fff8e8;color:#6b583c;font:700 12px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
+.range-modes button[aria-pressed=true]{background:#e0e8d6;border-color:#839578;color:#3b523c}
+.range-toolbar :focus-visible,.camp-arsenal-tabs button:focus-visible{outline:2px solid #44817e;outline-offset:1px}
+.range-tempo{color:#537565;font:750 12px/1.2 system-ui;font-variant-numeric:tabular-nums}
+.range-layout .range-board.range-rhythm-board{touch-action:none}
 .range-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "board" "controls";gap:10px}
 .range-heading{grid-area:heading;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:10px;row-gap:4px}
 .range-heading>strong{color:#393b30;font:800 clamp(16px,3vw,20px)/1.2 system-ui}
@@ -612,6 +625,8 @@
   .range-controls{gap:8px}.range-heading>strong{font-size:16px}
 }
 @media(max-width:340px){.range-balance{gap:4px;font-size:11px}.range-heading{column-gap:6px}.range-action{font-size:14px}}
+@media(max-width:360px){.range-loadout{flex-basis:100%}.range-modes{width:100%}.range-modes button{flex:1}}
+@media(orientation:landscape) and (max-height:500px){.camp-arsenal-tabs{margin-bottom:4px}.range-toolbar{margin-bottom:5px}.range-loadout{flex-basis:138px}.range-layout .range-status{font-size:12px}}
 </style>
 </head>
 <body>
@@ -680,7 +695,6 @@
     <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
     <button id="campShopLaunch" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-shop" aria-hidden="true"></span><strong id="campShopLabel">Магазин</strong></button>
     <button id="btnCampTrials" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-trial" aria-hidden="true"></span><strong id="campTrialsLabel">Режимы</strong></button>
-    <button id="btnCampWorkshop" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-workshop" aria-hidden="true"></span><strong id="campWorkshopLabel">Тир</strong></button>
    </nav>
    <p id="campNextGoal" class="camp-dock-goal"></p>
    <small id="campLoadoutSummary"></small><p id="campMenuStatus" class="camp-save-warning" role="status"></p>
