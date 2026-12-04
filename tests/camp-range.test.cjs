@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 let clock=0;const paint=new Proxy({},{get:(target,key)=>target[key]||(()=>{}),set:(t,k,v)=>(t[k]=v,true)});
-const box={assert,console,document:{hidden:false,addEventListener(){}},performance:{now:()=>clock},advance:ms=>clock+=ms,Playables:{blocked:false,storage:{}},campPanelActive:true,campActiveSection:'campWorkshop',runSaveDepth:0,campDraft:null,campReadOnly:false,campProfile:{weapon:'basic',rangeTier:2,rangeBest:0,rangeScoreBest:0,parts:48},gameText:r=>r,soundCue(){},paint};
+const box={assert,console,document:{hidden:false,addEventListener(){}},performance:{now:()=>clock},advance:ms=>clock+=ms,Playables:{blocked:false,storage:{}},campPanelActive:true,runSaveDepth:0,campDraft:null,campReadOnly:false,campProfile:{weapon:'basic',rangeTier:2,rangeBest:0,rangeScoreBest:0,parts:48},gameText:r=>r,soundCue(){},paint};
 const audio={beats:[],notes:[],shots:[],stops:0};
 Object.assign(box,{
   audio,ARSENAL_BRANCHES:['basic','shotgun','sniper','laser'],arsenalPreviewLevel:0,
@@ -28,21 +28,27 @@ assert(!recordRangeBest(3,19));const score=campProfile.rangeScoreBest;assert(rec
 const records=[campProfile.rangeBest,campProfile.rangeScoreBest,campProfile.parts];
 campProfile.rangeTier=0;arsenalPreviewLevel=4;campProfile.weapon='laser';
 assert.equal(newRangeSession().mode,'rhythm');assert.equal(newRangeSession().level,4);
-assert.equal(newRangeSession('rhythm','shotgun').weapon,'basic');
-assert.equal(newRangeSession('rhythm','goldSniper').weapon,'basic');
-assert.equal(rangeShotCue(newRangeSession('rhythm','sniper',1)),'arrow');
-assert.equal(rangeShotCue(newRangeSession('rhythm','sniper',4)),'sniper');
-assert.equal(rangeShotCue(newRangeSession('rhythm','basic',4)),'minigun');
+for(const [branch,level,cue] of [['basic',4,'minigun'],['sniper',1,'arrow'],['sniper',4,'sniper'],['laser',4,'laser']]){
+ campProfile.weapon=branch;arsenalPreviewLevel=level;
+ for(const mode of ['practice','rhythm']){
+  const session=newRangeSession(mode);
+  assert.equal(session.weapon,branch);assert.equal(session.level,level);assert.equal(rangeShotCue(session),cue);
+ }
+}
+for(const [stored,expected] of [['shotgun','basic'],['goldSniper','basic'],['minigun','laser']]){
+ campProfile.weapon=stored;assert.equal(newRangeSession().weapon,expected);assert.equal(campProfile.weapon,stored);
+}
+campProfile.weapon='laser';
 paintRangeRhythm=()=>{};
 function restartSong(){
- rangeSession=newRangeSession('rhythm','sniper');
+ rangeSession=newRangeSession('rhythm');
  rangeBoard.button={};document.activeElement=rangeBoard.button;
  rangeSession.playing=true;rangeSession.last=performance.now();tickCampRange(performance.now(),true);
 }
 function songTime(ms){advance(ms-rangeSession.elapsed);tickCampRange(performance.now(),true);}
 function tapNote(step){const [x,y]=RANGE_RHYTHM_LANES[RANGE_RHYTHM_CHART[step]];shootAtRange(x,y);}
 restartSong();
-assert.equal(rangeSession.weapon,'sniper');assert.equal(campProfile.weapon,'laser');
+assert.equal(rangeSession.weapon,'laser');assert.equal(rangeSession.level,4);
 assert.equal(audio.beats.at(-1),-4);
 for(let b=1;b<4;b++)songTime(b*600);
 assert.deepEqual([...audio.beats.slice(-4)],[-4,-3,-2,-1]);tapNote(0);assert.equal(rangeSession.shots,0);
@@ -52,7 +58,7 @@ songTime(3120);tapNote(1);assert.equal(rangeSession.hits,2);assert.equal(rangeSe
 songTime(3400);tapNote(2);assert.equal(rangeSession.hits,2);assert.equal(rangeSession.streak,0);
 songTime(4200);shootAtRange(22,22);assert.equal(rangeSession.hits,2);
 songTime(5000);tapNote(4);assert.equal(rangeSession.hits,2);assert.equal(rangeSession.impact.early,false);
-assert.deepEqual(Array.from(audio.notes,n=>[...n]),[[0,'sniper','perfect'],[1,'sniper','good']]);
+assert.deepEqual(Array.from(audio.notes,n=>[...n]),[[0,'laser','perfect'],[1,'laser','good']]);
 assert.equal(audio.shots.length,5);
 songTime(5400);tapNote(5);assert.equal(rangeSession.streak,1);
 const elapsed=rangeSession.elapsed;
@@ -72,6 +78,7 @@ for(let i=0;i<16;i++){
 songTime(RANGE_RHYTHM_DURATION);assert(rangeSession.finished);assert.equal(rangeSession.perfect,16);
 assert.equal(rangeSession.bestStreak,16);assert.equal(rangeSession.points,48);
 assert.deepEqual([campProfile.rangeBest,campProfile.rangeScoreBest,campProfile.parts],records);
+assert.equal(campProfile.weapon,'laser');assert.equal(arsenalPreviewLevel,4);
 const endHits=rangeSession.hits;tapNote(0);assert.equal(rangeSession.hits,endHits);
 const stops=audio.stops;leaveCampRange();assert.equal(audio.stops,stops+1);assert.equal(rangeSession,null);
 `,box);console.log('PASS range drills and independent playable rhythm, count-in, weapon tiers, notes, hit grading, keyboard, pause, retry and records');

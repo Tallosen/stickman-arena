@@ -178,7 +178,7 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&arsenalView==='range'?'range':'weapons';
- campExpandedGoal=null;arsenalPreviewLevel=0;
+ campExpandedGoal=null;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
  resetCampScroll();

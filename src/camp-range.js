@@ -37,8 +37,10 @@ function pauseCampRangeClock(){
 }
 document.addEventListener('visibilitychange',pauseCampRangeClock);
 
-function newRangeSession(mode=economyRangeTier()?'practice':'rhythm',weapon=campProfile.weapon,level=typeof arsenalPreviewLevel==='number'?arsenalPreviewLevel:0){
-  if(!ARSENAL_BRANCHES.includes(weapon)||!campWeaponOpen(weapon))weapon='basic';
+function newRangeSession(mode=economyRangeTier()?'practice':'rhythm'){
+  const selected=campProfile.weapon==='minigun'?'laser':campProfile.weapon;
+  const weapon=ARSENAL_BRANCHES.includes(selected)&&campWeaponOpen(selected)?selected:'basic';
+  const level=typeof arsenalPreviewLevel==='number'?arsenalPreviewLevel:0;
   return {mode,weapon,level,playing:false,finished:false,elapsed:0,hits:0,shots:0,points:0,streak:0,
     perfect:0,bestStreak:0,lastBeat:-RANGE_COUNT_IN-1,resolved:-1,lane:0,notes:[],
     last:null,lastPaint:-Infinity,lastShot:-Infinity,impact:null,aim:352,aimY:110,showAim:false};
@@ -86,10 +88,10 @@ function rangeTargets(s){
 
 function paintTarget(g,x,y,r,kind='normal'){
   g.save();
-  g.strokeStyle='#5c4333';g.lineWidth=3;
-  scircle(g,x,y+2,r,'#a16e42');
-  scircle(g,x,y,r,'#f0d2a0');
-  g.lineWidth=1.5;g.strokeStyle='#a76c49';
+  g.strokeStyle='#594637';g.lineWidth=Math.max(1.7,r*.075);
+  scircle(g,x,y+2.5,r,'#936d4a');
+  scircle(g,x,y,r,'#f0d8ad');
+  g.lineWidth=1.4;g.strokeStyle='#9c7854';
   if(kind==='decoy'){
     scircle(g,x,y,r*.78,'#79867a');scircle(g,x,y,r*.55,'#b3b9a5');
     g.strokeStyle='#46534e';g.lineWidth=r*.13;
@@ -101,8 +103,10 @@ function paintTarget(g,x,y,r,kind='normal'){
       if(!i)g.moveTo(x+Math.cos(a)*d,y+Math.sin(a)*d);else g.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d);}
     g.closePath();g.fill();g.stroke();
   }else{
-    scircle(g,x,y,r*.78,'#bb5e3b');scircle(g,x,y,r*.54,'#fbdfab');scircle(g,x,y,r*.30,'#bb5e3b');
+    scircle(g,x,y,r*.81,'#ba6145');scircle(g,x,y,r*.55,'#f4dfb6');scircle(g,x,y,r*.28,'#a64c38');
   }
+  g.fillStyle='#755c43';
+  for(const side of [-1,1]){g.beginPath();g.arc(x+side*r*.91,y,Math.max(1.1,r*.029),0,Math.PI*2);g.fill();}
   g.restore();
 }
 
@@ -150,23 +154,53 @@ function makeRangeBackdrop(tier){
     sline(g,108,83,401,83);sline(g,178,12,178,168);sline(g,239,31,374,31);sline(g,226,135,380,135);
     return canvas;
   }
-  const sky=g.createLinearGradient(0,0,0,196);
-  sky.addColorStop(0,'#efdbc0');sky.addColorStop(1,'#fae9ca');g.fillStyle=sky;g.fillRect(0,0,520,210);
-  g.fillStyle='#efd097';g.beginPath();g.arc(411,51,29,0,7);g.fill();
-  g.strokeStyle='#b7b893';g.lineWidth=1.2;
-  spoly(g,[[-5,130],[-5,100],[48,87],[88,99],[164,61],[220,86],[291,57],[347,83],[404,78],[462,49],[526,70],[526,155]],'#bfbea0');
-  g.strokeStyle='#a9ae8d';
-  spoly(g,[[-3,134],[-3,118],[71,101],[137,112],[209,91],[287,101],[366,82],[415,102],[526,75],[526,143]],'#afb291');
-  g.fillStyle='#d5c095';g.fillRect(0,126,520,84);
-  g.fillStyle='#e6d2a5';g.beginPath();g.moveTo(0,158);g.quadraticCurveTo(236,121,520,144);g.lineTo(520,210);g.lineTo(0,210);g.fill();
-  g.strokeStyle='#ab9774';g.lineWidth=2;sline(g,-5,183,526,183);g.strokeStyle='#dcc69e';sline(g,-8,189,526,189);
-  g.strokeStyle='#b29f79';g.lineWidth=1.4;
-  for(const [x,y] of [[24,157],[144,166],[191,146],[303,173],[474,165]]){sline(g,x-3,y-3,x,y);sline(g,x,y,x+2,y-5);}
+  // This little open-sided gallery is painted once; only the plates and shooter animate.
+  const sky=g.createLinearGradient(0,0,0,140);
+  sky.addColorStop(0,'#afcfca');sky.addColorStop(1,'#f8eaca');g.fillStyle=sky;g.fillRect(0,0,520,210);
+  g.fillStyle='#ffedbd';g.beginPath();g.arc(395,49,21,0,Math.PI*2);g.fill();
+  g.strokeStyle='#b7c5b7';g.lineWidth=1.2;
+  spoly(g,[[-5,125],[-5,100],[54,79],[89,91],[157,47],[208,81],[251,64],[304,91],[359,69],[419,91],[472,57],[525,80],[525,155]],'#c0cdbb');
+  g.strokeStyle='#a6b8a4';
+  spoly(g,[[-3,148],[-3,109],[64,93],[112,105],[183,82],[240,102],[307,82],[355,99],[415,85],[462,103],[525,84],[525,150]],'#aebea8');
+  g.fillStyle='#93a992';
+  for(const [x,y,h] of [[32,125,22],[41,126,30],[153,131,18],[160,130,21],[487,126,31],[499,126,41]]){
+    g.beginPath();g.moveTo(x-h*.29,y);g.lineTo(x,y-h);g.lineTo(x+h*.3,y);g.fill();
+  }
+  g.fillStyle='#c9bb93';g.fillRect(0,126,520,84);
+  g.fillStyle='#ecdbb5';g.beginPath();g.moveTo(0,153);g.quadraticCurveTo(216,124,520,139);g.lineTo(520,210);g.lineTo(0,210);g.fill();
+  g.fillStyle='#ddc9a3';g.beginPath();g.moveTo(0,162);g.lineTo(0,128);g.lineTo(58,128);g.lineTo(112,164);g.fill();
+  // Mark the shooter's station with a woven mat and its two end stripes.
+  g.strokeStyle='#778675';g.lineWidth=1.5;
+  spoly(g,[[16,162],[107,162],[127,174],[26,174]],'#97a996');
+  g.strokeStyle='#e3d7ac';sline(g,25,164,34,172);sline(g,105,164,118,172);
   if(tier===2){
     g.strokeStyle='#806c4f';g.lineWidth=5;sline(g,219,167,491,167);
     g.lineWidth=2;g.strokeStyle='#bea778';sline(g,219,166,491,166);
     for(const x of [221,489]){g.strokeStyle='#806c4f';sline(g,x,168,x,174);}
   }
+  // Inside edge of the awning and its timber supports leave the lanes open.
+  g.strokeStyle='#66513d';g.lineWidth=2;
+  for(const x of [1,508]){
+    g.fillStyle='#a58258';g.fillRect(x,0,11,186);g.strokeRect(x,0,11,186);
+    g.fillStyle='#c3a16f';g.fillRect(x+2,0,3,179);
+    for(const y of [26,159]){g.fillStyle='#725b46';g.fillRect(x-1,y,13,5);}
+  }
+  g.fillStyle='#775e43';g.fillRect(0,0,520,5);
+  for(let i=0;i<14;i++){
+    const x=i*38;
+    g.fillStyle=i%2?'#e4d7b1':'#66897b';g.beginPath();g.moveTo(x-3,0);g.lineTo(x+36,0);
+    g.lineTo(x+32,9);g.quadraticCurveTo(x+15,14,x-6,9);g.closePath();g.fill();
+    g.strokeStyle='#6b715d';g.lineWidth=1;g.stroke();
+  }
+  g.strokeStyle='#76664d';g.lineWidth=1.4;
+  g.beginPath();g.moveTo(12,13);g.quadraticCurveTo(85,42,161,10);g.stroke();
+  for(const [x,y,c] of [[32,20,'#bc6746'],[57,25,'#d7aa55'],[82,26,'#6e9182'],[107,25,'#bb694c'],[133,20,'#d7aa55']]){
+    g.strokeStyle='#867454';spoly(g,[[x-5,y-1],[x+5,y],[x,y+10]],c);
+  }
+  g.fillStyle='#ae885b';g.fillRect(0,182,520,28);
+  g.fillStyle='#d4b989';g.fillRect(0,184,520,4);g.fillStyle='#bb9a6d';g.fillRect(0,188,520,22);
+  g.strokeStyle='#816749';g.lineWidth=2;sline(g,0,182,520,182);
+  g.strokeStyle='#d2b686';g.lineWidth=1.2;sline(g,18,202,105,201);sline(g,119,197,158,197);sline(g,467,202,501,201);
   return canvas;
 }
 
@@ -174,46 +208,23 @@ function renderCampRange(content){
   rangeBoard?.observer?.disconnect();
   if(!rangeSession)rangeSession=newRangeSession();
   const s=rangeSession,rhythm=s.mode==='rhythm',tier=economyRangeTier(),balance=economyCampBalance();
-  const toolbar=campNode('div',undefined,'range-toolbar');content.appendChild(toolbar);
-  const loadout=campNode('div',undefined,'range-loadout');
-  const label=campNode('label',gameText('Оружие','Weapon'));label.setAttribute('for','rangeWeapon');loadout.appendChild(label);
-  const select=campNode('select');select.id='rangeWeapon';loadout.appendChild(select);
-  for(const weapon of ARSENAL_BRANCHES.filter(w=>campWeaponOpen(w))){
-    const option=campNode('option',weaponFormName(weapon,s.level)+' · '+['I','II','III','IV','V'][s.level]);
-    option.value=weapon;select.appendChild(option);
-  }
-  select.value=s.weapon;select.disabled=s.playing;toolbar.appendChild(loadout);
-  const changeSetup=(mode,weapon,focusId)=>{
-    if(!campRangeOpen()||Playables.blocked||document.hidden)return;
-    rangeMusicStop();rangeSession=newRangeSession(mode,weapon,s.level);
-    renderCampPanel();document.getElementById(focusId)?.focus({preventScroll:true});
-  };
-  select.onchange=()=>{
-    if(select!==rangeBoard?.select||rangeSession.playing||!ARSENAL_BRANCHES.includes(select.value)||!campWeaponOpen(select.value))return;
-    changeSetup(s.mode,select.value,select.id);
-  };
+  const layout=campNode('div',undefined,'range-layout');content.appendChild(layout);
+  const top=campNode('div',undefined,'range-heading');layout.appendChild(top);
   const modes=campNode('div',undefined,'range-modes');modes.setAttribute('role','group');
-  modes.setAttribute('aria-label',gameText('Вид тренировки','Training mode'));toolbar.appendChild(modes);
-  for(const [key,ru,en] of [['practice','Рубежи','Drills'],['rhythm','Ритм','Rhythm']]){
+  modes.setAttribute('aria-label',gameText('Вид тренировки','Training mode'));top.appendChild(modes);
+  for(const [key,ru,en] of [['rhythm','Ритм','Rhythm'],['practice','Рубежи','Drills']]){
     const tab=campNode('button',gameText(ru,en));tab.type='button';tab.id='rangeMode-'+key;
     tab.setAttribute('aria-pressed',String(s.mode===key));
-    tab.onclick=()=>{if(document.getElementById(tab.id)===tab&&s.mode!==key)changeSetup(key,s.weapon,tab.id);};
+    tab.onclick=()=>{
+      if(document.getElementById(tab.id)!==tab||!campRangeOpen()||rangeSession.mode===key||Playables.blocked||document.hidden)return;
+      rangeMusicStop();rangeSession=newRangeSession(key);renderCampPanel();
+      document.getElementById(tab.id)?.focus({preventScroll:true});
+    };
     modes.appendChild(tab);
   }
-  const layout=campNode('div',undefined,'range-layout');
-  const top=campNode('div',undefined,'range-heading');
-  top.appendChild(campNode('strong',rhythm?gameText('Мелодия мишеней','Target melody'):gameText('Оружейный тир','Shooting range')));
-  const purse=campNode('span',undefined,'range-balance');
-  purse.appendChild(campNode('span',gameText('Детали лагеря','Camp parts')));
-  purse.appendChild(createPartsBadge(balance));
-  if(!rhythm)top.appendChild(purse);
-  else top.appendChild(campNode('span',gameText('100 уд/мин','100 BPM'),'range-tempo'));
-  layout.appendChild(top);content.appendChild(layout);
+  if(rhythm)top.appendChild(campNode('span',gameText('100 уд/мин','100 BPM'),'range-tempo'));
+  else if(tier<2)top.appendChild(createPartsBadge(balance));
 
-  if(!rhythm&&tier===2&&campProfile.rangeBest<12){
-    const prize=campNode('small',gameText('Компас стрелка · 12 попаданий за серию','Marksman compass · 12 hits in one round'),'camp-footnote');
-    layout.appendChild(prize);
-  }
   const button=campNode('button',undefined,'range-board');
   button.type='button';button.id='rangeBoard';button.disabled=!rhythm&&tier===0;
   if(rhythm)button.classList.add('range-rhythm-board');
@@ -223,7 +234,7 @@ function renderCampRange(content){
   const controls=campNode('div',undefined,'range-controls');
   const status=campNode('p',undefined,'range-status');status.id='rangeStatus';
   controls.appendChild(status);layout.appendChild(controls);
-  rangeBoard={button,canvas,status,select,radius:32,backdrop:makeRangeBackdrop(rhythm?1:tier)};
+  rangeBoard={button,canvas,status,radius:32,backdrop:makeRangeBackdrop(rhythm?1:tier)};
 
   // Keep a fingertip-sized bullseye when the sketch fits a narrow screen.
   const sizeTarget=()=>{
@@ -274,7 +285,7 @@ function renderCampRange(content){
     start.onclick=()=>{
       if(rangeBoard?.start!==start||Playables.blocked||document.hidden||rangeSession?.playing||!campRangeOpen())return;
       rangeMusicStop();
-      rangeSession=newRangeSession(s.mode,s.weapon,s.level);rangeSession.playing=true;rangeSession.last=performance.now();
+      rangeSession=newRangeSession(s.mode);rangeSession.playing=true;rangeSession.last=performance.now();
       start.hidden=true;button.focus({preventScroll:true});tickCampRange(rangeSession.last,true);
     };
     start.hidden=rangeSession.playing;
@@ -284,6 +295,9 @@ function renderCampRange(content){
     meter.appendChild(fill);clock.appendChild(meter);controls.appendChild(clock);
     meter.setAttribute('aria-hidden','true');clock.hidden=!rangeSession.playing;
     Object.assign(rangeBoard,{start,clock,remaining,fill});
+  }
+  if(!rhythm&&tier===2&&campProfile.rangeBest<12){
+    controls.appendChild(campNode('small',gameText('12 попаданий за серию — эмблема компаса','12 hits in a round unlock the compass emblem'),'range-prize'));
   }
   sizeTarget();
 }
@@ -355,9 +369,11 @@ function paintRangePractice(g,s,tier,now){
   const targets=rangeTargets(s);
   rangeBoard.frame={...targets,session:s,serial:s.hits};
   const paintPlate=(target,kind)=>{
-    g.lineCap='round';g.lineWidth=4;g.strokeStyle='#786549';sline(g,target.x,target.y+12,target.x,tier===2?163:172);
-    if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#aca78c');}
-    else sline(g,target.x-11,173,target.x+11,173);
+    g.lineCap='round';g.lineWidth=5;g.strokeStyle='#776446';sline(g,target.x,target.y+12,target.x,tier===2?163:172);
+    g.lineWidth=1.4;g.strokeStyle='#d2b686';sline(g,target.x-1,target.y+12,target.x-1,tier===2?162:171);
+    g.strokeStyle='#71624d';
+    if(tier===2){g.lineWidth=2;scircle(g,target.x,163,4,'#b3b39a');}
+    else spoly(g,[[target.x-12,174],[target.x,166],[target.x+12,174]],'#a3815a');
     paintTarget(g,target.x,target.y,target.r,kind);
   };
   if(targets.decoy)paintPlate(targets.decoy,'decoy');
@@ -365,7 +381,10 @@ function paintRangePractice(g,s,tier,now){
   paintRangeShooter(g,s,targets.live,now);
 }
 function paintRangeShooter(g,s,target,now){
-  const weapon=s.weapon,level=s.level,age=now-s.lastShot,scale=1.76,hx=76,hy=169;
+  const weapon=s.weapon,level=s.level,age=now-s.lastShot,scale=1.68,hy=169;
+  const tip=gunMuzzlePoint(weapon,level);
+  // Give the longest barrels room on the mat, clear of the leftmost touch target.
+  const hx=Math.min(76,166-(8.5+tip.x*1.3)*scale);
   const point=age<325&&s.impact?s.impact:s.mode==='practice'&&s.showAim?{x:s.aim,y:s.aimY}:target;
   const aim=Math.atan2(point.y-(hy-36*scale),Math.max(45,point.x-hx));
   drawHero(g,hx,hy,1,.24,{helm:1,jacket:1,gloves:1,boots:1,cape:1,gun:level,_w:weapon,_holdWeapon:true,_campStyle:campProfile.style},scale,aim,age<90?1:0,{yaw:.18,headYaw:.15});
@@ -376,7 +395,7 @@ function paintRangeShooter(g,s,target,now){
   if(!s.impact||age>=460)return;
   const impact=s.impact;
   if(age<125){
-    const tip=gunMuzzlePoint(weapon,level),anchor=heroRestWeaponAnchor(weapon,level,1,aim,1);
+    const anchor=heroRestWeaponAnchor(weapon,level,1,aim,1);
     const forward=6.5+tip.x*1.3,perp=tip.y*1.3,cs=Math.cos(aim),sn=Math.sin(aim);
     const fromX=hx+(anchor[0]+cs*forward-sn*perp)*scale,fromY=hy+(anchor[1]+sn*forward+cs*perp)*scale;
     const endX=impact.x,endY=impact.y,dx=endX-fromX,dy=endY-fromY;
@@ -407,29 +426,43 @@ function paintRangeShooter(g,s,target,now){
 function paintRangeRhythm(g,s,now){
   const current=activeRangeNote(s),target=rhythmTarget(s,current),r=target.r;
   const offset=(RANGE_COUNT_IN+current)*RANGE_BEAT_MS-s.elapsed;
-  const nextLane=RANGE_RHYTHM_CHART[current],colors=['#ae593f','#487f72','#476f91'];
+  const nextLane=RANGE_RHYTHM_CHART[current],colors=['#a85339','#337366','#3e6782'];
   const pending=s.resolved<RANGE_RHYTHM_CHART.length-1&&!s.finished;
   for(const [lane,[x,y]] of RANGE_RHYTHM_LANES.entries()){
     const live=pending&&lane===nextLane;
-    g.save();g.globalAlpha=live?1:.68;
-    g.strokeStyle='#735c42';g.lineWidth=4;sline(g,x,y+12,x,168);sline(g,x-9,169,x+9,169);
-    scircle(g,x,y,r,live?'#fff1c1':'#d7c49f');
-    g.lineWidth=2;scircle(g,x,y,r*.79,colors[lane]);
-    g.fillStyle='#fff4d8';g.font='800 22px system-ui';g.textAlign='center';g.fillText(String(lane+1),x,y+8);
+    g.save();
+    g.fillStyle='#695b422c';g.beginPath();g.ellipse(x+3,171,18,3,0,0,Math.PI*2);g.fill();
+    g.strokeStyle='#765e43';g.lineWidth=5;sline(g,x,y+12,x,168);
+    g.lineWidth=1.5;spoly(g,[[x-11,169],[x,162],[x+11,169]],'#a98658');
+    g.strokeStyle=live?'#5c4532':'#81765e';g.lineWidth=live?3:2;
+    scircle(g,x,y+2,r,live?'#a87845':'#a39579');
+    scircle(g,x,y,r,live?'#ffe5a0':'#dfd2b4');
+    g.lineWidth=1.4;scircle(g,x,y,r*.77,live?colors[lane]:['#987264','#698579','#718593'][lane]);
+    g.fillStyle='#fffae8';g.font='800 24px system-ui';g.textAlign='center';g.fillText(String(lane+1),x,y+8);
+    if(live){
+      g.strokeStyle='#775637';g.lineWidth=1.6;
+      spoly(g,[[x-6,y-r-10],[x+6,y-r-10],[x,y-r-3]],'#f1bd62');
+    }
     if(live&&s.playing){
       const ring=r+Math.min(1,Math.abs(offset)/RANGE_BEAT_MS)*18+2;
-      g.strokeStyle=Math.abs(offset)<=RANGE_HIT_WINDOW?'#fffbe2':'#8e672b';
-      g.lineWidth=Math.abs(offset)<=RANGE_HIT_WINDOW?4:2;g.beginPath();g.arc(x,y,ring,0,Math.PI*2);g.stroke();
+      const onBeat=Math.abs(offset)<=RANGE_HIT_WINDOW;
+      g.strokeStyle='#78633f';g.lineWidth=onBeat?5:3.5;g.beginPath();g.arc(x,y,ring,0,Math.PI*2);g.stroke();
+      g.strokeStyle=onBeat?'#fff8d5':'#e9b65b';g.lineWidth=onBeat?2.8:1.6;g.stroke();
     }
     if(s.showAim&&s.lane===lane){g.fillStyle='#354a43';g.fillRect(x-8,174,16,3);}
     g.restore();
   }
-  // Each lantern is one note. Four groups match the four measures of the phrase.
+  // Four brass-mounted strips hold the sixteen note lamps.
+  g.strokeStyle='#796446';g.lineWidth=1.4;
+  for(let bar=0;bar<4;bar++){
+    const x=193+bar*70;
+    spoly(g,[[x+2,186],[x+65,186],[x+67,188],[x+67,200],[x+65,202],[x+2,202],[x,200],[x,188]],'#526059');
+  }
   for(let i=0;i<RANGE_RHYTHM_CHART.length;i++){
     const x=203+i*16+Math.floor(i/4)*6,active=i===current&&pending;
-    g.fillStyle=active?'#e8b75e':i<=s.resolved?(s.notes[i]?'#44786a':'#ac9877'):'#e5d6b4';
-    g.strokeStyle=active?'#6d532f':'#ab987a';g.lineWidth=active?2:1;
-    scircle(g,x,193,active?5:3.4,g.fillStyle);
+    g.fillStyle=active?'#ffd77d':i<=s.resolved?(s.notes[i]?'#a5e1ba':'#af816b'):'#6d7971';
+    g.strokeStyle=active?'#fff2c9':'#39473f';g.lineWidth=active?1.7:1;
+    scircle(g,x,194,active?4.8:3.6,g.fillStyle);
   }
   if(s.playing&&s.elapsed<RANGE_BEAT_MS*RANGE_COUNT_IN){
     const count=RANGE_COUNT_IN-Math.floor(s.elapsed/RANGE_BEAT_MS);
@@ -440,7 +473,10 @@ function paintRangeRhythm(g,s,now){
 function rangeStatus(s,tier){
   if(s.mode==='rhythm'){
     if(s.finished)return gameText('Мелодия ','Melody ')+s.hits+'/'+RANGE_RHYTHM_CHART.length+' · '+gameText('точных ','perfect ')+s.perfect+' · '+gameText('серия ','streak ')+s.bestStreak;
-    if(!s.playing)return gameText('Стреляй, когда кольцо коснётся мишени. На клавиатуре — 1, 2, 3.','Shoot when the ring meets the target. On a keyboard, use 1, 2, 3.');
+    if(!s.playing){
+      const touch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
+      return touch?gameText('Коснись цели, когда кольцо сойдётся.','Tap as the ring meets the target.'):gameText('Кольцо сошлось — стреляй мышью или клавишами 1–3.','As the ring meets the target, click or press 1–3.');
+    }
     if(s.elapsed<RANGE_BEAT_MS*RANGE_COUNT_IN-RANGE_HIT_WINDOW)return gameText('Вступление · ','Count in · ')+Math.max(1,RANGE_COUNT_IN-Math.floor(s.elapsed/RANGE_BEAT_MS));
     return gameText('Ноты ','Notes ')+s.hits+'/'+RANGE_RHYTHM_CHART.length+' · '+gameText('серия ','streak ')+s.streak;
   }
@@ -476,7 +512,6 @@ function tickCampRange(now,force=false){
   const tier=economyRangeTier(),g=board.canvas.getContext('2d');
   g.save();g.vackyStableSketch=true;g.drawImage(board.backdrop,0,0);
   if(rhythm)paintRangeRhythm(g,s,now);else if(tier)paintRangePractice(g,s,tier,now);g.restore();
-  if(board.select)board.select.disabled=s.playing;
   const value=rangeStatus(s,tier);
   if(board.status.textContent!==value)board.status.textContent=value;
   if(board.start){

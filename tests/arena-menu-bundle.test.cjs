@@ -47,7 +47,8 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
  assert(!html.includes('type="text/vacky-module"'));assert(!html.includes('src="src/'));
  const adminAPI='window.testAdmin={open:adminOpen,close:adminClose,start:adminStart,jump:adminJump,kill:adminDefeatBoss,fixture:adminCampFixture,view:adminViewCamp,allowed:adminAllowed,profile:()=>campProfile,claim:claimBossReward,pending:()=>bossRewardPending,boss:()=>stageBoss,nodes:()=>adminNodes};';
  const settingsAPI='window.testSettings={open:openSettings,close:closeSettings,isOpen:settingsOpen,language:()=>uiLanguage};';
- for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1].replace('return platformGameHooks();',settingsAPI+adminAPI+exposed),box);
+ const rangeAPI='window.testRangeSession=()=>rangeSession;';
+ for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1].replace('return platformGameHooks();',rangeAPI+settingsAPI+adminAPI+exposed),box);
  const frame=async(ms=16)=>{time+=ms;const jobs=[...raf.values()];raf.clear();jobs.forEach(f=>f(time));await tick();};
  await tick();await frame();await tick();const api=box.testGame;assert(api,'Bundle did not launch: '+el('platformMessage').textContent);
  assert(el('platformGate').hidden,'Launch failed: '+el('platformMessage').textContent);
@@ -130,6 +131,30 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
   const stageBeforeReset=api.P.stage;assert(a.fixture('reset'));assert.equal(api.P.stage,stageBeforeReset);assert.equal(api.P.campRun,null);
   api.P.runMs=900;api.gameOver();assert.equal(a.profile().stage,0,'Ended test run must not repopulate reset goals');
   assert(a.start());assert(api.P.campRun,'New test run must restore ordinary quest accounting');
+  assert(a.fixture('all'));assert(a.view());el('campNav-campEquipment').onclick();
+  for(const [weapon,level] of [['laser',4],['shotgun',2]]){
+   el('camp-weapon-'+weapon).onclick();el('arsenal-level-'+level).onclick();
+   const savedProfile=JSON.stringify(a.profile()),equipped=JSON.stringify(api.P.gear);
+   el('campArsenal-range').onclick();
+   const session=box.testRangeSession;
+   const assertWeapon=()=>{
+    assert.equal(session().weapon,weapon);assert.equal(session().level,level);assert.equal(a.profile().weapon,weapon);
+    assert(!el('rangeWeapon'));assert(!el('campSectionContent').querySelectorAll('*').some(node=>node.tag==='select'));
+   };
+   assertWeapon();
+   el('rangeMode-practice').onclick();assertWeapon();assert.equal(session().mode,'practice');
+   el('rangeMode-rhythm').onclick();assertWeapon();assert.equal(session().mode,'rhythm');
+   const startButton=el('rangeStart'),oldBoard=el('rangeBoard');
+   startButton.onclick();assert(session().playing);assertWeapon();
+   await frame(12100);assert(session().finished);
+   el('rangeStart').onclick();assert(session().playing);assert.equal(session().hits,0);assertWeapon();
+   el('campArsenal-weapons').onclick();assert.equal(session(),null);
+   startButton.onclick();oldBoard.onclick({detail:0});assert.equal(session(),null,'Detached range controls restarted a round');
+   assert.equal(el('camp-weapon-'+weapon).getAttribute('aria-pressed'),'true');
+   assert.equal(el('arsenal-level-'+level).getAttribute('aria-pressed'),'true');
+   assert.equal(JSON.stringify(a.profile()),savedProfile);assert.equal(JSON.stringify(api.P.gear),equipped);
+  }
+  el('btnCloseCamp').onclick();
   console.log('PASS QA bundle: isolated saves, full panel, reset confirmation, pause ownership, tutorial guard, four bosses/rewards, real quest credit and camp navigation');return;
  }
  assert(!el('adminLaunch'));assert(!box.testAdmin.allowed());assert(!box.testAdmin.fixture('all'));
@@ -184,7 +209,7 @@ const exposed='window.testGame={delivery:()=>weaponDelivery,collectDelivery:()=>
    const oldOpenRange=el('campArsenal-range');oldOpenRange.onclick();
    assert(el('rangeBoard'));assert(!el('arsenalFire'));assert.equal(el('campArsenal-range').getAttribute('aria-pressed'),'true');
    assert.equal(el('campNav-campEquipment').getAttribute('aria-pressed'),'true');
-   assert.deepEqual(el('rangeWeapon').children.map(o=>o.value),['basic']);
+   assert(!el('rangeWeapon'));assert.equal(box.testRangeSession().weapon,'basic');
    el('campArsenal-weapons').onclick();oldOpenRange.onclick();
    assert(el('arsenalFire'));assert(!el('rangeBoard'));
   }
