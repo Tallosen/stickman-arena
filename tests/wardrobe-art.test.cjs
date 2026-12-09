@@ -2,7 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const make=require('./arena-harness.cjs');
 const h=make({native:true,width:240,height:240});
 h.run('reset();ctx.vackyStableSketch=true;');
-const catalog={head:['pilot','laurel','plume','tricorn'],scarf:['kerchief','ribbon','mantle','fur'],emblem:['compass','bolt','fox','star']};
+h.run(fs.readFileSync(path.join(__dirname,'../src/camp-wardrobe.js'),'utf8'));
+const catalog=h.run('Object.fromEntries(WARDROBE_SLOTS.map(slot=>[slot,WARDROBE_ITEMS.filter(item=>item.slot===slot).map(item=>item.id)]))');
 const none={head:null,scarf:null,emblem:null};
 const starter={helm:0,jacket:0,gloves:0,boots:0,cape:0,gun:0,scope:0,clip:0,_w:'basic',_holdWeapon:true};
 const full={helm:4,jacket:4,gloves:4,boots:4,cape:4,gun:4,scope:3,clip:3,_w:'laser',_holdWeapon:true};
@@ -29,8 +30,10 @@ for(const [gear,pose,face] of [[starter,null,1],[full,null,-1],[full,{yaw:.45,he
   }
   assert.equal(views.size,items.length,'Each item has an individual silhouette');
  }
- const stacked={head:'plume',scarf:'ribbon',emblem:'star'},all=render(gear,stacked,pose,face);
- for(const slot of Object.keys(stacked))assert(!all.equals(render(gear,{...stacked,[slot]:null},pose,face)),'Slot covered in combined outfit: '+slot);
+ for(const stacked of [{head:'plume',scarf:'ribbon',emblem:'star'},{head:'mariner',scarf:'poncho',emblem:'anchor'},{head:'falcon',scarf:'cravat',emblem:'firefly'}]){
+  const all=render(gear,stacked,pose,face);
+  for(const slot of Object.keys(stacked))assert(!all.equals(render(gear,{...stacked,[slot]:null},pose,face)),'Slot covered in combined outfit: '+slot);
+ }
 }
 for(const [slot,items] of Object.entries(catalog))for(const id of items){
  h.run('ctx.clearRect(0,0,W,H);drawWardrobeIcon(ctx,'+JSON.stringify(slot)+','+JSON.stringify(id)+',60,60,44)');
@@ -54,4 +57,4 @@ if(process.argv.includes('--frames')){
  }`);
  const dest=path.join(__dirname,'../audit/wardrobe-art.png');fs.writeFileSync(dest,gallery.canvas.toBuffer('image/png'));
 }
-console.log('PASS: 12 wearable designs in starter, mirrored armored, camp and gas-suit poses; independent slots, draft isolation and well-framed icons.');
+console.log('PASS: entire wardrobe in starter, mirrored armored, camp and gas-suit poses; independent slots, draft isolation and well-framed icons.');

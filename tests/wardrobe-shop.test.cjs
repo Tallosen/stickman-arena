@@ -7,7 +7,7 @@ function boot(){
  return code=>vm.runInContext(code,box);
 }
 let run=boot();run(`
-assert.equal(WARDROBE_ITEMS.length,12);assert.equal(campProfile.parts,0);
+assert.equal(WARDROBE_ITEMS.length,18);assert.equal(campProfile.parts,0);
 const free={head:null,scarf:'kerchief',emblem:'bolt'};
 assert(saveWardrobeLook(free,0));assert.equal(campProfile.wardrobe.look.emblem,'bolt');
 const desired={head:'plume',scarf:'ribbon',emblem:'fox'};
@@ -55,4 +55,54 @@ for(const slot of Object.keys(WARDROBE_SLOT_NAMES)){
  for(const item of wardrobeShelf(slot,'owned',campProfile))assert(!item||wardrobeOwned(item,campProfile.wardrobe,campProfile));
 }
 `);
-console.log('PASS wardrobe purchases, mixed cape and accessory saves, rollback, existing ownership and combined source/category filtering');
+run(`
+const voyager={head:'mariner',scarf:'poncho',emblem:'anchor'};
+assert(saveCamp({...campProfile,parts:160}));
+assert.equal(wardrobeQuote(voyager,campProfile).cost,114);
+assert(saveWardrobeLook(voyager,114));
+assert(!saveWardrobeLook(voyager,114));
+`);
+run=boot();run(`
+assert.equal(campProfile.parts,46);
+assert.deepEqual(campProfile.wardrobe.look,{head:'mariner',scarf:'poncho',emblem:'anchor'});
+const falconer={head:'falcon',scarf:'cravat',emblem:'firefly'};
+assert.equal(wardrobeQuote(falconer,campProfile).locked.id,'falcon');
+assert(!saveWardrobeLook(falconer,20));
+assert(saveCamp({...campProfile,clean:1,kills:3499}));
+assert.equal(wardrobeQuote(falconer,campProfile).locked.id,'firefly');
+assert(!saveWardrobeLook(falconer,20));
+assert.equal(campProfile.parts,46);
+assert(saveCamp({...campProfile,kills:3500}));
+assert(saveWardrobeLook(falconer,20));
+assert(!campProfile.wardrobe.owned.includes('falcon')&&!campProfile.wardrobe.owned.includes('firefly'));
+`);
+run=boot();run(`
+assert.equal(campProfile.parts,26);assert.deepEqual(campProfile.wardrobe.look,{head:'falcon',scarf:'cravat',emblem:'firefly'});
+assert(!campReadOnly);assert(!wardrobeQuote(campProfile.wardrobe.look,campProfile).locked);
+`);
+db.set(run('CAMP_KEY'),run('JSON.stringify({...blankCamp(),version:1,clean:1,kills:500,wardrobe:undefined})'));
+run=boot();run(`
+const earned={head:'falcon',scarf:null,emblem:'firefly'};
+assert(!campReadOnly);assert(campProfile.legacyWeaponGoals.includes('crowd'));
+assert(!wardrobeQuote(earned,campProfile).locked);assert(saveWardrobeLook(earned,0));
+`);
+run=boot();run(`
+assert.equal(campProfile.wardrobe.look.head,'falcon');assert.equal(campProfile.wardrobe.look.emblem,'firefly');
+assert.equal(campProfile.parts,0);
+
+const budget={...blankCamp(),parts:60};
+budget.wardrobe.owned=['plume'];budget.wardrobe.look.head='plume';
+const draft={head:'pilot',scarf:null,emblem:'anchor',cape:'classic'};
+const available=(slot,look)=>wardrobeShelf(slot,'affordable',budget,look).map(item=>item.id);
+const originalBudget=JSON.stringify(budget),originalDraft=JSON.stringify(draft);
+// Remaining budget for the head is 36 after the anchor. Replace the pilot in the quote.
+assert.deepEqual(available('head',draft),['mariner']);
+const withCap={...draft,head:'mariner'};
+assert.deepEqual(available('head',withCap),['mariner'],'Current unpurchased selection fits exactly');
+assert.deepEqual(available('emblem',withCap),['anchor']);
+assert.deepEqual(available('scarf',withCap),[],'Free, quest and over-budget items are excluded');
+assert.deepEqual(available('cape',withCap),[]);
+assert.equal(JSON.stringify(budget),originalBudget);assert.equal(JSON.stringify(draft),originalDraft);
+budget.parts=59;assert.deepEqual(available('head',withCap),[],'One missing part matters');
+`);
+console.log('PASS wardrobe purchases, boss and crowd rewards, inherited unlocks, mixed saves, rollback, ownership and shelf filters');

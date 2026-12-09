@@ -357,36 +357,70 @@
   #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
   #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
   #campDockBalance{display:inline-flex;align-items:center;flex-shrink:0;padding:3px 8px;border:1px solid #c6b492;border-radius:12px;background:#f6ebd4}
-  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:12px;padding:8px;margin:6px 0 10px;background:#f0e2c6;border:1px solid #cbb48e;border-radius:14px}
-  .wardrobe-booth #wardrobePreview{display:block;width:100%;height:auto;max-height:210px;border-radius:9px;object-fit:contain;background:#dedeca}
-  .wardrobe-controls{display:grid;min-width:0;gap:5px;padding-inline-end:4px}.wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 12px system-ui;color:#675337}
-  .wardrobe-controls button,.wardrobe-slots button,.wardrobe-shelf button{font-family:inherit;min-height:44px;cursor:pointer;touch-action:manipulation}
-  .wardrobe-armour{border:1px solid #bca981;color:#594b33;background:#f9f0da;border-radius:9px;font-weight:650}.wardrobe-armour[aria-pressed=true]{color:#284b40;background:#d9e3cb;border-color:#78927c}
-  .wardrobe-buy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:#456b54;color:#fff8df;border:1px solid #365541;border-radius:9px;font-weight:750}.wardrobe-buy:disabled{background:#e2d5b9;color:#75664d;border-color:#bead90;cursor:default}
-  .wardrobe-status{min-height:1em;font:11px/1.25 system-ui;color:#634d31}
-  .wardrobe-slots{display:flex;gap:5px;margin:6px 0}.wardrobe-slots button{flex:1;min-width:0;background:#f9f0db;border:1px solid #c9b188;border-radius:9px;color:#625034;font-weight:700}.wardrobe-slots button[aria-pressed=true]{background:#e1e6ce;border-color:#738b68;color:#40563a}
-  .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.wardrobe-item{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:5px 3px;border:1px solid #c4a982;border-radius:11px;background:#fff8e9;color:#604831}.wardrobe-item[aria-pressed=true]{border:2px solid #8a6633;background:#f5e1ae;padding:4px 2px}.wardrobe-item[aria-pressed=true]::after{content:'✓';position:absolute;inset:4px 7px auto auto;font:800 12px system-ui;color:#54764d}
-  .wardrobe-item>canvas{display:block;width:min(88px,100%);height:auto}.wardrobe-item strong{font:720 12px/1.15 system-ui}.wardrobe-item small{min-height:15px;display:grid;align-items:center;font:10px/1.2 system-ui;color:#756145}.wardrobe-item.quest-piece{background:#eceedd}.wardrobe-item.quest-piece[aria-pressed=true]{background:#e2e7cb}
-  .wardrobe-item .parts-badge,.wardrobe-buy .parts-badge{font-size:11px}.wardrobe-item .parts-badge canvas,.wardrobe-buy .parts-badge canvas{width:15px;height:15px}
-  .wardrobe-source-row{display:flex;align-items:center;gap:8px;margin:5px 0 8px}
-  .wardrobe-source-row label{font:650 12px/1.2 system-ui;color:#675337}
-  .wardrobe-source-row select,.wardrobe-empty-reset{min-height:44px;padding:5px 10px;border:1px solid #bca47e;border-radius:9px;background:#fff8e9;color:#58462e;font:700 12px/1.2 system-ui;cursor:pointer}
-  .wardrobe-source-row select{max-width:100%;min-width:0}
-  .wardrobe-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:9px;border:1px dashed #c5b390;border-radius:10px;color:#635439;font:12px/1.35 system-ui}
-  .wardrobe-cape-hint{margin:6px 0 0}
-  @media(min-width:575px){.wardrobe-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
-  .wardrobe-buy:not(:disabled) .parts-badge{color:#fff3ce}
-  @media(orientation:landscape) and (max-height:500px){
-   #campPanel .wardrobe-page{display:grid;grid-template-columns:minmax(135px,.85fr) minmax(155px,1.15fr);gap:4px 8px;align-items:start}
-   .wardrobe-page .wardrobe-booth{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:4px;gap:3px;position:sticky;top:0}
-   .wardrobe-booth #wardrobePreview{max-height:82px}.wardrobe-controls{gap:2px;padding:0}.wardrobe-wallet{font-size:10px}
-   .wardrobe-page .wardrobe-controls{grid-template-columns:1fr 1fr}.wardrobe-wallet,.wardrobe-status{grid-column:1/-1}
-   .wardrobe-page .wardrobe-slots{grid-column:2;grid-row:1;margin:0;gap:2px}.wardrobe-slots button{padding:1px 3px;font-size:11px}
-   .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-   .wardrobe-page .wardrobe-source-row{grid-column:2;grid-row:2;margin:0}.wardrobe-page .wardrobe-cape-hint{grid-column:2;grid-row:4}
-   .wardrobe-item>canvas{width:53px}.wardrobe-item strong{font-size:10px}.wardrobe-item small{font-size:9px}
+  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;overflow:hidden;border:1px solid #9a8660;border-radius:15px;background:#315648;color:#fff4d8;box-shadow:0 3px 0 #b9a17c55}
+  .wardrobe-mannequin{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e4d4ad}
+  #wardrobePreview{align-self:center;display:block;width:100%;height:auto;max-height:210px;object-fit:contain}
+  .wardrobe-controls{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;padding:12px}
+  .wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#eddfbb;font:650 12px/1.2 system-ui}
+  .wardrobe-wallet .parts-badge{padding:3px 7px;border-radius:9px;background:#f6e8c6;color:#5a4328}
+  .wardrobe-chosen{font:800 clamp(16px,2.4vw,22px)/1.12 system-ui;overflow-wrap:break-word}
+  .wardrobe-status{color:#e0e5cf;font:12px/1.3 system-ui}
+  .wardrobe-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px;margin-top:3px}
+  .wardrobe-page button,.wardrobe-source-row select{font-family:inherit;min-height:44px;touch-action:manipulation;cursor:pointer}
+  .wardrobe-page button:disabled{cursor:default}
+  .wardrobe-page button:focus-visible,.wardrobe-source-row select:focus-visible{outline:2px solid #bf751f;outline-offset:-3px}
+  .wardrobe-armour{display:flex;justify-content:center;align-items:center;gap:7px;border:0;border-top:1px solid #b39c75;background:#f3e7c8;color:#554b35;font:700 12px/1.15 system-ui}
+  .wardrobe-armour[aria-pressed=true]{color:#284b39;background:#d3dec6}
+  .wardrobe-buy,.wardrobe-revert{border:1px solid #b37533;border-radius:9px}
+  .wardrobe-buy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:4px 5px;background:linear-gradient(#f3c470,#e5a450);color:#392b1e;font:800 13px/1.2 system-ui;box-shadow:inset 0 1px 0 #ffe6aa,0 2px 0 #283f31}
+  .wardrobe-buy:disabled{color:#c4cdb7;background:#496555;border-color:#78907c;box-shadow:none}
+  .wardrobe-buy .parts-badge{color:inherit}
+  .wardrobe-revert{display:grid;place-items:center;background:#284b40;border-color:#94a58a;color:#fff6dd}
+  .wardrobe-revert:disabled{opacity:.42}
+  .wardrobe-armour::before,.wardrobe-revert::before,.wardrobe-slots button::before{content:'';display:block;flex:none;width:18px;height:18px;background:currentColor;mask:var(--shop-symbol) center/contain no-repeat;-webkit-mask:var(--shop-symbol) center/contain no-repeat}
+  .wardrobe-armour{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%208%203v5c0%205-4%208-8%2010-4-2-8-5-8-10V6zM12%206v11%22%2F%3E%3C%2Fsvg%3E")}
+  .wardrobe-revert{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m8%204-5%205%205%205M3%209h10a6%206%200%201%201-2%2012%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-head{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2013c1-1%202-1%202-4a6%206%200%200%201%2012%200c0%203%201%203%202%204M3%2014c5-3%2013-3%2018%200v3H3z%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-scarf{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206q7-4%2014%200l-2%206-8%202-5-5zM10%2014l-2%207%205-2%201-7m1%201%204%205-3%202-3-4%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-emblem{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%204%202%205%206%201-4%204%201%206-5-3-5%203%201-6-4-4%206-1z%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-cape{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m8%204%204%202%204-2%204%2016-8-3-8%203zM10%208l-2%208%22%2F%3E%3C%2Fsvg%3E")}
+  .wardrobe-slots{display:flex;gap:2px;padding:3px;margin:12px 0 4px;border:1px solid #cbba97;border-radius:12px;background:#eee3c9}
+  .wardrobe-slots button{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;gap:4px;padding:4px 2px;border:1px solid transparent;border-radius:8px;background:transparent;color:#64563b;font:700 12px/1.15 system-ui}
+  .wardrobe-slots button[aria-pressed=true]{color:#fff7dc;background:#45634e;border-color:#3b5846}
+  .wardrobe-source-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:3px 0 6px}
+  .wardrobe-source-row select,.wardrobe-empty-reset{max-width:100%;min-width:0;padding:5px 8px;border:1px solid #bba67e;border-radius:9px;background:#fff9e9;color:#59472e;font:700 12px/1.2 system-ui}
+  .wardrobe-count,.wardrobe-cape-hint{color:#716044;font:11px/1.25 system-ui}
+  .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .wardrobe-item{position:relative;min-width:0;display:grid;grid-template-rows:auto 1fr auto;align-content:start;justify-items:center;align-items:center;gap:4px;padding:3px 3px 7px;overflow:hidden;border:1px solid #beaa83;border-radius:10px;background:#fff8e9;color:#493b2a;box-shadow:0 2px 0 #baa68142}
+  .wardrobe-mount{display:grid;width:100%;place-items:center;border-radius:7px;background:linear-gradient(150deg,#eee6ce,#e7d7b4);box-shadow:inset 0 -2px 0 #ceb891}
+  .wardrobe-mount canvas{display:block;width:min(90px,100%);height:auto}
+  .wardrobe-item.quest-piece .wardrobe-mount{background:linear-gradient(150deg,#e1e4cd,#cfd8bb);box-shadow:inset 0 -2px 0 #b7c5a5}
+  .wardrobe-item[aria-pressed=true]{border-color:#5a795b;box-shadow:inset 0 0 0 1px #5a795b,0 2px 0 #b8b68c}
+  .wardrobe-item[aria-pressed=true]::after{content:'✓';position:absolute;inset:5px 5px auto auto;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#41624b;color:#fff7d9;font:800 12px system-ui}
+  .wardrobe-item strong{font:740 12px/1.15 system-ui;overflow-wrap:break-word}
+  .wardrobe-item small{min-height:14px;display:grid;align-items:center;color:#6b593f;font:10px/1.18 system-ui}
+  .wardrobe-item .parts-badge,.wardrobe-buy .parts-badge{font-size:11px}
+  .wardrobe-item .parts-badge canvas,.wardrobe-buy .parts-badge canvas{width:15px;height:15px}
+  .empty-piece{border-style:dashed;background:#f5ecda}.empty-piece .wardrobe-mount{background:transparent;box-shadow:none}
+  .wardrobe-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:10px;border:1px dashed #c5b390;border-radius:10px;color:#635439;font:12px/1.35 system-ui}
+  .wardrobe-cape-hint{margin:8px 0 0}
+  @media(max-width:430px){.wardrobe-slots button{flex-direction:column;gap:2px}.wardrobe-controls{padding:9px;gap:4px}.wardrobe-item strong{font-size:11px}}
+  @media(min-width:760px) and (min-height:501px),(orientation:landscape) and (max-height:500px) and (min-width:501px){
+   #campPanel:has(.wardrobe-page){width:min(760px,100%)}
+   #campPanel .wardrobe-page{display:grid;grid-template-columns:minmax(148px,.76fr) minmax(0,1.4fr);gap:5px 10px;align-items:start}
+   .wardrobe-page .wardrobe-booth{grid-column:1;grid-row:1/5;display:flex;flex-direction:column;position:sticky;top:0}
+   .wardrobe-page .wardrobe-slots{grid-column:2;grid-row:1;margin:0}
+   .wardrobe-page .wardrobe-source-row{grid-column:2;grid-row:2;margin:0}
+   .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3}
+   .wardrobe-page .wardrobe-cape-hint{grid-column:2;grid-row:4}
   }
-  @media(max-width:365px){.wardrobe-booth{gap:6px;padding:5px}.wardrobe-controls{padding:0}.wardrobe-item strong{font-size:11px}}
+  @media(orientation:landscape) and (max-height:500px) and (min-width:501px){
+   .wardrobe-mannequin{position:relative}#wardrobePreview{max-height:90px}
+   .wardrobe-armour{position:absolute;inset:auto 2px 2px auto;border:1px solid #b39c75;border-radius:8px;padding:0;width:44px;overflow:hidden;font-size:0;gap:0}
+   .wardrobe-controls{padding:5px;gap:3px}.wardrobe-chosen{font-size:14px}.wardrobe-status{font-size:10px}
+   .wardrobe-page .wardrobe-slots button{flex-direction:column;gap:2px;font-size:10px}
+   .wardrobe-mount canvas{width:56px}.wardrobe-shelf{gap:4px}.wardrobe-item strong{font-size:10px}
+  }
   #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   #start .camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
   #start .camp-dock-button .camp-route-icon{color:#536849}

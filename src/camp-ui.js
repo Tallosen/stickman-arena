@@ -33,7 +33,7 @@ Object.assign(CAMP_TEXT,{
  crowdReward:['Укреплённая оружейная + старт с миниганом','Reinforced armoury + minigun start'],
  clearReward:['Знамёна победителя + испытания','Victory standards + trials'],
  shotgunReward:['Морская палатка и ковёр + цвет плаща «Морская волна»','Tide tent and rug + Tide cape colour'],
- cleanReward:['Фонарь и тёплая гирлянда в лагере','Camp lantern and warm string lights'],
+ cleanReward:['Фонарь, гирлянда и шлем сокола','Camp lantern, string lights and Falcon helm'],
  trialReward:['Праздничное оформление + цвет плаща «Тлеющий огонь»','Festival decorations + Ember cape colour'],
  campFinale:['Все 8 заданий: павильон чемпиона, золотая корона и праздничные огни. Только внешний вид.','All 8 quests: champion pavilion, golden crown and festive lights. Cosmetic only.']
 });
@@ -47,7 +47,7 @@ Object.assign(CAMP_TEXT,{
  ranger:['Следопыт','Ranger'],royal:['Королевский','Royal'],astral:['Созвездия','Constellations'],
  firstReward:['Кубок, дробовая ветка и облик «Следопыт»','Trophy, shotgun path and Ranger cape'],
  tenReward:['Навес оружейной + точная ветка (старт с луком)','Armoury awning + precision path (bow start)'],
- crowdReward:['Укреплённая оружейная + энергетическая ветка','Reinforced armoury + energy path'],
+ crowdReward:['Укреплённая оружейная, энергетическая ветка и эмблема «Светлячок»','Reinforced armoury, energy path and Firefly emblem'],
  clearReward:['Знамёна, королевский плащ и испытания','Standards, Royal cape and challenges'],
  collectionReward:['Трофеи и плащ «Созвездия»','Trophies and Constellations cape']
 });

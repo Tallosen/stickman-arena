@@ -357,36 +357,70 @@
   #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
   #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
   #campDockBalance{display:inline-flex;align-items:center;flex-shrink:0;padding:3px 8px;border:1px solid #c6b492;border-radius:12px;background:#f6ebd4}
-  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:12px;padding:8px;margin:6px 0 10px;background:#f0e2c6;border:1px solid #cbb48e;border-radius:14px}
-  .wardrobe-booth #wardrobePreview{display:block;width:100%;height:auto;max-height:210px;border-radius:9px;object-fit:contain;background:#dedeca}
-  .wardrobe-controls{display:grid;min-width:0;gap:5px;padding-inline-end:4px}.wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 12px system-ui;color:#675337}
-  .wardrobe-controls button,.wardrobe-slots button,.wardrobe-shelf button{font-family:inherit;min-height:44px;cursor:pointer;touch-action:manipulation}
-  .wardrobe-armour{border:1px solid #bca981;color:#594b33;background:#f9f0da;border-radius:9px;font-weight:650}.wardrobe-armour[aria-pressed=true]{color:#284b40;background:#d9e3cb;border-color:#78927c}
-  .wardrobe-buy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:#456b54;color:#fff8df;border:1px solid #365541;border-radius:9px;font-weight:750}.wardrobe-buy:disabled{background:#e2d5b9;color:#75664d;border-color:#bead90;cursor:default}
-  .wardrobe-status{min-height:1em;font:11px/1.25 system-ui;color:#634d31}
-  .wardrobe-slots{display:flex;gap:5px;margin:6px 0}.wardrobe-slots button{flex:1;min-width:0;background:#f9f0db;border:1px solid #c9b188;border-radius:9px;color:#625034;font-weight:700}.wardrobe-slots button[aria-pressed=true]{background:#e1e6ce;border-color:#738b68;color:#40563a}
-  .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.wardrobe-item{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:5px 3px;border:1px solid #c4a982;border-radius:11px;background:#fff8e9;color:#604831}.wardrobe-item[aria-pressed=true]{border:2px solid #8a6633;background:#f5e1ae;padding:4px 2px}.wardrobe-item[aria-pressed=true]::after{content:'✓';position:absolute;inset:4px 7px auto auto;font:800 12px system-ui;color:#54764d}
-  .wardrobe-item>canvas{display:block;width:min(88px,100%);height:auto}.wardrobe-item strong{font:720 12px/1.15 system-ui}.wardrobe-item small{min-height:15px;display:grid;align-items:center;font:10px/1.2 system-ui;color:#756145}.wardrobe-item.quest-piece{background:#eceedd}.wardrobe-item.quest-piece[aria-pressed=true]{background:#e2e7cb}
-  .wardrobe-item .parts-badge,.wardrobe-buy .parts-badge{font-size:11px}.wardrobe-item .parts-badge canvas,.wardrobe-buy .parts-badge canvas{width:15px;height:15px}
-  .wardrobe-source-row{display:flex;align-items:center;gap:8px;margin:5px 0 8px}
-  .wardrobe-source-row label{font:650 12px/1.2 system-ui;color:#675337}
-  .wardrobe-source-row select,.wardrobe-empty-reset{min-height:44px;padding:5px 10px;border:1px solid #bca47e;border-radius:9px;background:#fff8e9;color:#58462e;font:700 12px/1.2 system-ui;cursor:pointer}
-  .wardrobe-source-row select{max-width:100%;min-width:0}
-  .wardrobe-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:9px;border:1px dashed #c5b390;border-radius:10px;color:#635439;font:12px/1.35 system-ui}
-  .wardrobe-cape-hint{margin:6px 0 0}
-  @media(min-width:575px){.wardrobe-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
-  .wardrobe-buy:not(:disabled) .parts-badge{color:#fff3ce}
-  @media(orientation:landscape) and (max-height:500px){
-   #campPanel .wardrobe-page{display:grid;grid-template-columns:minmax(135px,.85fr) minmax(155px,1.15fr);gap:4px 8px;align-items:start}
-   .wardrobe-page .wardrobe-booth{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:4px;gap:3px;position:sticky;top:0}
-   .wardrobe-booth #wardrobePreview{max-height:82px}.wardrobe-controls{gap:2px;padding:0}.wardrobe-wallet{font-size:10px}
-   .wardrobe-page .wardrobe-controls{grid-template-columns:1fr 1fr}.wardrobe-wallet,.wardrobe-status{grid-column:1/-1}
-   .wardrobe-page .wardrobe-slots{grid-column:2;grid-row:1;margin:0;gap:2px}.wardrobe-slots button{padding:1px 3px;font-size:11px}
-   .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-   .wardrobe-page .wardrobe-source-row{grid-column:2;grid-row:2;margin:0}.wardrobe-page .wardrobe-cape-hint{grid-column:2;grid-row:4}
-   .wardrobe-item>canvas{width:53px}.wardrobe-item strong{font-size:10px}.wardrobe-item small{font-size:9px}
+  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;overflow:hidden;border:1px solid #9a8660;border-radius:15px;background:#315648;color:#fff4d8;box-shadow:0 3px 0 #b9a17c55}
+  .wardrobe-mannequin{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e4d4ad}
+  #wardrobePreview{align-self:center;display:block;width:100%;height:auto;max-height:210px;object-fit:contain}
+  .wardrobe-controls{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;padding:12px}
+  .wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#eddfbb;font:650 12px/1.2 system-ui}
+  .wardrobe-wallet .parts-badge{padding:3px 7px;border-radius:9px;background:#f6e8c6;color:#5a4328}
+  .wardrobe-chosen{font:800 clamp(16px,2.4vw,22px)/1.12 system-ui;overflow-wrap:break-word}
+  .wardrobe-status{color:#e0e5cf;font:12px/1.3 system-ui}
+  .wardrobe-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px;margin-top:3px}
+  .wardrobe-page button,.wardrobe-source-row select{font-family:inherit;min-height:44px;touch-action:manipulation;cursor:pointer}
+  .wardrobe-page button:disabled{cursor:default}
+  .wardrobe-page button:focus-visible,.wardrobe-source-row select:focus-visible{outline:2px solid #bf751f;outline-offset:-3px}
+  .wardrobe-armour{display:flex;justify-content:center;align-items:center;gap:7px;border:0;border-top:1px solid #b39c75;background:#f3e7c8;color:#554b35;font:700 12px/1.15 system-ui}
+  .wardrobe-armour[aria-pressed=true]{color:#284b39;background:#d3dec6}
+  .wardrobe-buy,.wardrobe-revert{border:1px solid #b37533;border-radius:9px}
+  .wardrobe-buy{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:4px 5px;background:linear-gradient(#f3c470,#e5a450);color:#392b1e;font:800 13px/1.2 system-ui;box-shadow:inset 0 1px 0 #ffe6aa,0 2px 0 #283f31}
+  .wardrobe-buy:disabled{color:#c4cdb7;background:#496555;border-color:#78907c;box-shadow:none}
+  .wardrobe-buy .parts-badge{color:inherit}
+  .wardrobe-revert{display:grid;place-items:center;background:#284b40;border-color:#94a58a;color:#fff6dd}
+  .wardrobe-revert:disabled{opacity:.42}
+  .wardrobe-armour::before,.wardrobe-revert::before,.wardrobe-slots button::before{content:'';display:block;flex:none;width:18px;height:18px;background:currentColor;mask:var(--shop-symbol) center/contain no-repeat;-webkit-mask:var(--shop-symbol) center/contain no-repeat}
+  .wardrobe-armour{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%208%203v5c0%205-4%208-8%2010-4-2-8-5-8-10V6zM12%206v11%22%2F%3E%3C%2Fsvg%3E")}
+  .wardrobe-revert{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m8%204-5%205%205%205M3%209h10a6%206%200%201%201-2%2012%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-head{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2013c1-1%202-1%202-4a6%206%200%200%201%2012%200c0%203%201%203%202%204M3%2014c5-3%2013-3%2018%200v3H3z%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-scarf{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206q7-4%2014%200l-2%206-8%202-5-5zM10%2014l-2%207%205-2%201-7m1%201%204%205-3%202-3-4%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-emblem{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%204%202%205%206%201-4%204%201%206-5-3-5%203%201-6-4-4%206-1z%22%2F%3E%3C%2Fsvg%3E")}
+  #wardrobeSlot-cape{--shop-symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m8%204%204%202%204-2%204%2016-8-3-8%203zM10%208l-2%208%22%2F%3E%3C%2Fsvg%3E")}
+  .wardrobe-slots{display:flex;gap:2px;padding:3px;margin:12px 0 4px;border:1px solid #cbba97;border-radius:12px;background:#eee3c9}
+  .wardrobe-slots button{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;gap:4px;padding:4px 2px;border:1px solid transparent;border-radius:8px;background:transparent;color:#64563b;font:700 12px/1.15 system-ui}
+  .wardrobe-slots button[aria-pressed=true]{color:#fff7dc;background:#45634e;border-color:#3b5846}
+  .wardrobe-source-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:3px 0 6px}
+  .wardrobe-source-row select,.wardrobe-empty-reset{max-width:100%;min-width:0;padding:5px 8px;border:1px solid #bba67e;border-radius:9px;background:#fff9e9;color:#59472e;font:700 12px/1.2 system-ui}
+  .wardrobe-count,.wardrobe-cape-hint{color:#716044;font:11px/1.25 system-ui}
+  .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .wardrobe-item{position:relative;min-width:0;display:grid;grid-template-rows:auto 1fr auto;align-content:start;justify-items:center;align-items:center;gap:4px;padding:3px 3px 7px;overflow:hidden;border:1px solid #beaa83;border-radius:10px;background:#fff8e9;color:#493b2a;box-shadow:0 2px 0 #baa68142}
+  .wardrobe-mount{display:grid;width:100%;place-items:center;border-radius:7px;background:linear-gradient(150deg,#eee6ce,#e7d7b4);box-shadow:inset 0 -2px 0 #ceb891}
+  .wardrobe-mount canvas{display:block;width:min(90px,100%);height:auto}
+  .wardrobe-item.quest-piece .wardrobe-mount{background:linear-gradient(150deg,#e1e4cd,#cfd8bb);box-shadow:inset 0 -2px 0 #b7c5a5}
+  .wardrobe-item[aria-pressed=true]{border-color:#5a795b;box-shadow:inset 0 0 0 1px #5a795b,0 2px 0 #b8b68c}
+  .wardrobe-item[aria-pressed=true]::after{content:'✓';position:absolute;inset:5px 5px auto auto;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#41624b;color:#fff7d9;font:800 12px system-ui}
+  .wardrobe-item strong{font:740 12px/1.15 system-ui;overflow-wrap:break-word}
+  .wardrobe-item small{min-height:14px;display:grid;align-items:center;color:#6b593f;font:10px/1.18 system-ui}
+  .wardrobe-item .parts-badge,.wardrobe-buy .parts-badge{font-size:11px}
+  .wardrobe-item .parts-badge canvas,.wardrobe-buy .parts-badge canvas{width:15px;height:15px}
+  .empty-piece{border-style:dashed;background:#f5ecda}.empty-piece .wardrobe-mount{background:transparent;box-shadow:none}
+  .wardrobe-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:10px;border:1px dashed #c5b390;border-radius:10px;color:#635439;font:12px/1.35 system-ui}
+  .wardrobe-cape-hint{margin:8px 0 0}
+  @media(max-width:430px){.wardrobe-slots button{flex-direction:column;gap:2px}.wardrobe-controls{padding:9px;gap:4px}.wardrobe-item strong{font-size:11px}}
+  @media(min-width:760px) and (min-height:501px),(orientation:landscape) and (max-height:500px) and (min-width:501px){
+   #campPanel:has(.wardrobe-page){width:min(760px,100%)}
+   #campPanel .wardrobe-page{display:grid;grid-template-columns:minmax(148px,.76fr) minmax(0,1.4fr);gap:5px 10px;align-items:start}
+   .wardrobe-page .wardrobe-booth{grid-column:1;grid-row:1/5;display:flex;flex-direction:column;position:sticky;top:0}
+   .wardrobe-page .wardrobe-slots{grid-column:2;grid-row:1;margin:0}
+   .wardrobe-page .wardrobe-source-row{grid-column:2;grid-row:2;margin:0}
+   .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3}
+   .wardrobe-page .wardrobe-cape-hint{grid-column:2;grid-row:4}
   }
-  @media(max-width:365px){.wardrobe-booth{gap:6px;padding:5px}.wardrobe-controls{padding:0}.wardrobe-item strong{font-size:11px}}
+  @media(orientation:landscape) and (max-height:500px) and (min-width:501px){
+   .wardrobe-mannequin{position:relative}#wardrobePreview{max-height:90px}
+   .wardrobe-armour{position:absolute;inset:auto 2px 2px auto;border:1px solid #b39c75;border-radius:8px;padding:0;width:44px;overflow:hidden;font-size:0;gap:0}
+   .wardrobe-controls{padding:5px;gap:3px}.wardrobe-chosen{font-size:14px}.wardrobe-status{font-size:10px}
+   .wardrobe-page .wardrobe-slots button{flex-direction:column;gap:2px;font-size:10px}
+   .wardrobe-mount canvas{width:56px}.wardrobe-shelf{gap:4px}.wardrobe-item strong{font-size:10px}
+  }
   #start .camp-dock-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   #start .camp-dock-button{flex-direction:column;gap:3px;min-height:57px;margin:0;padding:5px 2px;align-items:center;justify-content:center;border:1px solid #b5a17d;border-radius:11px;background:linear-gradient(#fff9e9,#f0e3c9);box-shadow:0 2px 0 #bfab87;color:#51452f;font:750 11px/1.2 system-ui}
   #start .camp-dock-button .camp-route-icon{color:#536849}
@@ -2773,7 +2807,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.215";
+const VERSION = "0.216";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3004,20 +3038,26 @@ function makePet(type) {
 const WARDROBE_SLOTS=['head','scarf','emblem'];
 const WARDROBE_ITEMS=[
  {id:'plume',slot:'head',name:['Алое перо','Scarlet plume'],parts:28},
+ {id:'mariner',slot:'head',name:['Шкиперская фуражка','Skipper’s cap'],parts:36},
+ {id:'falcon',slot:'head',name:['Шлем сокола','Falcon helm'],quest:'clean'},
  {id:'laurel',slot:'head',name:['Лавровый венок','Laurel wreath'],quest:'clear'},
  {id:'pilot',slot:'head',name:['Очки пилота','Pilot goggles'],parts:62},
  {id:'tricorn',slot:'head',name:['Треуголка','Tricorn'],parts:138},
  {id:'kerchief',slot:'scarf',name:['Косынка','Neckerchief']},
  {id:'ribbon',slot:'scarf',name:['Шёлковые ленты','Silk ribbons'],parts:16},
+ {id:'cravat',slot:'scarf',name:['Шейный бант','Silk bow'],parts:20},
+ {id:'poncho',slot:'scarf',name:['Пончо странника','Wayfarer poncho'],parts:54},
  {id:'mantle',slot:'scarf',name:['Пелерина','Mantle'],quest:'collection'},
  {id:'fur',slot:'scarf',name:['Меховой воротник','Fur collar'],parts:84},
  {id:'bolt',slot:'emblem',name:['Молния','Lightning bolt']},
  {id:'compass',slot:'emblem',name:['Компас стрелка','Marksman compass'],quest:'range'},
+ {id:'anchor',slot:'emblem',name:['Якорь','Anchor'],parts:24},
+ {id:'firefly',slot:'emblem',name:['Светлячок','Firefly'],quest:'crowd'},
  {id:'fox',slot:'emblem',name:['Лиса','Fox'],parts:44},
  {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'}
 ];
 const WARDROBE_SLOT_NAMES={head:['Голова','Head'],scarf:['Шея','Neck'],emblem:['Эмблемы','Emblems'],cape:['Плащи','Capes']};
-const WARDROBE_SOURCES={all:['Все вещи','All items'],owned:['Мои вещи','My items'],parts:['За детали','For parts'],quest:['За задания','Quest rewards']};
+const WARDROBE_SOURCES={all:['Все вещи','All items'],affordable:['По карману','Within budget'],owned:['Мои вещи','My items'],parts:['За детали','For parts'],quest:['За задания','Quest rewards']};
 function wardrobeCape(id){return {slot:'cape',id,quest:CAMP_STYLE_GOALS[id]};}
 function wardrobeName(item){return item.slot==='cape'?campText(item.id):gameText(...item.name);}
 function emptyWardrobe(){return {version:1,owned:[],look:{head:null,scarf:null,emblem:null}};}
@@ -3077,6 +3117,11 @@ function wardrobeCondition(quest,profile){
   case 'shotgun':return gameText('С дробовиком · стадия ','Shotgun run · stage ')+Math.min(10,profile.shotgunStage)+' / 10';
   case 'range':return gameText('Тир','Range')+' '+Math.min(12,profile.rangeBest)+' / 12';
   case 'clear':return gameText('Победить финального босса','Defeat the final boss');
+  case 'clean':return gameText('Босс без урона','Defeat a boss unhurt');
+  case 'crowd':{
+   const goal=CAMP_GOALS.find(g=>g.id===quest);
+   return gameText('Враги','Enemies')+' '+Math.min(goal.target,goal.value(profile))+' / '+goal.target;
+  }
   case 'trial':return gameText('Пройти испытание','Complete a trial');
   case 'collection':return gameText('Виды боссов','Boss types')+' '+profile.bossTypes.length+' / 4';
  }
@@ -3086,27 +3131,61 @@ function resetFittingRoom(){
  wardrobeDraft=null;wardrobeSlot='head';wardrobeSource='all';wardrobeArmoured=false;wardrobeSaved=false;
 }
 function paintFittingRoom(canvas,look,armoured){
- const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- g.clearRect(0,0,w,h);g.fillStyle='#dedeca';g.fillRect(0,0,w,h);
- // Painted cloth and a wooden plinth echo the camp's equipment stand.
- g.fillStyle='#ced3be';g.beginPath();g.moveTo(0,0);g.lineTo(w*.28,0);g.lineTo(w*.14,h*.78);g.lineTo(0,h*.84);g.fill();
- g.fillStyle='#c2c9b2';g.beginPath();g.moveTo(w,0);g.lineTo(w*.82,0);g.lineTo(w*.88,h*.75);g.lineTo(w,h*.81);g.fill();
- g.fillStyle='#e2d2b1';g.fillRect(0,h*.80,w,h*.21);
- const cx=w*.50,base=h*.88;
- g.fillStyle='#b89e79';g.beginPath();g.ellipse(cx,base+6,53,8,0,0,7);g.fill();
- g.fillStyle='#eeddba';g.strokeStyle='#967953';g.lineWidth=2;g.beginPath();g.ellipse(cx,base+2,57,9,0,0,7);g.fill();g.stroke();
+ const g=canvas.getContext('2d');
+ g.save();g.scale(canvas.width/244,canvas.height/210);
+ g.clearRect(0,0,244,210);
+ const linen=g.createLinearGradient(0,20,0,169);
+ linen.addColorStop(0,'#e7d8b8');linen.addColorStop(.52,'#f8ecd0');linen.addColorStop(1,'#e1d3ad');
+ g.fillStyle=linen;g.fillRect(0,0,244,170);
+ g.fillStyle='#ffedbc';g.beginPath();g.moveTo(170,17);g.lineTo(193,17);g.lineTo(92,167);g.lineTo(45,167);g.fill();
+ g.fillStyle='#d3b88a';g.fillRect(0,167,244,43);
+ g.fillStyle='#b29a73';g.fillRect(0,166,244,2);
+ // A tied curtain frames each side of the open stall.
+ for(const side of [0,1]){
+  g.save();if(side){g.translate(244,0);g.scale(-1,1);}
+  g.fillStyle='#916d4d';g.fillRect(3,8,7,167);g.fillStyle='#c39865';g.fillRect(5,8,3,167);
+  g.beginPath();g.moveTo(0,9);g.lineTo(43,9);g.quadraticCurveTo(39,46,16,85);
+  g.quadraticCurveTo(13,100,29,157);g.lineTo(15,154);g.lineTo(3,161);g.lineTo(0,157);g.closePath();
+  g.fillStyle='#67847a';g.fill();g.strokeStyle='#4b645a';g.lineWidth=1.5;g.stroke();
+  g.strokeStyle='#92aa96';g.lineWidth=2;g.beginPath();g.moveTo(28,19);g.quadraticCurveTo(28,48,13,80);
+  g.moveTo(12,97);g.quadraticCurveTo(12,124,20,147);g.stroke();
+  g.strokeStyle='#dcc089';g.lineWidth=3.5;sline(g,1,86,16,83);g.restore();
+ }
+ for(let i=0;i<8;i++){
+  const x=i*30.5;g.beginPath();g.moveTo(x,0);g.lineTo(x+30.5,0);g.lineTo(x+30.5,11);
+  g.quadraticCurveTo(x+16,20,x,12);g.closePath();g.fillStyle=i%2?'#e4c996':'#496f62';g.fill();
+  g.strokeStyle='#716749';g.lineWidth=1.2;g.stroke();
+ }
+ // A spool and its loose thread identify the tent as the outfitter's.
+ g.strokeStyle='#897352';g.lineWidth=1.4;g.beginPath();g.moveTo(208,170);g.bezierCurveTo(227,173,215,181,237,177);g.stroke();
+ g.fillStyle='#a26653';g.fillRect(198,154,14,15);g.strokeStyle='#dfb09a';g.lineWidth=1;
+ for(const y of [157,161,165])sline(g,198,y,212,y-1);
+ g.fillStyle='#bb9161';g.strokeStyle='#795e43';g.lineWidth=1.1;
+ for(const y of [152,168]){g.fillRect(195,y,20,3);g.strokeRect(195,y,20,3);}
+ g.fillStyle='#b49b73';g.beginPath();g.ellipse(122,190,84,12,0,0,Math.PI*2);g.fill();
+ g.strokeStyle='#876b4f';g.lineWidth=1.6;
+ spoly(g,[[64,169],[183,169],[206,194],[39,194]],'#ad7157');
+ g.beginPath();g.moveTo(49,190);g.lineTo(69,173);g.lineTo(179,173);g.lineTo(195,190);g.closePath();
+ g.strokeStyle='#e6c997';g.lineWidth=1.6;g.stroke();
+ for(const x of [70,95,120,145,170]){
+  g.fillStyle='#efcf94';g.beginPath();g.moveTo(x,190);g.lineTo(x+4,187.5);g.lineTo(x+8,190);g.lineTo(x+4,192.5);g.closePath();g.fill();
+ }
+ g.fillStyle='#6b594b44';g.beginPath();g.ellipse(124,182,32,5,0,0,Math.PI*2);g.fill();
  const showCape=armoured||wardrobeSlot==='cape'||look.cape!=='classic'||look.cape!==campProfile.style;
  const gear={_look:look,_holstered:true,_noShadow:true,_w:'basic',_campStyle:look.cape,helm:armoured?3:0,jacket:armoured?3:0,gloves:armoured?2:0,boots:armoured?2:0,cape:showCape?3:0,gun:0};
- drawHero(g,cx,base,1,.75,gear,1.88,0,0);
+ drawHero(g,127,182,1,.75,gear,2.1,0,0);
+ g.restore();
 }
-function wardrobeShelf(slot,source,profile){
- const items=slot==='cape'?CAMP_STYLES.map(wardrobeCape):[null,...WARDROBE_ITEMS.filter(item=>item.slot===slot)];
+function wardrobeShelf(slot,source,profile,look=profile.wardrobe?.look||emptyWardrobe().look){
+ const items=slot==='cape'?CAMP_STYLES.map(wardrobeCape):WARDROBE_ITEMS.filter(item=>item.slot===slot);
  const w=profile.wardrobe||emptyWardrobe();
+ const choices=slot!=='cape'&&look[slot]?[...items,null]:items;
  switch(source){
-  case 'owned':return items.filter(item=>!item||wardrobeOwned(item,w,profile));
-  case 'parts':return items.filter(item=>item?.parts);
+  case 'affordable':return items.filter(item=>item.parts&&!wardrobeOwned(item,w,profile)&&wardrobeQuote({...look,[slot]:item.id},profile).cost<=profile.parts);
+  case 'owned':return choices.filter(item=>!item||wardrobeOwned(item,w,profile));
+  case 'parts':return items.filter(item=>item.parts);
   case 'quest':return items.filter(item=>item?.quest);
-  default:return items;
+  default:return choices;
  }
 }
 function renderWardrobe(content){
@@ -3117,62 +3196,86 @@ function renderWardrobe(content){
   const b=campNode('button',label,cls);b.type='button';b.id=id;
   b.onclick=()=>{if(current(b))fn();};return b;
  };
- const repaint=id=>{renderCampPanel();document.getElementById(id)?.focus({preventScroll:true});};
+ const repaint=id=>{
+  renderCampPanel();
+  const control=document.getElementById(id)||document.getElementById('wardrobeSlot-'+wardrobeSlot);
+  control?.focus({preventScroll:true});
+ };
  const booth=campNode('div',undefined,'wardrobe-booth');content.appendChild(booth);
+ const mannequin=campNode('div',undefined,'wardrobe-mannequin');booth.appendChild(mannequin);
  const stage=campNode('canvas');stage.id='wardrobePreview';stage.width=244;stage.height=210;stage.setAttribute('role','img');
  const chosen=WARDROBE_SLOTS.map(slot=>WARDROBE_ITEMS.find(it=>it.id===wardrobeDraft[slot])).filter(Boolean).map(wardrobeName);
  if(wardrobeSlot==='cape'||wardrobeArmoured||wardrobeDraft.cape!=='classic')chosen.push(wardrobeName(wardrobeCape(wardrobeDraft.cape)));
- stage.setAttribute('aria-label',[gameText('Примерка','Outfit preview'),...chosen].join(' · '));booth.appendChild(stage);paintFittingRoom(stage,wardrobeDraft,wardrobeArmoured);
+ stage.setAttribute('aria-label',[gameText('Примерка','Outfit preview'),...chosen].join(' · '));
+ mannequin.appendChild(stage);paintFittingRoom(stage,wardrobeDraft,wardrobeArmoured);
  const controls=campNode('div',undefined,'wardrobe-controls');booth.appendChild(controls);
- const wallet=campNode('div',undefined,'wardrobe-wallet');wallet.appendChild(campNode('span',gameText('В лагере','In camp')));wallet.appendChild(createPartsBadge(profile.parts));controls.appendChild(wallet);
+ const wallet=campNode('div',undefined,'wardrobe-wallet');wallet.appendChild(campNode('span',gameText('Детали','Parts')));wallet.appendChild(createPartsBadge(profile.parts));controls.appendChild(wallet);
  const armor=button('wardrobeArmor',gameText('В броне','Show armour'),()=>{wardrobeArmoured=!wardrobeArmoured;repaint('wardrobeArmor');},'wardrobe-armour');
- armor.setAttribute('aria-pressed',String(wardrobeArmoured));controls.appendChild(armor);
- const label=offer.cost?gameText('Купить и надеть','Buy & wear'):gameText('Сохранить облик','Save outfit');
+ armor.setAttribute('aria-pressed',String(wardrobeArmoured));mannequin.appendChild(armor);
+ const selected=wardrobeSlot==='cape'?wardrobeCape(wardrobeDraft.cape):WARDROBE_ITEMS.find(item=>item.id===wardrobeDraft[wardrobeSlot]);
+ controls.appendChild(campNode('strong',selected?wardrobeName(selected):gameText('Твой образ','Your outfit'),'wardrobe-chosen'));
+ const status=campNode('small',undefined,'wardrobe-status');status.setAttribute('role','status');
+ if(offer.locked){
+  const requirement=wardrobeCondition(offer.locked.quest,profile);
+  status.textContent=offer.locked.slot===wardrobeSlot?requirement:wardrobeName(offer.locked)+' · '+requirement;
+ }else if(offer.cost>profile.parts)status.textContent=gameText('Не хватает ','Need ')+partsLabel(offer.cost-profile.parts);
+ else if(wardrobeSaved)status.textContent=gameText('Облик сохранён','Outfit saved');
+ else if(offer.purchases.length>1)status.textContent=gameText('К покупке · ','Items to buy · ')+offer.purchases.length;
+ else if(offer.changed)status.textContent=gameText('На примерке','Trying on');
+ else status.textContent=gameText('Текущий облик','Current outfit');
+ controls.appendChild(status);
+ const actions=campNode('div',undefined,'wardrobe-actions');controls.appendChild(actions);
+ const label=offer.cost?gameText('Купить','Buy'):gameText('Сохранить','Save');
  const save=button('wardrobeSave',label,()=>{
-  if(saveWardrobeLook(wardrobeDraft,offer.cost)){wardrobeSaved=true;menuScenePainted=false;refreshCampMenu();}
+  if(saveWardrobeLook(wardrobeDraft,offer.cost)){wardrobeSaved=true;menuScenePainted=false;refreshCampMenu();document.getElementById('wardrobeSlot-'+wardrobeSlot)?.focus({preventScroll:true});}
   else {wardrobeSaved=false;renderCampPanel();}
  },'wardrobe-buy');
- if(offer.cost)save.appendChild(createPartsBadge(offer.cost));save.disabled=!offer.changed||!!offer.locked||offer.cost>profile.parts||campReadOnly||campSaveError;
- controls.appendChild(save);
- const status=campNode('small',undefined,'wardrobe-status');status.setAttribute('role','status');
- if(offer.locked)status.textContent=offer.locked.quest==='range'?gameText('Попади 12 раз за одну серию тира','Land 12 hits in one timed round'):gameText('Задание','Quest')+' · '+wardrobeCondition(offer.locked.quest,profile);
- else if(offer.cost>profile.parts)status.textContent=gameText('Не хватает ','Need ')+partsLabel(offer.cost-profile.parts);
- else if(wardrobeSaved)status.textContent=gameText('✓ Облик сохранён','✓ Outfit saved');
- else if(!offer.changed)status.textContent=gameText('Твой текущий облик','Your current outfit');
- else status.textContent=gameText('Идёт примерка','Trying on');
- controls.appendChild(status);
+ if(offer.cost)save.appendChild(createPartsBadge(offer.cost));
+ save.disabled=!offer.changed||!!offer.locked||offer.cost>profile.parts||campReadOnly||campSaveError;
+ actions.appendChild(save);
+ const undoLabel=gameText('Отменить примерку','Discard try-on');
+ const revert=button('wardrobeRevert',undefined,()=>{
+  wardrobeDraft=null;wardrobeSaved=false;repaint('wardrobeSlot-'+wardrobeSlot);
+ },'wardrobe-revert');
+ revert.disabled=!offer.changed;revert.title=undoLabel;revert.setAttribute('aria-label',undoLabel);actions.appendChild(revert);
  const slots=campNode('div',undefined,'wardrobe-slots');slots.setAttribute('role','group');slots.setAttribute('aria-label',gameText('Часть образа','Outfit slot'));content.appendChild(slots);
  for(const slot of Object.keys(WARDROBE_SLOT_NAMES)){
   const id='wardrobeSlot-'+slot,b=button(id,gameText(...WARDROBE_SLOT_NAMES[slot]),()=>{wardrobeSlot=slot;repaint(id);});
   b.setAttribute('aria-pressed',String(slot===wardrobeSlot));slots.appendChild(b);
  }
  const filter=campNode('div',undefined,'wardrobe-source-row');
- const filterLabel=campNode('label',gameText('Показать','Show'));filterLabel.setAttribute('for','wardrobeSource');filter.appendChild(filterLabel);
+ const filterLabel=campNode('label',gameText('Фильтр витрины','Shop filter'),'camp-sr-only');filterLabel.setAttribute('for','wardrobeSource');filter.appendChild(filterLabel);
  const select=campNode('select');select.id='wardrobeSource';
  for(const [value,labels] of Object.entries(WARDROBE_SOURCES)){const opt=campNode('option',gameText(...labels));opt.value=value;select.appendChild(opt);}
  select.value=wardrobeSource;select.onchange=()=>{if(!current(select)||!Object.hasOwn(WARDROBE_SOURCES,select.value))return;wardrobeSource=select.value;repaint(select.id);};
- filter.appendChild(select);content.appendChild(filter);
+ filter.appendChild(select);
+ const category=wardrobeShelf(wardrobeSlot,'all',profile).filter(Boolean);
+ const owned=category.filter(item=>wardrobeOwned(item,w,profile)).length;
+ filter.appendChild(campNode('span',gameText('В коллекции ','Collected ')+owned+' / '+category.length,'wardrobe-count'));content.appendChild(filter);
  const shelf=campNode('div',undefined,'wardrobe-shelf');content.appendChild(shelf);
- const items=wardrobeShelf(wardrobeSlot,wardrobeSource,profile);
+ const items=wardrobeShelf(wardrobeSlot,wardrobeSource,profile,wardrobeDraft);
  if(!items.length){
   const empty=campNode('div',undefined,'wardrobe-empty');
-  empty.appendChild(campNode('span',wardrobeSlot==='cape'&&wardrobeSource==='parts'?gameText('Новые плащи открываются за задания','Earn new capes by completing quests'):gameText('В этой подборке пока пусто','No items match this filter')));
+  const emptyLabel=wardrobeSlot==='cape'&&['affordable','parts'].includes(wardrobeSource)?gameText('Плащи открываются за задания','Complete quests to earn capes'):wardrobeSource==='affordable'?gameText('Под этот бюджет пока нет обновок','No new items fit this budget'):gameText('В этой подборке пока пусто','No items match this filter');
+  empty.appendChild(campNode('span',emptyLabel));
   empty.appendChild(button('wardrobeShowAll',gameText('Показать все','Show all'),()=>{wardrobeSource='all';repaint(select.id);},'wardrobe-empty-reset'));shelf.appendChild(empty);
  }
  for(const item of items){
-  const key=item?.id||'none',id='wardrobeItem-'+key,selected=(item?.id||null)===wardrobeDraft[wardrobeSlot],name=item?wardrobeName(item):gameText('Без предмета','None');
+  const key=item?.id||'none',id='wardrobeItem-'+key,selected=(item?.id||null)===wardrobeDraft[wardrobeSlot],name=item?wardrobeName(item):gameText('Снять','Remove');
   const b=button(id,undefined,()=>{wardrobeDraft={...wardrobeDraft,[wardrobeSlot]:item?.id||null};wardrobeSaved=false;repaint(id);},'wardrobe-item');
-  b.setAttribute('aria-pressed',String(selected));const icon=campNode('canvas');icon.width=100;icon.height=58;icon.setAttribute('aria-hidden','true');
+  b.setAttribute('aria-pressed',String(selected));
+  if(!item)b.classList.add('empty-piece');
+  const icon=campNode('canvas');icon.width=100;icon.height=58;icon.setAttribute('aria-hidden','true');
   const g=icon.getContext('2d');
   if(item?.slot==='cape'){g.save();g.translate(50,8);g.scale(1.13,1.13);paintCampCape(g,item.id);g.restore();}
   else if(item)drawWardrobeIcon(g,item.slot,item.id,50,29,42);
   else {g.strokeStyle='#ab9a79';g.lineWidth=2;g.beginPath();g.arc(50,29,12,0,7);g.stroke();sline(g,43,36,57,22);}
-  b.appendChild(icon);b.appendChild(campNode('strong',name));
+  const mount=campNode('span',undefined,'wardrobe-mount');mount.appendChild(icon);b.appendChild(mount);b.appendChild(campNode('strong',name));
   const tag=campNode('small');if(item&&item.id===(item.slot==='cape'?profile.style:w.look[item.slot]))tag.textContent=gameText('Надето','Worn');
   else if(item&&!wardrobeOwned(item,w,profile)){
    if(item.quest){tag.textContent=wardrobeCondition(item.quest,profile);b.classList.add('quest-piece');}
    else tag.appendChild(createPartsBadge(item.parts));
-  }else tag.textContent=item?gameText('В коллекции','Owned'):'—';
+  }else tag.textContent=item?gameText('В коллекции','Owned'):'';
   b.appendChild(tag);shelf.appendChild(b);
  }
  if(wardrobeSlot==='cape')content.appendChild(campNode('p',gameText('В новом забеге узор появится, когда получишь плащ.','Your design appears when you obtain a cape in a new run.'),'wardrobe-cape-hint camp-footnote'));
@@ -9213,6 +9316,23 @@ function drawWardrobeHead(g,id,side=0,rear=0){
     for(const x of [-4,3]){
       spoly(g,[[x-3,-8],[x+2,-8.5],[x+2.7,-6],[x+1.6,-4.4],[x-2.5,-4.7]],'#a6d9db');
     }g.restore();
+  }else if(id==='mariner'){
+    g.beginPath();g.moveTo(-9,-7);g.quadraticCurveTo(-15,-12,-8,-15);
+    g.quadraticCurveTo(1,-19,10,-14);g.quadraticCurveTo(14,-12,8,-8);
+    g.quadraticCurveTo(0,-5,-9,-7);g.closePath();g.fillStyle='#efe5cb';g.fill();g.stroke();
+    spoly(g,[[-9,-8],[9,-9],[9,-5],[-8,-4.5]],'#39576a');
+    const front=side*2;
+    g.save();g.globalAlpha*=1-rear;g.translate(front,0);
+    g.beginPath();g.moveTo(-5,-5);g.lineTo(9,-6.7);g.quadraticCurveTo(16,-5.7,12,-4);
+    g.quadraticCurveTo(6,-2.4,-5,-4);g.closePath();g.fillStyle='#34434b';g.fill();g.stroke();
+    g.lineWidth=.8;scircle(g,1,-9.6,2,'#d7ad60');g.restore();
+  }else if(id==='falcon'){
+    spoly(g,[[-10,-4],[-9,-10],[-5,-15],[2,-16],[7,-13],[10,-7],[6,-4],[2,-7],[-4,-3]],'#637985');
+    spoly(g,[[-8,-5],[-15,-17],[-7,-14],[-9,-19],[-2,-16],[2,-10],[-3,-7]],'#d6d5bd');
+    g.strokeStyle='#7d8a86';g.lineWidth=.9;sline(g,-10,-14,-5,-9);
+    g.save();g.globalAlpha*=1-rear;g.translate(side,0);g.strokeStyle=INK;g.lineWidth=1.2;
+    spoly(g,[[2,-12],[9,-11],[13,-7],[9,-7],[8,-3],[5,-7],[0,-8]],'#dbad61');
+    g.fillStyle='#32434a';g.fillRect(5,-9.2,2.4,1.3);g.restore();
   }else if(id==='laurel'){
     g.strokeStyle='#795b35';g.lineWidth=1.65;
     g.beginPath();g.moveTo(-10,-5);g.quadraticCurveTo(0,-1,10,-6);g.stroke();
@@ -9264,6 +9384,18 @@ function drawWardrobeScarf(g,id,wind=0,rear=0){
     g.closePath();g.fillStyle='#eee0b9';g.fill();g.stroke();
     g.strokeStyle='#997744';g.lineWidth=1.1;sline(g,-10,6,-6,7);sline(g,6,4,10,5);
     g.fillStyle='#567f7c';g.beginPath();g.arc(0,2,1.8,0,Math.PI*2);g.fill();
+  }else if(id==='poncho'){
+    const hem=wind*.4;
+    spoly(g,[[-5,-2],[5,-2],[11,2],[14,9],[7,10],[2,14],[-6,10],[-13,9+hem],[-10,2]],'#b86247');
+    g.lineWidth=1.7;g.strokeStyle='#f0c983';
+    g.beginPath();g.moveTo(-11,6+hem);g.lineTo(-6,7);g.lineTo(-6,5);g.lineTo(1,9);g.lineTo(6,6);g.lineTo(7,7);g.lineTo(11,5);g.stroke();
+    g.strokeStyle=INK;g.lineWidth=1.05;spoly(g,[[-5,-2],[6,-2],[2,3],[-.8,4]],'#437875');
+  }else if(id==='cravat'){
+    spoly(g,[[-6,-2],[6,-2],[7,.2],[-7,1]],'#7f4656');
+    g.save();g.globalAlpha*=1-rear;
+    spoly(g,[[-1,1],[4,2],[5,11],[1,9],[-2,11]],'#a54959');
+    spoly(g,[[0,0],[-7,-3],[-7,4],[-1,3],[1,3],[7,5],[8,-2],[2,-.5]],'#c97780');
+    g.lineWidth=.9;spoly(g,[[-1.8,-.4],[2,-.3],[1.6,3],[-1.7,3]],'#e4b974');g.restore();
   }else if(id==='fur'){
     spoly(g,[[-5,-3],[-9,-2],[-12,0],[-10,1],[-13,4],[-9,4],[-10,7],[-5,5],[-4,8],[0,6],[3,8],[5,4],[9,6],[8,3],[12,3],[10,0],[6,-3],[3,-1],[-1,0]],'#a0b7bc');
     g.strokeStyle='#e2e8de';g.lineWidth=1.35;sline(g,-7,0,-8,2.5);sline(g,4,.2,6,1.8);
@@ -9279,6 +9411,25 @@ function drawWardrobeEmblem(g,id){
   }else if(id==='bolt'){
     spoly(g,[[-4.5,-3.8],[0,-5],[4.5,-3.8],[4,2],[0,5.4],[-4,2]],'#447b7a');
     g.fillStyle='#ffcf70';g.beginPath();g.moveTo(.4,-3.7);g.lineTo(-2,1);g.lineTo(.1,.8);g.lineTo(-.6,3.9);g.lineTo(2.9,-1);g.lineTo(.9,-.9);g.closePath();g.fill();
+  }else if(id==='anchor'){
+    g.lineJoin='round';
+    scircle(g,0,-4,1.65,'#dcb36e');
+    g.fillStyle='#364b53';g.beginPath();g.arc(0,-4,.64,0,Math.PI*2);g.fill();
+    g.beginPath();g.moveTo(-.8,-2.4);g.lineTo(.8,-2.4);g.lineTo(.8,2.5);
+    g.quadraticCurveTo(2.4,2.3,3.8,.8);g.lineTo(2.7,.5);g.lineTo(5.1,-1.2);g.lineTo(5.3,2);
+    g.lineTo(4.6,1.7);g.quadraticCurveTo(3.2,4.4,0,5.3);
+    g.quadraticCurveTo(-3.2,4.4,-4.6,1.7);g.lineTo(-5.3,2);g.lineTo(-5.1,-1.2);g.lineTo(-2.7,.5);
+    g.lineTo(-3.8,.8);g.quadraticCurveTo(-2.4,2.3,-.8,2.5);g.closePath();g.fillStyle='#e3bb75';g.fill();g.stroke();
+    g.strokeStyle='#524334';g.lineWidth=1.3;sline(g,-2,-1.5,2,-1.5);
+  }else if(id==='firefly'){
+    for(const side of [-1,1]){
+      g.save();g.scale(side,1);g.beginPath();g.moveTo(0,-1);
+      g.quadraticCurveTo(3,-6,5.1,-4);g.quadraticCurveTo(6,-.6,1.2,1.6);
+      g.closePath();g.fillStyle='#8cc7ab';g.fill();g.stroke();g.restore();
+    }
+    g.beginPath();g.ellipse(0,2.1,2.1,3.5,0,0,Math.PI*2);g.fillStyle='#f0c24e';g.fill();g.stroke();
+    g.beginPath();g.arc(0,-1.6,1.7,0,Math.PI*2);g.fillStyle='#3c5249';g.fill();
+    g.fillStyle='#fff0a2';g.fillRect(-.65,2.4,1.3,1.5);
   }else if(id==='fox'){
     spoly(g,[[-4.9,-5],[-1.3,-3],[1.3,-3],[4.9,-5],[4.5,1.2],[0,5.1],[-4.5,1.1]],'#bd7046');
     g.fillStyle='#f7dfb3';g.beginPath();g.moveTo(-3.4,.1);g.lineTo(0,2);g.lineTo(3.4,.1);g.lineTo(0,4);g.closePath();g.fill();
@@ -11567,7 +11718,7 @@ Object.assign(CAMP_TEXT,{
  crowdReward:['Укреплённая оружейная + старт с миниганом','Reinforced armoury + minigun start'],
  clearReward:['Знамёна победителя + испытания','Victory standards + trials'],
  shotgunReward:['Морская палатка и ковёр + цвет плаща «Морская волна»','Tide tent and rug + Tide cape colour'],
- cleanReward:['Фонарь и тёплая гирлянда в лагере','Camp lantern and warm string lights'],
+ cleanReward:['Фонарь, гирлянда и шлем сокола','Camp lantern, string lights and Falcon helm'],
  trialReward:['Праздничное оформление + цвет плаща «Тлеющий огонь»','Festival decorations + Ember cape colour'],
  campFinale:['Все 8 заданий: павильон чемпиона, золотая корона и праздничные огни. Только внешний вид.','All 8 quests: champion pavilion, golden crown and festive lights. Cosmetic only.']
 });
@@ -11581,7 +11732,7 @@ Object.assign(CAMP_TEXT,{
  ranger:['Следопыт','Ranger'],royal:['Королевский','Royal'],astral:['Созвездия','Constellations'],
  firstReward:['Кубок, дробовая ветка и облик «Следопыт»','Trophy, shotgun path and Ranger cape'],
  tenReward:['Навес оружейной + точная ветка (старт с луком)','Armoury awning + precision path (bow start)'],
- crowdReward:['Укреплённая оружейная + энергетическая ветка','Reinforced armoury + energy path'],
+ crowdReward:['Укреплённая оружейная, энергетическая ветка и эмблема «Светлячок»','Reinforced armoury, energy path and Firefly emblem'],
  clearReward:['Знамёна, королевский плащ и испытания','Standards, Royal cape and challenges'],
  collectionReward:['Трофеи и плащ «Созвездия»','Trophies and Constellations cape']
 });

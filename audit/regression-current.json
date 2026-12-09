@@ -1,14 +1,14 @@
 {
-  "version": "0.215",
+  "version": "0.216",
   "artifactHashes": {
-    "dist/playgama/index.html": "bc26ec5c493eab401e55b23467377f109c2adabb330b191c5fb92f057c2fb9fc",
+    "dist/playgama/index.html": "762e80fefadbc1f2b42f38d86a4d82dd983dbebc83e19b50685fd7418f42572e",
     "dist/playgama/playgama-bridge-config.json": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb",
-    "dist/StickmanArena_v0.215_QA.html": "a0edc87f9254b1b994485632d012fb7f622694c9733e8268177d7d4a204beaf3"
+    "dist/StickmanArena_v0.216_QA.html": "7d4d7351562de1499de566a6b52aa960889c2bb7051f570b6419962fd5675c0d"
   },
-  "startedAt": "2026-12-04T01:25:17.849Z",
-  "finishedAt": "2026-12-04T01:25:33.664Z",
+  "startedAt": "2026-12-09T06:50:34.805Z",
+  "finishedAt": "2026-12-09T06:50:53.960Z",
   "node": "v26.13.0",
-  "sourceFingerprint": "084e1de9da99eabbd3ea18087475a31f0ef1b37f81e98d0a020778df8d73ef21",
+  "sourceFingerprint": "ee060ab6f29ceb7a01cc9bfb9cd2fc8e5610a963bc7715ecc9f081095c9df516",
   "sourceUnchanged": true,
   "exitCode": 0,
   "signal": null,
