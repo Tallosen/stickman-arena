@@ -1,13 +1,13 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const db=new Map();let failing=false;
 function boot(){
- const box={WEAPONS:{basic:{},shotgun:{},sniper:{},laser:{}},assert,gameText:r=>r,
+ const box={assert,
   localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>{if(failing)throw Error('Storage unavailable');db.set(k,v);}}};
- vm.createContext(box);for(const file of ['camp-wardrobe','camp-progress'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',file+'.js'),'utf8'),box);
+ vm.createContext(box);for(const file of ['config','camp-wardrobe','camp-progress'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',file+'.js'),'utf8'),box);
  return code=>vm.runInContext(code,box);
 }
 let run=boot();run(`
-assert.equal(WARDROBE_ITEMS.length,18);assert.equal(campProfile.parts,0);
+assert.equal(WARDROBE_ITEMS.length,22);assert.equal(campProfile.parts,0);
 const free={head:null,scarf:'kerchief',emblem:'bolt'};
 assert(saveWardrobeLook(free,0));assert.equal(campProfile.wardrobe.look.emblem,'bolt');
 const desired={head:'plume',scarf:'ribbon',emblem:'fox'};
@@ -105,4 +105,37 @@ assert.deepEqual(available('cape',withCap),[]);
 assert.equal(JSON.stringify(budget),originalBudget);assert.equal(JSON.stringify(draft),originalDraft);
 budget.parts=59;assert.deepEqual(available('head',withCap),[],'One missing part matters');
 `);
-console.log('PASS wardrobe purchases, boss and crowd rewards, inherited unlocks, mixed saves, rollback, ownership and shelf filters');
+run(`
+// A v0.216 outfit has no pet fields. Quotes and failed payments leave it intact.
+const legacy={version:1,owned:['plume'],look:{head:'plume',scarf:null,emblem:null}};
+assert(saveCamp({...campProfile,parts:60,wardrobe:legacy}));
+`);
+run=boot();run(`
+assert(!campReadOnly);assert.equal(campProfile.wardrobe.look.head,'plume');
+const dog=PET_SKINS.find(s=>s.id==='dog_courier'),cat=PET_SKINS.find(s=>s.id==='cat_calico');
+assert.equal(petSkinQuote('dog',dog.id,campProfile).cost,dog.parts);
+assert.equal(petSkinQuote('cat',dog.id,campProfile),null);
+assert.equal(petSkinQuote('unknown',null,campProfile),null);
+assert.deepEqual(campProfile.wardrobe.petLooks,{});
+assert(!savePetSkin('dog',dog.id,0));
+assert(!savePetSkin('dog','dog_rescue',84));
+`);failing=true;assert(!run('savePetSkin("dog",dog.id,dog.parts)'));failing=false;
+run(`
+assert.equal(campProfile.parts,60);assert.deepEqual(campProfile.wardrobe.ownedPetSkins,[]);
+assert(savePetSkin('dog',dog.id,dog.parts));assert(!savePetSkin('dog',dog.id,dog.parts));
+assert(savePetSkin('cat',cat.id,cat.parts));assert.equal(campProfile.parts,60-dog.parts-cat.parts);
+assert.deepEqual(campProfile.wardrobe.petLooks,{dog:dog.id,cat:cat.id});
+assert(saveWardrobeLook({...campProfile.wardrobe.look,scarf:'kerchief'},0));
+assert.deepEqual(campProfile.wardrobe.ownedPetSkins,[dog.id,cat.id]);
+`);
+run=boot();run(`
+const wardrobe=campProfile.wardrobe,balance=campProfile.parts;
+assert.deepEqual(wardrobe.look,{head:'plume',scarf:'kerchief',emblem:null});
+assert.deepEqual(wardrobe.petLooks,{dog:'dog_courier',cat:'cat_calico'});
+assert.throws(()=>readCampWardrobe({...wardrobe,ownedPetSkins:['missing']},campProfile));
+assert.throws(()=>readCampWardrobe({...wardrobe,petLooks:{dog:'cat_calico'}},campProfile));
+assert.deepEqual(readCampWardrobe({...wardrobe,ownedPetSkins:[]},campProfile).petLooks,{});
+assert(savePetSkin('dog',null,0));assert.deepEqual(campProfile.wardrobe.petLooks,{cat:'cat_calico'});
+assert(savePetSkin('dog','dog_courier',0));assert.equal(campProfile.parts,balance);
+`);
+console.log('PASS hero outfits and pet skins, independent purchases, unlocks, legacy saves, rollback, ownership and shelf filters');

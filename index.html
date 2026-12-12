@@ -357,7 +357,15 @@
   #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
   #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
   #campDockBalance{display:inline-flex;align-items:center;flex-shrink:0;padding:3px 8px;border:1px solid #c6b492;border-radius:12px;background:#f6ebd4}
-  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;overflow:hidden;border:1px solid #9a8660;border-radius:15px;background:#315648;color:#fff4d8;box-shadow:0 3px 0 #b9a17c55}
+  .shop-departments{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 10px;padding:4px;background:#e8dcc2;border:1px solid #baa484;border-radius:14px}
+  .shop-departments button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:3px 8px;border:1px solid transparent;border-radius:10px;color:#66523c;background:transparent;font:750 14px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+  .shop-departments button[aria-pressed=true]{border-color:#436555;background:#365c4d;color:#fff6dc;box-shadow:inset 0 1px 0 #77907e,0 2px 0 #514c3828}
+  #shopDepartment-pets[aria-pressed=true]{border-color:#79513d;background:#744d3c;color:#fff4d9;box-shadow:inset 0 1px 0 #ab8063,0 2px 0 #514c3828}
+  .shop-departments button:focus-visible{outline:2px solid #cd882e;outline-offset:-3px}
+  .shop-department-icon{width:34px;height:34px;border-radius:50%;background:var(--shop-mark) center/31px no-repeat,#f3e5be;box-shadow:inset 0 0 0 1px #bfa57a}
+  #shopDepartment-hero{--shop-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20stroke%3D%22%23483924%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23ddb163%22%20d%3D%22M9%2018l7-4%204%202%204-2%207%204-3%206-3-1%201%2011H14l1-11-3%201z%22%2F%3E%3Cpath%20fill%3D%22%23b05f43%22%20d%3D%22M16%2014l4%202%204-2-1%205-5%201-3-3z%22%2F%3E%3Cpath%20fill%3D%22%23f2ce80%22%20d%3D%22M16%2012l2-6%204%202%203-3%201%207z%22%2F%3E%3Cpath%20d%3D%22M15%2012h12M18%2028h5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  #shopDepartment-pets{--shop-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22%23dbab72%22%20stroke%3D%22%2351402c%22%20stroke-width%3D%221.6%22%3E%3Cellipse%20cx%3D%228.5%22%20cy%3D%2218%22%20rx%3D%223.7%22%20ry%3D%225.1%22%20transform%3D%22rotate(-23%208.5%2018)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2211%22%20rx%3D%223.6%22%20ry%3D%225.4%22%20transform%3D%22rotate(-12%2016%2011)%22%2F%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2211.5%22%20rx%3D%223.6%22%20ry%3D%225.4%22%20transform%3D%22rotate(12%2025%2011.5)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2218.5%22%20rx%3D%223.5%22%20ry%3D%225%22%20transform%3D%22rotate(22%2032%2018.5)%22%2F%3E%3Cpath%20fill%3D%22%23b97050%22%20d%3D%22M10%2029c0-3%204-5%206-8s5-5%209%200%206%206%206%209c0%206-6%204-10%203-4%200-11%204-11-4z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;overflow:hidden;border:1px solid #8a795e;border-radius:15px;background:#315648;color:#fff4d8;box-shadow:0 3px 0 #b9a17c55}
   .wardrobe-mannequin{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e4d4ad}
   #wardrobePreview{align-self:center;display:block;width:100%;height:auto;max-height:210px;object-fit:contain}
   .wardrobe-controls{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;padding:12px}
@@ -392,7 +400,9 @@
   .wardrobe-count,.wardrobe-cape-hint{color:#716044;font:11px/1.25 system-ui}
   .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .wardrobe-item{position:relative;min-width:0;display:grid;grid-template-rows:auto 1fr auto;align-content:start;justify-items:center;align-items:center;gap:4px;padding:3px 3px 7px;overflow:hidden;border:1px solid #beaa83;border-radius:10px;background:#fff8e9;color:#493b2a;box-shadow:0 2px 0 #baa68142}
-  .wardrobe-mount{display:grid;width:100%;place-items:center;border-radius:7px;background:linear-gradient(150deg,#eee6ce,#e7d7b4);box-shadow:inset 0 -2px 0 #ceb891}
+  .wardrobe-mount{position:relative;display:grid;width:100%;place-items:center;overflow:hidden;border-radius:7px;background:radial-gradient(ellipse at 50% 45%,#fff3d4 0%,#e9d5ad 78%);box-shadow:inset 0 -2px 0 #cbb68e}
+  .wardrobe-mount::before{content:'';position:absolute;inset:3px;border:1px dashed #987e533e;border-radius:5px;pointer-events:none}
+  .empty-piece .wardrobe-mount::before{display:none}
   .wardrobe-mount canvas{display:block;width:min(90px,100%);height:auto}
   .wardrobe-item.quest-piece .wardrobe-mount{background:linear-gradient(150deg,#e1e4cd,#cfd8bb);box-shadow:inset 0 -2px 0 #b7c5a5}
   .wardrobe-item[aria-pressed=true]{border-color:#5a795b;box-shadow:inset 0 0 0 1px #5a795b,0 2px 0 #b8b68c}
@@ -404,6 +414,38 @@
   .empty-piece{border-style:dashed;background:#f5ecda}.empty-piece .wardrobe-mount{background:transparent;box-shadow:none}
   .wardrobe-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:10px;border:1px dashed #c5b390;border-radius:10px;color:#635439;font:12px/1.35 system-ui}
   .wardrobe-cape-hint{margin:8px 0 0}
+  .pet-booth{background:#654636}
+  .pet-booth .wardrobe-status,.pet-booth .wardrobe-wallet{color:#f5debd}
+  .pet-booth .wardrobe-buy:disabled{color:#ead5b9;background:#725645;border-color:#9c8067}
+  .pet-booth .wardrobe-revert{background:#593c30;border-color:#b89674;color:#ffefcd}
+  #petSkinPreview{display:block;width:100%;height:auto;max-height:210px;object-fit:contain;align-self:center}
+  .pet-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:10px 0 7px;padding:3px;border:1px solid #c5ad87;border-radius:11px;background:#eadfc7}
+  .pet-species{display:grid;align-content:center;justify-items:center;min-width:0;padding:2px 0 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:#5d503b;font:700 11px/1.1 system-ui}
+  .pet-species canvas{display:block;width:clamp(32px,9vw,55px);max-width:100%;height:auto}.pet-species span{max-width:100%;overflow-wrap:anywhere}
+  .pet-species[aria-pressed=true]{background:#fff4dc;border-color:#957954;box-shadow:0 1px 2px #60513938;color:#4b3827}
+  @media(max-width:360px){.pet-species{font-size:10px}}
+  .pet-shelf .wardrobe-mount{background:radial-gradient(ellipse at 50% 42%,#f7f1cf,#d5dfc0 82%);box-shadow:inset 0 -2px 0 #b9c39c}
+  .pet-shelf .wardrobe-mount canvas{width:min(140px,100%);height:auto}
+  .pet-shelf .wardrobe-item[aria-pressed=true]{border-color:#936344;box-shadow:inset 0 0 0 1px #936344}
+  .pet-shelf .wardrobe-item[aria-pressed=true]::after{background:#885b40}
+  .pet-shop-hint{margin:8px 0 0;color:#705d44;font:12px/1.35 system-ui}
+  @media(min-height:600px) and (max-width:600px){
+   .hero-boutique .wardrobe-booth{position:sticky;top:0;z-index:1}
+   .hero-boutique :is(.wardrobe-item,.wardrobe-slots button,.wardrobe-source-row select){scroll-margin-top:min(53vw,250px)}
+  }
+  @media(min-height:720px) and (max-width:600px){
+   .pet-booth{display:flex;flex-direction:column}
+   .pet-mannequin{display:block;position:relative;aspect-ratio:2/1;overflow:hidden}
+   #petSkinPreview{position:absolute;inset:0;max-height:none;height:100%;object-fit:cover;object-position:center 63%}
+   .pet-booth .wardrobe-controls{display:grid;grid-template-columns:1fr minmax(139px,44%);gap:3px 8px;padding:10px 12px}
+   .pet-booth .wardrobe-actions{grid-column:2;grid-row:2/4;align-self:center;margin:0}
+   .pet-booth .wardrobe-wallet{grid-column:1/-1;padding-bottom:5px;border-bottom:1px solid #ffffff25}
+   .pet-booth .wardrobe-chosen,.pet-booth .wardrobe-status{grid-column:1}
+   .pet-booth .wardrobe-chosen{margin-top:4px}
+   .pet-picker{margin-block:12px 9px}
+   .pet-picker .pet-species{min-height:56px}
+   .pet-picker canvas{width:100%}
+  }
   @media(max-width:430px){.wardrobe-slots button{flex-direction:column;gap:2px}.wardrobe-controls{padding:9px;gap:4px}.wardrobe-item strong{font-size:11px}}
   @media(min-width:760px) and (min-height:501px),(orientation:landscape) and (max-height:500px) and (min-width:501px){
    #campPanel:has(.wardrobe-page){width:min(760px,100%)}
@@ -413,9 +455,16 @@
    .wardrobe-page .wardrobe-source-row{grid-column:2;grid-row:2;margin:0}
    .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3}
    .wardrobe-page .wardrobe-cape-hint{grid-column:2;grid-row:4}
+   .pet-boutique .pet-picker{grid-column:2;grid-row:1;margin:0}
+   .pet-boutique .pet-shelf{grid-column:2;grid-row:2}
+   .pet-boutique .pet-shop-hint{grid-column:2;grid-row:3}
   }
   @media(orientation:landscape) and (max-height:500px) and (min-width:501px){
-   .wardrobe-mannequin{position:relative}#wardrobePreview{max-height:90px}
+   .shop-departments{margin-bottom:5px;padding:2px}.shop-departments button{min-height:44px;padding:2px}.shop-department-icon{width:26px;height:26px;background-size:25px}
+   .pet-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+   .pet-picker .pet-species{display:flex;align-items:center;justify-content:center;gap:1px;padding:0 2px;font-size:10px}
+   .pet-species canvas{width:min(26px,33%);flex-shrink:1}
+   .wardrobe-mannequin{position:relative}#wardrobePreview,#petSkinPreview{max-height:90px}
    .wardrobe-armour{position:absolute;inset:auto 2px 2px auto;border:1px solid #b39c75;border-radius:8px;padding:0;width:44px;overflow:hidden;font-size:0;gap:0}
    .wardrobe-controls{padding:5px;gap:3px}.wardrobe-chosen{font-size:14px}.wardrobe-status{font-size:10px}
    .wardrobe-page .wardrobe-slots button{flex-direction:column;gap:2px;font-size:10px}
@@ -495,6 +544,8 @@
    #campDialog{place-items:stretch center;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
    #campPanel{height:100%;max-width:860px;border:1px solid #937f5e;border-radius:15px}
    #campPanel>header{padding:3px 6px 3px 12px}
+   #campPanel:has(.wardrobe-page){position:relative}
+   #campPanel .shop-departments{position:absolute;inset-block-start:1px;inset-inline-end:62px;z-index:3;width:min(310px,55%);margin:0}
    #campContent{flex-direction:row}
    #campPanel .camp-section-nav{order:0;display:flex;flex-direction:column;width:92px;gap:2px;padding:4px;border:0;border-inline-end:1px solid #bdad8d;overflow-y:auto}
    #campPanel .camp-section-nav button{flex:1 0 auto;min-height:44px}

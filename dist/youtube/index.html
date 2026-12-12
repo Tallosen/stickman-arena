@@ -358,7 +358,15 @@
   #campDockProgress{display:inline-block;padding:2px 7px;border:1px solid #c6b89a;border-radius:12px;color:#655c43;background:#f6edd9;font:750 11px/1.25 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
   #start .camp-dock.is-complete #campDockProgress{color:#755321;background:#f7e6b2;border-color:#c99e58}
   #campDockBalance{display:inline-flex;align-items:center;flex-shrink:0;padding:3px 8px;border:1px solid #c6b492;border-radius:12px;background:#f6ebd4}
-  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;overflow:hidden;border:1px solid #9a8660;border-radius:15px;background:#315648;color:#fff4d8;box-shadow:0 3px 0 #b9a17c55}
+  .shop-departments{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 10px;padding:4px;background:#e8dcc2;border:1px solid #baa484;border-radius:14px}
+  .shop-departments button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:3px 8px;border:1px solid transparent;border-radius:10px;color:#66523c;background:transparent;font:750 14px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+  .shop-departments button[aria-pressed=true]{border-color:#436555;background:#365c4d;color:#fff6dc;box-shadow:inset 0 1px 0 #77907e,0 2px 0 #514c3828}
+  #shopDepartment-pets[aria-pressed=true]{border-color:#79513d;background:#744d3c;color:#fff4d9;box-shadow:inset 0 1px 0 #ab8063,0 2px 0 #514c3828}
+  .shop-departments button:focus-visible{outline:2px solid #cd882e;outline-offset:-3px}
+  .shop-department-icon{width:34px;height:34px;border-radius:50%;background:var(--shop-mark) center/31px no-repeat,#f3e5be;box-shadow:inset 0 0 0 1px #bfa57a}
+  #shopDepartment-hero{--shop-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20stroke%3D%22%23483924%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23ddb163%22%20d%3D%22M9%2018l7-4%204%202%204-2%207%204-3%206-3-1%201%2011H14l1-11-3%201z%22%2F%3E%3Cpath%20fill%3D%22%23b05f43%22%20d%3D%22M16%2014l4%202%204-2-1%205-5%201-3-3z%22%2F%3E%3Cpath%20fill%3D%22%23f2ce80%22%20d%3D%22M16%2012l2-6%204%202%203-3%201%207z%22%2F%3E%3Cpath%20d%3D%22M15%2012h12M18%2028h5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  #shopDepartment-pets{--shop-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22%23dbab72%22%20stroke%3D%22%2351402c%22%20stroke-width%3D%221.6%22%3E%3Cellipse%20cx%3D%228.5%22%20cy%3D%2218%22%20rx%3D%223.7%22%20ry%3D%225.1%22%20transform%3D%22rotate(-23%208.5%2018)%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2211%22%20rx%3D%223.6%22%20ry%3D%225.4%22%20transform%3D%22rotate(-12%2016%2011)%22%2F%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2211.5%22%20rx%3D%223.6%22%20ry%3D%225.4%22%20transform%3D%22rotate(12%2025%2011.5)%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2218.5%22%20rx%3D%223.5%22%20ry%3D%225%22%20transform%3D%22rotate(22%2032%2018.5)%22%2F%3E%3Cpath%20fill%3D%22%23b97050%22%20d%3D%22M10%2029c0-3%204-5%206-8s5-5%209%200%206%206%206%209c0%206-6%204-10%203-4%200-11%204-11-4z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  .wardrobe-booth{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;overflow:hidden;border:1px solid #8a795e;border-radius:15px;background:#315648;color:#fff4d8;box-shadow:0 3px 0 #b9a17c55}
   .wardrobe-mannequin{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#e4d4ad}
   #wardrobePreview{align-self:center;display:block;width:100%;height:auto;max-height:210px;object-fit:contain}
   .wardrobe-controls{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;padding:12px}
@@ -393,7 +401,9 @@
   .wardrobe-count,.wardrobe-cape-hint{color:#716044;font:11px/1.25 system-ui}
   .wardrobe-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .wardrobe-item{position:relative;min-width:0;display:grid;grid-template-rows:auto 1fr auto;align-content:start;justify-items:center;align-items:center;gap:4px;padding:3px 3px 7px;overflow:hidden;border:1px solid #beaa83;border-radius:10px;background:#fff8e9;color:#493b2a;box-shadow:0 2px 0 #baa68142}
-  .wardrobe-mount{display:grid;width:100%;place-items:center;border-radius:7px;background:linear-gradient(150deg,#eee6ce,#e7d7b4);box-shadow:inset 0 -2px 0 #ceb891}
+  .wardrobe-mount{position:relative;display:grid;width:100%;place-items:center;overflow:hidden;border-radius:7px;background:radial-gradient(ellipse at 50% 45%,#fff3d4 0%,#e9d5ad 78%);box-shadow:inset 0 -2px 0 #cbb68e}
+  .wardrobe-mount::before{content:'';position:absolute;inset:3px;border:1px dashed #987e533e;border-radius:5px;pointer-events:none}
+  .empty-piece .wardrobe-mount::before{display:none}
   .wardrobe-mount canvas{display:block;width:min(90px,100%);height:auto}
   .wardrobe-item.quest-piece .wardrobe-mount{background:linear-gradient(150deg,#e1e4cd,#cfd8bb);box-shadow:inset 0 -2px 0 #b7c5a5}
   .wardrobe-item[aria-pressed=true]{border-color:#5a795b;box-shadow:inset 0 0 0 1px #5a795b,0 2px 0 #b8b68c}
@@ -405,6 +415,38 @@
   .empty-piece{border-style:dashed;background:#f5ecda}.empty-piece .wardrobe-mount{background:transparent;box-shadow:none}
   .wardrobe-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;padding:10px;border:1px dashed #c5b390;border-radius:10px;color:#635439;font:12px/1.35 system-ui}
   .wardrobe-cape-hint{margin:8px 0 0}
+  .pet-booth{background:#654636}
+  .pet-booth .wardrobe-status,.pet-booth .wardrobe-wallet{color:#f5debd}
+  .pet-booth .wardrobe-buy:disabled{color:#ead5b9;background:#725645;border-color:#9c8067}
+  .pet-booth .wardrobe-revert{background:#593c30;border-color:#b89674;color:#ffefcd}
+  #petSkinPreview{display:block;width:100%;height:auto;max-height:210px;object-fit:contain;align-self:center}
+  .pet-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:10px 0 7px;padding:3px;border:1px solid #c5ad87;border-radius:11px;background:#eadfc7}
+  .pet-species{display:grid;align-content:center;justify-items:center;min-width:0;padding:2px 0 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:#5d503b;font:700 11px/1.1 system-ui}
+  .pet-species canvas{display:block;width:clamp(32px,9vw,55px);max-width:100%;height:auto}.pet-species span{max-width:100%;overflow-wrap:anywhere}
+  .pet-species[aria-pressed=true]{background:#fff4dc;border-color:#957954;box-shadow:0 1px 2px #60513938;color:#4b3827}
+  @media(max-width:360px){.pet-species{font-size:10px}}
+  .pet-shelf .wardrobe-mount{background:radial-gradient(ellipse at 50% 42%,#f7f1cf,#d5dfc0 82%);box-shadow:inset 0 -2px 0 #b9c39c}
+  .pet-shelf .wardrobe-mount canvas{width:min(140px,100%);height:auto}
+  .pet-shelf .wardrobe-item[aria-pressed=true]{border-color:#936344;box-shadow:inset 0 0 0 1px #936344}
+  .pet-shelf .wardrobe-item[aria-pressed=true]::after{background:#885b40}
+  .pet-shop-hint{margin:8px 0 0;color:#705d44;font:12px/1.35 system-ui}
+  @media(min-height:600px) and (max-width:600px){
+   .hero-boutique .wardrobe-booth{position:sticky;top:0;z-index:1}
+   .hero-boutique :is(.wardrobe-item,.wardrobe-slots button,.wardrobe-source-row select){scroll-margin-top:min(53vw,250px)}
+  }
+  @media(min-height:720px) and (max-width:600px){
+   .pet-booth{display:flex;flex-direction:column}
+   .pet-mannequin{display:block;position:relative;aspect-ratio:2/1;overflow:hidden}
+   #petSkinPreview{position:absolute;inset:0;max-height:none;height:100%;object-fit:cover;object-position:center 63%}
+   .pet-booth .wardrobe-controls{display:grid;grid-template-columns:1fr minmax(139px,44%);gap:3px 8px;padding:10px 12px}
+   .pet-booth .wardrobe-actions{grid-column:2;grid-row:2/4;align-self:center;margin:0}
+   .pet-booth .wardrobe-wallet{grid-column:1/-1;padding-bottom:5px;border-bottom:1px solid #ffffff25}
+   .pet-booth .wardrobe-chosen,.pet-booth .wardrobe-status{grid-column:1}
+   .pet-booth .wardrobe-chosen{margin-top:4px}
+   .pet-picker{margin-block:12px 9px}
+   .pet-picker .pet-species{min-height:56px}
+   .pet-picker canvas{width:100%}
+  }
   @media(max-width:430px){.wardrobe-slots button{flex-direction:column;gap:2px}.wardrobe-controls{padding:9px;gap:4px}.wardrobe-item strong{font-size:11px}}
   @media(min-width:760px) and (min-height:501px),(orientation:landscape) and (max-height:500px) and (min-width:501px){
    #campPanel:has(.wardrobe-page){width:min(760px,100%)}
@@ -414,9 +456,16 @@
    .wardrobe-page .wardrobe-source-row{grid-column:2;grid-row:2;margin:0}
    .wardrobe-page .wardrobe-shelf{grid-column:2;grid-row:3}
    .wardrobe-page .wardrobe-cape-hint{grid-column:2;grid-row:4}
+   .pet-boutique .pet-picker{grid-column:2;grid-row:1;margin:0}
+   .pet-boutique .pet-shelf{grid-column:2;grid-row:2}
+   .pet-boutique .pet-shop-hint{grid-column:2;grid-row:3}
   }
   @media(orientation:landscape) and (max-height:500px) and (min-width:501px){
-   .wardrobe-mannequin{position:relative}#wardrobePreview{max-height:90px}
+   .shop-departments{margin-bottom:5px;padding:2px}.shop-departments button{min-height:44px;padding:2px}.shop-department-icon{width:26px;height:26px;background-size:25px}
+   .pet-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+   .pet-picker .pet-species{display:flex;align-items:center;justify-content:center;gap:1px;padding:0 2px;font-size:10px}
+   .pet-species canvas{width:min(26px,33%);flex-shrink:1}
+   .wardrobe-mannequin{position:relative}#wardrobePreview,#petSkinPreview{max-height:90px}
    .wardrobe-armour{position:absolute;inset:auto 2px 2px auto;border:1px solid #b39c75;border-radius:8px;padding:0;width:44px;overflow:hidden;font-size:0;gap:0}
    .wardrobe-controls{padding:5px;gap:3px}.wardrobe-chosen{font-size:14px}.wardrobe-status{font-size:10px}
    .wardrobe-page .wardrobe-slots button{flex-direction:column;gap:2px;font-size:10px}
@@ -496,6 +545,8 @@
    #campDialog{place-items:stretch center;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
    #campPanel{height:100%;max-width:860px;border:1px solid #937f5e;border-radius:15px}
    #campPanel>header{padding:3px 6px 3px 12px}
+   #campPanel:has(.wardrobe-page){position:relative}
+   #campPanel .shop-departments{position:absolute;inset-block-start:1px;inset-inline-end:62px;z-index:3;width:min(310px,55%);margin:0}
    #campContent{flex-direction:row}
    #campPanel .camp-section-nav{order:0;display:flex;flex-direction:column;width:92px;gap:2px;padding:4px;border:0;border-inline-end:1px solid #bdad8d;overflow-y:auto}
    #campPanel .camp-section-nav button{flex:1 0 auto;min-height:44px}
@@ -2808,7 +2859,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.216";
+const VERSION = "0.217";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -2983,6 +3034,22 @@ const PETS = {
   boar:   { get name(){return gameText("Кабан","Boar");}, get desc(){return gameText("Прорывается к тяжёлым врагам и взрывается","Charges tough enemies and explodes");}, revive: 8500 },
   chicken:{ get name(){return gameText("Курица","Chicken");}, get desc(){return gameText("Редкий отряд: бойцы, подрывники и лекарь","A rare squad: fighters, bombers and a healer");}, rare: 1, revive: 8000 },
 };
+// All colours are opaque so these models keep the camp's ink outline on every biome.
+const PET_SKINS=[
+  {id:'dog_courier',pet:'dog',name:['Почтальон','Post hound'],parts:26,coat:'#8d9da3',light:'#f5dfad',dark:'#536879',trim:'#bb693d'},
+  {id:'dog_rescue',pet:'dog',name:['Горный спасатель','Alpine rescue'],parts:84,coat:'#96523d',light:'#fff1d6',dark:'#633c37',trim:'#ab3f3a'},
+  {id:'cat_calico',pet:'cat',name:['Трёхцветка','Calico'],parts:24,coat:'#f6e4c9',light:'#ffeed1',dark:'#3f4648',trim:'#ca7a47'},
+  {id:'cat_scout',pet:'cat',name:['Разведчик','Scout'],parts:92,coat:'#5f6971',light:'#d2c4a0',dark:'#374043',trim:'#9a593b'},
+  {id:'parrot_kingfisher',pet:'parrot',name:['Зимородок','Kingfisher'],parts:30,coat:'#47a5ad',light:'#ffe7c0',dark:'#305b78',trim:'#ce8244'},
+  {id:'parrot_macaw',pet:'parrot',name:['Алый ара','Scarlet macaw'],parts:88,coat:'#cf5544',light:'#ffe7b3',dark:'#345b83',trim:'#e9b54b'},
+  {id:'mole_geologist',pet:'mole',name:['Геолог','Geologist'],parts:28,coat:'#715f54',light:'#c4aa88',dark:'#5a514f',trim:'#e2a949'},
+  {id:'mole_engineer',pet:'mole',name:['Инженер','Engineer'],parts:94,coat:'#61605b',light:'#b0967e',dark:'#444c4c',trim:'#537180'},
+  {id:'boar_ranger',pet:'boar',name:['Лесной дозор','Forest patrol'],parts:32,coat:'#795738',light:'#a6784d',dark:'#4b3629',trim:'#76864e'},
+  {id:'boar_winter',pet:'boar',name:['Северный дозор','Northern patrol'],parts:96,coat:'#95a1ab',light:'#e4e6df',dark:'#535e68',trim:'#4a7078'},
+  {id:'chicken_speckled',pet:'chicken',name:['Пеструшка','Speckled hen'],parts:22,coat:'#56666b',light:'#f5e6ce',dark:'#3c4f54',trim:'#85918a'},
+  {id:'chicken_guard',pet:'chicken',name:['Часовой','Sentry'],parts:98,coat:'#ac663d',light:'#efcb96',dark:'#404d48',trim:'#6e837c'}
+];
+const petSkinById=new Map(PET_SKINS.map(skin=>[skin.id,skin]));
 const PET_MAX = 5;
 const DOG_CANNON = {x:-8,y:-32,length:33,burstGap:140,recoilMs:105};
 const CAT_SWIPE_MS = 210;
@@ -3040,28 +3107,32 @@ const WARDROBE_SLOTS=['head','scarf','emblem'];
 const WARDROBE_ITEMS=[
  {id:'plume',slot:'head',name:['Алое перо','Scarlet plume'],parts:28},
  {id:'mariner',slot:'head',name:['Шкиперская фуражка','Skipper’s cap'],parts:36},
+ {id:'scout',slot:'head',name:['Берет разведчика','Scout beret'],parts:46},
  {id:'falcon',slot:'head',name:['Шлем сокола','Falcon helm'],quest:'clean'},
  {id:'laurel',slot:'head',name:['Лавровый венок','Laurel wreath'],quest:'clear'},
  {id:'pilot',slot:'head',name:['Очки пилота','Pilot goggles'],parts:62},
  {id:'tricorn',slot:'head',name:['Треуголка','Tricorn'],parts:138},
+ {id:'centurion',slot:'head',name:['Шлем центуриона','Centurion helm'],parts:108},
  {id:'kerchief',slot:'scarf',name:['Косынка','Neckerchief']},
  {id:'ribbon',slot:'scarf',name:['Шёлковые ленты','Silk ribbons'],parts:16},
  {id:'cravat',slot:'scarf',name:['Шейный бант','Silk bow'],parts:20},
  {id:'poncho',slot:'scarf',name:['Пончо странника','Wayfarer poncho'],parts:54},
  {id:'mantle',slot:'scarf',name:['Пелерина','Mantle'],quest:'collection'},
  {id:'fur',slot:'scarf',name:['Меховой воротник','Fur collar'],parts:84},
+ {id:'rangerWrap',slot:'scarf',name:['Полевой шарф','Field scarf'],parts:58},
  {id:'bolt',slot:'emblem',name:['Молния','Lightning bolt']},
  {id:'compass',slot:'emblem',name:['Компас стрелка','Marksman compass'],quest:'range'},
  {id:'anchor',slot:'emblem',name:['Якорь','Anchor'],parts:24},
  {id:'firefly',slot:'emblem',name:['Светлячок','Firefly'],quest:'crowd'},
  {id:'fox',slot:'emblem',name:['Лиса','Fox'],parts:44},
+ {id:'chevron',slot:'emblem',name:['Шеврон отряда','Squad chevron'],parts:32},
  {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'}
 ];
 const WARDROBE_SLOT_NAMES={head:['Голова','Head'],scarf:['Шея','Neck'],emblem:['Эмблемы','Emblems'],cape:['Плащи','Capes']};
 const WARDROBE_SOURCES={all:['Все вещи','All items'],affordable:['По карману','Within budget'],owned:['Мои вещи','My items'],parts:['За детали','For parts'],quest:['За задания','Quest rewards']};
 function wardrobeCape(id){return {slot:'cape',id,quest:CAMP_STYLE_GOALS[id]};}
 function wardrobeName(item){return item.slot==='cape'?campText(item.id):gameText(...item.name);}
-function emptyWardrobe(){return {version:1,owned:[],look:{head:null,scarf:null,emblem:null}};}
+function emptyWardrobe(){return {version:1,owned:[],look:{head:null,scarf:null,emblem:null},ownedPetSkins:[],petLooks:{}};}
 function wardrobeQuestMet(quest,profile){
  return quest==='range'?profile.rangeBest>=12:campUnlocked(quest,profile);
 }
@@ -3080,6 +3151,18 @@ function readCampWardrobe(raw,profile){
   const item=WARDROBE_ITEMS.find(it=>it.id===id&&it.slot===slot);
   if(!item)throw Error('Unknown outfit piece');
   if(wardrobeOwned(item,w,profile))w.look[slot]=id;
+ }
+ if(raw.ownedPetSkins!==undefined){
+  if(!Array.isArray(raw.ownedPetSkins)||new Set(raw.ownedPetSkins).size!==raw.ownedPetSkins.length||
+     raw.ownedPetSkins.some(id=>!petSkinById.has(id)))throw Error('Invalid pet skin collection');
+  w.ownedPetSkins=raw.ownedPetSkins.slice();
+ }
+ if(raw.petLooks!==undefined){
+  if(!raw.petLooks||typeof raw.petLooks!=='object'||Array.isArray(raw.petLooks))throw Error('Invalid pet outfits');
+  for(const [pet,id] of Object.entries(raw.petLooks)){
+   if(petSkinById.get(id)?.pet!==pet)throw Error('Unknown pet outfit');
+   if(w.ownedPetSkins.includes(id))w.petLooks[pet]=id;
+  }
  }
  return w;
 }
@@ -3108,7 +3191,7 @@ function saveWardrobeLook(look,displayedCost){
   const profile=campDraft||campProfile,prior=profile.wardrobe||emptyWardrobe(),offer=wardrobeQuote(look,profile);
   if(!offer||offer.locked||offer.cost!==displayedCost||offer.cost>profile.parts||!offer.changed)return false;
   const outfit=Object.fromEntries(WARDROBE_SLOTS.map(slot=>[slot,look[slot]]));
-  return saveCamp({...profile,style:offer.cape,parts:profile.parts-offer.cost,wardrobe:{version:1,owned:[...prior.owned,...offer.purchases],look:outfit}});
+  return saveCamp({...profile,style:offer.cape,parts:profile.parts-offer.cost,wardrobe:{...prior,owned:[...prior.owned,...offer.purchases],look:outfit}});
  };
  return typeof runSaveAction==='function'?runSaveAction(save,true):save();
 }
@@ -3128,8 +3211,10 @@ function wardrobeCondition(quest,profile){
  }
 }
 let wardrobeDraft=null,wardrobeSlot='head',wardrobeSource='all',wardrobeArmoured=false,wardrobeSaved=false;
+let wardrobeDepartment='hero',petShopSpecies='dog',petSkinDraft,petSkinSaved=false;
 function resetFittingRoom(){
  wardrobeDraft=null;wardrobeSlot='head';wardrobeSource='all';wardrobeArmoured=false;wardrobeSaved=false;
+ wardrobeDepartment='hero';petShopSpecies='dog';petSkinDraft=undefined;petSkinSaved=false;
 }
 function paintFittingRoom(canvas,look,armoured){
  const g=canvas.getContext('2d');
@@ -3152,17 +3237,25 @@ function paintFittingRoom(canvas,look,armoured){
   g.moveTo(12,97);g.quadraticCurveTo(12,124,20,147);g.stroke();
   g.strokeStyle='#dcc089';g.lineWidth=3.5;sline(g,1,86,16,83);g.restore();
  }
- for(let i=0;i<8;i++){
-  const x=i*30.5;g.beginPath();g.moveTo(x,0);g.lineTo(x+30.5,0);g.lineTo(x+30.5,11);
-  g.quadraticCurveTo(x+16,20,x,12);g.closePath();g.fillStyle=i%2?'#e4c996':'#496f62';g.fill();
-  g.strokeStyle='#716749';g.lineWidth=1.2;g.stroke();
+ // The sloped canvas and leather bindings follow the camp tents.
+ g.strokeStyle='#514c38';g.lineWidth=1.5;
+ spoly(g,[[0,0],[244,0],[244,23],[185,16],[122,11],[55,17],[0,23]],'#465e51');
+ g.strokeStyle='#c2ab77';g.lineWidth=1.4;
+ sline(g,0,20,121,8);sline(g,121,8,244,20);
+ for(const x of [25,208]){
+  g.strokeStyle='#5e4630';
+  spoly(g,[[x,0],[x+10,0],[x+10,23],[x+5,28],[x,23]],'#89603f');
+  scircle(g,x+5,20,2.4,'#ddb065');
  }
- // A spool and its loose thread identify the tent as the outfitter's.
- g.strokeStyle='#897352';g.lineWidth=1.4;g.beginPath();g.moveTo(208,170);g.bezierCurveTo(227,173,215,181,237,177);g.stroke();
- g.fillStyle='#a26653';g.fillRect(198,154,14,15);g.strokeStyle='#dfb09a';g.lineWidth=1;
- for(const y of [157,161,165])sline(g,198,y,212,y-1);
- g.fillStyle='#bb9161';g.strokeStyle='#795e43';g.lineWidth=1.1;
- for(const y of [152,168]){g.fillRect(195,y,20,3);g.strokeRect(195,y,20,3);}
+ // A latched supply trunk at the back of the fitting tent.
+ g.strokeStyle='#6b513c';g.lineWidth=1.6;
+ spoly(g,[[189,152],[229,152],[228,175],[190,175]],'#a67b4e');
+ spoly(g,[[187,153],[190,145],[226,145],[231,153],[231,156],[187,156]],'#be9863');
+ for(const x of [194,219]){
+  g.fillStyle='#725843';g.fillRect(x,146,4,28);
+  g.fillStyle='#f0c77c';g.fillRect(x+1,158,2,2);
+ }
+ g.fillStyle='#e2b563';g.fillRect(205,153,7,8);g.strokeRect(205,153,7,8);
  g.fillStyle='#b49b73';g.beginPath();g.ellipse(122,190,84,12,0,0,Math.PI*2);g.fill();
  g.strokeStyle='#876b4f';g.lineWidth=1.6;
  spoly(g,[[64,169],[183,169],[206,194],[39,194]],'#ad7157');
@@ -3189,14 +3282,21 @@ function wardrobeShelf(slot,source,profile,look=profile.wardrobe?.look||emptyWar
   default:return choices;
  }
 }
+function shopControlIsCurrent(control){
+ return campPanelActive&&campActiveSection==='campShop'&&document.getElementById(control.id)===control&&!(typeof Playables!=='undefined'&&Playables.blocked);
+}
+function shopButton(id,label,fn,cls){
+ const b=campNode('button',label,cls);b.type='button';b.id=id;
+ b.onclick=()=>{if(shopControlIsCurrent(b))fn();};return b;
+}
+function shopWallet(profile){
+ const wallet=campNode('div',undefined,'wardrobe-wallet');
+ wallet.appendChild(campNode('span',gameText('Детали','Parts')));wallet.appendChild(createPartsBadge(profile.parts));
+ return wallet;
+}
 function renderWardrobe(content){
  if(!wardrobeDraft)wardrobeDraft={...(campProfile.wardrobe||emptyWardrobe()).look,cape:campProfile.style};
  const profile=campProfile,w=profile.wardrobe||emptyWardrobe(),offer=wardrobeQuote(wardrobeDraft,profile);
- const current=control=>campPanelActive&&campActiveSection==='campShop'&&document.getElementById(control.id)===control&&!(typeof Playables!=='undefined'&&Playables.blocked);
- const button=(id,label,fn,cls)=>{
-  const b=campNode('button',label,cls);b.type='button';b.id=id;
-  b.onclick=()=>{if(current(b))fn();};return b;
- };
  const repaint=id=>{
   renderCampPanel();
   const control=document.getElementById(id)||document.getElementById('wardrobeSlot-'+wardrobeSlot);
@@ -3204,14 +3304,14 @@ function renderWardrobe(content){
  };
  const booth=campNode('div',undefined,'wardrobe-booth');content.appendChild(booth);
  const mannequin=campNode('div',undefined,'wardrobe-mannequin');booth.appendChild(mannequin);
- const stage=campNode('canvas');stage.id='wardrobePreview';stage.width=244;stage.height=210;stage.setAttribute('role','img');
+ const stage=campNode('canvas');stage.id='wardrobePreview';stage.width=488;stage.height=420;stage.setAttribute('role','img');
  const chosen=WARDROBE_SLOTS.map(slot=>WARDROBE_ITEMS.find(it=>it.id===wardrobeDraft[slot])).filter(Boolean).map(wardrobeName);
  if(wardrobeSlot==='cape'||wardrobeArmoured||wardrobeDraft.cape!=='classic')chosen.push(wardrobeName(wardrobeCape(wardrobeDraft.cape)));
  stage.setAttribute('aria-label',[gameText('Примерка','Outfit preview'),...chosen].join(' · '));
  mannequin.appendChild(stage);paintFittingRoom(stage,wardrobeDraft,wardrobeArmoured);
  const controls=campNode('div',undefined,'wardrobe-controls');booth.appendChild(controls);
- const wallet=campNode('div',undefined,'wardrobe-wallet');wallet.appendChild(campNode('span',gameText('Детали','Parts')));wallet.appendChild(createPartsBadge(profile.parts));controls.appendChild(wallet);
- const armor=button('wardrobeArmor',gameText('В броне','Show armour'),()=>{wardrobeArmoured=!wardrobeArmoured;repaint('wardrobeArmor');},'wardrobe-armour');
+ controls.appendChild(shopWallet(profile));
+ const armor=shopButton('wardrobeArmor',gameText('В броне','Show armour'),()=>{wardrobeArmoured=!wardrobeArmoured;repaint('wardrobeArmor');},'wardrobe-armour');
  armor.setAttribute('aria-pressed',String(wardrobeArmoured));mannequin.appendChild(armor);
  const selected=wardrobeSlot==='cape'?wardrobeCape(wardrobeDraft.cape):WARDROBE_ITEMS.find(item=>item.id===wardrobeDraft[wardrobeSlot]);
  controls.appendChild(campNode('strong',selected?wardrobeName(selected):gameText('Твой образ','Your outfit'),'wardrobe-chosen'));
@@ -3227,7 +3327,7 @@ function renderWardrobe(content){
  controls.appendChild(status);
  const actions=campNode('div',undefined,'wardrobe-actions');controls.appendChild(actions);
  const label=offer.cost?gameText('Купить','Buy'):gameText('Сохранить','Save');
- const save=button('wardrobeSave',label,()=>{
+ const save=shopButton('wardrobeSave',label,()=>{
   if(saveWardrobeLook(wardrobeDraft,offer.cost)){wardrobeSaved=true;menuScenePainted=false;refreshCampMenu();document.getElementById('wardrobeSlot-'+wardrobeSlot)?.focus({preventScroll:true});}
   else {wardrobeSaved=false;renderCampPanel();}
  },'wardrobe-buy');
@@ -3235,20 +3335,20 @@ function renderWardrobe(content){
  save.disabled=!offer.changed||!!offer.locked||offer.cost>profile.parts||campReadOnly||campSaveError;
  actions.appendChild(save);
  const undoLabel=gameText('Отменить примерку','Discard try-on');
- const revert=button('wardrobeRevert',undefined,()=>{
+ const revert=shopButton('wardrobeRevert',undefined,()=>{
   wardrobeDraft=null;wardrobeSaved=false;repaint('wardrobeSlot-'+wardrobeSlot);
  },'wardrobe-revert');
  revert.disabled=!offer.changed;revert.title=undoLabel;revert.setAttribute('aria-label',undoLabel);actions.appendChild(revert);
  const slots=campNode('div',undefined,'wardrobe-slots');slots.setAttribute('role','group');slots.setAttribute('aria-label',gameText('Часть образа','Outfit slot'));content.appendChild(slots);
  for(const slot of Object.keys(WARDROBE_SLOT_NAMES)){
-  const id='wardrobeSlot-'+slot,b=button(id,gameText(...WARDROBE_SLOT_NAMES[slot]),()=>{wardrobeSlot=slot;repaint(id);});
+  const id='wardrobeSlot-'+slot,b=shopButton(id,gameText(...WARDROBE_SLOT_NAMES[slot]),()=>{wardrobeSlot=slot;repaint(id);});
   b.setAttribute('aria-pressed',String(slot===wardrobeSlot));slots.appendChild(b);
  }
  const filter=campNode('div',undefined,'wardrobe-source-row');
  const filterLabel=campNode('label',gameText('Фильтр витрины','Shop filter'),'camp-sr-only');filterLabel.setAttribute('for','wardrobeSource');filter.appendChild(filterLabel);
  const select=campNode('select');select.id='wardrobeSource';
  for(const [value,labels] of Object.entries(WARDROBE_SOURCES)){const opt=campNode('option',gameText(...labels));opt.value=value;select.appendChild(opt);}
- select.value=wardrobeSource;select.onchange=()=>{if(!current(select)||!Object.hasOwn(WARDROBE_SOURCES,select.value))return;wardrobeSource=select.value;repaint(select.id);};
+ select.value=wardrobeSource;select.onchange=()=>{if(!shopControlIsCurrent(select)||!Object.hasOwn(WARDROBE_SOURCES,select.value))return;wardrobeSource=select.value;repaint(select.id);};
  filter.appendChild(select);
  const category=wardrobeShelf(wardrobeSlot,'all',profile).filter(Boolean);
  const owned=category.filter(item=>wardrobeOwned(item,w,profile)).length;
@@ -3259,18 +3359,19 @@ function renderWardrobe(content){
   const empty=campNode('div',undefined,'wardrobe-empty');
   const emptyLabel=wardrobeSlot==='cape'&&['affordable','parts'].includes(wardrobeSource)?gameText('Плащи открываются за задания','Complete quests to earn capes'):wardrobeSource==='affordable'?gameText('Под этот бюджет пока нет обновок','No new items fit this budget'):gameText('В этой подборке пока пусто','No items match this filter');
   empty.appendChild(campNode('span',emptyLabel));
-  empty.appendChild(button('wardrobeShowAll',gameText('Показать все','Show all'),()=>{wardrobeSource='all';repaint(select.id);},'wardrobe-empty-reset'));shelf.appendChild(empty);
+  empty.appendChild(shopButton('wardrobeShowAll',gameText('Показать все','Show all'),()=>{wardrobeSource='all';repaint(select.id);},'wardrobe-empty-reset'));shelf.appendChild(empty);
  }
  for(const item of items){
   const key=item?.id||'none',id='wardrobeItem-'+key,selected=(item?.id||null)===wardrobeDraft[wardrobeSlot],name=item?wardrobeName(item):gameText('Снять','Remove');
-  const b=button(id,undefined,()=>{wardrobeDraft={...wardrobeDraft,[wardrobeSlot]:item?.id||null};wardrobeSaved=false;repaint(id);},'wardrobe-item');
+  const b=shopButton(id,undefined,()=>{wardrobeDraft={...wardrobeDraft,[wardrobeSlot]:item?.id||null};wardrobeSaved=false;repaint(id);},'wardrobe-item');
   b.setAttribute('aria-pressed',String(selected));
   if(!item)b.classList.add('empty-piece');
-  const icon=campNode('canvas');icon.width=100;icon.height=58;icon.setAttribute('aria-hidden','true');
-  const g=icon.getContext('2d');
+  const icon=campNode('canvas');icon.width=200;icon.height=116;icon.setAttribute('aria-hidden','true');
+  const g=icon.getContext('2d');g.save();g.scale(2,2);
   if(item?.slot==='cape'){g.save();g.translate(50,8);g.scale(1.13,1.13);paintCampCape(g,item.id);g.restore();}
-  else if(item)drawWardrobeIcon(g,item.slot,item.id,50,29,42);
+  else if(item)drawWardrobeIcon(g,item.slot,item.id,50,29,53);
   else {g.strokeStyle='#ab9a79';g.lineWidth=2;g.beginPath();g.arc(50,29,12,0,7);g.stroke();sline(g,43,36,57,22);}
+  g.restore();
   const mount=campNode('span',undefined,'wardrobe-mount');mount.appendChild(icon);b.appendChild(mount);b.appendChild(campNode('strong',name));
   const tag=campNode('small');if(item&&item.id===(item.slot==='cape'?profile.style:w.look[item.slot]))tag.textContent=gameText('Надето','Worn');
   else if(item&&!wardrobeOwned(item,w,profile)){
@@ -3280,6 +3381,139 @@ function renderWardrobe(content){
   b.appendChild(tag);shelf.appendChild(b);
  }
  if(wardrobeSlot==='cape')content.appendChild(campNode('p',gameText('В новом забеге узор появится, когда получишь плащ.','Your design appears when you obtain a cape in a new run.'),'wardrobe-cape-hint camp-footnote'));
+}
+function petSkinQuote(pet,id,profile){
+ if(!Object.hasOwn(PETS,pet))return null;
+ const skin=petSkinById.get(id);
+ if(id!==null&&skin?.pet!==pet)return null;
+ const wardrobe=profile.wardrobe||emptyWardrobe(),owned=wardrobe.ownedPetSkins||[];
+ return {skin,cost:skin&&!owned.includes(id)?skin.parts:0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
+}
+function savePetSkin(pet,id,displayedCost){
+ if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
+ const save=()=>{
+  const profile=campDraft||campProfile,offer=petSkinQuote(pet,id,profile);
+  if(!offer?.changed||offer.cost!==displayedCost||offer.cost>profile.parts)return false;
+  const wardrobe=profile.wardrobe||emptyWardrobe();
+  const petLooks={...wardrobe.petLooks},ownedPetSkins=[...(wardrobe.ownedPetSkins||[])];
+  if(id===null)delete petLooks[pet];else petLooks[pet]=id;
+  if(offer.cost)ownedPetSkins.push(id);
+  return saveCamp({...profile,parts:profile.parts-offer.cost,wardrobe:{...wardrobe,ownedPetSkins,petLooks}});
+ };
+ return typeof runSaveAction==='function'?runSaveAction(save,true):save();
+}
+function paintPetShop(canvas,pet,id,showScene){
+ const g=canvas.getContext('2d');g.save();
+ // The small swatches show the exact same pose and skin as the paddock.
+ if(showScene){
+  g.scale(canvas.width/244,canvas.height/184);
+  const sky=g.createLinearGradient(0,0,0,126);
+  sky.addColorStop(0,'#d6e4ce');sky.addColorStop(1,'#fff0c8');
+  g.fillStyle=sky;g.fillRect(0,0,244,184);
+  g.fillStyle='#f9d994';g.beginPath();g.arc(185,37,19,0,Math.PI*2);g.fill();
+  g.fillStyle='#b4c9a8';g.beginPath();g.moveTo(0,88);g.quadraticCurveTo(57,58,121,81);g.quadraticCurveTo(195,45,244,73);g.lineTo(244,149);g.lineTo(0,149);g.fill();
+  g.fillStyle='#94af94';g.beginPath();g.moveTo(0,102);g.quadraticCurveTo(57,78,128,105);g.quadraticCurveTo(197,82,244,90);g.lineTo(244,149);g.lineTo(0,149);g.fill();
+  g.fillStyle='#dfc893';g.fillRect(0,125,244,59);
+  g.fillStyle='#a88b62';g.fillRect(0,106,244,6);g.fillRect(0,119,244,4);
+  for(const x of [7,56,185,231]){
+   g.fillStyle='#bb9f71';g.fillRect(x,96,5,38);g.fillStyle='#dec18e';g.fillRect(x,96,2,37);
+  }
+  // A small cloth standard carries the same chevrons as the squad badge.
+  g.fillStyle='#886349';g.fillRect(22,21,3,111);
+  g.lineWidth=1.3;g.strokeStyle='#72553b';scircle(g,23.5,20,3.8,'#d7ad69');
+  spoly(g,[[25,26],[57,27],[56,67],[41,61],[25,67]],'#556b58');
+  g.strokeStyle='#d7b36c';g.lineWidth=2.8;
+  for(const y of [37,45]){
+   g.beginPath();g.moveTo(32,y);g.lineTo(41,y+5);g.lineTo(50,y);g.stroke();
+  }
+  g.lineWidth=1.3;g.strokeStyle='#96896b';
+  spoly(g,[[171,117],[202,75],[225,115]],'#b2a57e');
+  spoly(g,[[202,75],[234,80],[257,115],[225,115]],'#938d6b');
+  spoly(g,[[186,115],[201,88],[206,115]],'#756f52');
+  g.strokeStyle='#cabb90';sline(g,206,81,224,112);
+  g.lineWidth=1.5;g.strokeStyle='#988653';
+  for(const [x,y] of [[15,155],[32,143],[215,162],[235,148]]){
+   sline(g,x-4,y-6,x,y);sline(g,x,y,x+2,y-8);sline(g,x+5,y-4,x+2,y+1);
+  }
+  g.fillStyle='#c5ab7e';g.beginPath();g.ellipse(123,153,82,15,0,0,Math.PI*2);g.fill();
+  g.fillStyle='#8c704d';g.beginPath();g.ellipse(122,148,77,13,0,0,Math.PI*2);g.fill();
+  g.fillStyle='#e8cf9c';g.beginPath();g.ellipse(122,144,77,12,0,0,Math.PI*2);g.fill();
+  g.fillStyle='#bba17a';g.beginPath();g.ellipse(122,145,43,6,0,0,Math.PI*2);g.fill();
+  if(pet==='parrot'){
+   g.strokeStyle='#72553b';g.lineWidth=1.5;
+   spoly(g,[[118,120],[127,120],[129,144],[116,144]],'#9a774e');
+   spoly(g,[[90,120],[152,120],[154,125],[91,126]],'#bc925f');
+   g.translate(122,120);g.scale(2.35,2.35);
+  }else{
+   g.translate(122,143);g.scale(2.6,2.6);
+  }
+ }else{
+  g.translate(canvas.width/2,canvas.height*(pet==='parrot'?.71:.83));
+  const scale=Math.min(canvas.width/70,canvas.height/57);g.scale(scale,scale);
+ }
+ drawPet(g,0,0,pet,1,1,.4,{menuScene:true,state:'up',_skinId:id,walk:0,menuPerch:1});
+ g.restore();
+}
+function renderPetBoutique(content){
+ const profile=campProfile,pet=petShopSpecies,petName=PETS[pet].name;
+ const equipped=profile.wardrobe?.petLooks?.[pet]??null;
+ const preview=petSkinDraft===undefined?equipped:petSkinDraft;
+ const offer=petSkinQuote(pet,preview,profile);
+ const skinName=skin=>skin?gameText(...skin.name):gameText('Классический','Classic');
+ const repaint=id=>{renderCampPanel();document.getElementById(id)?.focus({preventScroll:true});};
+ const booth=campNode('div',undefined,'wardrobe-booth pet-booth');content.appendChild(booth);
+ const mannequin=campNode('div',undefined,'wardrobe-mannequin pet-mannequin');booth.appendChild(mannequin);
+ const stage=campNode('canvas');stage.id='petSkinPreview';stage.width=488;stage.height=368;
+ stage.setAttribute('role','img');stage.setAttribute('aria-label',petName+' · '+skinName(offer.skin));
+ mannequin.appendChild(stage);paintPetShop(stage,pet,preview,true);
+ const controls=campNode('div',undefined,'wardrobe-controls');booth.appendChild(controls);
+ controls.appendChild(shopWallet(profile));
+ controls.appendChild(campNode('strong',skinName(offer.skin),'wardrobe-chosen'));
+ const status=campNode('small',undefined,'wardrobe-status');status.setAttribute('role','status');
+ if(offer.cost>profile.parts)status.textContent=gameText('Не хватает ','Need ')+partsLabel(offer.cost-profile.parts);
+ else if(petSkinSaved)status.textContent=gameText('Облик сохранён','Look saved');
+ else status.textContent=offer.changed?gameText('На примерке','Trying on'):gameText('Текущий облик','Current look');
+ controls.appendChild(status);
+ const actions=campNode('div',undefined,'wardrobe-actions');controls.appendChild(actions);
+ const save=shopButton('petSkinSave',offer.cost?gameText('Купить','Buy'):gameText('Надеть','Equip'),()=>{
+  petSkinSaved=savePetSkin(pet,preview,offer.cost);
+  if(petSkinSaved){petSkinDraft=undefined;menuScenePainted=false;refreshCampMenu();}
+  else renderCampPanel();
+  document.getElementById('petSkin-'+(preview||'default'))?.focus({preventScroll:true});
+ },'wardrobe-buy');
+ if(offer.cost)save.appendChild(createPartsBadge(offer.cost));
+ save.disabled=!offer.changed||offer.cost>profile.parts||campReadOnly||campSaveError;actions.appendChild(save);
+ const undoLabel=gameText('Отменить примерку','Discard try-on');
+ const revert=shopButton('petSkinRevert',undefined,()=>{petSkinDraft=undefined;petSkinSaved=false;repaint('petSkin-'+(equipped||'default'));},'wardrobe-revert');
+ revert.disabled=!offer.changed;revert.title=undoLabel;revert.setAttribute('aria-label',undoLabel);actions.appendChild(revert);
+ const picker=campNode('div',undefined,'pet-picker');content.appendChild(picker);
+ picker.setAttribute('role','group');picker.setAttribute('aria-label',gameText('Выбор питомца','Choose a pet'));
+ for(const [key,species] of Object.entries(PETS)){
+  const buttonId='petSpecies-'+key;
+  const tab=shopButton(buttonId,undefined,()=>{
+   if(key===petShopSpecies)return;
+   petShopSpecies=key;petSkinDraft=undefined;petSkinSaved=false;repaint(buttonId);
+  },'pet-species');
+  const icon=campNode('canvas');icon.width=100;icon.height=64;icon.setAttribute('aria-hidden','true');
+  paintPetShop(icon,key,profile.wardrobe?.petLooks?.[key]??null,false);
+  tab.appendChild(icon);tab.appendChild(campNode('span',species.name));
+  tab.setAttribute('aria-pressed',String(key===pet));picker.appendChild(tab);
+ }
+ const shelf=campNode('div',undefined,'wardrobe-shelf pet-shelf');content.appendChild(shelf);
+ for(const skin of [null,...PET_SKINS.filter(item=>item.pet===pet)]){
+  const id=skin?.id??null,buttonId='petSkin-'+(id||'default');
+  const b=shopButton(buttonId,undefined,()=>{petSkinDraft=id;petSkinSaved=false;repaint(buttonId);},'wardrobe-item');
+  b.setAttribute('aria-pressed',String(preview===id));
+  const mount=campNode('span',undefined,'wardrobe-mount'),icon=campNode('canvas');
+  icon.width=260;icon.height=170;icon.setAttribute('aria-hidden','true');
+  paintPetShop(icon,pet,id,false);mount.appendChild(icon);b.appendChild(mount);
+  b.appendChild(campNode('strong',skinName(skin)));
+  const tag=campNode('small'),price=petSkinQuote(pet,id,profile).cost;
+  if(price)tag.appendChild(createPartsBadge(price));
+  else tag.textContent=equipped===id?gameText('Надето','Worn'):gameText('В коллекции','Owned');
+  b.appendChild(tag);shelf.appendChild(b);
+ }
+ content.appendChild(campNode('p',gameText('Облик появится, когда питомец присоединится в забеге.','The look appears when this pet joins your run.'),'pet-shop-hint camp-footnote'));
 }
 
 /* ===== camp-progress.js ===== */
@@ -4342,6 +4576,8 @@ function updateFarm(dt, k) {
 
 /* ── рисование питомцев ───────────────────────────────────── */
 const PET_TRIM={teal:'#688a7e',dark:'#445953',brass:'#d5ad69',ivory:'#f0dfbb',line:1.65};
+
+
 // Read-only rig: movement, damage and the impact trigger belong to pets.js.
 function boarAttackPose(p,phase=0){
   const clamp=v=>Math.max(0,Math.min(1,v));
@@ -4368,7 +4604,7 @@ function boarAttackPose(p,phase=0){
     headTilt:ready*.13+run*.13+approach*.17,
     earFold:ready*.7+run*.5+approach*.25};
 }
-function drawBoarPet(g,lvl,face,phase,p){
+function drawBoarPet(g,lvl,face,phase,p,skin){
   const a=boarAttackPose(p,phase),low=visualFX('lowFX'),soft=visualFX('reduceFlash');
   g.save();g.scale(face<0?-1:1,1);
   // A few procedural ground curls; no per-frame particle allocations or random flicker.
@@ -4396,7 +4632,7 @@ function drawBoarPet(g,lvl,face,phase,p){
     const y=3-Math.max(0,Math.cos(a.gait+(front?Math.PI:0)+offset))*5*a.run-a.approach*2;
     const knee=x+swing*.35+(front?2:-2),joint=-2-a.crouch*2;
     g.strokeStyle=INK;g.lineWidth=1.4;
-    spoly(g,[[x-2.4,-9],[x+2.2,-9],[knee+1.8,joint],[heel+2,y],[heel+1,y+1.2],[heel-2,y],[knee-1.8,joint]],far?'#74604e':'#a48465');
+    spoly(g,[[x-2.4,-9],[x+2.2,-9],[knee+1.8,joint],[heel+2,y],[heel+1,y+1.2],[heel-2,y],[knee-1.8,joint]],far?(skin?.dark||'#74604e'):(skin?.coat||'#a48465'));
     g.fillStyle=PET_TRIM.dark;g.fillRect(heel-2,y-.9,4.7,2.3);
   };
   foot(false,true);foot(true,true);
@@ -4404,13 +4640,23 @@ function drawBoarPet(g,lvl,face,phase,p){
   g.strokeStyle=INK;g.lineWidth=1.9;
   g.beginPath();g.moveTo(-15,-15);g.quadraticCurveTo(-25,-20-a.run*2,-23,-13);g.quadraticCurveTo(-21,-10,-19,-14);g.stroke();
   g.lineWidth=PET_TRIM.line;g.beginPath();g.moveTo(-15,-6);g.quadraticCurveTo(-23,-22,-7,-24);
-  g.bezierCurveTo(5,-28,14,-20,13,-8);g.quadraticCurveTo(2,-2,-15,-6);g.closePath();g.fillStyle='#80654d';g.fill();g.stroke();
+  g.bezierCurveTo(5,-28,14,-20,13,-8);g.quadraticCurveTo(2,-2,-15,-6);g.closePath();g.fillStyle=skin?.coat||'#80654d';g.fill();g.stroke();
+  if(skin?.id==='boar_winter'){
+    spoly(g,[[-13,-23],[-5,-29],[-6,-32],[2,-29],[6,-30],[12,-22],[9,-13],[6,-16],[4,-12],[1,-18]],skin.light);
+  }
   // The padded saddle follows the torso through the crouch; its brass clasp
   // is large enough to read at arena scale.
   g.strokeStyle=PET_TRIM.dark;g.lineWidth=1.65;
-  spoly(g,[[-14,-22],[-5,-24],[2,-20],[0,-12],[-5,-9],[-13,-13]],PET_TRIM.teal);
+  spoly(g,[[-14,-22],[-5,-24],[2,-20],[0,-12],[-5,-9],[-13,-13]],skin?.trim||PET_TRIM.teal);
   spoly(g,[[-4,-23],[0,-22],[-3,-6],[-7,-6]],'#855e40');
   scircle(g,-3.8,-13,2.4,PET_TRIM.brass);
+  if(skin?.id==='boar_ranger'){
+    g.save();g.strokeStyle=INK;g.lineWidth=1.35;
+    spoly(g,[[-18,-17],[-8,-19],[-7,-10],[-15,-8],[-18,-11]],'#855236');
+    spoly(g,[[-20,-21],[-10,-23],[-7,-22],[-7,-17],[-18,-15],[-21,-17]],skin.trim);
+    g.strokeStyle='#cbb478';g.lineWidth=1.6;sline(g,-16,-21,-15,-16);sline(g,-11,-22,-10,-17);
+    g.fillStyle=PET_TRIM.brass;g.fillRect(-13.5,-14,2.7,2.4);g.restore();
+  }
   if(lvl>=3){g.strokeStyle=PET_TRIM.ivory;g.lineWidth=1.2;sline(g,-12,-18,-9,-16);sline(g,-9,-16,-6,-18);}
   if(lvl>=5){g.strokeStyle=PET_TRIM.brass;sline(g,-12,-15,-9,-13);sline(g,-9,-13,-7,-14);}
   g.lineWidth=2.1;
@@ -4418,12 +4664,20 @@ function drawBoarPet(g,lvl,face,phase,p){
   foot(false,false);foot(true,false);
   // Head drops into the charge; ear, eyebrow and tusk move as one small rig.
   g.save();g.translate(11,-18+a.ready*2);g.rotate(a.headTilt);
-  spoly(g,[[-3,-6],[-5-a.earFold*5,-14+a.earFold*6],[4,-8]],'#65503f');
-  g.beginPath();g.ellipse(3,-1,9,8.5,-.15,0,7);g.fillStyle='#997759';g.fill();g.stroke();
-  g.beginPath();g.ellipse(13,1,7,5.6,-.1,0,7);g.fillStyle='#b58a66';g.fill();g.stroke();
+  spoly(g,[[-3,-6],[-5-a.earFold*5,-14+a.earFold*6],[4,-8]],skin?.dark||'#65503f');
+  g.beginPath();g.ellipse(3,-1,9,8.5,-.15,0,7);g.fillStyle=skin?.light||'#997759';g.fill();g.stroke();
+  g.beginPath();g.ellipse(13,1,7,5.6,-.1,0,7);g.fillStyle=skin?.coat||'#b58a66';g.fill();g.stroke();
   g.fillStyle='#554133';g.beginPath();g.ellipse(16,0,1.1,1.7,0,0,7);g.fill();g.beginPath();g.ellipse(12,-.1,.8,1.2,0,0,7);g.fill();
   g.lineWidth=1.3;g.beginPath();g.moveTo(7,5);g.quadraticCurveTo(13,5,14,-5);
-  g.bezierCurveTo(18,0,16,7,9,8);g.closePath();g.fillStyle=PET_TRIM.ivory;g.fill();g.stroke();
+  g.bezierCurveTo(18,0,16,7,9,8);
+  g.closePath();g.fillStyle=PET_TRIM.ivory;g.fill();g.stroke();
+  if(skin?.id==='boar_winter'){
+    g.save();g.strokeStyle=INK;g.lineWidth=1.25;
+    spoly(g,[[-6,-7],[-2,-10],[2,-9],[0,2],[5,6],[1,8],[-4,5]],'#855c3d');
+    spoly(g,[[-4,-9],[4,-12],[10,-10],[13,-6],[10,-4],[7,-6],[2,-7],[-4,-4]],skin.trim);
+    g.lineWidth=1.15;g.strokeStyle='#bbd1d1';sline(g,0,-9,5,-10);sline(g,5,-10,9,-8);
+    g.fillStyle=PET_TRIM.brass;g.fillRect(-3,-4,2.8,2.5);g.restore();
+  }
   g.fillStyle=INK;g.beginPath();g.arc(5,-4,1.1,0,7);g.fill();
   g.lineWidth=1.7;sline(g,1,-7-a.ready,7,-5.7+a.ready*.3);
   if(a.windup&&!low){g.save();g.globalAlpha=.45*Math.sin(a.ready*Math.PI);g.strokeStyle='#bd9b73';sline(g,21,1,25,0);sline(g,22,4,27,5);g.restore();}
@@ -4502,23 +4756,41 @@ function petLeg(g,x,y,step,fur,foot){
   spoly(g,[[-2,-1],[2,-1],[2+step*.32,4],[step+1,8],[step+3,9],[step+2,10],[step-2,10],[step-3,8],[-2+step*.2,4]],fur);
   g.strokeStyle=foot;g.lineWidth=1.8;sline(g,step-1,8.7,step+1.4,8.7);g.restore();
 }
-function drawGunnerDog(g,lvl,face,phase,p){
+function drawGunnerDog(g,lvl,face,phase,p,skin){
   const move=Math.sin(phase)*(p?.walk??1),wag=Math.sin(Number.isFinite(p?.menuTime)?p.menuTime*5:phase*.72);
-  const trim=lvl>=4?PET_TRIM.brass:PET_TRIM.teal,coat='#bd794c',cream=PET_TRIM.ivory;
+  const trim=skin?.trim||(lvl>=4?PET_TRIM.brass:PET_TRIM.teal),coat=skin?.coat||'#bd794c',cream=skin?.light||PET_TRIM.ivory;
   g.save();g.scale(face,1);g.strokeStyle=INK;g.lineWidth=PET_TRIM.line;
   // Raised brush tail, darker far legs, saddle straps over the cream chest.
   g.beginPath();g.moveTo(-12,-15);g.quadraticCurveTo(-22,-14,-23,-24-wag*3);
   g.quadraticCurveTo(-27,-17,-23,-12);g.quadraticCurveTo(-20,-8,-12,-9);g.closePath();g.fillStyle=coat;g.fill();g.stroke();
-  petLeg(g,-10,-9,-2.2*move,'#80553d',cream);petLeg(g,8,-9,2.2*move,'#80553d',cream);
+  petLeg(g,-10,-9,-2.2*move,skin?.dark||'#80553d',cream);petLeg(g,8,-9,2.2*move,skin?.dark||'#80553d',cream);
   g.beginPath();g.moveTo(-16,-16);g.quadraticCurveTo(-12,-21,0,-19);g.lineTo(9,-21);
   g.quadraticCurveTo(15,-20,12,-10);g.quadraticCurveTo(9,-5,2,-6);g.lineTo(-11,-7);g.quadraticCurveTo(-17,-8,-16,-16);g.closePath();g.fillStyle=coat;g.fill();g.stroke();
   petLeg(g,-11,-8,2.7*move,coat,cream);petLeg(g,7,-8,-2.7*move,cream,'#cf9767');
   spoly(g,[[-13,-18],[-4,-19],[3,-17],[2,-10],[-8,-9],[-13,-12]],trim);
   sline(g,-8,-18,-8,-11);g.fillStyle='#efc06a';g.fillRect(-10,-13,4,2);
   spoly(g,[[5,-20],[10,-23],[16,-19],[14,-10],[11,-12],[8,-10],[7,-15]],cream);
+  if(skin?.id==='dog_courier'){
+    spoly(g,[[-14,-17],[-3,-16],[-3,-8],[-14,-8]],'#a65e3b');
+    spoly(g,[[-13,-16],[-4,-15],[-8,-11]],'#fff0c7');
+    spoly(g,[[6,-20],[10,-21],[16,-17],[14,-14],[8,-16]],skin.dark);
+    g.fillStyle=PET_TRIM.brass;g.fillRect(10,-16,3,3);
+  }else if(skin?.id==='dog_rescue'){
+    spoly(g,[[-16,-16],[-8,-17],[-6,-12],[-7,-7],[-15,-7],[-17,-10]],'#79442e');
+    spoly(g,[[-16,-18],[-8,-19],[-6,-16],[-8,-13],[-15,-12],[-18,-15]],cream);
+    g.fillStyle='#95633f';g.fillRect(-13,-18,2.5,6);
+    g.fillStyle=PET_TRIM.brass;g.fillRect(-12.5,-11,2.5,2);
+    spoly(g,[[9,-18],[16,-18],[17,-13],[10,-11],[6,-14]],trim);
+    g.lineWidth=1.3;spoly(g,[[6,-14],[11,-15],[13,-11],[11,-8],[6,-8],[4,-11]],'#bd8251');
+    g.strokeStyle=cream;g.lineWidth=1.45;sline(g,6,-13,7,-9);sline(g,9,-14,10,-10);
+    g.lineWidth=PET_TRIM.line;g.strokeStyle=INK;
+  }
   g.save();g.translate(13,-22);g.rotate((p?.menuHappy||0)*-.16);
   spoly(g,[[-7,-2],[-8,-10],[-4,-14],[0,-9],[5,-13],[6,-6],[10,-2],[15,0],[14,4],[7,6],[0,5],[-6,2]],coat);
   g.fillStyle='#713f35';g.beginPath();g.moveTo(-6,-9);g.lineTo(-4,-12);g.lineTo(-2,-8);g.fill();
+  if(skin?.id==='dog_rescue'){
+    g.fillStyle=cream;g.beginPath();g.moveTo(0,-8);g.lineTo(3,-9);g.lineTo(4,-5);g.lineTo(2,1);g.lineTo(-1,2);g.closePath();g.fill();
+  }
   g.fillStyle=cream;g.beginPath();g.moveTo(-2,2);g.quadraticCurveTo(4,0,5,-2);g.lineTo(14,0);g.lineTo(13,3);g.lineTo(7,5);g.lineTo(1,4);g.fill();
   spoly(g,[[11,-1],[15,-1],[15,1],[12,2]],INK);g.fillStyle=INK;g.beginPath();g.arc(4,-4,1.45,0,7);g.fill();
   g.strokeStyle=cream;g.lineWidth=1.5;sline(g,1,-6,4,-7);g.restore();
@@ -4539,10 +4811,10 @@ function drawGunnerDog(g,lvl,face,phase,p){
   if(kick>.35){g.globalAlpha=kick;spoly(g,[[gun.length+1,-1],[gun.length+5,-3],[gun.length+11,0],[gun.length+5,2],[gun.length+1,1]],'#ffda72');}
   g.restore();
 }
-function drawClawCat(g,lvl,face,phase,p){
+function drawClawCat(g,lvl,face,phase,p,skin){
   const swipe=Math.max(0,Math.min(1,(p?.swipeT||0)/CAT_SWIPE_MS)),reach=Math.sin(swipe*Math.PI);
   const leap=Math.max(0,Math.min(1,p?.pounce||0)),step=Math.sin(phase)*(p?.walk??1),perch=p?.menuPerch||0;
-  const coat='#88989c',dark=PET_TRIM.dark,bib=PET_TRIM.ivory;
+  const coat=skin?.coat||'#88989c',dark=skin?.dark||PET_TRIM.dark,bib=skin?.light||PET_TRIM.ivory;
   g.save();g.translate(0,-leap*5);g.scale(face,1);g.rotate(leap*-.13);g.lineWidth=1.55;g.strokeStyle=INK;
   const tail=Math.sin(phase*.46+(p?.menuTime||0))*(perch?1:2.4);
   g.beginPath();g.moveTo(-10,-9);g.bezierCurveTo(-23,-8,-18,-20,-24,-23+tail);
@@ -4559,20 +4831,42 @@ function drawClawCat(g,lvl,face,phase,p){
   if(striking&&farPaw)forepaw(5,-10,'#a7aaa1');else petLeg(g,5,-8,-2*step,'#606e70',bib);
   g.beginPath();g.moveTo(-13,-12);g.quadraticCurveTo(-11,-19,-3,-17);g.quadraticCurveTo(4,-16,8,-19);
   g.lineTo(12,-13);g.quadraticCurveTo(8,-7,3,-6);g.lineTo(-9,-6);g.quadraticCurveTo(-15,-6,-13,-12);g.closePath();g.fillStyle=coat;g.fill();g.stroke();
-  g.lineWidth=1.7;g.strokeStyle=dark;sline(g,-8,-15,-6,-11);sline(g,-4,-16,-2,-13);
+  if(skin?.id==='cat_calico'){
+    g.fillStyle=skin.trim;g.beginPath();g.ellipse(-7,-12,5,4.2,-.3,0,7);g.fill();
+    g.fillStyle=dark;g.beginPath();g.ellipse(1,-13,3,3.6,.2,0,7);g.fill();
+  }else{
+    g.lineWidth=1.7;g.strokeStyle=dark;sline(g,-8,-15,-6,-11);sline(g,-4,-16,-2,-13);
+  }
   petLeg(g,-9,-8,-2.3*step-leap*2,coat,bib);
   if(striking&&!farPaw)forepaw(6,-10,bib);
   else petLeg(g,6,-8,2.3*step+leap*2,bib,coat);
   g.strokeStyle=INK;g.lineWidth=1.55;
-  spoly(g,[[5,-15],[10,-18],[15,-13],[10,-8],[7,-10]],lvl>=4?'#bc7a4c':PET_TRIM.teal);
+  spoly(g,[[5,-15],[10,-18],[15,-13],[10,-8],[7,-10]],skin?.trim||(lvl>=4?'#bc7a4c':PET_TRIM.teal));
+  if(skin?.id==='cat_scout'){
+    g.save();g.lineWidth=1.25;
+    spoly(g,[[-6,-18],[4,-19],[9,-14],[4,-8],[-4,-9]],'#6c7d56');
+    spoly(g,[[-4,-19],[0,-19],[5,-9],[2,-8]],'#c18953');
+    spoly(g,[[-10,-18],[-2,-18],[-1,-10],[-6,-8],[-11,-10]],skin.trim);
+    spoly(g,[[-11,-18],[-2,-19],[-1,-15],[-6,-13],[-11,-14]],'#bb8050');
+    g.fillStyle=PET_TRIM.brass;g.fillRect(-7,-15,2.5,3);g.restore();
+  }
   if(lvl>=3){g.fillStyle=PET_TRIM.brass;g.fillRect(9,-13,2.7,2.7);}
   spoly(g,[[4,-20],[3,-29],[10,-25],[14,-25],[20,-30],[20,-22],[22,-19],[19,-14],[14,-12],[8,-14]],coat);
+  if(skin?.id==='cat_calico'){
+    g.fillStyle=skin.trim;g.beginPath();g.moveTo(5,-27);g.lineTo(11,-24);g.quadraticCurveTo(15,-18,6,-17);g.closePath();g.fill();
+  }
   g.fillStyle='#c8a08b';g.beginPath();g.moveTo(5,-26);g.lineTo(8,-24);g.lineTo(6,-23);g.fill();
   g.beginPath();g.moveTo(18,-27);g.lineTo(18,-23);g.lineTo(15,-23);g.fill();
   g.fillStyle=bib;g.beginPath();g.ellipse(16,-15.7,4.4,2,0,0,7);g.fill();
   g.strokeStyle=dark;g.lineWidth=1.35;sline(g,10,-24,12,-21);sline(g,6,-18,9,-17);
   scircle(g,15,-20,1.8,'#ddd783');g.fillStyle=INK;g.fillRect(15,-21,1,2.3);g.fillRect(18,-17.5,2.4,1.4);
   g.lineWidth=.85;sline(g,19,-16,24,-16.7);sline(g,18,-14.8,23,-13.4);
+  if(skin?.id==='cat_scout'){
+    g.strokeStyle=INK;g.lineWidth=1.15;
+    spoly(g,[[5,-24],[-1,-25],[-6,-22],[-2,-20],[5,-22]],'#617151');
+    spoly(g,[[4,-25],[13,-26],[20,-25],[20,-22],[14,-23],[5,-21]],'#829566');
+    g.fillStyle=PET_TRIM.brass;g.fillRect(7,-24.4,2.3,2.2);
+  }
   if(lvl>=5){g.strokeStyle='#e7bc75';g.lineWidth=1.7;sline(g,5,-11,8,-12);sline(g,-11,-3,-8,-3);}
   g.restore();
   if(swipe<=0)return;
@@ -4585,14 +4879,15 @@ function drawClawCat(g,lvl,face,phase,p){
   }
   g.restore();
 }
-function drawMineParrot(g,lvl,face,phase,p){
+function drawMineParrot(g,lvl,face,phase,p,skin){
   const perch=Math.min(1,Math.max(0,p?.menuPerch||0)),air=1-perch;
   const beat=Math.sin(phase*1.6);
   g.save();g.scale(face,1);g.strokeStyle=INK;g.lineWidth=1.65;
   // The tail drops as the claws take weight. Both sets of toes reach y=0 on the perch.
   const tailY=-3+perch*8;
-  spoly(g,[[-5,-13],[-11,-9],[-23,tailY],[-23,tailY+2],[-12,-3],[-3,-8]],'#608b87');
-  spoly(g,[[-5,-12],[-8,-6],[-17,tailY+4],[-19,tailY+5],[-16,-3]],'#44615e');
+  spoly(g,[[-5,-13],[-11,-9],[-23,tailY],[-23,tailY+2],[-12,-3],[-3,-8]],skin?.coat||'#608b87');
+  spoly(g,[[-5,-12],[-8,-6],[-17,tailY+4],[-19,tailY+5],[-16,-3]],skin?.dark||'#44615e');
+  if(skin?.id==='parrot_macaw')spoly(g,[[-6,-11],[-10,-5],[-27,tailY+9],[-25,tailY+4]],skin.dark);
   g.lineWidth=1.7;g.strokeStyle='#796543';
   for(const side of [-1,1]){
     const hip=side*3,ankle=hip-air*4,foot=-5+perch*5;
@@ -4602,29 +4897,39 @@ function drawMineParrot(g,lvl,face,phase,p){
   g.save();g.translate(0,beat*.8*air);g.strokeStyle=INK;g.lineWidth=1.65;
   g.beginPath();g.moveTo(-9,-12);g.quadraticCurveTo(-11,-20,0,-21);
   g.lineTo(9,-23);g.quadraticCurveTo(14,-15,7,-9);g.quadraticCurveTo(-2,-4,-9,-12);
-  g.closePath();g.fillStyle='#dbab5e';g.fill();g.stroke();
+  g.closePath();g.fillStyle=skin?.trim||'#dbab5e';g.fill();g.stroke();
   // A compact mine satchel hangs under the chest, clear of the wing silhouette.
-  spoly(g,[[2,-15],[8,-15],[9,-9],[6,-6],[1,-7],[0,-11]],PET_TRIM.teal);
+  if(skin?.id==='parrot_macaw'){
+    spoly(g,[[0,-21],[4,-22],[10,-14],[8,-10],[4,-12]],'#8f5735');
+    spoly(g,[[0,-15],[9,-16],[11,-11],[9,-6],[1,-5],[-1,-9]],'#975530');
+    spoly(g,[[0,-16],[9,-16],[10,-13],[5,-10],[0,-11]],'#c38a53');
+  }else spoly(g,[[2,-15],[8,-15],[9,-9],[6,-6],[1,-7],[0,-11]],PET_TRIM.teal);
   g.fillStyle=PET_TRIM.brass;g.fillRect(3,-12,lvl>=3?4:2,2);
   g.beginPath();g.moveTo(1,-20);g.quadraticCurveTo(-1,-27,5,-28);
   g.quadraticCurveTo(12,-32,16,-25);g.lineTo(15,-18);g.quadraticCurveTo(10,-14,4,-17);
-  g.closePath();g.fillStyle='#54817a';g.fill();g.stroke();
-  g.fillStyle=PET_TRIM.ivory;g.beginPath();g.ellipse(10,-21,4.9,4.15,-.2,0,7);g.fill();
-  g.beginPath();g.moveTo(14,-25);g.quadraticCurveTo(23,-25,19,-16);
-  g.quadraticCurveTo(18,-20,14,-20);g.closePath();g.fillStyle='#c78b50';g.fill();g.stroke();
+  g.closePath();g.fillStyle=skin?.coat||'#54817a';g.fill();g.stroke();
+  g.fillStyle=skin?.light||PET_TRIM.ivory;g.beginPath();g.ellipse(10,-21,4.9,4.15,-.2,0,7);g.fill();
+  if(skin?.id==='parrot_kingfisher'){
+    spoly(g,[[3,-26],[-6,-30],[-1,-30],[-3,-33],[5,-30],[9,-28]],skin.coat);
+    spoly(g,[[15,-25],[26,-22],[16,-20]],skin.dark);
+  }else{
+    g.beginPath();g.moveTo(14,-25);g.quadraticCurveTo(23,-25,19,-16);
+    g.quadraticCurveTo(18,-20,14,-20);g.closePath();g.fillStyle='#c78b50';g.fill();g.stroke();
+  }
   g.fillStyle=INK;g.beginPath();g.arc(11,-23,1.35,0,7);g.fill();
   // A raised wing fans into three primaries and folds flat along the back on landing.
   g.save();g.translate(0,-17);g.rotate((.48+beat*.83)*air-.33*perch);
-  spoly(g,[[3,0],[-2,-3],[-12,-6],[-22,-8],[-18,-3],[-23,-4],[-17,1],[-21,0],[-15,5],[-5,6],[1,4]],'#476b6c');
+  spoly(g,[[3,0],[-2,-3],[-12,-6],[-22,-8],[-18,-3],[-23,-4],[-17,1],[-21,0],[-15,5],[-5,6],[1,4]],skin?.dark||'#476b6c');
   g.beginPath();g.moveTo(3,-1);g.quadraticCurveTo(-4,-7,-14,-5);
   g.lineTo(-10,0);g.lineTo(-12,0);g.quadraticCurveTo(-5,7,2,3);
-  g.closePath();g.fillStyle='#73a294';g.fill();g.stroke();
+  g.closePath();g.fillStyle=skin?.coat||'#73a294';g.fill();g.stroke();
+  if(skin?.id==='parrot_macaw'){g.strokeStyle=skin.trim;g.lineWidth=3;sline(g,-12,-4,-8,1);sline(g,-8,-3,-5,2);}
   g.strokeStyle=PET_TRIM.ivory;g.lineWidth=1.45;sline(g,-10,-3,-5,0);
   if(lvl>=3)sline(g,-6,-3,-2,-.5);
   if(lvl>=5){g.strokeStyle=PET_TRIM.brass;sline(g,-13,1,-8,4);}
   g.restore();g.restore();g.restore();
 }
-function drawBroodHen(g,lvl,face,phase){
+function drawBroodHen(g,lvl,face,phase,skin){
   const gait=Math.sin(phase*1.4),bob=Math.abs(gait);
   g.save();g.scale(face,1);g.lineWidth=1.75;
   for(const side of [-1,1]){
@@ -4636,30 +4941,49 @@ function drawBroodHen(g,lvl,face,phase){
   g.translate(0,-bob*.8);g.strokeStyle=INK;g.lineWidth=1.65;
   // A fan-shaped dark tail and a red comb are legible at normal arena scale.
   g.save();g.translate(-9,-14);g.rotate(gait*.08);
-  spoly(g,[[1,4],[-7,0],[-13,-7],[-8,-6],[-12,-12],[-6,-10],[-8,-15],[-3,-11],[3,-2]],PET_TRIM.dark);g.restore();
+  spoly(g,[[1,4],[-7,0],[-13,-7],[-8,-6],[-12,-12],[-6,-10],[-8,-15],[-3,-11],[3,-2]],skin?.dark||PET_TRIM.dark);
+  g.restore();
   g.beginPath();g.moveTo(-14,-14);g.quadraticCurveTo(-16,-23,-5,-22);
   g.quadraticCurveTo(4,-20,6,-27);g.lineTo(13,-24);g.quadraticCurveTo(16,-12,8,-7);
-  g.quadraticCurveTo(-6,0,-14,-14);g.closePath();g.fillStyle='#eedbbb';g.fill();g.stroke();
+  g.quadraticCurveTo(-6,0,-14,-14);g.closePath();g.fillStyle=skin?.coat||'#eedbbb';g.fill();g.stroke();
   // A scalloped wing over a little egg basket; higher tiers add hardware to its strap.
   spoly(g,[[-11,-15],[0,-15],[1,-10],[-1,-6],[-9,-6],[-12,-10]],'#b98c57');
   g.strokeStyle='#77583c';g.lineWidth=1.1;sline(g,-10,-9,-1,-9);sline(g,-7,-14,-6,-7);sline(g,-3,-14,-3,-7);
   g.strokeStyle=INK;g.lineWidth=1.6;
   g.beginPath();g.moveTo(-11,-18);g.quadraticCurveTo(-2,-22,4,-16);
   g.quadraticCurveTo(5,-12,-1,-9);g.lineTo(-2,-11);g.lineTo(-6,-10);g.lineTo(-6,-12);g.lineTo(-11,-12);
-  g.closePath();g.fillStyle='#cc9867';g.fill();g.stroke();
+  g.closePath();g.fillStyle=skin?.trim||'#cc9867';g.fill();g.stroke();
+  if(skin?.id==='chicken_guard'){
+    g.save();g.lineWidth=1.35;
+    spoly(g,[[-10,-21],[-2,-23],[5,-19],[4,-15],[-3,-13],[-11,-16]],skin.dark);
+    spoly(g,[[-9,-21],[-1,-23],[5,-19],[4,-17],[-3,-16],[-10,-18]],skin.trim);
+    g.strokeStyle='#bec5ac';g.lineWidth=1.2;sline(g,-7,-20,-2,-21);
+    g.fillStyle=PET_TRIM.brass;g.fillRect(0,-19.5,2.5,2.4);g.restore();
+  }else if(skin?.id==='chicken_speckled'){
+    g.fillStyle=skin.light;
+    for(const [x,y] of [[-8,-16],[-4,-18],[0,-15],[-5,-13],[5,-10],[8,-13]]){
+      g.beginPath();g.ellipse(x,y,1.5,1,-.45,0,7);g.fill();
+    }
+  }
   if(lvl>=3){g.fillStyle=PET_TRIM.brass;g.fillRect(-10,-10,3,2);}
   g.save();g.translate(9+gait*.65,-24);g.rotate(gait*.045);
   spoly(g,[[-5,-1],[-7,-5],[-4,-6],[-5,-9],[-2,-9],[0,-12],[2,-8],[5,-10],[6,-7],[4,-3]],'#aa4f3d');
   g.beginPath();g.moveTo(-6,1);g.quadraticCurveTo(-6,-6,0,-6);
   g.quadraticCurveTo(8,-7,7,2);g.lineTo(6,6);g.lineTo(3,5);g.lineTo(2,8);g.lineTo(0,6);g.lineTo(-2,8);g.lineTo(-5,5);
-  g.closePath();g.fillStyle='#fcf0d5';g.fill();g.stroke();
+  g.closePath();g.fillStyle=skin?.light||'#fcf0d5';g.fill();g.stroke();
   g.fillStyle='#af503b';g.beginPath();g.ellipse(5,4,1.8,3.1,-.2,0,7);g.fill();g.stroke();
   spoly(g,[[6,-2],[12,.2],[6,2.5]],'#dca155');
   g.fillStyle=INK;g.beginPath();g.arc(3,-2,1.35,0,7);g.fill();
+  if(skin?.id==='chicken_guard'){
+    g.lineWidth=1.35;
+    spoly(g,[[-8,-4],[-7,-8],[-2,-10],[4,-9],[7,-7],[7,-5],[10,-4],[9,-3],[0,-4],[-4,-3],[-5,1],[-8,1]],skin.trim);
+    g.strokeStyle='#bdcab4';g.lineWidth=1.2;sline(g,-5,-7,-1,-8);
+    g.fillStyle=PET_TRIM.brass;g.fillRect(-6.8,-4,2.5,2.5);
+  }
   if(lvl>=5){g.strokeStyle=PET_TRIM.teal;g.lineWidth=2;sline(g,-4,5,0,7);sline(g,0,7,3,5);}
   g.restore();g.restore();
 }
-function drawMolePet(g,lvl,face,phase,p){
+function drawMolePet(g,lvl,face,phase,p,skin){
   g.save();g.lineWidth=PET_TRIM.line;g.strokeStyle=INK;
   if(p?.state==='down'){
     const wobble=Math.sin(phase*1.7);g.translate(0,wobble*.9);
@@ -4669,15 +4993,15 @@ function drawMolePet(g,lvl,face,phase,p){
     g.strokeStyle='#79634d';g.lineWidth=1.15;sline(g,-11,0,-6,-3);sline(g,1,-4,5,-6);
   }else{
     if(p?.emergeT>0)g.translate(0,-Math.sin((1-p.emergeT/420)*Math.PI)*12);
-    g.scale(face,1);const step=Math.sin(phase),fur='#8e7765';
+    g.scale(face,1);const step=Math.sin(phase),fur=skin?.coat||'#8e7765';
     g.fillStyle=fur;g.beginPath();g.moveTo(-16,-10);g.quadraticCurveTo(-17,-21,-7,-22);
     g.quadraticCurveTo(5,-25,11,-17);g.quadraticCurveTo(15,-10,9,-5);g.quadraticCurveTo(-3,1,-13,-4);
     g.quadraticCurveTo(-17,-5,-16,-10);g.closePath();g.fill();g.stroke();
     spoly(g,[[-12,-6],[-7,-6],[-8+step,-1],[-13+step,0],[-14,-2]],'#6f5d50');
-    spoly(g,[[-10,-21],[-5,-22],[-2,-8],[-5,-5],[-8,-7]],PET_TRIM.teal);
+    spoly(g,[[-10,-21],[-5,-22],[-2,-8],[-5,-5],[-8,-7]],skin?.trim||PET_TRIM.teal);
     g.fillStyle=PET_TRIM.brass;g.fillRect(-8,-10,3,2.5);
     g.beginPath();g.moveTo(2,-18);g.quadraticCurveTo(9,-26,14,-18);g.lineTo(19,-14);
-    g.quadraticCurveTo(17,-9,11,-9);g.lineTo(8,-7);g.quadraticCurveTo(1,-8,2,-18);g.closePath();g.fillStyle='#b49a7e';g.fill();g.stroke();
+    g.quadraticCurveTo(17,-9,11,-9);g.lineTo(8,-7);g.quadraticCurveTo(1,-8,2,-18);g.closePath();g.fillStyle=skin?.light||'#b49a7e';g.fill();g.stroke();
     spoly(g,[[15,-15],[20,-17],[23,-15],[21,-12],[17,-12]],'#c18b79');
     g.fillStyle=INK;g.beginPath();g.arc(11.8,-17,1.15,0,7);g.fill();
     g.strokeStyle='#715e4a';g.lineWidth=1;sline(g,14,-12,21,-10);sline(g,15,-11,20,-8);
@@ -4685,7 +5009,22 @@ function drawMolePet(g,lvl,face,phase,p){
     g.strokeStyle=INK;g.lineWidth=PET_TRIM.line;g.save();g.translate(step*.65,0);
     spoly(g,[[1,-9],[6,-10],[11,-7],[12,-3],[8,-1],[3,-3]],'#8d7663');
     for(let i=0;i<3;i++){g.fillStyle=PET_TRIM.ivory;g.beginPath();g.moveTo(8.2+i,-6+i*1.5);g.lineTo(14.2+i,-6+i*1.7);g.lineTo(10+i,-4.8+i*1.5);g.fill();}g.restore();
-    g.fillStyle=PET_TRIM.teal;g.beginPath();g.moveTo(-7,-21);g.quadraticCurveTo(-8,-31,1,-32);
+    if(skin?.id==='mole_engineer'){
+      g.save();g.lineWidth=1.5;
+      spoly(g,[[-21,-25],[-11,-28],[-6,-24],[-7,-10],[-19,-9],[-22,-13]],'#935d37');
+      spoly(g,[[-22,-24],[-11,-27],[-9,-21],[-20,-18]],'#c79454');
+      spoly(g,[[-21,-24],[-23,-29],[-20,-32],[-10,-33],[-7,-30],[-8,-26]],skin.trim);
+      g.fillStyle=PET_TRIM.brass;g.fillRect(-16,-21,3.3,3.4);
+      g.strokeStyle='#c8c09c';g.lineWidth=1.5;sline(g,-18,-31,-17,-26);sline(g,-12,-32,-11,-27);
+      g.strokeStyle=skin.dark;g.lineWidth=2;sline(g,-18,-14,-12,-15);g.restore();
+    }else if(skin?.id==='mole_geologist'){
+      g.strokeStyle=INK;g.lineWidth=1.4;
+      spoly(g,[[-15,-17],[-7,-18],[-5,-11],[-9,-8],[-15,-10]],'#987553');
+      spoly(g,[[-14,-21],[-11,-24],[-7,-22],[-8,-17],[-13,-16]],'#b7cac0');
+      g.strokeStyle='#e5dfc5';g.lineWidth=1.1;sline(g,-12,-20,-9,-21);
+      g.strokeStyle=INK;g.lineWidth=PET_TRIM.line;
+    }
+    g.fillStyle=skin?.trim||PET_TRIM.teal;g.beginPath();g.moveTo(-7,-21);g.quadraticCurveTo(-8,-31,1,-32);
     g.quadraticCurveTo(10,-33,12,-23);g.lineTo(15,-22);g.lineTo(15,-20);g.lineTo(-7,-19);g.closePath();g.fill();g.stroke();
     g.lineWidth=1.1;g.strokeStyle=PET_TRIM.dark;sline(g,-6,-22,11,-24);
     g.strokeStyle=INK;scircle(g,7.5,-26,lvl>=3?3:2.25,lvl>=3?PET_TRIM.brass:'#baa485');
@@ -4700,13 +5039,17 @@ function drawPet(g, x, y, type, lvl, face, phase, p) {
     const airborne=type==='parrot',radius=airborne?10:type==='boar'?19:14;
     g.save();g.fillStyle='rgba(69,55,36,.15)';g.beginPath();g.ellipse(0,airborne?8:3,radius,airborne?2.6:3.2,0,0,Math.PI*2);g.fill();g.restore();
   }
+  // An explicit null lets the fitting room show the original while a skin is equipped.
+  const skinId=p&&Object.hasOwn(p,'_skinId')?p._skinId:
+    (typeof campProfile==='undefined'?null:campProfile.wardrobe?.petLooks?.[type]);
+  const choice=skinId&&petSkinById.get(skinId),skin=choice?.pet===type?choice:null;
   switch(type){
-    case 'dog':drawGunnerDog(g,lvl,face,phase,p);break;
-    case 'cat':drawClawCat(g,lvl,face,phase,p);break;
-    case 'parrot':drawMineParrot(g,lvl,face,phase,p);break;
-    case 'boar':drawBoarPet(g,lvl,face,phase,p);break;
-    case 'chicken':drawBroodHen(g,lvl,face,phase);break;
-    case 'mole':drawMolePet(g,lvl,face,phase,p);break;
+    case 'dog':drawGunnerDog(g,lvl,face,phase,p,skin);break;
+    case 'cat':drawClawCat(g,lvl,face,phase,p,skin);break;
+    case 'parrot':drawMineParrot(g,lvl,face,phase,p,skin);break;
+    case 'boar':drawBoarPet(g,lvl,face,phase,p,skin);break;
+    case 'chicken':drawBroodHen(g,lvl,face,phase,skin);break;
+    case 'mole':drawMolePet(g,lvl,face,phase,p,skin);break;
   }
   g.restore();
 }
@@ -9317,6 +9660,53 @@ function drawWardrobeHead(g,id,side=0,rear=0){
     for(const x of [-4,3]){
       spoly(g,[[x-3,-8],[x+2,-8.5],[x+2.7,-6],[x+1.6,-4.4],[x-2.5,-4.7]],'#a6d9db');
     }g.restore();
+  }else if(id==='scout'){
+    // A soft patrol beret sits on the leather band, above the combat visor.
+    g.beginPath();
+    g.moveTo(-9,-5);
+    g.bezierCurveTo(-15,-5,-14,-11,-10,-12);
+    g.quadraticCurveTo(-6,-14,3,-15);
+    g.quadraticCurveTo(10,-16,10,-10);
+    g.lineTo(9,-6);
+    g.closePath();
+    g.fillStyle='#53694e';g.fill();g.stroke();
+    g.fillStyle='#829267';
+    g.beginPath();g.moveTo(-11,-9);
+    g.quadraticCurveTo(-8,-13,4,-14);
+    g.quadraticCurveTo(-2,-12,-5,-9);g.closePath();g.fill();
+    spoly(g,[[-10,-6],[-4,-7],[9,-8],[9,-5],[-5,-4],[-10,-4]],'#503d31');
+    g.lineWidth=.85;g.strokeStyle='#c59762';sline(g,-7,-5.3,6,-6.3);
+    g.save();g.globalAlpha*=1-rear;g.translate(2+side*2,0);
+    g.strokeStyle=INK;g.lineWidth=.95;
+    spoly(g,[[-2.8,-11.5],[1.9,-12],[2.5,-8.6],[.5,-6.8],[-2.1,-8]],'#ddb56d');
+    g.strokeStyle='#6b5231';g.lineWidth=.85;sline(g,-1.2,-9.6,.9,-9.8);
+    g.restore();
+  }else if(id==='centurion'){
+    // The full comb sweeps behind the shell. Its bronze foot follows the brow.
+    g.beginPath();g.moveTo(-14,-9);
+    g.bezierCurveTo(-15,-19,-4,-25,8,-22);
+    g.lineTo(11,-16);g.quadraticCurveTo(2,-19,-6,-12);
+    g.lineTo(-11,-8);g.closePath();
+    g.fillStyle='#963934';g.fill();g.stroke();
+    g.strokeStyle='#d57b55';g.lineWidth=1.15;
+    for(const [x,y,dx] of [[-11,-15,2],[-7,-18,1.4],[-2,-20,.8],[4,-20.4,0]]){
+      sline(g,x,y,x+dx,y+2.6);
+    }
+    g.strokeStyle=INK;g.lineWidth=1.3;
+    spoly(g,[[-8,-12],[-3,-16],[5,-17],[6,-13],[-5,-10]],'#b77c3f');
+    g.beginPath();g.moveTo(-10,-3);
+    g.quadraticCurveTo(-11,-13,-2,-14);g.quadraticCurveTo(9,-16,10,-6);
+    g.lineTo(8,-4);g.lineTo(-6,-3);g.closePath();
+    g.fillStyle='#485862';g.fill();g.stroke();
+    g.strokeStyle='#99aaad';g.lineWidth=1.3;
+    g.beginPath();g.moveTo(-7,-8);g.quadraticCurveTo(-5,-12,1,-12);g.stroke();
+    g.strokeStyle=INK;
+    spoly(g,[[-10,-6],[-6,-5],[-5,2],[-8,6],[-10,3]],'#946438');
+    spoly(g,[[-11,-7],[1,-8],[10,-7],[11,-4],[2,-4.8],[-10,-3]],'#d79d4f');
+    g.lineWidth=.85;scircle(g,-8,-4.7,1.55,'#f4d493');
+    g.save();g.globalAlpha*=1-rear;g.translate(side*2,0);
+    spoly(g,[[1,-13],[3,-12],[3.6,-7.3],[2,-4.5],[.5,-7.2]],'#f1c778');
+    g.restore();
   }else if(id==='mariner'){
     g.beginPath();g.moveTo(-9,-7);g.quadraticCurveTo(-15,-12,-8,-15);
     g.quadraticCurveTo(1,-19,10,-14);g.quadraticCurveTo(14,-12,8,-8);
@@ -9391,6 +9781,17 @@ function drawWardrobeScarf(g,id,wind=0,rear=0){
     g.lineWidth=1.7;g.strokeStyle='#f0c983';
     g.beginPath();g.moveTo(-11,6+hem);g.lineTo(-6,7);g.lineTo(-6,5);g.lineTo(1,9);g.lineTo(6,6);g.lineTo(7,7);g.lineTo(11,5);g.stroke();
     g.strokeStyle=INK;g.lineWidth=1.05;spoly(g,[[-5,-2],[6,-2],[2,3],[-.8,4]],'#437875');
+  }else if(id==='rangerWrap'){
+    const tail=wind*.65;
+    spoly(g,[[-5,0],[-15,5+tail],[-13,9+tail],[-14,13+tail],[-8,9],[-3,2]],'#6c704f');
+    spoly(g,[[-9,0],[-5,-3],[6,-2],[10,1],[7,6],[1,11],[-6,7],[-9,4]],'#827856');
+    spoly(g,[[-9,-1],[-5,-2],[2,0],[9,-2],[9,2],[3,5],[-4,5],[-9,3]],'#b6a276');
+    g.strokeStyle='#655238';g.lineWidth=1;
+    sline(g,-6,.3,1,2.4);sline(g,1,2.4,6,.6);
+    g.strokeStyle='#d1bd8f';sline(g,-4,6,1,8.2);
+    g.strokeStyle=INK;g.lineWidth=1.05;
+    spoly(g,[[-9,-1],[-6,-2],[-4,5],[-7,6]],'#754832');
+    g.fillStyle='#e3b565';g.fillRect(-7.6,1,2,1.9);
   }else if(id==='cravat'){
     spoly(g,[[-6,-2],[6,-2],[7,.2],[-7,1]],'#7f4656');
     g.save();g.globalAlpha*=1-rear;
@@ -9431,6 +9832,12 @@ function drawWardrobeEmblem(g,id){
     g.beginPath();g.ellipse(0,2.1,2.1,3.5,0,0,Math.PI*2);g.fillStyle='#f0c24e';g.fill();g.stroke();
     g.beginPath();g.arc(0,-1.6,1.7,0,Math.PI*2);g.fillStyle='#3c5249';g.fill();
     g.fillStyle='#fff0a2';g.fillRect(-.65,2.4,1.3,1.5);
+  }else if(id==='chevron'){
+    spoly(g,[[-5,-5],[5,-5],[4.6,2.8],[0,5.8],[-4.6,2.8]],'#354e55');
+    g.strokeStyle='#e9b869';g.lineWidth=1.55;
+    for(const y of [-2.7,.6]){
+      g.beginPath();g.moveTo(-3.1,y);g.lineTo(0,y+1.85);g.lineTo(3.1,y);g.stroke();
+    }
   }else if(id==='fox'){
     spoly(g,[[-4.9,-5],[-1.3,-3],[1.3,-3],[4.9,-5],[4.5,1.2],[0,5.1],[-4.5,1.1]],'#bd7046');
     g.fillStyle='#f7dfb3';g.beginPath();g.moveTo(-3.4,.1);g.lineTo(0,2);g.lineTo(3.4,.1);g.lineTo(0,4);g.closePath();g.fill();
@@ -11893,6 +12300,28 @@ function campIcon(kind,key){
  const c=campNode('canvas');c.width=160;c.height=160;c.setAttribute('aria-hidden','true');
  drawBossRewardIcon(c.getContext('2d'),{kind,key},160,160);return c;
 }
+function renderShopDepartments(content){
+ const nav=campNode('div',undefined,'shop-departments');
+ nav.setAttribute('role','group');nav.setAttribute('aria-label',gameText('Отдел магазина','Shop department'));
+ for(const [id,label] of [['hero',gameText('Герой','Hero')],['pets',gameText('Питомцы','Pets')]]){
+  const tab=campNode('button');tab.type='button';tab.id='shopDepartment-'+id;
+  const icon=campNode('span',undefined,'shop-department-icon');icon.setAttribute('aria-hidden','true');
+  tab.appendChild(icon);tab.appendChild(campNode('span',label));
+  tab.setAttribute('aria-pressed',String(wardrobeDepartment===id));tab.setAttribute('aria-controls','shopShowroom');
+  tab.onclick=()=>{
+   if(!campPanelActive||campActiveSection!=='campShop'||document.getElementById(tab.id)!==tab||wardrobeDepartment===id||(typeof Playables!=='undefined'&&Playables.blocked))return;
+   wardrobeDepartment=id;renderCampPanel();resetCampScroll();document.getElementById(tab.id)?.focus({preventScroll:true});
+  };
+  nav.appendChild(tab);
+ }
+ content.appendChild(nav);
+ const pets=wardrobeDepartment==='pets';
+ const showroom=campNode('div',undefined,pets?'wardrobe-page pet-boutique':'wardrobe-page hero-boutique');
+ showroom.id='shopShowroom';showroom.setAttribute('role','region');showroom.setAttribute('aria-labelledby','shopDepartment-'+wardrobeDepartment);
+ content.appendChild(showroom);
+ if(pets)renderPetBoutique(showroom);
+ else renderWardrobe(showroom);
+}
 function renderCampPanel(){
  arsenalPreviewShot=null;arsenalPreviewLast=-Infinity;
  const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
@@ -11985,7 +12414,7 @@ function renderCampPanel(){
  drawArsenalPreview(0,true);
  }
  if(campActiveSection==='campShop'){
-  heading('campShop',campText('wardrobe'));content.classList.add('wardrobe-page');renderWardrobe(content);
+  heading('campShop',campText('wardrobe'));renderShopDepartments(content);
  }
  if(campActiveSection==='campTrials'){
  heading('campTrials',campText('trials'));kitBar(campText(campProfile.trial+'Short'));

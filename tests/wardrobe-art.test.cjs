@@ -30,7 +30,7 @@ for(const [gear,pose,face] of [[starter,null,1],[full,null,-1],[full,{yaw:.45,he
   }
   assert.equal(views.size,items.length,'Each item has an individual silhouette');
  }
- for(const stacked of [{head:'plume',scarf:'ribbon',emblem:'star'},{head:'mariner',scarf:'poncho',emblem:'anchor'},{head:'falcon',scarf:'cravat',emblem:'firefly'}]){
+ for(const stacked of [{head:'plume',scarf:'ribbon',emblem:'star'},{head:'mariner',scarf:'poncho',emblem:'anchor'},{head:'falcon',scarf:'cravat',emblem:'firefly'},{head:'scout',scarf:'rangerWrap',emblem:'chevron'},{head:'centurion',scarf:'rangerWrap',emblem:'chevron'}]){
   const all=render(gear,stacked,pose,face);
   for(const slot of Object.keys(stacked))assert(!all.equals(render(gear,{...stacked,[slot]:null},pose,face)),'Slot covered in combined outfit: '+slot);
  }

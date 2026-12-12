@@ -1,7 +1,7 @@
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.216";
+const VERSION = "0.217";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -176,6 +176,22 @@ const PETS = {
   boar:   { get name(){return gameText("Кабан","Boar");}, get desc(){return gameText("Прорывается к тяжёлым врагам и взрывается","Charges tough enemies and explodes");}, revive: 8500 },
   chicken:{ get name(){return gameText("Курица","Chicken");}, get desc(){return gameText("Редкий отряд: бойцы, подрывники и лекарь","A rare squad: fighters, bombers and a healer");}, rare: 1, revive: 8000 },
 };
+// All colours are opaque so these models keep the camp's ink outline on every biome.
+const PET_SKINS=[
+  {id:'dog_courier',pet:'dog',name:['Почтальон','Post hound'],parts:26,coat:'#8d9da3',light:'#f5dfad',dark:'#536879',trim:'#bb693d'},
+  {id:'dog_rescue',pet:'dog',name:['Горный спасатель','Alpine rescue'],parts:84,coat:'#96523d',light:'#fff1d6',dark:'#633c37',trim:'#ab3f3a'},
+  {id:'cat_calico',pet:'cat',name:['Трёхцветка','Calico'],parts:24,coat:'#f6e4c9',light:'#ffeed1',dark:'#3f4648',trim:'#ca7a47'},
+  {id:'cat_scout',pet:'cat',name:['Разведчик','Scout'],parts:92,coat:'#5f6971',light:'#d2c4a0',dark:'#374043',trim:'#9a593b'},
+  {id:'parrot_kingfisher',pet:'parrot',name:['Зимородок','Kingfisher'],parts:30,coat:'#47a5ad',light:'#ffe7c0',dark:'#305b78',trim:'#ce8244'},
+  {id:'parrot_macaw',pet:'parrot',name:['Алый ара','Scarlet macaw'],parts:88,coat:'#cf5544',light:'#ffe7b3',dark:'#345b83',trim:'#e9b54b'},
+  {id:'mole_geologist',pet:'mole',name:['Геолог','Geologist'],parts:28,coat:'#715f54',light:'#c4aa88',dark:'#5a514f',trim:'#e2a949'},
+  {id:'mole_engineer',pet:'mole',name:['Инженер','Engineer'],parts:94,coat:'#61605b',light:'#b0967e',dark:'#444c4c',trim:'#537180'},
+  {id:'boar_ranger',pet:'boar',name:['Лесной дозор','Forest patrol'],parts:32,coat:'#795738',light:'#a6784d',dark:'#4b3629',trim:'#76864e'},
+  {id:'boar_winter',pet:'boar',name:['Северный дозор','Northern patrol'],parts:96,coat:'#95a1ab',light:'#e4e6df',dark:'#535e68',trim:'#4a7078'},
+  {id:'chicken_speckled',pet:'chicken',name:['Пеструшка','Speckled hen'],parts:22,coat:'#56666b',light:'#f5e6ce',dark:'#3c4f54',trim:'#85918a'},
+  {id:'chicken_guard',pet:'chicken',name:['Часовой','Sentry'],parts:98,coat:'#ac663d',light:'#efcb96',dark:'#404d48',trim:'#6e837c'}
+];
+const petSkinById=new Map(PET_SKINS.map(skin=>[skin.id,skin]));
 const PET_MAX = 5;
 const DOG_CANNON = {x:-8,y:-32,length:33,burstGap:140,recoilMs:105};
 const CAT_SWIPE_MS = 210;

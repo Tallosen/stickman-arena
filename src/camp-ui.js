@@ -207,6 +207,28 @@ function campIcon(kind,key){
  const c=campNode('canvas');c.width=160;c.height=160;c.setAttribute('aria-hidden','true');
  drawBossRewardIcon(c.getContext('2d'),{kind,key},160,160);return c;
 }
+function renderShopDepartments(content){
+ const nav=campNode('div',undefined,'shop-departments');
+ nav.setAttribute('role','group');nav.setAttribute('aria-label',gameText('Отдел магазина','Shop department'));
+ for(const [id,label] of [['hero',gameText('Герой','Hero')],['pets',gameText('Питомцы','Pets')]]){
+  const tab=campNode('button');tab.type='button';tab.id='shopDepartment-'+id;
+  const icon=campNode('span',undefined,'shop-department-icon');icon.setAttribute('aria-hidden','true');
+  tab.appendChild(icon);tab.appendChild(campNode('span',label));
+  tab.setAttribute('aria-pressed',String(wardrobeDepartment===id));tab.setAttribute('aria-controls','shopShowroom');
+  tab.onclick=()=>{
+   if(!campPanelActive||campActiveSection!=='campShop'||document.getElementById(tab.id)!==tab||wardrobeDepartment===id||(typeof Playables!=='undefined'&&Playables.blocked))return;
+   wardrobeDepartment=id;renderCampPanel();resetCampScroll();document.getElementById(tab.id)?.focus({preventScroll:true});
+  };
+  nav.appendChild(tab);
+ }
+ content.appendChild(nav);
+ const pets=wardrobeDepartment==='pets';
+ const showroom=campNode('div',undefined,pets?'wardrobe-page pet-boutique':'wardrobe-page hero-boutique');
+ showroom.id='shopShowroom';showroom.setAttribute('role','region');showroom.setAttribute('aria-labelledby','shopDepartment-'+wardrobeDepartment);
+ content.appendChild(showroom);
+ if(pets)renderPetBoutique(showroom);
+ else renderWardrobe(showroom);
+}
 function renderCampPanel(){
  arsenalPreviewShot=null;arsenalPreviewLast=-Infinity;
  const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
@@ -299,7 +321,7 @@ function renderCampPanel(){
  drawArsenalPreview(0,true);
  }
  if(campActiveSection==='campShop'){
-  heading('campShop',campText('wardrobe'));content.classList.add('wardrobe-page');renderWardrobe(content);
+  heading('campShop',campText('wardrobe'));renderShopDepartments(content);
  }
  if(campActiveSection==='campTrials'){
  heading('campTrials',campText('trials'));kitBar(campText(campProfile.trial+'Short'));

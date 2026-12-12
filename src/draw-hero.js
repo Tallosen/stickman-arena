@@ -457,6 +457,53 @@ function drawWardrobeHead(g,id,side=0,rear=0){
     for(const x of [-4,3]){
       spoly(g,[[x-3,-8],[x+2,-8.5],[x+2.7,-6],[x+1.6,-4.4],[x-2.5,-4.7]],'#a6d9db');
     }g.restore();
+  }else if(id==='scout'){
+    // A soft patrol beret sits on the leather band, above the combat visor.
+    g.beginPath();
+    g.moveTo(-9,-5);
+    g.bezierCurveTo(-15,-5,-14,-11,-10,-12);
+    g.quadraticCurveTo(-6,-14,3,-15);
+    g.quadraticCurveTo(10,-16,10,-10);
+    g.lineTo(9,-6);
+    g.closePath();
+    g.fillStyle='#53694e';g.fill();g.stroke();
+    g.fillStyle='#829267';
+    g.beginPath();g.moveTo(-11,-9);
+    g.quadraticCurveTo(-8,-13,4,-14);
+    g.quadraticCurveTo(-2,-12,-5,-9);g.closePath();g.fill();
+    spoly(g,[[-10,-6],[-4,-7],[9,-8],[9,-5],[-5,-4],[-10,-4]],'#503d31');
+    g.lineWidth=.85;g.strokeStyle='#c59762';sline(g,-7,-5.3,6,-6.3);
+    g.save();g.globalAlpha*=1-rear;g.translate(2+side*2,0);
+    g.strokeStyle=INK;g.lineWidth=.95;
+    spoly(g,[[-2.8,-11.5],[1.9,-12],[2.5,-8.6],[.5,-6.8],[-2.1,-8]],'#ddb56d');
+    g.strokeStyle='#6b5231';g.lineWidth=.85;sline(g,-1.2,-9.6,.9,-9.8);
+    g.restore();
+  }else if(id==='centurion'){
+    // The full comb sweeps behind the shell. Its bronze foot follows the brow.
+    g.beginPath();g.moveTo(-14,-9);
+    g.bezierCurveTo(-15,-19,-4,-25,8,-22);
+    g.lineTo(11,-16);g.quadraticCurveTo(2,-19,-6,-12);
+    g.lineTo(-11,-8);g.closePath();
+    g.fillStyle='#963934';g.fill();g.stroke();
+    g.strokeStyle='#d57b55';g.lineWidth=1.15;
+    for(const [x,y,dx] of [[-11,-15,2],[-7,-18,1.4],[-2,-20,.8],[4,-20.4,0]]){
+      sline(g,x,y,x+dx,y+2.6);
+    }
+    g.strokeStyle=INK;g.lineWidth=1.3;
+    spoly(g,[[-8,-12],[-3,-16],[5,-17],[6,-13],[-5,-10]],'#b77c3f');
+    g.beginPath();g.moveTo(-10,-3);
+    g.quadraticCurveTo(-11,-13,-2,-14);g.quadraticCurveTo(9,-16,10,-6);
+    g.lineTo(8,-4);g.lineTo(-6,-3);g.closePath();
+    g.fillStyle='#485862';g.fill();g.stroke();
+    g.strokeStyle='#99aaad';g.lineWidth=1.3;
+    g.beginPath();g.moveTo(-7,-8);g.quadraticCurveTo(-5,-12,1,-12);g.stroke();
+    g.strokeStyle=INK;
+    spoly(g,[[-10,-6],[-6,-5],[-5,2],[-8,6],[-10,3]],'#946438');
+    spoly(g,[[-11,-7],[1,-8],[10,-7],[11,-4],[2,-4.8],[-10,-3]],'#d79d4f');
+    g.lineWidth=.85;scircle(g,-8,-4.7,1.55,'#f4d493');
+    g.save();g.globalAlpha*=1-rear;g.translate(side*2,0);
+    spoly(g,[[1,-13],[3,-12],[3.6,-7.3],[2,-4.5],[.5,-7.2]],'#f1c778');
+    g.restore();
   }else if(id==='mariner'){
     g.beginPath();g.moveTo(-9,-7);g.quadraticCurveTo(-15,-12,-8,-15);
     g.quadraticCurveTo(1,-19,10,-14);g.quadraticCurveTo(14,-12,8,-8);
@@ -531,6 +578,17 @@ function drawWardrobeScarf(g,id,wind=0,rear=0){
     g.lineWidth=1.7;g.strokeStyle='#f0c983';
     g.beginPath();g.moveTo(-11,6+hem);g.lineTo(-6,7);g.lineTo(-6,5);g.lineTo(1,9);g.lineTo(6,6);g.lineTo(7,7);g.lineTo(11,5);g.stroke();
     g.strokeStyle=INK;g.lineWidth=1.05;spoly(g,[[-5,-2],[6,-2],[2,3],[-.8,4]],'#437875');
+  }else if(id==='rangerWrap'){
+    const tail=wind*.65;
+    spoly(g,[[-5,0],[-15,5+tail],[-13,9+tail],[-14,13+tail],[-8,9],[-3,2]],'#6c704f');
+    spoly(g,[[-9,0],[-5,-3],[6,-2],[10,1],[7,6],[1,11],[-6,7],[-9,4]],'#827856');
+    spoly(g,[[-9,-1],[-5,-2],[2,0],[9,-2],[9,2],[3,5],[-4,5],[-9,3]],'#b6a276');
+    g.strokeStyle='#655238';g.lineWidth=1;
+    sline(g,-6,.3,1,2.4);sline(g,1,2.4,6,.6);
+    g.strokeStyle='#d1bd8f';sline(g,-4,6,1,8.2);
+    g.strokeStyle=INK;g.lineWidth=1.05;
+    spoly(g,[[-9,-1],[-6,-2],[-4,5],[-7,6]],'#754832');
+    g.fillStyle='#e3b565';g.fillRect(-7.6,1,2,1.9);
   }else if(id==='cravat'){
     spoly(g,[[-6,-2],[6,-2],[7,.2],[-7,1]],'#7f4656');
     g.save();g.globalAlpha*=1-rear;
@@ -571,6 +629,12 @@ function drawWardrobeEmblem(g,id){
     g.beginPath();g.ellipse(0,2.1,2.1,3.5,0,0,Math.PI*2);g.fillStyle='#f0c24e';g.fill();g.stroke();
     g.beginPath();g.arc(0,-1.6,1.7,0,Math.PI*2);g.fillStyle='#3c5249';g.fill();
     g.fillStyle='#fff0a2';g.fillRect(-.65,2.4,1.3,1.5);
+  }else if(id==='chevron'){
+    spoly(g,[[-5,-5],[5,-5],[4.6,2.8],[0,5.8],[-4.6,2.8]],'#354e55');
+    g.strokeStyle='#e9b869';g.lineWidth=1.55;
+    for(const y of [-2.7,.6]){
+      g.beginPath();g.moveTo(-3.1,y);g.lineTo(0,y+1.85);g.lineTo(3.1,y);g.stroke();
+    }
   }else if(id==='fox'){
     spoly(g,[[-4.9,-5],[-1.3,-3],[1.3,-3],[4.9,-5],[4.5,1.2],[0,5.1],[-4.5,1.1]],'#bd7046');
     g.fillStyle='#f7dfb3';g.beginPath();g.moveTo(-3.4,.1);g.lineTo(0,2);g.lineTo(3.4,.1);g.lineTo(0,4);g.closePath();g.fill();
