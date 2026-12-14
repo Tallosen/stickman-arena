@@ -52,6 +52,7 @@ function hudNoticePriority(){
   if(P.stagePulse>0)return 'stage';
   if(typeof abilityBursts!=='undefined'&&abilityBursts.length)return 'ability';
   if(typeof caravanInReach==='function'&&caravanInReach())return 'caravan';
+  if(typeof arenaEventNoticeActive==='function'&&arenaEventNoticeActive())return 'event';
   return '';
 }
 function hudWorldLabelRect(cx,cy,width,height=23){
@@ -62,7 +63,9 @@ function hudWorldLabelRect(cx,cy,width,height=23){
     {x:safe.left+12,y:H-l.bottom-112,w:92,h:98},
     {x:W/2-38,y:H-l.bottom-84,w:76,h:80},
     {x:W-safe.right-104,y:H-l.bottom-180,w:94,h:164}];
-  if(hudNoticePriority()||(typeof weaponDelivery!=='undefined'&&['flying','ground'].includes(weaponDelivery?.state)))blocked.push(l.notice);
+  const notice=hudNoticePriority();
+  if(notice==='event'&&typeof arenaEventHUDRect==='function')blocked.push(arenaEventHUDRect());
+  else if(notice||(typeof weaponDelivery!=='undefined'&&['flying','ground'].includes(weaponDelivery?.state)))blocked.push(l.notice);
   if(typeof stageBoss!=='undefined'&&stageBoss?.enemy?.hp>0)blocked.push(l.boss);
   if(P.abilityMenuOpen)blocked.push({x:W-safe.right-310,y:H-l.bottom-190,w:284,h:80});
   const minX=safe.left+8,maxX=W-safe.right-width-8,minY=safe.top+8,maxY=H-l.bottom-height-8;
@@ -258,6 +261,7 @@ function radar(){
  for(const q of turrets)dot(q,'#57945c',2);
  if(P.pet&&P.pet.dead<=0)dot(P.pet,'#398abc',2);
  if(!radarNear)drawAltarRadar(g,x,y,S/WORLD);
+ if(typeof drawArenaEventRadar==='function')drawArenaEventRadar(g,dot);
  const p=radarPoint(P.x,P.y);g.translate(p.x,p.y);g.rotate(P.aim||0);g.fillStyle='#d97627';g.strokeStyle='#fff9e9';g.lineWidth=1.2;
  g.beginPath();g.moveTo(5,0);g.lineTo(-3,-3.7);g.lineTo(-1,0);g.lineTo(-3,3.7);g.closePath();g.fill();g.stroke();g.restore();
 }

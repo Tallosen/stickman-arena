@@ -277,13 +277,13 @@ function menuParrotPose(time,seed=menuHeroSeed,hero=menuHeroPose(time,seed)){
   y:anchor.y+anchor.bob+(shoulder.y-anchor.y-anchor.bob)*weight-75*Math.sin(Math.PI*flight)**2,
   bob:0,sniff:0,face:-1,perch:menuEase((weight-.6)/.4),front:true,moving:arriving||leaving};
 }
-function menuCanReact(){
+function menuCanReact(navigate=false){
  if(typeof settingsOpen==='function'&&settingsOpen())return false;
  if(typeof campDialogOpen==='function'&&campDialogOpen())return false;
  return typeof document!=='undefined'&&!document.getElementById('start')?.classList.contains('hidden')&&
   !menuDeparture&&
   !(typeof languageMenuActive!=='undefined'&&languageMenuActive)&&
-  !(typeof Playables!=='undefined'&&Playables.blocked)&&!menuMotionQuery?.matches&&
+  !(typeof Playables!=='undefined'&&Playables.blocked)&&(navigate||!menuMotionQuery?.matches)&&
   !(typeof tutorialOpen==='function'&&tutorialOpen())&&!(typeof gameHelpOpen==='function'&&gameHelpOpen());
 }
 function menuReact(kind){
@@ -291,6 +291,7 @@ function menuReact(kind){
  menuReaction={kind,start:menuSceneTime};return true;
 }
 function menuHit(x,y,time=menuSceneTime){
+ if(typeof drawContractStand==='function'&&x>=90&&x<=231&&y>=443&&y<=541)return 'contracts';
  if(typeof drawCampRangeStand==='function'&&x>=742&&x<=828&&y>=422&&y<=491)return 'workshop';
  const dog=menuCompanionPose(MENU_COMPANIONS[2],time);
  if(Math.abs(x-dog.x)<49&&y>dog.y-60&&y<dog.y+12)return 'dog';
@@ -305,14 +306,22 @@ function menuPoint(event,rect){
  return {x:(event.clientX-rect.left-(rect.width-900*scale)/2)/scale,y:(event.clientY-rect.top-(rect.height-620*scale)/2)/scale};
 }
 if(typeof document!=='undefined'){
- const canvas=document.getElementById('menuScene');let press=null;
- canvas?.addEventListener('pointerdown',e=>{if(e.isPrimary!==false&&(!e.button||e.button===0)&&menuCanReact())press={x:e.clientX,y:e.clientY,id:e.pointerId};});
- canvas?.addEventListener('pointercancel',()=>{press=null;});
+ const canvas=document.getElementById('menuScene');let press=null,route=null;
+ canvas?.addEventListener('pointerdown',e=>{route=null;if(e.isPrimary!==false&&(!e.button||e.button===0)&&menuCanReact(true))press={x:e.clientX,y:e.clientY,id:e.pointerId};});
+ canvas?.addEventListener('pointercancel',()=>{press=null;route=null;});
  canvas?.addEventListener('pointerup',e=>{
   const start=press;press=null;if(!start||start.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;
+  if(!menuCanReact(true))return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
-  if(kind==='workshop'){e.preventDefault();e.stopPropagation();openCampPanel('campEquipment','range');return;}
+  // Opening a sheet on touch release would send the following click to its buttons.
+  if(kind==='contracts'||kind==='workshop'){route=kind;return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
+ });
+ canvas?.addEventListener('click',e=>{
+  const kind=route;route=null;if(!kind||!menuCanReact(true))return;
+  e.preventDefault();e.stopPropagation();
+  if(kind==='contracts')openCampPanel('campGoals','contracts');
+  else openCampPanel('campEquipment','range');
  });
  canvas?.addEventListener('keydown',e=>{const kind=e.key==='ArrowLeft'?'rack':e.key==='ArrowRight'?'chest':e.key==='Enter'||e.key===' '?'hero':null;if(kind){e.preventDefault();e.stopPropagation();menuReact(kind);}});
 }
@@ -570,6 +579,7 @@ function paintArenaCamp(g,w,h,time=0){
  drawMenuCampRewardDetails(g,time,campRewards);
  if(typeof drawCampMilestones==='function')drawCampMilestones(g,time);
  drawMenuScorePlaque(g);
+ if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
  const hero=menuHeroPose(time,menuHeroSeed,reaction),gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
  const floor=440+80*hero.depth,scale=3+1.4*hero.depth;
@@ -603,6 +613,7 @@ function paintArenaCamp(g,w,h,time=0){
  g.restore();g.vackyStableSketch=sketchMode;
 }
 function drawArenaMenu(now,force=false){
+ if(typeof tickContractClock==='function')tickContractClock();
  const menu=document.getElementById('start'),canvas=document.getElementById('menuScene');
  if(!canvas||!menu||menu.classList.contains('hidden'))return false;
  if(typeof Playables!=='undefined'&&Playables.blocked)return true;

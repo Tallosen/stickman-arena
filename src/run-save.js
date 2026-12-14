@@ -44,6 +44,7 @@ function captureRunCheckpoint(){
   props:props.map(p=>[p.kind,Math.round(p.x*10)/10,Math.round(p.y*10)/10,Math.round(p.r*10)/10]),
   secrets:arenaSecrets.map(s=>fields(s,['kind','x','y','r','lit','age'])),secretComplete:arenaSecretComplete,secretIssued:arenaSecretDropIssued,
   economy:P.economy?runCopy(P.economy):undefined,delivery:runCopy(weaponDelivery),
+  arenaEvents:typeof captureArenaEvents==='function'?captureArenaEvents():undefined,
   chests:chests.filter(c=>!c.dead&&!c.rewardGranted).slice(0,80).map(c=>fields(c,['x','y','a','rare','elite','compassReward','dropT','dropDuration','landT','item','rewardKind'])),
   pickups:pickups.slice(0,80).map(c=>fields(c,['x','y','a','kind'])),
   defeated:[...defeatedBossStages],logs:runCopy(bossRunLog),lastBoss:lastBossArchetype,boss,
@@ -73,6 +74,8 @@ function validateRunCheckpoint(q){
  for(const [key,range] of Object.entries(RUN_CLOCKS))n(q.clocks[key],...range);
  if(!Number.isInteger(q.clocks.queuedLevels)||!Number.isInteger(q.clocks.score)||p.redKills>q.clocks.score)bad();
  n(q.camp.kills,0,q.clocks.score);stages(q.camp.bosses);if(q.camp.won!==false||typeof q.camp.shotgunOnly!=='boolean')bad();
+ if(typeof validateRunContracts==='function')validateRunContracts(q.camp,p,q.economy);
+ if(typeof validateArenaEvents==='function')validateArenaEvents(q.arenaEvents,p,q.economy);
  one(q.camp.weapon,ARSENAL_BRANCHES);list(q.camp.unlocks,8).forEach(id=>one(id,CAMP_GOALS.map(g=>g.id)));
  if(q.pet!==null){const pet=q.pet;if(!obj(pet))bad();one(pet.type,Object.keys(PETS));n(pet.lvl,1,PET_MAX);if(!Number.isInteger(pet.lvl))bad();for(const k of ['hp','dead','cd','drop','recall'])n(pet[k],k==='hp'?0:-1e5,1e6);}
  one(q.lastPetRoll,[null,...Object.keys(PETS)]);
@@ -106,12 +109,14 @@ function loadRunCheckpoint(){
  // An admin-modified run must never become a ranked public continuation.
  if(q.player.testRun&&!Playables.testStorage){runSaveReadOnly=true;runSaveNotice='unreadable';return false;}
  Object.assign(P,q.player,{gear:{...q.player.gear},campRun:runCopy(q.camp),runWon:false,rankingRecorded:false,rankingQueued:false});
- if(q.economy)P.economy=runCopy(q.economy);
+ if(q.economy)P.economy={events:[],...runCopy(q.economy)};
  applyGear();P.hurt=1500;P.seen={x:P.x,y:P.y};pointer={x:P.x,y:P.y,active:false};
  ({t,spawnT,shotT,eliteT,chestT,healT,score,xpBoost,queuedLevels}=q.clocks);ult.charge=q.clocks.charge;
+ if(!P.campRun.contracts&&typeof beginRunContracts==='function')beginRunContracts(P.campRun);
  if(q.pet){P.pet=Object.assign(makePet(q.pet.type),q.pet);P.pet.hpMax=petStats(P.pet).hp;P.pet.hp=Math.min(P.pet.hp,P.pet.hpMax);}
  props=q.props.map(([kind,x,y,r])=>{const pts=[],count=kind==='rock'?7:6;for(let j=0;j<count;j++){const a=j/count*6.283,rr=r*(.78+hash(x+j,y)*.34);pts.push([Math.cos(a)*rr,Math.sin(a)*rr]);}return {kind,x,y,r,pts,seed:hash(x,y)};});
  arenaSecrets=runCopy(q.secrets);arenaSecretComplete=q.secretComplete;arenaSecretDropIssued=q.secretIssued;weaponDelivery=runCopy(q.delivery);
+ if(typeof restoreArenaEvents==='function')restoreArenaEvents(q.arenaEvents);
  chests=runCopy(q.chests);pickups=runCopy(q.pickups);buildNightScenery();nightFade=isBossStage(P.stage)?1:0;
  for(const s of q.defeated)defeatedBossStages.add(s);bossRunLog=runCopy(q.logs);lastBossArchetype=q.lastBoss;
  for(const s of q.collected)bossLootCollected.add(s);bossLoot=q.bags[0]?runCopy(q.bags[0]):null;bossLootWaiting.push(...runCopy(q.bags.slice(1)));

@@ -24,7 +24,7 @@ function openGameHelp(topic,trigger){
   for(const key of ['intro','gearHint','cosmetic','trialHint']){const p=document.createElement('p');p.textContent=campText(key);body.appendChild(p);}
   if(typeof economyWallet==='function'){
    const p=document.createElement('p');
-   p.textContent=bossText('За пройденную обычную стадию ты получаешь 2 детали, за рюкзак босса — 8. Караван принимает детали из рюкзака. После победы или поражения остаток пополнит запас деталей в лагере.','Each cleared wave earns 2 parts, and a boss backpack holds 8. The caravan accepts parts from your current run. After victory or defeat, the remaining parts go to your camp balance.');
+   p.textContent=bossText('Волна +2 детали, событие +4, рюкзак босса +8. Трать их у каравана. После победы или поражения остаток уйдёт в лагерь. Награды за контракты сразу поступают в лагерь.','Wave +2 parts, event +4, boss backpack +8. Spend them at the caravan. Win or lose, the rest goes to camp. Contract rewards go straight to camp.');
    body.appendChild(p);
   }
  }

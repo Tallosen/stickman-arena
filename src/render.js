@@ -544,6 +544,7 @@ function draw() {
   }
 
   drawNightTorches(ctx,L,R,T,B);
+  if(typeof drawArenaEventWorld==='function')drawArenaEventWorld(ctx);
   for (const h of pickups) {                     // бусты на карте
     if (!vis(h)) continue;
     drawPickup(ctx, h);
@@ -809,6 +810,7 @@ function draw() {
   ctx.textAlign = "left"; ctx.restore();
 
   drawBossNight(ctx);
+  if(typeof drawArenaEventVeil==='function')drawArenaEventVeil(ctx);
 
   if (ult.on) drawUltScreenFX(ctx);                    // лучи, вспышка и кино-полосы
   drawAbilityScreenFX(ctx);
@@ -820,4 +822,5 @@ function draw() {
   drawBossLootGuide(ctx);
   drawBossLootNotice(ctx);
   if(!ult.on)drawWeaponDeliveryHUD(ctx);
+  if(!ult.on&&typeof drawArenaEventHUD==='function')drawArenaEventHUD(ctx);
 }

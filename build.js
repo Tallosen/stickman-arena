@@ -5,6 +5,8 @@ const ORDER=['core.js','language-packs.js','localization.js','config.js','camp-p
 const html=fs.readFileSync('index.html','utf8');
 ORDER.splice(ORDER.indexOf('camp-progress.js'),0,'camp-wardrobe.js');
 ORDER.splice(ORDER.indexOf('camp-progress.js')+1,0,'economy.js');
+ORDER.splice(ORDER.indexOf('arena-secrets.js')+1,0,'arena-events.js','arena-event-art.js');
+ORDER.splice(ORDER.indexOf('camp-ui.js'),0,'camp-contracts.js');
 ORDER.splice(ORDER.indexOf('cards.js')+1,0,'caravan.js');
 ORDER.splice(ORDER.indexOf('camp-ui.js')+1,0,'camp-range.js');
 ORDER.splice(ORDER.indexOf('ui.js'),0,'ranking.js');

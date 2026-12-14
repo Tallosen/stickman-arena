@@ -36,7 +36,7 @@ function setup(){
  h.run(`let uiLanguage='ru',menuScenePainted=false,menuHasRun=false,menuDeparture=null,languageMenuActive=false;
  function tutorialOpen(){return false;}function gameHelpOpen(){return false;}function settingsOpen(){return false;}
  function soundCue(){};reset();`);
- for(const file of ['camp-wardrobe','camp-progress','economy','camp-ui'])h.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
+ for(const file of ['camp-wardrobe','camp-progress','economy','camp-contracts','camp-ui'])h.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
  return {h,document,el:id=>document.getElementById(id)};
 }
 const {h,document,el}=setup();
@@ -80,6 +80,12 @@ for(const language of ['ru','en'])for(const complete of [false,true]){
  const oldStyle=el('wardrobeItem-astral'),oldSave=el('wardrobeSave');
  click(el('campNav-campEquipment'));assert.equal(el('arsenal-level-'+preview).getAttribute('aria-pressed'),'true','Browsing the shop lost the weapon tier preview');
  click(el('campNav-campGoals'));
+ const contractTab=el('campGoals-contracts');click(contractTab);
+ assert.equal(el('campGoals-contracts').getAttribute('aria-pressed'),'true');
+ assert.equal(content().querySelectorAll('.contract-order').length,3);assert.equal(content().querySelectorAll('progress').length,3);
+ assert.match(el('contractReset').textContent,/\d\d:\d\d/);
+ assert.equal(/[А-Яа-яЁё]/.test(el('contractBoard').textContent),language==='ru');
+ click(el('campGoals-journal'));click(contractTab);assert(!el('contractBoard'),'Detached contract tab changed the journal');
  assert.equal(content().querySelectorAll('article').length,8);assert(!el('wardrobePreview'));assert(!el('arsenalFire'));
  const first=el('camp-goal-first'),ten=el('camp-goal-ten');assert(first&&ten);
  click(first);assert.equal(el('camp-goal-first').getAttribute('aria-expanded'),'true');

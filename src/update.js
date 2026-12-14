@@ -61,6 +61,7 @@ function update(dt,activeMs=dt) {
   if(updateBossEncounter(dt))return;
   updateArenaSecrets(dt);
   updateWeaponDelivery(activeMs);
+  if(typeof updateArenaEvents==='function')updateArenaEvents(dt);
   if (P.stagePulse > 0) P.stagePulse = Math.max(0, P.stagePulse - dt);
   if (shake > 0) shake = Math.max(0, shake - dt * .045);
   if (xpBoost > 0) xpBoost -= dt;

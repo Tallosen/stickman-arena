@@ -1,14 +1,14 @@
 {
-  "version": "0.217",
+  "version": "0.218",
   "artifactHashes": {
-    "dist/playgama/index.html": "ba169a1f59246707bac6c9710ff9422d5277e4919648d9e0ec2c23d8a08ac3a9",
+    "dist/playgama/index.html": "fe5f12ddebb41365f7d4e91317738599316ef09f77bcf5297910ba84758a0364",
     "dist/playgama/playgama-bridge-config.json": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb",
-    "dist/StickmanArena_v0.217_QA.html": "bc291f13a8c01a2d0ef94b6c9a855bbbdaa9e91189ee85418aaf4a0eaae59526"
+    "dist/StickmanArena_v0.218_QA.html": "026349530b9ad50e996f0e8906b0c45dbc7c84d3a7bfbbe89ef43b3311ee49f3"
   },
-  "startedAt": "2026-12-12T17:32:37.027Z",
-  "finishedAt": "2026-12-12T17:32:58.824Z",
+  "startedAt": "2026-12-14T21:56:36.445Z",
+  "finishedAt": "2026-12-14T21:56:52.271Z",
   "node": "v26.13.0",
-  "sourceFingerprint": "336ba14c0429fdbf0a659387df69817a29862a824e793efff2945da7d3c6752d",
+  "sourceFingerprint": "b48275c1bbfb6df0ba40dd726fab80ee4456223bbefc3cc657e15be756c56124",
   "sourceUnchanged": true,
   "exitCode": 0,
   "signal": null,
@@ -109,7 +109,8 @@
     "tests/playables-transaction.test.cjs",
     "tests/run-checkpoint-bundle.test.cjs",
     "tests/gameplay-language.test.cjs",
-    "tests/mobile-hud.test.cjs"
+    "tests/mobile-hud.test.cjs",
+    "tests/arena-events.test.cjs"
   ],
   "scope": "Automated Node/VM and native Canvas checks; not a browser, device or live platform certification."
 }

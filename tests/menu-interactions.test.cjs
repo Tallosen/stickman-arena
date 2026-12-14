@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
-const events={},start={classList:{contains:()=>false}},canvas={addEventListener:(k,f)=>events[k]=f};
+const events={},start={classList:{contains:()=>false}},canvas={addEventListener:(k,f)=>events[k]=f,getBoundingClientRect:()=>({width:900,height:620,top:0,left:0})};
 const box={assert,document:{getElementById:id=>id==='start'?start:canvas},Playables:{blocked:false}};
 vm.createContext(box);vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/menu-scene.js'),'utf8'),box);
 vm.runInContext(`
@@ -35,4 +35,12 @@ for(const kind of ['rack','chest'])for(const age of [2.5,6,9.5]){
  menuHeroPose(1.3+age,0,departure);assert.equal(JSON.stringify(from),original,'Departure mutates pose snapshot');
 }
 `,box);
+const routes=[];
+box.openCampPanel=(...a)=>routes.push(a);box.drawContractStand=box.drawCampRangeStand=()=>{};
+for(const [x,y,section,view] of [[161,480,'campGoals','contracts'],[785,462,'campEquipment','range']]){
+ const event={pointerId:1,clientX:x,clientY:y,preventDefault(){},stopPropagation(){}};
+ events.pointerdown(event);events.pointerup(event);assert.equal(routes.length,0,'Touch release must not open the panel under the following click');
+ events.click(event);assert.deepEqual(routes.pop(),[section,view]);
+ events.pointerdown(event);events.pointercancel(event);events.pointerup(event);events.click(event);assert.equal(routes.length,0);
+}
 console.log('PASS: prop scenes, exact endpoints, joint continuity, hit targets, double taps, platform blocking and skippable single launch');

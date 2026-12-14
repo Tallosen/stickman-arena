@@ -39,6 +39,7 @@ function reset() {
   });
   if(typeof freshRunEconomy==='function')P.economy=freshRunEconomy();
   P.stageParts=0;
+  P.arenaEvent=null;P.arenaEventHistory=[];
   turrets = []; eggs = []; chicks = []; pendingPet = null; lastPetRoll = null; queuedLevels = 0;
   enemies = []; shots = []; orbs = []; puffs = []; pops = [];
   chests = []; mines = []; nades = []; ices = []; booms = []; pickups = []; corpses = [];

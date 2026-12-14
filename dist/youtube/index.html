@@ -664,6 +664,62 @@
 .camp-arsenal-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#786548;font:720 13px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
 .camp-arsenal-tabs button[aria-pressed=true]{color:#355647;border-bottom-color:#486a54}
 .camp-arsenal-tabs .camp-route-icon{width:18px;height:18px}
+.contract-tabs{gap:4px}
+.contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
+.contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
+.contract-tabs [aria-pressed=true] .contract-count{background:#43604e;color:#fff4d6}
+.contract-board{border-radius:16px;background:#eddab5;border:1px solid #aa8555;overflow:hidden;box-shadow:0 3px 0 #7856272b;color:#463521}
+.contract-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:13px 15px;background:linear-gradient(115deg,#314e41,#476957);border-bottom:3px solid #cb9447;color:#fff4da;font:800 16px/1.25 system-ui}
+#contractReset{color:#ffebbb;font:650 12px/1.3 system-ui;font-variant-numeric:tabular-nums}
+.contract-board ol{display:grid;gap:9px;list-style:none;margin:0;padding:10px}
+.contract-order{background:linear-gradient(115deg,#fffbef,#fff4da);border:1px solid #ba9967;box-shadow:0 2px 0 #bd935744;border-radius:12px;padding:12px 10px 12px 6px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;font:650 14px/1.35 system-ui}
+.contract-order>canvas{display:block;width:100%;height:auto}
+.contract-order strong{font:740 14px/1.32 system-ui}
+.contract-order .parts-badge{align-self:stretch;border-inline-start:1px dashed #c8a576;padding-inline-start:10px}
+.contract-gauge{display:flex;align-items:center;gap:8px;font:700 11px/1.2 system-ui;color:#785b33;margin-top:6px;font-variant-numeric:tabular-nums}
+.contract-gauge progress{appearance:none;flex:1;min-width:0;width:10px;height:7px;overflow:hidden;border:0;border-radius:10px;background:#ead9b9;accent-color:#cc792f}
+.contract-gauge progress::-webkit-progress-bar{background:#ead9b9}
+.contract-gauge progress::-webkit-progress-value{background:#d28738;border-radius:10px}
+.contract-order.is-done{background:#eff1db;border-color:#96a672}
+.contract-order.is-done .contract-gauge,.contract-order.is-done .parts-badge{color:#3f653e}
+.is-done .contract-gauge progress::-webkit-progress-value{background:#739454}
+.contract-board>p{margin:1px 5px 11px;color:#655031;text-align:center;font:650 12px/1.45 system-ui}
+.camp-delivery{row-gap:5px}
+.camp-delivery small{flex:1 0 100%;font:650 12px/1.35 system-ui;color:#62523a}
+@media(max-height:620px){
+ #over .camp-result-progress{padding:9px 2px 6px}
+ #over .camp-result-progress p{margin:4px 0}
+ #over .camp-result-actions{margin-top:9px}
+ #over .camp-result-panel #overHero{width:min(170px,48vw)}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel:has(.contract-tabs){position:relative}
+ #campPanel .contract-tabs{position:absolute;inset-block-start:3px;inset-inline-end:62px;z-index:3;width:min(320px,57%);margin:0;border-bottom:0}
+ #campPanel .contract-tabs button{font-size:12px}
+ #over{padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom))}
+ #over .camp-result-panel{width:min(750px,100%);display:grid;grid-template-columns:42% 1fr;align-items:center;gap:4px 12px;padding:12px}
+ #overTitle,#overHero,#stats,#overScoreStatus{grid-column:1;justify-self:center}
+ #overTitle{font-size:17px}
+ #over .camp-result-panel #overHero{width:min(190px,32vw)}
+ #over #overProgress{grid-column:2;grid-row:1/3;border-top:0;align-self:center}
+ #over .camp-result-actions{grid-column:2;grid-row:4;margin:0}
+ #over #btnOverRanking{grid-column:2;grid-row:3;justify-self:center}
+}
+@media(max-width:440px),(max-height:500px){
+ .contract-order{grid-template-columns:41px minmax(0,1fr) auto;gap:6px;padding:10px 7px 10px 3px}
+ .contract-order strong,.contract-order .parts-badge{font-size:13px}
+ .contract-order .parts-badge{padding-inline-start:6px}
+ .contract-board ol{gap:7px;padding:7px}
+ .contract-bar{padding:10px;font-size:14px}
+ .contract-board>p{font-size:11px;margin:2px 8px 8px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .contract-bar{padding:6px 10px}
+ .contract-order{padding-block:5px;grid-template-columns:32px minmax(0,1fr) auto}
+ .contract-board ol{gap:4px;padding:5px}
+ .contract-gauge{margin-top:3px}
+ .contract-board>p{margin:0 4px 5px}
+}
 .range-layout{display:grid;min-width:0;grid-template-areas:"heading" "board" "controls";grid-template-columns:minmax(0,1fr);border:1px solid #aa926c;border-radius:17px;background:#fff6e2;box-shadow:0 3px 0 #c6b28b60;overflow:hidden}
 .range-heading{grid-area:heading;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 12px 6px 7px;background:#e9dfc6}
 .range-modes{display:flex;align-items:center;gap:3px}
@@ -774,7 +830,7 @@
   <p data-i18n="tagline">Выживи 20 стадий. Собери снаряжение. Дойди до финала.</p>
   <canvas id="menuScene" width="900" height="620" role="button" tabindex="0" aria-describedby="menuBestScore" aria-label="Лагерь. Нажми на героя или собаку. Enter — помахать герою."></canvas>
   <span id="menuBestScore" style="position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Лучший счёт: 0</span>
-  <p class="menu-camp-hint" data-i18n="campHint">Нажми на героя, собаку, стенд или сундук</p>
+  <p class="menu-camp-hint" data-i18n="campHint">Доска слева — контракты · Мишень справа — тир</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
    <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
@@ -2717,7 +2773,7 @@ function toggleGameSound(){
 }
 const UI_LABELS={
  settings:['Настройки','Settings'],
- bestStage:["Лучшая стадия","Best stage"],campHint:["Нажми на героя, собаку, стенд или сундук","Tap the hero, dog, weapon rack or chest"],
+ bestStage:["Лучшая стадия","Best stage"],campHint:["Доска слева — контракты · Мишень справа — тир","Tap the board for contracts or the target for the range"],
  mainMenu:["В ГЛАВНОЕ МЕНЮ","MAIN MENU"],newRun:["НОВЫЙ ЗАБЕГ","NEW RUN"],
  soundOn:["Включить звук","Enable sound"],soundOff:["Выключить звук","Mute sound"],soundHost:["Звук выключен площадкой","Sound disabled by platform"],saveSound:["Не удалось сохранить настройку звука.","Could not save sound preference."],
  stage:["Стадия","Stage"],level:["Уровень","Level"],defeated:["Побеждено","Defeated"],
@@ -2859,7 +2915,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.217";
+const VERSION = "0.218";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3537,9 +3593,94 @@ const CAMP_GOALS=[
  {id:'clean',target:1,value:p=>p.clean,reward:'lantern'},
  {id:'trial',target:1,value:p=>Object.keys(p.trialWins).length,reward:'ember'}
 ];
+// Everyone sees the same three contracts for a UTC date. Reaching the target
+// is also the payment flag, persisted together with the camp balance.
+const DAILY_CONTRACTS={
+ reds100:{title:['Победи 100 красных','Defeat 100 reds'],target:100,reward:10},
+ reds150:{title:['Победи 150 красных','Defeat 150 reds'],target:150,reward:10},
+ reds200:{title:['Победи 200 красных','Defeat 200 reds'],target:200,reward:10},
+ partner:{title:['Победи босса с питомцем','Beat a boss with a pet'],target:1,reward:15},
+ event:{title:['Заверши событие арены','Complete an arena event'],target:1,reward:15},
+ bosses:{title:['Победи двух боссов','Beat two bosses'],target:2,reward:15},
+ clean10:{title:['Победи босса 10-й стадии без урона','Beat the stage 10 boss without taking damage'],target:1,reward:25},
+ boss15:{title:['Победи босса 15-й стадии','Beat the stage 15 boss'],target:1,reward:25},
+ events:{title:['Заверши два события за забег','Complete two events in one run'],target:2,reward:25}
+};
+const CONTRACT_ROTATION=[['reds100','partner','clean10'],['reds150','event','boss15'],['reds200','bosses','events']];
+function contractDay(){return Math.floor(Date.now()/86400000);}
+function contractIds(day){return CONTRACT_ROTATION[day%CONTRACT_ROTATION.length];}
+function contractTitle(id){const title=DAILY_CONTRACTS[id].title;return typeof gameText==='function'?gameText(...title):title[0];}
+function emptyContracts(day=contractDay()){return {day,progress:[0,0,0]};}
+function contractBoard(profile=campProfile){
+ const day=contractDay(),board=profile.contracts;
+ return contractIds(day).map((id,i)=>{
+  const {target,reward}=DAILY_CONTRACTS[id],progress=board?.day===day?board.progress[i]:0;
+  return {id,title:contractTitle(id),progress,target,reward,done:progress===target};
+ });
+}
+function contractCount(n,max){return Number.isSafeInteger(n)&&n>=0&&n<=max;}
+function readContracts(board){
+ if(!contractCount(board?.day,1e8)||!Array.isArray(board.progress)||board.progress.length!==3||
+   !contractIds(board.day).every((id,i)=>contractCount(board.progress[i],DAILY_CONTRACTS[id].target)))throw Error('Invalid contract board');
+ return {day:board.day,progress:[...board.progress]};
+}
+function validateRunContracts(run,player,economy){
+ if(!Object.hasOwn(run,'contracts')&&!Object.hasOwn(run,'contractsPaid'))return; // pre-contract save
+ const mark=run.contracts,paid=run.contractsPaid;
+ if(!contractCount(mark?.day,1e8)||!contractCount(mark.redKills,player.redKills)||
+   !contractCount(mark.events,economy?.events?.length||0)||!contractCount(mark.eventBase,mark.events)||
+   !Array.isArray(paid)||paid.length>24||!paid.every(o=>typeof o?.id==='string'&&Object.hasOwn(DAILY_CONTRACTS,o.id)&&o.reward===DAILY_CONTRACTS[o.id].reward))throw Error('Invalid run contracts');
+}
+function beginRunContracts(run){
+ const events=P.economy?.events?.length||0;
+ run.contracts={day:contractDay(),redKills:P.redKills||0,events,eventBase:events};
+ run.contractsPaid=[];
+}
+function rollRunContracts(mark,day){
+ if(mark.day===day)return;
+ // A paused run can cross midnight. Today's first kill or event counts, but
+ // yesterday's totals must not carry over to the new board.
+ mark.day=day;mark.redKills=P.redKills||0;mark.eventBase=mark.events;
+}
+// Called before the counter increments. Only the finishing kill forces a save.
+function noteContractKill(){
+ const run=P.campRun;
+ if(!run||P.testRun||P.trial!=='normal'||campReadOnly)return;
+ if(!run.contracts)beginRunContracts(run);
+ const mark=run.contracts,day=contractDay(),board=(campDraft||campProfile).contracts;
+ rollRunContracts(mark,day);
+ const progress=board?.day===day?board.progress[0]:0;
+ if(progress+(P.redKills||0)-mark.redKills+1===DAILY_CONTRACTS[contractIds(day)[0]].target&&typeof requestRunCheckpoint==='function')requestRunCheckpoint();
+}
+function checkpointContracts(next,run,fresh){
+ if(P.testRun||P.trial!=='normal')return;
+ if(!run.contracts)beginRunContracts(run);
+ const day=contractDay(),mark=run.contracts,kills=P.redKills||0,events=P.economy?.events?.length||0;
+ rollRunContracts(mark,day);
+ const reds=Math.max(0,kills-mark.redKills),completed=Math.max(0,events-mark.events);
+ mark.redKills=kills;mark.events=events;
+ if(next.contracts?.day>day)return; // A clock rollback cannot pay yesterday's contracts again.
+ if(next.contracts?.day!==day)next.contracts=emptyContracts(day);
+ if(!reds&&!fresh.length&&!completed)return;
+ const gains={partner:P.pet?fresh.length:0,event:completed,bosses:fresh.length,
+  clean10:fresh.some(b=>b.stage===10&&b.clean)?1:0,boss15:fresh.some(b=>b.stage===15)?1:0};
+ const progress=next.contracts.progress;
+ contractIds(day).forEach((id,i)=>{
+  const {target,reward}=DAILY_CONTRACTS[id];
+  if(progress[i]===target)return;
+  const value=id==='events'?Math.max(progress[i],events-mark.eventBase):progress[i]+(i===0?reds:gains[id]);
+  progress[i]=Math.min(target,value);
+  if(progress[i]===target){
+   next.parts=Math.min(1e9,next.parts+reward);
+   run.contractsPaid.push({id,reward});
+   if(run.contractsPaid.length>24)run.contractsPaid.shift();
+  }
+ });
+}
 function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
+  contracts:emptyContracts(),
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -3572,6 +3713,7 @@ function loadCamp(){
    if(!Object.hasOwn(s,key))continue;
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
+  if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   if(!Array.isArray(s.bossTypes)||!record(s.trialWins)||!record(s.best))throw Error('Invalid camp records');
@@ -3634,6 +3776,7 @@ function beginCampRun(){
  P.campStyle=campStyleOpen(campProfile.style)?campProfile.style:'classic';
  P.trial=campUnlocked('clear')&&CAMP_TRIALS.includes(campProfile.trial)?campProfile.trial:'normal';
  P.campRun={kills:0,bosses:[],won:false,unlocks:[],weapon:P.wtype,shotgunOnly:P.wtype==='shotgun'};
+ beginRunContracts(P.campRun);
  P.damageHits=0;
 }
 // Idempotent checkpoints. A failed write keeps its delta available for the next attempt.
@@ -3647,6 +3790,7 @@ function checkpointCamp(){
  if(run.shotgunOnly&&P.wtype==='shotgun')next.shotgunStage=Math.max(next.shotgunStage,Math.min(20,P.stage));
  const logs=typeof bossRunLog==='undefined'?[]:bossRunLog;
  const fresh=logs.filter(log=>!run.bosses.includes(log.stage));
+ checkpointContracts(next,run,fresh);
  for(const log of fresh){
   next.bosses=Math.min(1e9,next.bosses+1);
   if(log.stage===10)next.midBossWins=Math.min(1e9,next.midBossWins+1);
@@ -3732,13 +3876,14 @@ function createPartsBadge(amount,gain=false){
   badge.appendChild(image);badge.appendChild(number);return badge;
 }
 function freshRunEconomy(){
-  return {earned:0,spent:0,rerolls:0,banked:0,settled:false,stages:[],bags:[],caravan:null};
+  return {earned:0,spent:0,rerolls:0,banked:0,settled:false,stages:[],bags:[],events:[],caravan:null};
 }
 function validateRunEconomy(e){
   const validSources=(list,allowed)=>Array.isArray(list)&&list.length<=allowed.length&&new Set(list).size===list.length&&list.every(n=>allowed.includes(n));
   const waves=Array.from({length:20},(_,i)=>i+1).filter(n=>n%5!==0);
   if(!e||!validSources(e.stages,waves)||!validSources(e.bags,[5,10,15,20])||
-     e.earned!==e.stages.length*2+e.bags.length*8||!Number.isSafeInteger(e.spent)||e.spent<0||e.spent>e.earned||
+     (Object.hasOwn(e,'events')&&!validSources(e.events,[2,7,12,17]))||
+     e.earned!==e.stages.length*2+e.bags.length*8+(e.events?.length||0)*4||!Number.isSafeInteger(e.spent)||e.spent<0||e.spent>e.earned||
      !Number.isInteger(e.rerolls)||e.rerolls<0||e.rerolls>3||e.rerolls*5>e.spent||e.settled!==false||e.banked!==0)throw Error('Invalid parts ledger');
   const c=e.caravan;
   if(c!==null&&(!c||![5,10,15].includes(c.stage)||!e.bags.includes(c.stage)||!Number.isFinite(c.x)||!Number.isFinite(c.y)||
@@ -3755,6 +3900,12 @@ function creditRunParts(stage,bag=false){
   events.push(stage);
   const amount=bag?8:2;e.earned+=amount;
   return amount;
+}
+function creditEventParts(stage){
+  const e=P.economy;
+  if(!e||e.settled||P.testRun&&!campTestProgressAllowed()||stage!==P.stage||![2,7,12,17].includes(stage)||e.events.includes(stage))return 0;
+  e.events.push(stage);e.earned+=4;
+  return 4;
 }
 function settleRunParts(){
   const e=P.economy;if(!e||e.settled)return;
@@ -4159,6 +4310,419 @@ function drawArenaSecrets(g,L,R,T,B){
     }
     g.restore();
   }
+}
+
+/* ===== arena-events.js ===== */
+"use strict";
+// Four optional objectives per campaign. Stage time, not wall time, owns the deadline.
+const ARENA_EVENT_STAGES=[2,7,12,17],ARENA_EVENT_OPEN=13000,ARENA_EVENT_CLOSE=53000;
+const ARENA_EVENT_RULES={
+ outpost:{title:['Форпост','Outpost'],task:['Удерживай круг','Hold the zone'],radius:84,required:4500},
+ chest:{title:['Золотой сундук','Golden chest'],task:['Забери сундук','Take the chest'],radius:40,required:1},
+ ambush:{title:['Засада','Ambush'],task:['Победи отряд','Defeat the squad'],guards:['basic','runner','basic','runner'],required:4},
+ hunt:{title:['Охота','Hunt'],task:['Победи цель','Defeat the target'],guards:['tank'],required:1},
+ fog:{title:['Туман','Fog'],task:['Продержись','Survive'],required:12000}
+};
+function arenaEventTitle(kind){return gameText(...ARENA_EVENT_RULES[kind].title);}
+function arenaEventTask(kind){return gameText(...ARENA_EVENT_RULES[kind].task);}
+function arenaEventReady(){
+ return running&&!paused&&!P.runWon&&P.hp>0&&!stageBoss&&!dragonFinale&&!bossLootLocked()&&
+  (typeof Playables==='undefined'||!Playables.blocked);
+}
+function arenaEventTarget(){
+ const q=P.arenaEvent;
+ if(!q||q.status!=='active'||q.stage!==P.stage||q.kind==='fog')return null;
+ if(!ARENA_EVENT_RULES[q.kind].guards)return q;
+ let nearest=null,d=Infinity;
+ for(const e of enemies)if(e.huntStage===q.stage&&e.hp>0&&!e.rewarded){
+  const n=dist(P,e);if(n<d){nearest=e;d=n;}
+ }
+ return nearest;
+}
+// Prefer a clear path to the objective. Keep supplies and each wave of the
+// ambush separated, including when a player waits in a corner of the map.
+function arenaEventSpot(angle,radius,guards){
+ const clearance=guards?22:radius;
+ const delivery=weaponDelivery&&['flying','ground'].includes(weaponDelivery.state)?weaponDelivery:null;
+ let fallback=null;
+ for(const range of guards?[310,375,250]:[245,305,185]){
+  for(let i=0;i<24;i++){
+   const a=angle+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/12;
+   const point={x:P.x+Math.cos(a)*range,y:P.y+Math.sin(a)*range};
+   if(!petPathClear(point.x,point.y,point.x,point.y,clearance))continue;
+   if(guards&&enemies.some(e=>e.huntStage===P.stage&&dist(point,e)<95))continue;
+   if(!guards&&((delivery&&dist(point,delivery)<radius+65)||
+      (P.economy?.caravan&&dist(point,P.economy.caravan)<radius+60)||
+      chests.some(c=>dist(point,c)<radius+35)||arenaSecrets.some(s=>dist(point,s)<radius+s.r)))continue;
+   if(petPathClear(P.x,P.y,point.x,point.y,P.r))return point;
+   if(!fallback)fallback=point;
+  }
+ }
+ if(fallback)return fallback;
+ const spot=enemyFreePoint(P.x+Math.cos(angle)*260,P.y+Math.sin(angle)*260,clearance);
+ return {x:spot.x,y:spot.y};
+}
+function arenaEventGuard(kind,point){
+ spawn(kind);
+ const e=enemies[enemies.length-1];
+ e.x=e.lx=point.x;e.y=e.ly=point.y;e.huntStage=P.stage;
+ if(point.hp!==undefined)e.hp=Math.min(e.maxhp,point.hp);
+ enemyResolveRocks(e);
+}
+function newArenaEvent(kind,started,x,y){
+ const rule=ARENA_EVENT_RULES[kind];
+ return {kind,stage:P.stage,status:'active',started,age:0,duration:kind==='fog'?rule.required:ARENA_EVENT_CLOSE-started,
+  held:0,required:rule.required,radius:rule.radius||0,x,y,hp:0,maxhp:0,resultAge:0,reward:0};
+}
+function syncArenaHuntTarget(q){
+ const e=arenaEventTarget();if(!e)return;
+ q.x=e.x;q.y=e.y;q.hp=e.hp;q.maxhp=e.maxhp;
+}
+function startArenaEvent(kind){
+ if(!arenaEventReady()||ult.on||!ARENA_EVENT_STAGES.includes(P.stage)||P.stageMs<ARENA_EVENT_OPEN||
+    P.stageMs>=ARENA_EVENT_CLOSE||P.arenaEvent||P.arenaEventHistory.some(h=>h.stage===P.stage))return false;
+ const options=Object.keys(ARENA_EVENT_RULES).filter(k=>!P.arenaEventHistory.some(h=>h.kind===k)&&
+  (k!=='fog'||((P.stage!==2||kind==='fog')&&P.stageMs+12000<=ARENA_EVENT_CLOSE)));
+ if(!options.length)return false;
+ if(kind===undefined)kind=options[Math.floor(Math.random()*options.length)];
+ if(!options.includes(kind))return false;
+ const rule=ARENA_EVENT_RULES[kind],angle=rnd(0,Math.PI*2);
+ const spot=rule.radius?arenaEventSpot(angle,rule.radius,false):P;
+ const q=P.arenaEvent=newArenaEvent(kind,P.stageMs,spot.x,spot.y);
+ P.arenaEventHistory.push({stage:P.stage,kind});
+ if(rule.guards){
+  rule.guards.forEach((type,i)=>arenaEventGuard(type,arenaEventSpot(angle+i*Math.PI/2,0,true)));
+  syncArenaHuntTarget(q);
+ }
+ requestRunCheckpoint();
+ return true;
+}
+function finishArenaEvent(q,success){
+ if(q.status!=='active'||q.stage!==P.stage)return;
+ q.status=success?'won':'expired';q.resultAge=0;
+ for(const e of enemies)if(e.huntStage===q.stage)delete e.huntStage;
+ if(success){
+  q.held=q.required;q.reward=creditEventParts(q.stage);
+  if(q.reward)SFX.pickup?.(P.x);
+ }
+ requestRunCheckpoint();
+}
+// Called by popEnemy only once, including kills by pets, an ultimate or the compass.
+function arenaHuntDefeated(e){
+ const q=P.arenaEvent;
+ if(!q||q.status!=='active'||e.huntStage!==q.stage||P.stage!==q.stage||!ARENA_EVENT_RULES[q.kind].guards)return;
+ delete e.huntStage;
+ if(P.stageMs>=ARENA_EVENT_CLOSE){finishArenaEvent(q,false);return;}
+ q.held++;q.hp=0;
+ if(q.held===q.required)finishArenaEvent(q,true);
+ else{syncArenaHuntTarget(q);requestRunCheckpoint();}
+}
+function updateArenaEvents(dt){
+ if(P.arenaEvent&&P.arenaEvent.stage!==P.stage)P.arenaEvent=null;
+ if(!arenaEventReady()||!ARENA_EVENT_STAGES.includes(P.stage))return;
+ let q=P.arenaEvent;
+ if(!q){
+  // A legacy save loaded at the end of a wave must not get an impossible task.
+  if(P.stageMs>=ARENA_EVENT_OPEN&&P.stageMs<=ARENA_EVENT_CLOSE-12000)startArenaEvent();
+  return;
+ }
+ if(q.status!=='active'){
+  if(!ult.on)q.resultAge+=dt;
+  if(q.resultAge>=2300)P.arenaEvent=null;
+  return;
+ }
+ q.age=Math.max(0,Math.min(q.duration,P.stageMs-q.started));
+ if(q.kind==='fog'){
+  q.held=q.age;
+  if(q.age>=q.required)finishArenaEvent(q,true);
+  return;
+ }
+ if(P.stageMs>=ARENA_EVENT_CLOSE){finishArenaEvent(q,false);return;}
+ if(ult.on)return;
+ if(ARENA_EVENT_RULES[q.kind].guards){syncArenaHuntTarget(q);return;}
+ if(dist(P,q)>q.radius)return;
+ if(q.kind==='chest'||(q.held+=dt)>=q.required)finishArenaEvent(q,true);
+}
+
+// Regular enemies are transient in run saves. Persist just the marked squad
+// so continuing a hunt never silently drops a target or respawns a defeated one.
+function captureArenaEvents(){
+ const record={history:P.arenaEventHistory.map(h=>({...h})),active:null};
+ const q=P.arenaEvent;
+ if(q?.status!=='active'||q.stage!==P.stage||P.stageMs<q.started||P.stageMs>=ARENA_EVENT_CLOSE)return record;
+ const guards=[];
+ if(ARENA_EVENT_RULES[q.kind].guards){
+  for(const e of enemies)if(e.huntStage===q.stage&&e.hp>0&&!e.rewarded){
+   guards.push({kind:e.kind,hp:e.hp,x:Math.max(0,Math.min(WORLD,e.x)),y:Math.max(0,Math.min(WORLD,e.y))});
+  }
+  if(guards.length!==q.required-q.held)return record;
+ }
+ record.active={kind:q.kind,stage:q.stage,started:q.started,held:q.held,
+  x:Math.max(0,Math.min(WORLD,q.x)),y:Math.max(0,Math.min(WORLD,q.y)),guards};
+ return record;
+}
+function validateArenaEvents(record,player,economy){
+ const credits=economy?.events||[];
+ const bad=()=>{throw Error('Invalid arena event');};
+ if(record===undefined){if(credits.length)bad();return;}
+ if(!record||!Array.isArray(record.history)||record.history.length>ARENA_EVENT_STAGES.length)bad();
+ const stages=new Set(),kinds=new Set();
+ for(const h of record.history){
+  if(!h||!ARENA_EVENT_STAGES.includes(h.stage)||!Object.hasOwn(ARENA_EVENT_RULES,h.kind)||typeof h.kind!=='string'||
+     stages.has(h.stage)||kinds.has(h.kind)||(!player.testRun&&h.stage>player.stage))bad();
+  stages.add(h.stage);kinds.add(h.kind);
+ }
+ if(credits.some(stage=>!stages.has(stage)))bad();
+ const a=record.active;
+ if(a===null)return;
+ const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=WORLD&&p.y>=0&&p.y<=WORLD;
+ if(!point(a)||a.stage!==player.stage||!record.history.some(h=>h.kind===a.kind&&h.stage===a.stage)||
+    credits.includes(a.stage)||!Number.isFinite(a.started)||a.started<ARENA_EVENT_OPEN||a.started>player.stageMs||
+    player.stageMs>=ARENA_EVENT_CLOSE||!Array.isArray(a.guards))bad();
+ const rule=ARENA_EVENT_RULES[a.kind];
+ if(!Number.isFinite(a.held)||a.held<0||a.held>=rule.required||
+   (a.kind==='fog'&&a.started+rule.required>ARENA_EVENT_CLOSE)||
+   (a.kind==='chest'&&a.held!==0)||a.guards.length!==(rule.guards?rule.required-a.held:0))bad();
+ const types=rule.guards?.slice()||[];
+ for(const e of a.guards){
+  if(!point(e)||!Number.isFinite(e.hp)||e.hp<=0||e.hp>150||!types.includes(e.kind))bad();
+  types.splice(types.indexOf(e.kind),1);
+ }
+}
+function restoreArenaEvents(record){
+ P.arenaEventHistory=(record?.history||[]).map(h=>({stage:h.stage,kind:h.kind}));
+ P.arenaEvent=null;
+ const a=record?.active;
+ if(!a)return;
+ const q=P.arenaEvent=newArenaEvent(a.kind,a.started,a.x,a.y);
+ q.held=a.held;q.age=Math.min(P.stageMs-q.started,q.duration);
+ for(const e of a.guards)arenaEventGuard(e.kind,e);
+ if(a.guards.length)syncArenaHuntTarget(q);
+}
+
+/* ===== arena-event-art.js ===== */
+"use strict";
+// A field order stays clear of the HUD controls. Its compass points at the
+// nearest live objective, including when that objective is outside the radar.
+const EVENT_COLORS={outpost:'#3a7661',chest:'#aa6917',hunt:'#983c37',ambush:'#984729',fog:'#456784'};
+const EVENT_SHORT_TASKS={outpost:['Держи круг','Hold zone'],chest:['К сундуку','Get chest'],
+ ambush:['Отряд','Squad'],hunt:['Победи цель','Hunt target'],fog:['Выживи','Survive']};
+function arenaEventNoticeActive(){
+ const q=P.arenaEvent;
+ return !!q&&q.stage===P.stage&&running&&!P.runWon&&!ult.on;
+}
+function arenaEventHUDRect(){
+ const {left,right}=topHUDLayout(W),{radar,buffs,landscape}=arenaHUDLayout();
+ const gap=right.x-left.x-left.w-16;
+ if(gap>=200){
+  const w=Math.min(264,gap),x=Math.max(left.x+left.w+8,Math.min(W/2-w/2,right.x-w-8));
+  return {x,y:left.y,w,h:51};
+ }
+ // In short landscape windows the buffs sit next to pause, under the HP bar.
+ const x=landscape?buffs.x+buffs.w+8:left.x+56,w=right.x-x-8;
+ if(w>=168)return {x,y:left.y+left.h+7,w:Math.min(250,w),h:landscape?37:46};
+ if(landscape){
+  const start=Math.max(x,W/2+28);
+  return {x:start,y:right.y+right.h+6,w:Math.max(1,radar.x-start-8),h:46};
+ }
+ if(H<465&&w>=74)return {x,y:left.y+left.h+7,w,h:46};
+ return {x:left.x,y:left.y+116,w:Math.min(252,radar.x-left.x-9),h:46};
+}
+function arenaEventProgress(q){
+ const n=q.kind==='hunt'&&q.maxhp?1-q.hp/q.maxhp:
+  q.required?q.held/q.required:q.age/q.duration;
+ return Math.min(1,Math.max(0,n));
+}
+function drawArenaEventRadar(g,dot){
+ const q=P.arenaEvent;
+ if(!q||q.stage!==P.stage||q.status!=='active'||q.kind==='fog')return;
+ const mark=p=>{dot(p,'#fff7dd',4.4,true);dot(p,EVENT_COLORS[q.kind],3.4,true);dot(p,'#ffe095',1.45,true);};
+ if(q.kind==='hunt'||q.kind==='ambush'){
+  for(const e of enemies)if(e.huntStage===q.stage&&e.hp>0)mark(e);
+ }else mark(q);
+}
+function drawArenaEventHUD(g){
+ if(!arenaEventNoticeActive()||hudNoticePriority()!=='event')return;
+ const q=P.arenaEvent,active=q.status==='active',won=q.status==='won';
+ const {x,y,w,h}=arenaEventHUDRect(),narrow=w<168;
+ const sec=Math.max(0,Math.ceil((q.duration-q.age)/1000));
+ const color=active?EVENT_COLORS[q.kind]:won?'#396949':'#806343';
+ const focus=active?arenaEventTarget():null,urgent=active&&sec<=5;
+ const compact=w<182,medal=narrow?9:compact?13:14,centerX=medal+6,centerY=narrow?13:h/2;
+ g.save();g.translate(x,y);g.lineCap='round';g.lineJoin='round';
+ if(!active)g.globalAlpha=Math.max(0,Math.min(1,(2300-q.resultAge)/280));
+ const panel=(a,b,c,d,r,fill,edge)=>{
+  g.fillStyle=fill;g.beginPath();g.roundRect(a,b,c,d,r);g.fill();
+  if(edge){g.lineWidth=1.5;g.strokeStyle=edge;g.stroke();}
+ };
+ panel(0,2,w,h,10,'#4e402727');
+ panel(0,0,w,h,10,won?'#f2f7e5f7':'#fff7e7f7',color);
+ g.save();g.translate(centerX,centerY);
+ g.fillStyle=color;g.beginPath();g.arc(0,0,medal,0,7);g.fill();
+ g.strokeStyle='#fff7de';g.fillStyle='#ffdf86';g.lineWidth=2;
+ if(won){
+  g.beginPath();g.moveTo(-6,0);g.lineTo(-2,4);g.lineTo(6,-5);g.stroke();
+ }else if(!active){
+  g.beginPath();g.moveTo(-4,-4);g.lineTo(4,4);g.moveTo(4,-4);g.lineTo(-4,4);g.stroke();
+ }else if(focus){
+  const dx=focus.x-P.x,dy=focus.y-P.y;
+  if(dx*dx+dy*dy<q.radius*q.radius&&q.kind==='outpost'){
+   g.beginPath();g.moveTo(-4,6);g.lineTo(-4,-6);g.lineTo(5,-4);g.lineTo(-4,0);g.fill();g.stroke();
+  }else{
+   g.rotate(Math.atan2(dy,dx));g.scale(medal/14,medal/14);
+   g.beginPath();g.moveTo(9,0);g.lineTo(-6,-6);g.lineTo(-3,0);g.lineTo(-6,6);g.closePath();g.fill();
+  }
+ }else{
+  for(const [a,b,c] of [[-5,-4,4],[-7,0,7],[-2,4,5]]){
+   g.beginPath();g.moveTo(a,b);g.lineTo(c,b);g.stroke();
+  }
+ }
+ g.restore();
+ const left=narrow?6:2*medal+12,right=w-8,mid=h/2;
+ const number=active?sec+gameText(' с','s'):won&&q.reward?'+'+q.reward:'';
+ const edge=right-(narrow?0:active?34:number?39:0),space=Math.max(1,edge-left);
+ const count=active&&q.kind==='ambush'?' '+q.held+'/'+q.required:'';
+ const task=active?(w<120?gameText(...EVENT_SHORT_TASKS[q.kind]):arenaEventTask(q.kind))+count:
+  won?gameText('Выполнено','Completed'):gameText('Время вышло','Time’s up');
+ g.textAlign='left';g.textBaseline='middle';
+ if(!narrow){
+  g.fillStyle=color;g.font='800 '+(h<40?10:11)+'px system-ui';
+  g.fillText(arenaEventTitle(q.kind),left,mid-(h<40?8:10),space);
+ }
+ g.fillStyle='#3f3225';g.font='700 '+(compact||h<40?11:12)+'px system-ui';
+ g.fillText(task,left,mid+(narrow?8:h<40?5:6),space);
+ g.fillStyle=urgent?'#ad3c2a':color;g.font='800 12px system-ui';g.textAlign='right';
+ if(number){
+  if(won&&w>=70)drawPartsToken(g,right-37,centerY-9,18);
+  g.fillText(number,right,centerY,won?18:Math.max(1,Math.min(w-33,32)));
+ }
+ if(active){
+  const ratio=q.kind==='chest'?Math.max(0,1-q.age/q.duration):arenaEventProgress(q);
+  panel(left,h-5,w-left-11,2.5,1.25,'#ddd1b9');
+  if(ratio>0)panel(left,h-5,(w-left-11)*ratio,2.5,1.25,urgent?'#c95439':color);
+ }
+ g.restore();
+}
+// Draw ground marks before the actors. Nothing obscures the player or an
+// enemy's attack tell, even when they stand directly on the objective.
+function drawArenaEventWorld(g){
+ const q=P.arenaEvent;
+ if(!q||q.stage!==P.stage||q.kind==='fog'||ult.on)return;
+ const active=q.status==='active',won=q.status==='won';
+ if(!active&&(!won||q.resultAge>650))return;
+ const low=visualFX('lowFX'),time=low?0:q.age/1000;
+ const onScreen=(o,r)=>o.x>cam.x-r&&o.x<cam.x+W+r&&o.y>cam.y-r&&o.y<cam.y+H+r;
+ const color=EVENT_COLORS[q.kind],ink='#54412d',gold='#ecb34b';
+ const line=(x,y,X,Y,c,n=2)=>{g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=c;g.lineWidth=n;g.stroke();};
+ const poly=(points,c,stroke=ink,n=2)=>{
+  g.beginPath();g.moveTo(...points[0]);for(let i=1;i<points.length;i++)g.lineTo(...points[i]);
+  g.closePath();g.fillStyle=c;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=n;g.stroke();}
+ };
+ const oval=(x,y,w,h,c,stroke,n=2)=>{
+  g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fillStyle=c;g.fill();
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=n;g.stroke();}
+ };
+ const star=(x,y,size)=>{
+  g.save();g.translate(x,y);g.scale(size,size);
+  poly([[0,-1.3],[.22,-.28],[1,0],[.22,.28],[0,1.3],[-.22,.28],[-1,0],[-.22,-.28]],'#fff9cd','#c7882b',.18);g.restore();
+ };
+ g.save();g.lineJoin='round';g.lineCap='round';
+ if(!active){
+  if(!low&&onScreen(q,100)){
+   const k=q.resultAge/650,r=22+60*k;
+   g.globalAlpha=1-k;oval(q.x,q.y,r,r*.75,'#eed65b19','#e0a039',3);
+   for(let i=0;i<8;i++){
+    const a=6.283*i/8;star(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r*.75-24*k,6-3*k);
+   }
+  }
+ }else if(q.kind==='hunt'||q.kind==='ambush'){
+  const hunt=q.kind==='hunt';
+  for(const e of enemies){
+   if(e.huntStage!==q.stage||e.hp<=0||!onScreen(e,90))continue;
+   const x=e.x,y=e.y+e.r*1.35,r=e.r+5;
+   oval(x,y,r,r*.39,'#b9632e28','#fff2c7',4);
+   oval(x,y,r,r*.39,'transparent',color,2);
+   g.save();g.translate(x,e.y-e.r*2.7-12+Math.sin(time*5)*1.6);
+   if(hunt){
+    poly([[-10,-10],[10,-10],[10,-2],[0,5],[-10,-2]],color,'#56352b');
+    poly([[-7,-8],[-1,-5],[6,-8],[0,-1]],'#ffdb80',null);
+   }else poly([[-7,-6],[0,-3],[7,-6],[7,-1],[0,4],[-7,-1]],'#fbc35a',color);
+   g.restore();
+  }
+ }else if(onScreen(q,q.radius+25)){
+  g.translate(q.x,q.y);
+  if(q.kind==='outpost'){
+   const r=q.radius,progress=arenaEventProgress(q),inside=Math.hypot(P.x-q.x,P.y-q.y)<=r;
+   oval(0,0,r,r,inside?'#6da3793d':'#619f8525','#fdf4d7',4);
+   g.setLineDash([9,6]);oval(0,0,r,r,'transparent',color,2.5);g.setLineDash([]);
+   if(progress>0){
+    g.beginPath();g.arc(0,0,r-4,-Math.PI/2,Math.PI*2*progress-Math.PI/2);
+    g.lineWidth=5;g.strokeStyle=color;g.stroke();g.lineWidth=2;g.strokeStyle='#ffdc78';g.stroke();
+   }
+   for(let i=0;i<4;i++){
+    g.save();g.rotate(i*Math.PI/2);
+    poly([[-5,-r-6],[5,-r-6],[0,-r+2]],'#efbd59',ink,1.5);g.restore();
+   }
+   // The pennant rises as the player gains control of the post.
+   oval(0,2,23,6,'#60452729');
+   line(0,0,0,-66,ink,5);line(0,0,0,-66,'#c79d64',2);
+   oval(0,-68,3.8,3.8,gold,ink,1.8);
+   const y=-42-progress*21,sway=Math.sin(time*4)*2;
+   poly([[1,y],[17,y-2],[40,y+sway],[33,y+10+sway],[39,y+21+sway],[20,y+19],[1,y+21]],color);
+   poly([[16,y+2],[22,y+9],[16,y+15],[10,y+9]],'#ffdb7b',null);
+   line(2,y+2,2,y+18,'#f3d37e',2);
+   poly([[-15,1],[-10,-6],[4,-7],[10,3]],'#a49376');
+   poly([[2,3],[8,-5],[14,-3],[17,3]],'#d6c597');
+  }else if(q.kind==='chest'){
+   const r=q.radius;
+   oval(0,0,r,r,'#e6b4481f');
+   g.setLineDash([5,6]);oval(0,0,r,r,'transparent','#b77f28',2);g.setLineDash([]);
+   oval(0,4,30,8,'#734d282a');
+   g.translate(0,-2+Math.sin(time*3)*2);
+   poly([[-22,-21],[22,-21],[20,1],[-20,1]],'#ae662d');
+   poly([[-24,-17],[-23,-28],[-17,-34],[15,-34],[23,-28],[24,-17]],gold);
+   line(-18,-29,18,-29,'#ffe692',3);
+   line(-18,-5,18,-5,'#df9740',3);
+   for(const side of [-1,1]){
+    const x=side*15;
+    poly([[x-3,-33],[x+3,-33],[x+4,0],[x-3,0]],'#f2c965',ink,1.5);
+    oval(x,-9,1.4,1.4,ink);
+   }
+   line(-23,-17,23,-17,ink,5);line(-23,-17,23,-17,'#ffd56d',2);
+   poly([[0,-25],[8,-17],[0,-8],[-8,-17]],'#ffe695');
+   poly([[0,-22],[4,-17],[0,-12],[-4,-17]],'#3c8174',null);
+   if(!low){
+    star(-23,-35,5+Math.sin(time*4)*1.5);star(28,-21,4+Math.cos(time*4)*1.5);
+    star(8,-42,3+Math.sin(time*3)*1.3);
+   }
+  }
+ }
+ g.restore();
+}
+function drawArenaEventVeil(g){
+ const q=P.arenaEvent;
+ if(!q||q.kind!=='fog'||q.stage!==P.stage||ult.on)return;
+ const fade=q.status==='active'?Math.min(1,q.age/900):Math.max(0,1-q.resultAge/700);
+ if(fade<=0)return;
+ // The centre always stays clear. A soft cover at the edge keeps distant
+ // attackers visible enough to anticipate their movement.
+ const cx=P.x-cam.x,cy=P.y-cam.y,reach=Math.max(150,Math.min(345,Math.min(W,H)*.54));
+ const low=visualFX('lowFX'),opacity=low?.63:.8;
+ g.save();g.globalAlpha=fade*opacity;
+ const mist=g.createRadialGradient(cx,cy,reach*.49,cx,cy,reach*1.36);
+ mist.addColorStop(0,'rgba(188,204,205,0)');mist.addColorStop(.54,'rgba(172,192,201,.59)');mist.addColorStop(1,'#93a9b5');
+ g.fillStyle=mist;g.fillRect(0,0,W,H);
+ if(!low){
+  g.lineCap='round';g.strokeStyle='#ebf3ee';g.globalAlpha=fade*.22;
+  for(let i=0;i<12;i++){
+   const y=H*((i+.5)/12)+Math.sin(q.age/1000+i)*4;
+   const x=(i*197+q.age*(.019+.004*(i%3)))%(W+200)-150;
+   if(Math.hypot(x+55-cx,y-cy)<reach*.78)continue;
+   g.lineWidth=2+i%4;g.beginPath();g.moveTo(x,y);
+   g.quadraticCurveTo(x+31,y-5,x+62,y-2);g.lineTo(x+95+i%4*11,y-1);g.stroke();
+  }
+ }
+ g.restore();
 }
 
 /* ===== pets.js ===== */
@@ -6134,6 +6698,7 @@ function reset() {
   });
   if(typeof freshRunEconomy==='function')P.economy=freshRunEconomy();
   P.stageParts=0;
+  P.arenaEvent=null;P.arenaEventHistory=[];
   turrets = []; eggs = []; chicks = []; pendingPet = null; lastPetRoll = null; queuedLevels = 0;
   enemies = []; shots = []; orbs = []; puffs = []; pops = [];
   chests = []; mines = []; nades = []; ices = []; booms = []; pickups = []; corpses = [];
@@ -6482,6 +7047,8 @@ function enemyMovementIntent(e,tx,ty,dt){
 function popEnemy(e) {
   if (e.rewarded) return;
   e.rewarded = true;
+  if(e.huntStage&&typeof arenaHuntDefeated==='function')arenaHuntDefeated(e);
+  if(!e.boss&&typeof noteContractKill==='function')noteContractKill();
   if(!e.boss)P.redKills=(P.redKills||0)+1;
   gainXP(e.xp);
   if (e.xp >= 150)
@@ -8575,6 +9142,7 @@ function update(dt,activeMs=dt) {
   if(updateBossEncounter(dt))return;
   updateArenaSecrets(dt);
   updateWeaponDelivery(activeMs);
+  if(typeof updateArenaEvents==='function')updateArenaEvents(dt);
   if (P.stagePulse > 0) P.stagePulse = Math.max(0, P.stagePulse - dt);
   if (shake > 0) shake = Math.max(0, shake - dt * .045);
   if (xpBoost > 0) xpBoost -= dt;
@@ -11011,6 +11579,7 @@ function draw() {
   }
 
   drawNightTorches(ctx,L,R,T,B);
+  if(typeof drawArenaEventWorld==='function')drawArenaEventWorld(ctx);
   for (const h of pickups) {                     // бусты на карте
     if (!vis(h)) continue;
     drawPickup(ctx, h);
@@ -11276,6 +11845,7 @@ function draw() {
   ctx.textAlign = "left"; ctx.restore();
 
   drawBossNight(ctx);
+  if(typeof drawArenaEventVeil==='function')drawArenaEventVeil(ctx);
 
   if (ult.on) drawUltScreenFX(ctx);                    // лучи, вспышка и кино-полосы
   drawAbilityScreenFX(ctx);
@@ -11287,6 +11857,7 @@ function draw() {
   drawBossLootGuide(ctx);
   drawBossLootNotice(ctx);
   if(!ult.on)drawWeaponDeliveryHUD(ctx);
+  if(!ult.on&&typeof drawArenaEventHUD==='function')drawArenaEventHUD(ctx);
 }
 
 /* ===== menu-scene.js ===== */
@@ -11569,13 +12140,13 @@ function menuParrotPose(time,seed=menuHeroSeed,hero=menuHeroPose(time,seed)){
   y:anchor.y+anchor.bob+(shoulder.y-anchor.y-anchor.bob)*weight-75*Math.sin(Math.PI*flight)**2,
   bob:0,sniff:0,face:-1,perch:menuEase((weight-.6)/.4),front:true,moving:arriving||leaving};
 }
-function menuCanReact(){
+function menuCanReact(navigate=false){
  if(typeof settingsOpen==='function'&&settingsOpen())return false;
  if(typeof campDialogOpen==='function'&&campDialogOpen())return false;
  return typeof document!=='undefined'&&!document.getElementById('start')?.classList.contains('hidden')&&
   !menuDeparture&&
   !(typeof languageMenuActive!=='undefined'&&languageMenuActive)&&
-  !(typeof Playables!=='undefined'&&Playables.blocked)&&!menuMotionQuery?.matches&&
+  !(typeof Playables!=='undefined'&&Playables.blocked)&&(navigate||!menuMotionQuery?.matches)&&
   !(typeof tutorialOpen==='function'&&tutorialOpen())&&!(typeof gameHelpOpen==='function'&&gameHelpOpen());
 }
 function menuReact(kind){
@@ -11583,6 +12154,7 @@ function menuReact(kind){
  menuReaction={kind,start:menuSceneTime};return true;
 }
 function menuHit(x,y,time=menuSceneTime){
+ if(typeof drawContractStand==='function'&&x>=90&&x<=231&&y>=443&&y<=541)return 'contracts';
  if(typeof drawCampRangeStand==='function'&&x>=742&&x<=828&&y>=422&&y<=491)return 'workshop';
  const dog=menuCompanionPose(MENU_COMPANIONS[2],time);
  if(Math.abs(x-dog.x)<49&&y>dog.y-60&&y<dog.y+12)return 'dog';
@@ -11597,14 +12169,22 @@ function menuPoint(event,rect){
  return {x:(event.clientX-rect.left-(rect.width-900*scale)/2)/scale,y:(event.clientY-rect.top-(rect.height-620*scale)/2)/scale};
 }
 if(typeof document!=='undefined'){
- const canvas=document.getElementById('menuScene');let press=null;
- canvas?.addEventListener('pointerdown',e=>{if(e.isPrimary!==false&&(!e.button||e.button===0)&&menuCanReact())press={x:e.clientX,y:e.clientY,id:e.pointerId};});
- canvas?.addEventListener('pointercancel',()=>{press=null;});
+ const canvas=document.getElementById('menuScene');let press=null,route=null;
+ canvas?.addEventListener('pointerdown',e=>{route=null;if(e.isPrimary!==false&&(!e.button||e.button===0)&&menuCanReact(true))press={x:e.clientX,y:e.clientY,id:e.pointerId};});
+ canvas?.addEventListener('pointercancel',()=>{press=null;route=null;});
  canvas?.addEventListener('pointerup',e=>{
   const start=press;press=null;if(!start||start.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;
+  if(!menuCanReact(true))return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
-  if(kind==='workshop'){e.preventDefault();e.stopPropagation();openCampPanel('campEquipment','range');return;}
+  // Opening a sheet on touch release would send the following click to its buttons.
+  if(kind==='contracts'||kind==='workshop'){route=kind;return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
+ });
+ canvas?.addEventListener('click',e=>{
+  const kind=route;route=null;if(!kind||!menuCanReact(true))return;
+  e.preventDefault();e.stopPropagation();
+  if(kind==='contracts')openCampPanel('campGoals','contracts');
+  else openCampPanel('campEquipment','range');
  });
  canvas?.addEventListener('keydown',e=>{const kind=e.key==='ArrowLeft'?'rack':e.key==='ArrowRight'?'chest':e.key==='Enter'||e.key===' '?'hero':null;if(kind){e.preventDefault();e.stopPropagation();menuReact(kind);}});
 }
@@ -11862,6 +12442,7 @@ function paintArenaCamp(g,w,h,time=0){
  drawMenuCampRewardDetails(g,time,campRewards);
  if(typeof drawCampMilestones==='function')drawCampMilestones(g,time);
  drawMenuScorePlaque(g);
+ if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
  const hero=menuHeroPose(time,menuHeroSeed,reaction),gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
  const floor=440+80*hero.depth,scale=3+1.4*hero.depth;
@@ -11895,6 +12476,7 @@ function paintArenaCamp(g,w,h,time=0){
  g.restore();g.vackyStableSketch=sketchMode;
 }
 function drawArenaMenu(now,force=false){
+ if(typeof tickContractClock==='function')tickContractClock();
  const menu=document.getElementById('start'),canvas=document.getElementById('menuScene');
  if(!canvas||!menu||menu.classList.contains('hidden'))return false;
  if(typeof Playables!=='undefined'&&Playables.blocked)return true;
@@ -11940,7 +12522,7 @@ function openGameHelp(topic,trigger){
   for(const key of ['intro','gearHint','cosmetic','trialHint']){const p=document.createElement('p');p.textContent=campText(key);body.appendChild(p);}
   if(typeof economyWallet==='function'){
    const p=document.createElement('p');
-   p.textContent=bossText('За пройденную обычную стадию ты получаешь 2 детали, за рюкзак босса — 8. Караван принимает детали из рюкзака. После победы или поражения остаток пополнит запас деталей в лагере.','Each cleared wave earns 2 parts, and a boss backpack holds 8. The caravan accepts parts from your current run. After victory or defeat, the remaining parts go to your camp balance.');
+   p.textContent=bossText('Волна +2 детали, событие +4, рюкзак босса +8. Трать их у каравана. После победы или поражения остаток уйдёт в лагерь. Награды за контракты сразу поступают в лагерь.','Wave +2 parts, event +4, boss backpack +8. Spend them at the caravan. Win or lose, the rest goes to camp. Contract rewards go straight to camp.');
    body.appendChild(p);
   }
  }
@@ -12089,6 +12671,121 @@ document.addEventListener("keydown",e=>{
  e.stopImmediatePropagation();
 },true);
 addEventListener("resize",positionTutorial);
+
+/* ===== camp-contracts.js ===== */
+"use strict";
+// Three signed orders on the camp stand correspond to the same three journal entries.
+let campGoalView='journal',contractMinute=-1,contractShownDay=-1;
+function drawContractStand(g){
+ const board=campProfile.contracts,day=contractDay(),ids=contractIds(day);
+ g.save();g.translate(161,519);g.lineCap='round';g.lineJoin='round';
+ const plank=(x,y,w,h,r,fill,line='#65472e',weight=3)=>{
+  g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();g.strokeStyle=line;g.lineWidth=weight;g.stroke();
+ };
+ g.fillStyle='#75532c2b';g.beginPath();g.ellipse(1,3,61,9,0,0,7);g.fill();
+ for(const x of [-39,30])plank(x,-44,9,48,3,'#b68a53');
+ plank(-54,-61,108,49,4,'#96623f');
+ plank(-57,-69,114,11,3,'#dcac68');
+ g.fillStyle='#805239';g.fillRect(-53,-57,106,4);
+ for(let i=0;i<3;i++){
+  const done=board?.day===day&&board.progress[i]===DAILY_CONTRACTS[ids[i]].target;
+  g.save();g.translate((i-1)*32,-51);g.rotate([.095,-.055,-.12][i]);
+  plank(-13,0,26,34,2,done?'#dce4bc':'#fff1c8','#67492f',2);
+  g.fillStyle=done?'#49644b':'#b14b32';g.beginPath();g.arc(0,1,3.8,0,7);g.fill();
+  if(done){g.beginPath();g.moveTo(-7,16);g.lineTo(-2,22);g.lineTo(7,11);g.lineWidth=4;g.strokeStyle='#49644b';g.stroke();}
+  else{g.fillStyle='#96673e';g.fillRect(-8,10,16,2.4);g.fillRect(-8,16,11,2.4);g.fillStyle='#b14b32';g.beginPath();g.arc(6,25,4,0,7);g.fill();}
+  g.restore();
+ }
+ for(const x of [-49,49]){g.fillStyle='#65472e';g.beginPath();g.arc(x,-63,2.1,0,7);g.fill();}
+ g.restore();
+}
+function contractInsignia(order){
+ const art=campNode('canvas');art.width=art.height=128;art.setAttribute('aria-hidden','true');
+ const g=art.getContext('2d'),id=order.id;
+ g.scale(2,2);g.lineJoin='round';g.lineCap='round';
+ const ink='#493728',dark=order.done?'#46604b':order.reward===10?'#85503f':order.reward===15?'#3e5e66':'#5f4b65';
+ const line=(points,fill,edge=ink,width=2.5)=>{
+  g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);
+  if(fill){g.closePath();g.fillStyle=fill;g.fill();}g.lineWidth=width;g.strokeStyle=edge;g.stroke();
+ };
+ const disc=(x,y,r,color)=>{g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill();};
+ line([[32,3],[57,12],[55,41],[45,52],[32,60],[19,52],[9,41],[7,12]],'#e4b962');
+ line([[32,8],[52,15],[50,39],[41,49],[32,54],[23,49],[14,39],[12,15]],dark,'#765535',1.5);
+ const cream='#fff0c8';
+ if(order.done)line([[21,31],[29,39],[44,23]],null,cream,5);
+ else if(id.startsWith('reds')){
+  disc(32,30,14,cream);disc(32,30,11,dark);disc(32,30,5,'#ffb17a');
+  for(const [x,y] of [[0,1],[0,-1],[1,0],[-1,0]])line([[32+x*9,30+y*9],[32+x*16,30+y*16]],null,cream,2.5);
+ }else if(id==='partner'){
+  for(const [x,y] of [[21,28],[28,22],[37,22],[44,28]])disc(x,y,3.6,cream);
+  for(const [x,y] of [[32,35],[27,38],[37,38]])disc(x,y,5.6,cream);
+ }else if(id==='event'||id==='events'){
+  line([[25,18],[25,43]],null,cream,3.5);
+  line([[25,19],[44,19],[39,25],[44,31],[25,31]],'#edba61',cream,2);
+  line([[21,43],[31,43]],null,cream,3);
+ }else{
+  line([[18,24],[26,29],[32,18],[38,29],[46,24],[42,37],[22,37]],'#f2bf57',cream);
+  line([[23,42],[41,42]],null,cream,3);disc(32,31,2.4,dark);
+ }
+ return art;
+}
+function tickContractClock(){
+ if(!campPanelActive||campActiveSection!=='campGoals')return;
+ const minute=Math.floor(Date.now()/60000);if(contractMinute===minute)return;
+ if(contractShownDay!==contractDay()){renderCampPanel();return;}
+ contractMinute=minute;
+ const left=1440-minute%1440,clock=document.getElementById('contractReset');
+ if(clock)clock.textContent=gameText('Смена через ','Resets in ')+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+}
+function renderContractTabs(content){
+ const orders=contractBoard(),count=orders.filter(o=>o.done).length;
+ const tabs=campNode('div',undefined,'camp-arsenal-tabs contract-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',campText('tasks'));
+ for(const [view,label] of [['journal',campText('journal')],['contracts',gameText('Контракты','Contracts')]]){
+  const button=campNode('button',label);button.id='campGoals-'+view;button.type='button';
+  if(view==='contracts')button.appendChild(campNode('span',count+'/3','contract-count'));
+  button.setAttribute('aria-pressed',String(campGoalView===view));
+  button.onclick=()=>{
+   if(!campPanelActive||campActiveSection!=='campGoals'||document.getElementById(button.id)!==button||campGoalView===view||(typeof Playables!=='undefined'&&Playables.blocked))return;
+   campGoalView=view;renderCampPanel();resetCampScroll();document.getElementById(button.id)?.focus({preventScroll:true});
+  };
+  tabs.appendChild(button);
+ }
+ content.appendChild(tabs);
+ contractShownDay=contractDay();contractMinute=-1;
+ if(campGoalView!=='contracts')return;
+ const board=campNode('div',undefined,'contract-board');board.id='contractBoard';content.appendChild(board);
+ const bar=campNode('div',undefined,'contract-bar');board.appendChild(bar);
+ bar.appendChild(campNode('strong',count===3?gameText('Всё выполнено','All complete'):gameText('Заказы дня','Daily orders')));
+ const clock=campNode('span');clock.id='contractReset';bar.appendChild(clock);tickContractClock();
+ const list=campNode('ol');board.appendChild(list);
+ for(const order of orders){
+  const row=campNode('li',undefined,'contract-order'+(order.done?' is-done':''));list.appendChild(row);
+  row.appendChild(contractInsignia(order));
+  const copy=campNode('div');row.appendChild(copy);copy.appendChild(campNode('strong',order.title));
+  const gauge=campNode('div',undefined,'contract-gauge'),progress=campNode('progress');copy.appendChild(gauge);
+  progress.max=order.target;progress.value=order.progress;progress.setAttribute('aria-label',order.title);
+  gauge.appendChild(progress);gauge.appendChild(campNode('span',order.done?gameText('Получено','Paid'):order.progress+'/'+order.target));
+  row.appendChild(createPartsBadge(order.reward,true));
+ }
+ board.appendChild(campNode('p',gameText('Только обычные забеги · Детали сразу в лагерь','Normal runs only · Parts go straight to camp')));
+}
+function renderRunReceipt(root){
+ const {earned,spent,banked,events}=P.economy,bonus=(events?.length||0)*4;
+ const paid=P.testRun||P.trial!=='normal'?[]:P.campRun?.contractsPaid||[];
+ const contracts=paid.reduce((sum,item)=>sum+item.reward,0),details=[];
+ const receipt=campNode('div',undefined,'camp-delivery');
+ receipt.appendChild(campNode('strong',gameText('В лагерь за забег','Banked this run')));
+ receipt.appendChild(createPartsBadge(banked+contracts,true));root.appendChild(receipt);
+ if(earned>bonus)details.push(gameText('Добыча','Loot')+' +'+(earned-bonus));
+ if(bonus)details.push(gameText('События','Events')+' +'+bonus);
+ if(contracts)details.push(gameText('Контракты','Contracts')+' +'+contracts);
+ if(spent)details.push(gameText('Караван','Caravan')+' −'+spent);
+ if(bonus||contracts||spent)receipt.appendChild(campNode('small',details.join(' · ')));
+ if(!P.testRun&&P.trial==='normal'&&!paid.length){
+  const next=contractBoard().find(o=>!o.done&&o.progress>0);
+  if(next)root.appendChild(campNode('p',next.title+' · '+next.progress+'/'+next.target,'camp-explainer'));
+ }
+}
 
 /* ===== camp-ui.js ===== */
 "use strict";
@@ -12271,6 +12968,7 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&arsenalView==='range'?'range':'weapons';
+ if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
  campExpandedGoal=null;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
@@ -12351,6 +13049,8 @@ function renderCampPanel(){
  const kitBar=text=>{const bar=campNode('div',undefined,'camp-kit-bar');bar.appendChild(campNode('span',campText('nextRunShort')));bar.appendChild(campNode('strong',text));content.appendChild(bar);};
  if(campActiveSection==='campGoals'){
  heading('campGoals',campText('journal'));
+ renderContractTabs(content);
+ if(campGoalView==='journal'){
  const earned=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length;
  const banner=campNode('div',undefined,'camp-progress-card');banner.appendChild(campIcon('medal'));
  const bannerCopy=campNode('div');bannerCopy.appendChild(campNode('strong',campText(earned===8?'champion':'campGrowing')));
@@ -12369,6 +13069,7 @@ function renderCampPanel(){
   const detail=campNode('div',undefined,'camp-quest-detail');detail.id='camp-goal-detail-'+goal.id;detail.hidden=!expanded;
   if(expanded){detail.appendChild(campNode('p',campText(goal.id)));detail.appendChild(campNode('span',campText('reward')+': '+campText(goal.id+'Reward'),'camp-reward-label'));}
   row.appendChild(detail);list.appendChild(row);
+ }
  }
  }
  const choose=(box,key,value,title,unlocked,reason,icon,modifier='')=>{
@@ -12473,15 +13174,9 @@ function confirmRunRestart(){
 }
 function renderCampResult(id){
  const root=document.getElementById(id);if(!root)return;root.innerHTML='';
- if(P.economy?.settled){
-   const {earned,spent,banked}=P.economy;
-   const receipt=campNode('div',undefined,'camp-delivery');
-   receipt.appendChild(campNode('span',bossText('Доставлено в лагерь','Delivered to camp')));
-   receipt.appendChild(createPartsBadge(banked,true));root.appendChild(receipt);
-   if(spent)root.appendChild(campNode('p',bossText('Собрано: ','Found: ')+earned+bossText(' · Потрачено у каравана: ',' · Spent at caravan: ')+spent,'camp-explainer'));
- }
- root.appendChild(campNode('strong',P.testRun?campText('test'):campStatus()?campText('journal'):campText('saved')));
- root.appendChild(campNode('p',campText(P.trial||'normal'),'camp-explainer'));
+ if(P.economy?.settled&&!campStatus())renderRunReceipt(root);
+ if(P.testRun)root.appendChild(campNode('strong',campText('test')));
+ else if(P.trial&&P.trial!=='normal')root.appendChild(campNode('p',campText(P.trial),'camp-explainer'));
  if(P.testRun)return;
  for(const goal of P.campRun?.unlocks||[])root.appendChild(campNode('p','✓ '+campText('new')+': '+campText(goal+'Reward'),'camp-new-unlock'));
  root.appendChild(campNode('p',campGoalText(campNextGoal())));
@@ -13231,6 +13926,7 @@ function captureRunCheckpoint(){
   props:props.map(p=>[p.kind,Math.round(p.x*10)/10,Math.round(p.y*10)/10,Math.round(p.r*10)/10]),
   secrets:arenaSecrets.map(s=>fields(s,['kind','x','y','r','lit','age'])),secretComplete:arenaSecretComplete,secretIssued:arenaSecretDropIssued,
   economy:P.economy?runCopy(P.economy):undefined,delivery:runCopy(weaponDelivery),
+  arenaEvents:typeof captureArenaEvents==='function'?captureArenaEvents():undefined,
   chests:chests.filter(c=>!c.dead&&!c.rewardGranted).slice(0,80).map(c=>fields(c,['x','y','a','rare','elite','compassReward','dropT','dropDuration','landT','item','rewardKind'])),
   pickups:pickups.slice(0,80).map(c=>fields(c,['x','y','a','kind'])),
   defeated:[...defeatedBossStages],logs:runCopy(bossRunLog),lastBoss:lastBossArchetype,boss,
@@ -13260,6 +13956,8 @@ function validateRunCheckpoint(q){
  for(const [key,range] of Object.entries(RUN_CLOCKS))n(q.clocks[key],...range);
  if(!Number.isInteger(q.clocks.queuedLevels)||!Number.isInteger(q.clocks.score)||p.redKills>q.clocks.score)bad();
  n(q.camp.kills,0,q.clocks.score);stages(q.camp.bosses);if(q.camp.won!==false||typeof q.camp.shotgunOnly!=='boolean')bad();
+ if(typeof validateRunContracts==='function')validateRunContracts(q.camp,p,q.economy);
+ if(typeof validateArenaEvents==='function')validateArenaEvents(q.arenaEvents,p,q.economy);
  one(q.camp.weapon,ARSENAL_BRANCHES);list(q.camp.unlocks,8).forEach(id=>one(id,CAMP_GOALS.map(g=>g.id)));
  if(q.pet!==null){const pet=q.pet;if(!obj(pet))bad();one(pet.type,Object.keys(PETS));n(pet.lvl,1,PET_MAX);if(!Number.isInteger(pet.lvl))bad();for(const k of ['hp','dead','cd','drop','recall'])n(pet[k],k==='hp'?0:-1e5,1e6);}
  one(q.lastPetRoll,[null,...Object.keys(PETS)]);
@@ -13293,12 +13991,14 @@ function loadRunCheckpoint(){
  // An admin-modified run must never become a ranked public continuation.
  if(q.player.testRun&&!Playables.testStorage){runSaveReadOnly=true;runSaveNotice='unreadable';return false;}
  Object.assign(P,q.player,{gear:{...q.player.gear},campRun:runCopy(q.camp),runWon:false,rankingRecorded:false,rankingQueued:false});
- if(q.economy)P.economy=runCopy(q.economy);
+ if(q.economy)P.economy={events:[],...runCopy(q.economy)};
  applyGear();P.hurt=1500;P.seen={x:P.x,y:P.y};pointer={x:P.x,y:P.y,active:false};
  ({t,spawnT,shotT,eliteT,chestT,healT,score,xpBoost,queuedLevels}=q.clocks);ult.charge=q.clocks.charge;
+ if(!P.campRun.contracts&&typeof beginRunContracts==='function')beginRunContracts(P.campRun);
  if(q.pet){P.pet=Object.assign(makePet(q.pet.type),q.pet);P.pet.hpMax=petStats(P.pet).hp;P.pet.hp=Math.min(P.pet.hp,P.pet.hpMax);}
  props=q.props.map(([kind,x,y,r])=>{const pts=[],count=kind==='rock'?7:6;for(let j=0;j<count;j++){const a=j/count*6.283,rr=r*(.78+hash(x+j,y)*.34);pts.push([Math.cos(a)*rr,Math.sin(a)*rr]);}return {kind,x,y,r,pts,seed:hash(x,y)};});
  arenaSecrets=runCopy(q.secrets);arenaSecretComplete=q.secretComplete;arenaSecretDropIssued=q.secretIssued;weaponDelivery=runCopy(q.delivery);
+ if(typeof restoreArenaEvents==='function')restoreArenaEvents(q.arenaEvents);
  chests=runCopy(q.chests);pickups=runCopy(q.pickups);buildNightScenery();nightFade=isBossStage(P.stage)?1:0;
  for(const s of q.defeated)defeatedBossStages.add(s);bossRunLog=runCopy(q.logs);lastBossArchetype=q.lastBoss;
  for(const s of q.collected)bossLootCollected.add(s);bossLoot=q.bags[0]?runCopy(q.bags[0]):null;bossLootWaiting.push(...runCopy(q.bags.slice(1)));
@@ -13369,6 +14069,7 @@ function adminJump(stage,type=null){
  if(!Number.isInteger(stage)||stage<1||stage>20||type!==null&&!CAMP_BOSSES.includes(type))return false;
  return adminBattle(()=>{
   enemies=[];bossMarks=[];bossProjectiles=[];stageBoss=null;dragonAssist=null;dragonAssistWait=0;resetEnemyHazards();
+  P.arenaEvent=null;
   // Jumping bypasses earlier gates, but creates no fictitious boss kills or rewards.
   defeatedBossStages.clear();for(const n of [5,10,15,20])if(n<stage)defeatedBossStages.add(n);
   enterRunStage(stage);
@@ -13377,6 +14078,23 @@ function adminJump(stage,type=null){
    stageBoss.spec=spec;Object.assign(stageBoss.enemy,{bossSpec:spec,r:spec.r,speed:spec.speed});lastBossArchetype=type;
   }
  });
+}
+function adminEventAvailable(kind){
+ if(!running)return true;
+ const paid=P.economy.events;
+ return paid.length<ARENA_EVENT_STAGES.length&&!P.arenaEventHistory.some(h=>h.kind===kind&&paid.includes(h.stage));
+}
+function adminEvent(kind){
+ if(!adminAllowed()||adminConflict()||!Object.hasOwn(ARENA_EVENT_RULES,kind)||!adminEventAvailable(kind))return false;
+ return runSaveAction(()=>{
+  if(!running&&!adminStart())return false;
+  const stage=ARENA_EVENT_STAGES.find(n=>!P.economy.events.includes(n));
+  if(!adminJump(stage))return false;
+  // Keep the paid events and never credit an already completed objective again.
+  P.arenaEventHistory=P.arenaEventHistory.filter(h=>P.economy.events.includes(h.stage));
+  P.stageMs=ARENA_EVENT_OPEN;P.stagePulse=0;
+  return startArenaEvent(kind);
+ },true);
 }
 function adminDefeatBoss(){
  if(!stageBoss||stageBoss.enemy.rewarded)return false;
@@ -13472,6 +14190,8 @@ function initAdminUI(){
  button(grid,'Первый запуск с обучением',()=>adminStart(true),()=>!running);
  button(grid,'Завершить поражением',()=>adminBattle(()=>gameOver()),()=>running);
  button(grid,'Открыть задания / экипировку',adminViewCamp);
+ grid=group('События арены','Быстрый старт события. В тестовом забеге контракты и рейтинг отключены.');
+ for(const kind of Object.keys(ARENA_EVENT_RULES))button(grid,arenaEventTitle(kind),()=>adminEvent(kind),()=>adminEventAvailable(kind)).id='adminEvent-'+kind;
  grid=group('Питомцы');
  for(const [type,label] of [['dog','Выдать собаку · минипушка'],['cat','Выдать кота · когти'],['boar','Выдать кабана'],['mole','Выдать крота'],['chicken','Выдать курицу'],['parrot','Выдать попугая']]){
   button(grid,label,()=>adminBattle(()=>{P.pet=makePet(type);pushOut(P.pet);}),()=>running);
@@ -13681,6 +14401,7 @@ function hudNoticePriority(){
   if(P.stagePulse>0)return 'stage';
   if(typeof abilityBursts!=='undefined'&&abilityBursts.length)return 'ability';
   if(typeof caravanInReach==='function'&&caravanInReach())return 'caravan';
+  if(typeof arenaEventNoticeActive==='function'&&arenaEventNoticeActive())return 'event';
   return '';
 }
 function hudWorldLabelRect(cx,cy,width,height=23){
@@ -13691,7 +14412,9 @@ function hudWorldLabelRect(cx,cy,width,height=23){
     {x:safe.left+12,y:H-l.bottom-112,w:92,h:98},
     {x:W/2-38,y:H-l.bottom-84,w:76,h:80},
     {x:W-safe.right-104,y:H-l.bottom-180,w:94,h:164}];
-  if(hudNoticePriority()||(typeof weaponDelivery!=='undefined'&&['flying','ground'].includes(weaponDelivery?.state)))blocked.push(l.notice);
+  const notice=hudNoticePriority();
+  if(notice==='event'&&typeof arenaEventHUDRect==='function')blocked.push(arenaEventHUDRect());
+  else if(notice||(typeof weaponDelivery!=='undefined'&&['flying','ground'].includes(weaponDelivery?.state)))blocked.push(l.notice);
   if(typeof stageBoss!=='undefined'&&stageBoss?.enemy?.hp>0)blocked.push(l.boss);
   if(P.abilityMenuOpen)blocked.push({x:W-safe.right-310,y:H-l.bottom-190,w:284,h:80});
   const minX=safe.left+8,maxX=W-safe.right-width-8,minY=safe.top+8,maxY=H-l.bottom-height-8;
@@ -13887,6 +14610,7 @@ function radar(){
  for(const q of turrets)dot(q,'#57945c',2);
  if(P.pet&&P.pet.dead<=0)dot(P.pet,'#398abc',2);
  if(!radarNear)drawAltarRadar(g,x,y,S/WORLD);
+ if(typeof drawArenaEventRadar==='function')drawArenaEventRadar(g,dot);
  const p=radarPoint(P.x,P.y);g.translate(p.x,p.y);g.rotate(P.aim||0);g.fillStyle='#d97627';g.strokeStyle='#fff9e9';g.lineWidth=1.2;
  g.beginPath();g.moveTo(5,0);g.lineTo(-3,-3.7);g.lineTo(-1,0);g.lineTo(-3,3.7);g.closePath();g.fill();g.stroke();g.restore();
 }

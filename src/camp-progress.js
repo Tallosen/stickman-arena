@@ -18,9 +18,94 @@ const CAMP_GOALS=[
  {id:'clean',target:1,value:p=>p.clean,reward:'lantern'},
  {id:'trial',target:1,value:p=>Object.keys(p.trialWins).length,reward:'ember'}
 ];
+// Everyone sees the same three contracts for a UTC date. Reaching the target
+// is also the payment flag, persisted together with the camp balance.
+const DAILY_CONTRACTS={
+ reds100:{title:['Победи 100 красных','Defeat 100 reds'],target:100,reward:10},
+ reds150:{title:['Победи 150 красных','Defeat 150 reds'],target:150,reward:10},
+ reds200:{title:['Победи 200 красных','Defeat 200 reds'],target:200,reward:10},
+ partner:{title:['Победи босса с питомцем','Beat a boss with a pet'],target:1,reward:15},
+ event:{title:['Заверши событие арены','Complete an arena event'],target:1,reward:15},
+ bosses:{title:['Победи двух боссов','Beat two bosses'],target:2,reward:15},
+ clean10:{title:['Победи босса 10-й стадии без урона','Beat the stage 10 boss without taking damage'],target:1,reward:25},
+ boss15:{title:['Победи босса 15-й стадии','Beat the stage 15 boss'],target:1,reward:25},
+ events:{title:['Заверши два события за забег','Complete two events in one run'],target:2,reward:25}
+};
+const CONTRACT_ROTATION=[['reds100','partner','clean10'],['reds150','event','boss15'],['reds200','bosses','events']];
+function contractDay(){return Math.floor(Date.now()/86400000);}
+function contractIds(day){return CONTRACT_ROTATION[day%CONTRACT_ROTATION.length];}
+function contractTitle(id){const title=DAILY_CONTRACTS[id].title;return typeof gameText==='function'?gameText(...title):title[0];}
+function emptyContracts(day=contractDay()){return {day,progress:[0,0,0]};}
+function contractBoard(profile=campProfile){
+ const day=contractDay(),board=profile.contracts;
+ return contractIds(day).map((id,i)=>{
+  const {target,reward}=DAILY_CONTRACTS[id],progress=board?.day===day?board.progress[i]:0;
+  return {id,title:contractTitle(id),progress,target,reward,done:progress===target};
+ });
+}
+function contractCount(n,max){return Number.isSafeInteger(n)&&n>=0&&n<=max;}
+function readContracts(board){
+ if(!contractCount(board?.day,1e8)||!Array.isArray(board.progress)||board.progress.length!==3||
+   !contractIds(board.day).every((id,i)=>contractCount(board.progress[i],DAILY_CONTRACTS[id].target)))throw Error('Invalid contract board');
+ return {day:board.day,progress:[...board.progress]};
+}
+function validateRunContracts(run,player,economy){
+ if(!Object.hasOwn(run,'contracts')&&!Object.hasOwn(run,'contractsPaid'))return; // pre-contract save
+ const mark=run.contracts,paid=run.contractsPaid;
+ if(!contractCount(mark?.day,1e8)||!contractCount(mark.redKills,player.redKills)||
+   !contractCount(mark.events,economy?.events?.length||0)||!contractCount(mark.eventBase,mark.events)||
+   !Array.isArray(paid)||paid.length>24||!paid.every(o=>typeof o?.id==='string'&&Object.hasOwn(DAILY_CONTRACTS,o.id)&&o.reward===DAILY_CONTRACTS[o.id].reward))throw Error('Invalid run contracts');
+}
+function beginRunContracts(run){
+ const events=P.economy?.events?.length||0;
+ run.contracts={day:contractDay(),redKills:P.redKills||0,events,eventBase:events};
+ run.contractsPaid=[];
+}
+function rollRunContracts(mark,day){
+ if(mark.day===day)return;
+ // A paused run can cross midnight. Today's first kill or event counts, but
+ // yesterday's totals must not carry over to the new board.
+ mark.day=day;mark.redKills=P.redKills||0;mark.eventBase=mark.events;
+}
+// Called before the counter increments. Only the finishing kill forces a save.
+function noteContractKill(){
+ const run=P.campRun;
+ if(!run||P.testRun||P.trial!=='normal'||campReadOnly)return;
+ if(!run.contracts)beginRunContracts(run);
+ const mark=run.contracts,day=contractDay(),board=(campDraft||campProfile).contracts;
+ rollRunContracts(mark,day);
+ const progress=board?.day===day?board.progress[0]:0;
+ if(progress+(P.redKills||0)-mark.redKills+1===DAILY_CONTRACTS[contractIds(day)[0]].target&&typeof requestRunCheckpoint==='function')requestRunCheckpoint();
+}
+function checkpointContracts(next,run,fresh){
+ if(P.testRun||P.trial!=='normal')return;
+ if(!run.contracts)beginRunContracts(run);
+ const day=contractDay(),mark=run.contracts,kills=P.redKills||0,events=P.economy?.events?.length||0;
+ rollRunContracts(mark,day);
+ const reds=Math.max(0,kills-mark.redKills),completed=Math.max(0,events-mark.events);
+ mark.redKills=kills;mark.events=events;
+ if(next.contracts?.day>day)return; // A clock rollback cannot pay yesterday's contracts again.
+ if(next.contracts?.day!==day)next.contracts=emptyContracts(day);
+ if(!reds&&!fresh.length&&!completed)return;
+ const gains={partner:P.pet?fresh.length:0,event:completed,bosses:fresh.length,
+  clean10:fresh.some(b=>b.stage===10&&b.clean)?1:0,boss15:fresh.some(b=>b.stage===15)?1:0};
+ const progress=next.contracts.progress;
+ contractIds(day).forEach((id,i)=>{
+  const {target,reward}=DAILY_CONTRACTS[id];
+  if(progress[i]===target)return;
+  const value=id==='events'?Math.max(progress[i],events-mark.eventBase):progress[i]+(i===0?reds:gains[id]);
+  progress[i]=Math.min(target,value);
+  if(progress[i]===target){
+   next.parts=Math.min(1e9,next.parts+reward);
+   run.contractsPaid.push({id,reward});
+   if(run.contractsPaid.length>24)run.contractsPaid.shift();
+  }
+ });
+}
 function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
+  contracts:emptyContracts(),
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -53,6 +138,7 @@ function loadCamp(){
    if(!Object.hasOwn(s,key))continue;
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
+  if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   if(!Array.isArray(s.bossTypes)||!record(s.trialWins)||!record(s.best))throw Error('Invalid camp records');
@@ -115,6 +201,7 @@ function beginCampRun(){
  P.campStyle=campStyleOpen(campProfile.style)?campProfile.style:'classic';
  P.trial=campUnlocked('clear')&&CAMP_TRIALS.includes(campProfile.trial)?campProfile.trial:'normal';
  P.campRun={kills:0,bosses:[],won:false,unlocks:[],weapon:P.wtype,shotgunOnly:P.wtype==='shotgun'};
+ beginRunContracts(P.campRun);
  P.damageHits=0;
 }
 // Idempotent checkpoints. A failed write keeps its delta available for the next attempt.
@@ -128,6 +215,7 @@ function checkpointCamp(){
  if(run.shotgunOnly&&P.wtype==='shotgun')next.shotgunStage=Math.max(next.shotgunStage,Math.min(20,P.stage));
  const logs=typeof bossRunLog==='undefined'?[]:bossRunLog;
  const fresh=logs.filter(log=>!run.bosses.includes(log.stage));
+ checkpointContracts(next,run,fresh);
  for(const log of fresh){
   next.bosses=Math.min(1e9,next.bosses+1);
   if(log.stage===10)next.midBossWins=Math.min(1e9,next.midBossWins+1);

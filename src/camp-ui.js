@@ -178,6 +178,7 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&arsenalView==='range'?'range':'weapons';
+ if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
  campExpandedGoal=null;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
@@ -258,6 +259,8 @@ function renderCampPanel(){
  const kitBar=text=>{const bar=campNode('div',undefined,'camp-kit-bar');bar.appendChild(campNode('span',campText('nextRunShort')));bar.appendChild(campNode('strong',text));content.appendChild(bar);};
  if(campActiveSection==='campGoals'){
  heading('campGoals',campText('journal'));
+ renderContractTabs(content);
+ if(campGoalView==='journal'){
  const earned=CAMP_GOALS.filter(g=>campUnlocked(g.id)).length;
  const banner=campNode('div',undefined,'camp-progress-card');banner.appendChild(campIcon('medal'));
  const bannerCopy=campNode('div');bannerCopy.appendChild(campNode('strong',campText(earned===8?'champion':'campGrowing')));
@@ -276,6 +279,7 @@ function renderCampPanel(){
   const detail=campNode('div',undefined,'camp-quest-detail');detail.id='camp-goal-detail-'+goal.id;detail.hidden=!expanded;
   if(expanded){detail.appendChild(campNode('p',campText(goal.id)));detail.appendChild(campNode('span',campText('reward')+': '+campText(goal.id+'Reward'),'camp-reward-label'));}
   row.appendChild(detail);list.appendChild(row);
+ }
  }
  }
  const choose=(box,key,value,title,unlocked,reason,icon,modifier='')=>{
@@ -380,15 +384,9 @@ function confirmRunRestart(){
 }
 function renderCampResult(id){
  const root=document.getElementById(id);if(!root)return;root.innerHTML='';
- if(P.economy?.settled){
-   const {earned,spent,banked}=P.economy;
-   const receipt=campNode('div',undefined,'camp-delivery');
-   receipt.appendChild(campNode('span',bossText('Доставлено в лагерь','Delivered to camp')));
-   receipt.appendChild(createPartsBadge(banked,true));root.appendChild(receipt);
-   if(spent)root.appendChild(campNode('p',bossText('Собрано: ','Found: ')+earned+bossText(' · Потрачено у каравана: ',' · Spent at caravan: ')+spent,'camp-explainer'));
- }
- root.appendChild(campNode('strong',P.testRun?campText('test'):campStatus()?campText('journal'):campText('saved')));
- root.appendChild(campNode('p',campText(P.trial||'normal'),'camp-explainer'));
+ if(P.economy?.settled&&!campStatus())renderRunReceipt(root);
+ if(P.testRun)root.appendChild(campNode('strong',campText('test')));
+ else if(P.trial&&P.trial!=='normal')root.appendChild(campNode('p',campText(P.trial),'camp-explainer'));
  if(P.testRun)return;
  for(const goal of P.campRun?.unlocks||[])root.appendChild(campNode('p','✓ '+campText('new')+': '+campText(goal+'Reward'),'camp-new-unlock'));
  root.appendChild(campNode('p',campGoalText(campNextGoal())));

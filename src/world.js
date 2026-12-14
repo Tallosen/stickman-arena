@@ -143,6 +143,8 @@ function enemyMovementIntent(e,tx,ty,dt){
 function popEnemy(e) {
   if (e.rewarded) return;
   e.rewarded = true;
+  if(e.huntStage&&typeof arenaHuntDefeated==='function')arenaHuntDefeated(e);
+  if(!e.boss&&typeof noteContractKill==='function')noteContractKill();
   if(!e.boss)P.redKills=(P.redKills||0)+1;
   gainXP(e.xp);
   if (e.xp >= 150)

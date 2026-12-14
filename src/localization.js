@@ -24,7 +24,7 @@ function toggleGameSound(){
 }
 const UI_LABELS={
  settings:['Настройки','Settings'],
- bestStage:["Лучшая стадия","Best stage"],campHint:["Нажми на героя, собаку, стенд или сундук","Tap the hero, dog, weapon rack or chest"],
+ bestStage:["Лучшая стадия","Best stage"],campHint:["Доска слева — контракты · Мишень справа — тир","Tap the board for contracts or the target for the range"],
  mainMenu:["В ГЛАВНОЕ МЕНЮ","MAIN MENU"],newRun:["НОВЫЙ ЗАБЕГ","NEW RUN"],
  soundOn:["Включить звук","Enable sound"],soundOff:["Выключить звук","Mute sound"],soundHost:["Звук выключен площадкой","Sound disabled by platform"],saveSound:["Не удалось сохранить настройку звука.","Could not save sound preference."],
  stage:["Стадия","Stage"],level:["Уровень","Level"],defeated:["Побеждено","Defeated"],

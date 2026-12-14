@@ -68,8 +68,100 @@ setup(undefined,false,{bestClearMs:999000}).run(`fail=true;assert(!campChoose('w
 setup(undefined,false,{bestStage:20}).run(`assert(!campUnlocked('clear'));assert(!campWeaponOpen('sniper'));`);
 const qa=setup(undefined,true);qa.run(`Playables.testStorage=true;Playables.cloud=false;beginCampRun();P.testRun=true;P.runMs=1000;score=3500;bossRunLog=[{stage:5,id:'hunter',clean:true},{stage:10,id:'bruiser'},{stage:15,id:'hunter'}];assert(checkpointCamp());assert(campUnlocked('first'));assert(campUnlocked('crowd'));assert(campUnlocked('clean'));checkpointCamp();assert.equal(campProfile.bosses,3);assert.equal(campProfile.midBossWins,1);Playables.cloud=true;score=3600;assert(!checkpointCamp());assert.equal(campProfile.kills,3500);`);
 setup().run(`beginCampRun();P.runMs=100;score=40;fail=true;checkpointCamp();checkpointCamp();assert.equal(campProfile.kills,0);P.runMs=0;score=0;beginCampRun();P.runMs=100;score=30;checkpointCamp();fail=false;checkpointCamp();assert.equal(campProfile.kills,70);checkpointCamp();assert.equal(campProfile.kills,70);`);
+// Simulate UTC boundaries inside each VM without touching the host clock.
+const clock=`
+ let today=21000,requests=0;
+ Date.now=()=>today*86400000;
+ function requestRunCheckpoint(){requests++;}
+ function newRun(){
+   Object.assign(P,{runMs:1,stage:1,testRun:false,runWon:false,pet:null,redKills:0,economy:{events:[]}});
+   score=0;bossRunLog=[];beginCampRun();
+ }
+ function reds(n){for(let i=0;i<n;i++){noteContractKill();P.redKills++;score++;}}
+ function boss(stage,clean=false){P.stage=stage;bossRunLog.push({stage,id:'hunter',clean});checkpointCamp();}
+ function complete(stage){P.economy.events.push(stage);checkpointCamp();}
+ function progress(){return contractBoard().map(o=>o.progress);}
+`;
+for(const cloud of [false,true]){
+ const first=setup(undefined,cloud);
+ first.run(clock+`
+ campProfile=blankCamp();newRun();
+ assert.deepEqual(contractBoard().map(o=>o.id),['reds100','partner','clean10']);
+ assert.deepEqual(contractBoard().map(o=>o.reward),[10,15,25]);
+ assert(contractBoard().every(o=>!o.done&&/[А-Яа-я]/.test(o.title)));
+ globalThis.gameText=(ru,en)=>en;
+ assert(contractBoard().every(o=>o.title&&!/[А-Яа-я]/.test(o.title)));
+ score=900;reds(71);boss(5,true);boss(10,false);
+ assert.deepEqual(progress(),[71,0,0]);assert.equal(campProfile.parts,0);
+ newRun();reds(28);assert.equal(requests,0);reds(1);assert.equal(requests,1);
+ fail=true;assert(!checkpointCamp());assert(!checkpointCamp());assert.equal(campProfile.parts,0);
+ assert.equal(campDraft.parts,10);assert.equal(P.campRun.contractsPaid.length,1);
+ fail=false;assert(retryCampSave());assert(checkpointCamp());assert.equal(campProfile.parts,10);
+ P.pet={type:'dog'};boss(5);boss(10,true);reds(300);checkpointCamp();checkpointCamp();
+ assert.deepEqual(progress(),[100,1,1]);assert.equal(campProfile.parts,50);
+ assert.deepEqual(P.campRun.contractsPaid,[{id:'reds100',reward:10},{id:'partner',reward:15},{id:'clean10',reward:25}]);
+ validateRunContracts(P.campRun,P,P.economy);
+ `);
+ const second=setup(first.db.get('vacky_arena_camp_v1'),cloud);
+ second.run(clock+`
+ assert(!campReadOnly);assert(contractBoard().every(o=>o.done));newRun();reds(100);boss(10,true);
+ assert.equal(campProfile.parts,50);assert.equal(P.campRun.contractsPaid.length,0);
+ // Uncheckpointed kills from yesterday do not count towards today's first order.
+ reds(60);today++;assert.deepEqual(progress(),[0,0,0]);reds(1);checkpointCamp();assert.deepEqual(progress(),[1,0,0]);
+ assert.deepEqual(contractBoard().map(o=>o.id),['reds150','event','boss15']);
+ reds(149);complete(12);complete(17);boss(15);checkpointCamp();
+ assert.deepEqual(progress(),[150,1,1]);assert.equal(campProfile.parts,100);
+ today--;newRun();reds(200);P.pet={type:'boar'};boss(10,true);
+ assert.equal(campProfile.parts,100,'Clock rollback must not pay yesterday a second time');
+ today++;assert(contractBoard().every(o=>o.done));assert.equal(campProfile.parts,100);
+ // The single-run event contract measures the best run on the current day.
+ complete(2);today++;complete(7);checkpointCamp();
+ assert.deepEqual(progress(),[0,0,1]);newRun();complete(2);assert.deepEqual(progress(),[0,0,1]);
+ boss(5);reds(120);checkpointCamp();newRun();reds(80);boss(5);complete(2);checkpointCamp();
+ assert.deepEqual(progress(),[200,2,1]);assert.equal(campProfile.parts,125);
+ validateRunContracts(P.campRun,P,P.economy);complete(7);complete(12);
+ assert.deepEqual(progress(),[200,2,2]);assert.equal(campProfile.parts,150);
+ newRun();assert.equal(P.campRun.contractsPaid.length,0);assert.equal(P.campRun.contracts.events,0);
+ today++;P.trial='rush';P.pet={type:'dog'};reds(500);boss(10,true);
+ newRun();P.testRun=true;P.pet={type:'dog'};reds(500);boss(10,true);
+ assert.deepEqual(progress(),[0,0,0]);assert.equal(campProfile.parts,150);
+ `);
+}
+const oldCamp=JSON.parse(current);delete oldCamp.contracts;
+const restored=setup(JSON.stringify(oldCamp));
+restored.run(clock+`
+ assert(!campReadOnly);campProfile.contracts.day=today;newRun();
+ const legacy={};validateRunContracts(legacy,P);P.redKills=score=99;P.economy.events.push(2);
+ beginRunContracts(legacy);P.campRun={...P.campRun,...legacy};checkpointCamp();assert.deepEqual(progress(),[0,0,0]);
+ reds(1);checkpointCamp();assert.deepEqual(progress(),[1,0,0]);
+ const mark=P.campRun.contracts,paid=P.campRun.contractsPaid;
+ validateRunContracts(P.campRun,P,P.economy);
+ for(const change of [{day:-1},{redKills:101},{events:2},{eventBase:2},{events:-1},{events:.5}]){
+  assert.throws(()=>validateRunContracts({contracts:{...mark,...change},contractsPaid:paid},P,P.economy));
+ }
+ for(const receipts of [null,[null],[{id:'__proto__',reward:10}],[{id:'partner',reward:50}],Array(25).fill({id:'partner',reward:15})]){
+  assert.throws(()=>validateRunContracts({contracts:mark,contractsPaid:receipts},P,P.economy));
+ }
+ assert.throws(()=>validateRunContracts({contractsPaid:[]},P,P.economy));
+`);
+for(const contracts of [null,{day:-1,progress:[0,0,0]},{day:21000,progress:[1,1]},{day:21000,progress:[101,0,0]},{day:21000,progress:[1,1,.5]}]){
+ const raw=JSON.stringify({...oldCamp,contracts}),sample=setup(raw);
+ sample.run('assert(campReadOnly);assert(!retryCampSave());');assert.equal(sample.db.get('vacky_arena_camp_v1'),raw);
+}
+qa.run(clock+`campProfile=blankCamp();newRun();Playables.cloud=false;P.testRun=true;P.pet={type:'dog'};reds(200);boss(10,true);
+ assert.equal(campProfile.bosses,1);assert.deepEqual(progress(),[0,0,0]);assert.equal(campProfile.parts,0);`);
+console.log('PASS: daily UTC contracts, single-run events, exact payouts, rollback, persistence, legacy saves and QA isolation.');
 // Real gameplay hooks, including no-hit boss detection and trial enemy HP/speed.
 const h=require('./arena-harness.cjs')();h.box.assert=assert;h.run(code);
+h.run(`
+ Date.now=()=>21000*86400000;campProfile=blankCamp();let forced=0;
+ function requestRunCheckpoint(){forced++;}
+ reset();running=true;P.runMs=1000;P.redKills=score=99;spawn('basic');
+ const target=enemies[0];hit(target,9999);popEnemy(target);
+ assert.equal(P.redKills,100);assert.equal(forced,1);checkpointCamp();
+ assert.equal(campProfile.parts,10);assert(contractBoard()[0].done);checkpointCamp();
+ assert.equal(campProfile.parts,10);campProfile=blankCamp();
+`);
 h.run(`
 reset();running=true;P.runMs=1000;enterRunStage(5);assert.equal(stageBoss.enemy.campEntryHits,0);hurtHero(.5,{x:P.x+10,y:P.y});assert.equal(P.damageHits,1);
 stageBoss.enemy.hp=0;stageBoss.enemy.rewarded=true;updateRunProgress(0);assert.equal(bossRunLog[0].clean,false);assert(!campUnlocked('clean'));assert.equal(campProfile.bosses,1);

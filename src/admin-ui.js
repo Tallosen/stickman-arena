@@ -41,6 +41,7 @@ function adminJump(stage,type=null){
  if(!Number.isInteger(stage)||stage<1||stage>20||type!==null&&!CAMP_BOSSES.includes(type))return false;
  return adminBattle(()=>{
   enemies=[];bossMarks=[];bossProjectiles=[];stageBoss=null;dragonAssist=null;dragonAssistWait=0;resetEnemyHazards();
+  P.arenaEvent=null;
   // Jumping bypasses earlier gates, but creates no fictitious boss kills or rewards.
   defeatedBossStages.clear();for(const n of [5,10,15,20])if(n<stage)defeatedBossStages.add(n);
   enterRunStage(stage);
@@ -49,6 +50,23 @@ function adminJump(stage,type=null){
    stageBoss.spec=spec;Object.assign(stageBoss.enemy,{bossSpec:spec,r:spec.r,speed:spec.speed});lastBossArchetype=type;
   }
  });
+}
+function adminEventAvailable(kind){
+ if(!running)return true;
+ const paid=P.economy.events;
+ return paid.length<ARENA_EVENT_STAGES.length&&!P.arenaEventHistory.some(h=>h.kind===kind&&paid.includes(h.stage));
+}
+function adminEvent(kind){
+ if(!adminAllowed()||adminConflict()||!Object.hasOwn(ARENA_EVENT_RULES,kind)||!adminEventAvailable(kind))return false;
+ return runSaveAction(()=>{
+  if(!running&&!adminStart())return false;
+  const stage=ARENA_EVENT_STAGES.find(n=>!P.economy.events.includes(n));
+  if(!adminJump(stage))return false;
+  // Keep the paid events and never credit an already completed objective again.
+  P.arenaEventHistory=P.arenaEventHistory.filter(h=>P.economy.events.includes(h.stage));
+  P.stageMs=ARENA_EVENT_OPEN;P.stagePulse=0;
+  return startArenaEvent(kind);
+ },true);
 }
 function adminDefeatBoss(){
  if(!stageBoss||stageBoss.enemy.rewarded)return false;
@@ -144,6 +162,8 @@ function initAdminUI(){
  button(grid,'Первый запуск с обучением',()=>adminStart(true),()=>!running);
  button(grid,'Завершить поражением',()=>adminBattle(()=>gameOver()),()=>running);
  button(grid,'Открыть задания / экипировку',adminViewCamp);
+ grid=group('События арены','Быстрый старт события. В тестовом забеге контракты и рейтинг отключены.');
+ for(const kind of Object.keys(ARENA_EVENT_RULES))button(grid,arenaEventTitle(kind),()=>adminEvent(kind),()=>adminEventAvailable(kind)).id='adminEvent-'+kind;
  grid=group('Питомцы');
  for(const [type,label] of [['dog','Выдать собаку · минипушка'],['cat','Выдать кота · когти'],['boar','Выдать кабана'],['mole','Выдать крота'],['chicken','Выдать курицу'],['parrot','Выдать попугая']]){
   button(grid,label,()=>adminBattle(()=>{P.pet=makePet(type);pushOut(P.pet);}),()=>running);

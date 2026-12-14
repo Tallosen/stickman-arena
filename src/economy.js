@@ -35,13 +35,14 @@ function createPartsBadge(amount,gain=false){
   badge.appendChild(image);badge.appendChild(number);return badge;
 }
 function freshRunEconomy(){
-  return {earned:0,spent:0,rerolls:0,banked:0,settled:false,stages:[],bags:[],caravan:null};
+  return {earned:0,spent:0,rerolls:0,banked:0,settled:false,stages:[],bags:[],events:[],caravan:null};
 }
 function validateRunEconomy(e){
   const validSources=(list,allowed)=>Array.isArray(list)&&list.length<=allowed.length&&new Set(list).size===list.length&&list.every(n=>allowed.includes(n));
   const waves=Array.from({length:20},(_,i)=>i+1).filter(n=>n%5!==0);
   if(!e||!validSources(e.stages,waves)||!validSources(e.bags,[5,10,15,20])||
-     e.earned!==e.stages.length*2+e.bags.length*8||!Number.isSafeInteger(e.spent)||e.spent<0||e.spent>e.earned||
+     (Object.hasOwn(e,'events')&&!validSources(e.events,[2,7,12,17]))||
+     e.earned!==e.stages.length*2+e.bags.length*8+(e.events?.length||0)*4||!Number.isSafeInteger(e.spent)||e.spent<0||e.spent>e.earned||
      !Number.isInteger(e.rerolls)||e.rerolls<0||e.rerolls>3||e.rerolls*5>e.spent||e.settled!==false||e.banked!==0)throw Error('Invalid parts ledger');
   const c=e.caravan;
   if(c!==null&&(!c||![5,10,15].includes(c.stage)||!e.bags.includes(c.stage)||!Number.isFinite(c.x)||!Number.isFinite(c.y)||
@@ -58,6 +59,12 @@ function creditRunParts(stage,bag=false){
   events.push(stage);
   const amount=bag?8:2;e.earned+=amount;
   return amount;
+}
+function creditEventParts(stage){
+  const e=P.economy;
+  if(!e||e.settled||P.testRun&&!campTestProgressAllowed()||stage!==P.stage||![2,7,12,17].includes(stage)||e.events.includes(stage))return 0;
+  e.events.push(stage);e.earned+=4;
+  return 4;
 }
 function settleRunParts(){
   const e=P.economy;if(!e||e.settled)return;

@@ -663,6 +663,62 @@
 .camp-arsenal-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#786548;font:720 13px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
 .camp-arsenal-tabs button[aria-pressed=true]{color:#355647;border-bottom-color:#486a54}
 .camp-arsenal-tabs .camp-route-icon{width:18px;height:18px}
+.contract-tabs{gap:4px}
+.contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
+.contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
+.contract-tabs [aria-pressed=true] .contract-count{background:#43604e;color:#fff4d6}
+.contract-board{border-radius:16px;background:#eddab5;border:1px solid #aa8555;overflow:hidden;box-shadow:0 3px 0 #7856272b;color:#463521}
+.contract-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:13px 15px;background:linear-gradient(115deg,#314e41,#476957);border-bottom:3px solid #cb9447;color:#fff4da;font:800 16px/1.25 system-ui}
+#contractReset{color:#ffebbb;font:650 12px/1.3 system-ui;font-variant-numeric:tabular-nums}
+.contract-board ol{display:grid;gap:9px;list-style:none;margin:0;padding:10px}
+.contract-order{background:linear-gradient(115deg,#fffbef,#fff4da);border:1px solid #ba9967;box-shadow:0 2px 0 #bd935744;border-radius:12px;padding:12px 10px 12px 6px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;font:650 14px/1.35 system-ui}
+.contract-order>canvas{display:block;width:100%;height:auto}
+.contract-order strong{font:740 14px/1.32 system-ui}
+.contract-order .parts-badge{align-self:stretch;border-inline-start:1px dashed #c8a576;padding-inline-start:10px}
+.contract-gauge{display:flex;align-items:center;gap:8px;font:700 11px/1.2 system-ui;color:#785b33;margin-top:6px;font-variant-numeric:tabular-nums}
+.contract-gauge progress{appearance:none;flex:1;min-width:0;width:10px;height:7px;overflow:hidden;border:0;border-radius:10px;background:#ead9b9;accent-color:#cc792f}
+.contract-gauge progress::-webkit-progress-bar{background:#ead9b9}
+.contract-gauge progress::-webkit-progress-value{background:#d28738;border-radius:10px}
+.contract-order.is-done{background:#eff1db;border-color:#96a672}
+.contract-order.is-done .contract-gauge,.contract-order.is-done .parts-badge{color:#3f653e}
+.is-done .contract-gauge progress::-webkit-progress-value{background:#739454}
+.contract-board>p{margin:1px 5px 11px;color:#655031;text-align:center;font:650 12px/1.45 system-ui}
+.camp-delivery{row-gap:5px}
+.camp-delivery small{flex:1 0 100%;font:650 12px/1.35 system-ui;color:#62523a}
+@media(max-height:620px){
+ #over .camp-result-progress{padding:9px 2px 6px}
+ #over .camp-result-progress p{margin:4px 0}
+ #over .camp-result-actions{margin-top:9px}
+ #over .camp-result-panel #overHero{width:min(170px,48vw)}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel:has(.contract-tabs){position:relative}
+ #campPanel .contract-tabs{position:absolute;inset-block-start:3px;inset-inline-end:62px;z-index:3;width:min(320px,57%);margin:0;border-bottom:0}
+ #campPanel .contract-tabs button{font-size:12px}
+ #over{padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom))}
+ #over .camp-result-panel{width:min(750px,100%);display:grid;grid-template-columns:42% 1fr;align-items:center;gap:4px 12px;padding:12px}
+ #overTitle,#overHero,#stats,#overScoreStatus{grid-column:1;justify-self:center}
+ #overTitle{font-size:17px}
+ #over .camp-result-panel #overHero{width:min(190px,32vw)}
+ #over #overProgress{grid-column:2;grid-row:1/3;border-top:0;align-self:center}
+ #over .camp-result-actions{grid-column:2;grid-row:4;margin:0}
+ #over #btnOverRanking{grid-column:2;grid-row:3;justify-self:center}
+}
+@media(max-width:440px),(max-height:500px){
+ .contract-order{grid-template-columns:41px minmax(0,1fr) auto;gap:6px;padding:10px 7px 10px 3px}
+ .contract-order strong,.contract-order .parts-badge{font-size:13px}
+ .contract-order .parts-badge{padding-inline-start:6px}
+ .contract-board ol{gap:7px;padding:7px}
+ .contract-bar{padding:10px;font-size:14px}
+ .contract-board>p{font-size:11px;margin:2px 8px 8px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .contract-bar{padding:6px 10px}
+ .contract-order{padding-block:5px;grid-template-columns:32px minmax(0,1fr) auto}
+ .contract-board ol{gap:4px;padding:5px}
+ .contract-gauge{margin-top:3px}
+ .contract-board>p{margin:0 4px 5px}
+}
 .range-layout{display:grid;min-width:0;grid-template-areas:"heading" "board" "controls";grid-template-columns:minmax(0,1fr);border:1px solid #aa926c;border-radius:17px;background:#fff6e2;box-shadow:0 3px 0 #c6b28b60;overflow:hidden}
 .range-heading{grid-area:heading;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 12px 6px 7px;background:#e9dfc6}
 .range-modes{display:flex;align-items:center;gap:3px}
@@ -773,7 +829,7 @@
   <p data-i18n="tagline">Выживи 20 стадий. Собери снаряжение. Дойди до финала.</p>
   <canvas id="menuScene" width="900" height="620" role="button" tabindex="0" aria-describedby="menuBestScore" aria-label="Лагерь. Нажми на героя или собаку. Enter — помахать герою."></canvas>
   <span id="menuBestScore" style="position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Лучший счёт: 0</span>
-  <p class="menu-camp-hint" data-i18n="campHint">Нажми на героя, собаку, стенд или сундук</p>
+  <p class="menu-camp-hint" data-i18n="campHint">Доска слева — контракты · Мишень справа — тир</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
    <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
@@ -857,6 +913,8 @@
   <script type="text/vacky-module" src="src/economy.js"></script>
   <script type="text/vacky-module" src="src/map-art.js"></script>
   <script type="text/vacky-module" src="src/arena-secrets.js"></script>
+  <script type="text/vacky-module" src="src/arena-events.js"></script>
+  <script type="text/vacky-module" src="src/arena-event-art.js"></script>
   <script type="text/vacky-module" src="src/pets.js"></script>
   <script type="text/vacky-module" src="src/draw-pets.js"></script>
   <script type="text/vacky-module" src="src/ult.js"></script>
@@ -879,6 +937,7 @@
   <script type="text/vacky-module" src="src/menu-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-help.js"></script>
   <script type="text/vacky-module" src="src/tutorial.js"></script>
+  <script type="text/vacky-module" src="src/camp-contracts.js"></script>
   <script type="text/vacky-module" src="src/camp-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-range.js"></script>
   <script type="text/vacky-module" src="src/admin-ui.js"></script>

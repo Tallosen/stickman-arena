@@ -28,6 +28,8 @@ const exposed=`window.resumeTest={
  levelOffer:()=>activeLevelOffer,
  pendingDeadBoss:()=>runSaveAction(()=>{stageBoss.enemy.hp=0;stageBoss.enemy.rewarded=true;queuedLevels=1;offerCards();},true),
  record:()=>Playables.storage.getItem('vacky_arena_run_v1'),store:Playables.storage,
+ event:kind=>runSaveAction(()=>{P.stage=2;P.stageMs=13000;P.runMs=73000;return startArenaEvent(kind);}),
+ hold:ms=>runSaveAction(()=>{const q=P.arenaEvent;P.x=q.x;P.y=q.y;P.stageMs+=ms;P.runMs+=ms;updateArenaEvents(ms);},true),
  seed:()=>runSaveAction(()=>{
   P.runMs=301000;P.stageMs=12000;P.lvl=17;P.xp=127;P.redKills=122;score=123;
   Object.assign(P.gear,{gun:2,helm:2,jacket:1,gloves:2,boots:2,scope:1,clip:1,cape:1});
@@ -67,7 +69,7 @@ const exposed=`window.resumeTest={
  liveBoss:()=>runSaveAction(()=>{resetBossLoot();defeatedBossStages.clear();bossRunLog=[];P.stage=10;P.runMs=550000;stageBoss=null;enemies=[];startStageBoss();stageBoss.enemy.hp=Math.floor(stageBoss.enemy.maxhp*.41);},true)
 };return platformGameHooks();`;
 
-async function boot(db=new Map(),mode='local'){
+async function boot(db=new Map(),mode='local',day=20799){
  const qa=mode==='qa',cloud=mode==='playgama',version=fs.readFileSync(path.join(root,'src/config.js'),'utf8').match(/VERSION = "([^"]+)"/)[1];
  const file=qa?'dist/StickmanArena_v'+version+'_QA.html':cloud?'dist/playgama/index.html':'dist/index.html';
  const html=fs.readFileSync(path.join(root,file),'utf8'),elements=new Map(),events={},raf=new Map(),timers=new Map();let id=0,time=1000,fail=false,writeCount=0;
@@ -86,6 +88,8 @@ async function boot(db=new Map(),mode='local'){
   localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>{if(fail&&k.endsWith('vacky_atomic_v1'))throw Error('Test disk full');writeCount++;db.set(k,v);}},location:{reload:noop}};
  if(cloud)box.bridge={initialize:async()=>{},EVENT_NAME:{PAUSE_STATE_CHANGED:'pause',AUDIO_STATE_CHANGED:'audio'},platform:{id:'playgama',language:'ru',isAudioEnabled:false,isPaused:false,sendMessage:async()=>{},on:noop},
   storage:{get:async keys=>{assert.deepEqual([...keys],['vacky_profile_v1']);return [JSON.stringify({format:'vacky-playables',version:1,records:Object.fromEntries(db)})];},set:async(keys,values)=>{assert.deepEqual([...keys],['vacky_profile_v1']);if(fail)throw Error('Test cloud unavailable');const records=JSON.parse(values[0]).records;db.clear();for(const pair of Object.entries(records))db.set(...pair);writeCount++;}}};
+ // Freeze the UTC date across reloads. 20799 has the pet and clean-boss contracts.
+ box.Date=class extends Date{static now(){return day*86400000+time;}};
  box.window=box;vm.createContext(box);
  for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1].replace('return platformGameHooks();',exposed),box);
  const frame=async(ms=16)=>{time+=ms;const jobs=[...raf.values()];raf.clear();jobs.forEach(f=>f(time));await tick();};
@@ -118,8 +122,9 @@ async function exercise(mode){
  a.start();await tick();a.finale();await tick();h=await boot(h.db,mode);a=h.api;assert.equal(a.bags()[0].stage,20);await h.continue();assert(a.collect());await tick();assert.equal(a.pending().stage,20);
  h=await boot(h.db,mode);a=h.api;await h.continue();assert.equal(a.pending().stage,20,'Reload must reopen the unclaimed final choice');
  const reward=a.pending().options.find(o=>o.kind==='supply'),total=a.inventory[reward.key];assert(a.claimBossReward(reward.id));assert.equal(a.claimBossReward(reward.id),false);await tick();assert.equal(a.inventory[reward.key],total+1);
- assert.equal(a.camp().parts,16,'Two collected bags, from the lost and won runs, reach camp');
- const wins=a.camp().wins;h=await boot(h.db,mode);a=h.api;assert.equal(a.active().menuHasRun,false,'Victory closes the run');assert.equal(a.inventory[reward.key],total+1);assert.equal(a.camp().wins,wins);assert.equal(a.pending(),null);assert.equal(a.camp().parts,16);
+ assert.equal(beforeCamp.parts,25,'100 reds and a boss with a pet are paid directly to camp');
+ assert.equal(a.camp().parts,41,'Two collected bags on top of two paid contracts reach camp');
+ const wins=a.camp().wins;h=await boot(h.db,mode);a=h.api;assert.equal(a.active().menuHasRun,false,'Victory closes the run');assert.equal(a.inventory[reward.key],total+1);assert.equal(a.camp().wins,wins);assert.equal(a.pending(),null);assert.equal(a.camp().parts,41);
  // Confirmed restart replaces the previous checkpoint, without resetting stock.
  a.start();await tick();a.seed();await tick();a.returnToMainMenu();await tick();assert(a.requestRunRestart('menu'));assert(a.confirmRunRestart());await tick();const supply=copy(a.inventory);
  h=await boot(h.db,mode);a=h.api;assert(a.active().menuHasRun);assert.equal(a.P.stage,1);assert.equal(a.P.redKills,0);assert.equal(a.bags().length,0);assert.deepEqual(copy(a.inventory),supply);
@@ -139,6 +144,21 @@ async function exercise(mode){
  console.log('PASS checkpoint bundle '+mode+': fresh-realm resume, boss/rare rewards, spending, finale, death, restart, airdrop, live boss and save failure');
 }
 
+async function eventJourney(mode){
+ const reload=db=>boot(db,mode,20800);
+ let h=await reload(new Map()),a=h.api;a.start();a.ready();await tick();
+ assert(a.event('outpost'));await tick();a.hold(2100);await tick();
+ const unfinished=new Map(h.db);
+ h=await reload(h.db);a=h.api;assert.equal(a.P.arenaEvent.held,2100);assert.equal(a.wallet(),0);
+ await h.continue();h.fail(true);a.hold(2400);await tick();assert(a.blocked());
+ const prior=await reload(new Map(h.db));assert.equal(prior.api.camp().parts,0);assert.equal(prior.api.wallet(),0);
+ assert.equal(prior.api.record(),(await reload(unfinished)).api.record());
+ h.fail(false);await h.retry();h=await reload(h.db);a=h.api;assert.equal(a.wallet(),4);assert.equal(a.camp().parts,15);
+ assert.equal(a.P.arenaEvent,null);assert.deepEqual(copy(a.P.campRun.contractsPaid),[{id:'event',reward:15}]);
+ await h.continue();assert(!a.event('chest'),'Reload must not roll another event for this stage');a.die();await tick();
+ h=await reload(h.db);assert.equal(h.api.camp().parts,19,'Event and contract must each pay once after death');
+ console.log('PASS event and contract checkpoint '+mode);
+}
 async function economyJourney(mode){
  let h=await boot(new Map(),mode),a=h.api;
  a.start();a.ready();await tick();
@@ -169,7 +189,7 @@ async function economyJourney(mode){
 }
 (async()=>{
  for(const mode of ['local','qa','playgama']){
-  await exercise(mode);await economyJourney(mode);
+  await exercise(mode);await economyJourney(mode);await eventJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());
@@ -202,9 +222,11 @@ async function economyJourney(mode){
   assert.equal(p.reviveMs,type==='dog'?10000:8500);assert(!p.burstPending&&!p.swipeT);
  }
  const legacy=copy(baseline),camp=copy(valid.api.camp());delete legacy.economy;delete camp.parts;delete camp.rangeTier;delete camp.rangeBest;
+ delete legacy.arenaEvents;delete legacy.camp.contracts;delete legacy.camp.contractsPaid;delete camp.contracts;
  const migrated=await boot(new Map([[RUN_KEY,JSON.stringify(legacy)],['vacky_arena_camp_v1',JSON.stringify(camp)]]));
  assert(migrated.api.active().menuHasRun);assert.equal(migrated.api.wallet(),0);assert.equal(migrated.api.camp().parts,0);assert.equal(migrated.api.camp().kills,camp.kills);
  await migrated.continue();migrated.api.crossStage();await tick();assert.equal(migrated.api.wallet(),2);
+ assert.equal(migrated.api.camp().parts,0,'Legacy kills must not complete new contracts retroactively');
  for(const mutate of [q=>q.player.gear.gun=99,q=>q.player.hp=null,q=>q.pet.type='unknown',q=>q.delivery.weapon='invalid',q=>q.collected=[5],q=>q.clocks.queuedLevels=-1,q=>q.economy.earned=500,q=>q.economy.stages=[1,1]]){
   const q=copy(baseline);mutate(q);const raw=JSON.stringify(q),h=await boot(new Map([[RUN_KEY,raw]]));assert.equal(h.api.active().menuHasRun,false);assert.equal(h.api.record(),raw);
  }
