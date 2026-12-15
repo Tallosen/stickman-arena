@@ -49,6 +49,7 @@ function update(dt,activeMs=dt) {
   const lootScene=bossLootLocked();
   if(bossLoot)updateBossLoot(dt,activeMs);
   if(lootScene||bossLootLocked()||paused||!running)return;
+  if(P.roleState)updateRoleTimers(activeMs);
   updateDamageFeedback(activeMs);
   updateNightLighting(activeMs);
   if(!running)return;
@@ -71,11 +72,14 @@ function update(dt,activeMs=dt) {
   P.spinV = (P.spinV || 0) * .93;
   if (P.invT > 0) P.invT -= dt;
 
+  const walkX=P.x,walkY=P.y;
+  let walked=false;
   if (pointer.active && !ult.on && !dragonFinale) {
     const dx = pointer.x - P.x, dy = pointer.y - P.y, d = Math.hypot(dx, dy);
     if (d > 5) {
       const hs = P.hasteT > 0 ? 1.6 : 1;
       const v = Math.min(P.speed * hs * k, d);
+      walked=v>0;
       P.x += dx / d * v; P.y += dy / d * v; P.phase += .27 * hs * k;
       P.run += (1 - P.run) * .06 * k;          // плавно набирает
       P.stepT = (P.stepT || 0) - dt;
@@ -101,6 +105,7 @@ function update(dt,activeMs=dt) {
                   P.ghosts = P.ghosts.filter(g2 => g2.life > 0); }
   if (P.recoilT > 0) P.recoilT -= dt;
   pushOut(P);
+  if(P.role==='scout')scoutMovement(activeMs,walkX,walkY,walked);
   if (P.hurt > 0) P.hurt -= dt;
   P.orbA += .055 * k;
   cam.x = Math.max(0, Math.min(WORLD - W, P.x - W / 2));

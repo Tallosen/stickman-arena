@@ -66,6 +66,7 @@ names.push('camp-presentation','wardrobe-art','camp-range','wardrobe-shop');
 names.push('playables-transaction','run-checkpoint-bundle');
 names.push('gameplay-language','mobile-hud');
 names.push('arena-events');
+names.push('hero-roles');
 const startedAt=new Date().toISOString(),before=fingerprint();
 const version=fs.readFileSync(path.join(root,'src/config.js'),'utf8').match(/VERSION = "([^"]+)"/)[1];
 const artifacts=['dist/playgama/index.html','dist/playgama/playgama-bridge-config.json','dist/StickmanArena_v'+version+'_QA.html'];

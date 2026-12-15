@@ -61,7 +61,7 @@ function updateHeroFire(dt){
   if(P.wtype==='laser'&&P.gear.gun===4){updateLaserBeam(dt,near[0]);return;}
   shotT-=dt;if(shotT>0)return;
   // Carry the fraction of a frame, but never bank shots while there is no target.
-  shotT+=P.fireRate*(P.hasteT>0?.55:1);SFX.shot();
+  shotT+=P.fireRate*(P.hasteT>0?.55:1)*(P.roleState?.burst>0?.8:1);SFX.shot();
   P.muzzle=P.wtype==='minigun'?60:100;
   P.recoilT=['sniper','goldSniper'].includes(P.wtype)&&P.gear.gun>=2?170:['shotgun','dropShotgun'].includes(P.wtype)?140:80;
   const origin=heroGunTip(),a=Math.atan2(near[0].y-origin.y,near[0].x-origin.x);
@@ -86,7 +86,8 @@ function updateLaserBeam(dt,target){
  P.beamSoundT=(P.beamSoundT||0)-dt;if(P.beamSoundT<=0){SFX.shot();P.beamSoundT=150;}
  P.laserTick=(P.laserTick||0)+Math.max(0,dt);
  const ticks=Math.min(10,Math.floor(P.laserTick/100));P.laserTick-=ticks*100;
- if(ticks)for(const {e} of contacts)if(e.hp>0)hit(e,P.damage*1000/P.fireRate*.1*ticks*(P.hasteT>0?1/.55:1),e.x,e.y);
+ const rateBonus=P.roleState?.burst>0?1.25:1;
+ if(ticks)for(const {e} of contacts)if(e.hp>0)hit(e,P.damage*1000/P.fireRate*.1*ticks*(P.hasteT>0?1/.55:1)*rateBonus,e.x,e.y);
 }
 function backpackTargetInRange(s,e){return e.hp>0&&dist(e,s.anchor)<=s.range;}
 function heroShotContacts(s,x0,y0){

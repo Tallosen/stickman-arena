@@ -663,6 +663,51 @@
 .camp-arsenal-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#786548;font:720 13px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
 .camp-arsenal-tabs button[aria-pressed=true]{color:#355647;border-bottom-color:#486a54}
 .camp-arsenal-tabs .camp-route-icon{width:18px;height:18px}
+.route-roles{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-5 8 5v5l-8-5-8 5zm0 8 8-5 8 5v5l-8-5-8 5z'/%3E%3C/svg%3E")}
+.camp-arsenal-tabs:not(.contract-tabs){gap:4px}
+.camp-arsenal-tabs:not(.contract-tabs) button{flex:1;min-width:0;padding:4px}
+.role-standard{--unit:#526846}.role-assault{--unit:#a24e27}.role-guard{--unit:#396983}.role-scout{--unit:#276f62}
+.role-picker{display:grid;gap:12px}
+.role-banner{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;border:1px solid #b4925b;border-radius:16px;background:linear-gradient(108deg,#f7eaca 10%,#fffaec 75%);box-shadow:0 3px 0 #84612f29;overflow:hidden;text-align:start}
+.role-banner>canvas{display:block;width:100%;height:auto;max-height:225px;object-fit:contain;mask-image:linear-gradient(90deg,black 77%,transparent)}
+.role-info{min-width:0;padding:16px 14px 16px 4px;display:grid;justify-items:start;gap:8px;color:#403122;font:650 15px/1.35 system-ui}
+.role-info small{color:#82653c;font:750 11px/1.3 system-ui;letter-spacing:.04em}
+.role-info strong{color:var(--unit);font:850 clamp(19px,4.6vw,27px)/1.1 system-ui}
+.role-info .role-trade{display:inline-flex;padding:5px 8px;border-radius:8px;border:1px solid #dcb692;color:#883e28;background:#f9e3ce;font:720 12px/1.25 system-ui}
+.role-standard .role-trade{color:#46603d;border-color:#a6b380;background:#edf0d8}
+.role-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.role-choice{min-height:77px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 3px;position:relative;border-radius:13px;border:1px solid #bba076;background:#fff9eb;color:#57442d;box-shadow:0 3px 0 #c6aa7766;font:740 13px/1.25 system-ui;cursor:pointer;touch-action:manipulation}
+.role-choice canvas{display:block;width:58px;height:58px;max-width:100%}
+.role-choice[aria-pressed=true]{color:var(--unit);background:#fcf1cd;border-color:var(--unit);box-shadow:inset 0 0 0 1px var(--unit),0 3px 0 #b5986266}
+.role-choice[aria-pressed=true]::after{content:'✓';position:absolute;inset-block-start:5px;inset-inline-end:5px;border-radius:50%;width:17px;height:17px;line-height:17px;text-align:center;background:var(--unit);color:#fff8e4;font-weight:850}
+.role-current{font:650 12px/1.4 system-ui;text-align:center;color:#705839}
+@media(max-width:500px){
+ .role-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .role-choice{font-size:12px;min-height:78px}
+ .role-choice canvas{width:44px;height:44px}
+ .role-info{font-size:13px;gap:6px;padding:12px 9px 12px 2px}
+ .role-info .role-trade{font-size:11px;padding:4px 6px}
+ .camp-arsenal-tabs:not(.contract-tabs) button{gap:4px;font-size:12px;padding:4px 1px}
+}
+@media(max-width:500px) and (max-height:620px){
+ .role-picker{gap:7px}
+ .role-choice{min-height:64px;gap:2px;padding:5px 3px}
+ .role-choice canvas{width:37px;height:37px}
+ .role-info{font-size:12px;gap:5px;padding-block:9px}
+}
+@media(max-height:500px) and (min-width:501px) and (max-width:980px){
+ #campPanel:has(#campArsenal-roles){position:relative}
+ #campPanel .camp-arsenal-tabs:has(#campArsenal-roles){position:absolute;z-index:3;inset-block-start:3px;inset-inline-end:62px;width:min(370px,57%);margin:0;border-bottom:0}
+ #campPanel .camp-arsenal-tabs:has(#campArsenal-roles) button{font-size:12px;gap:4px;padding:4px 1px}
+ .role-picker{gap:7px}
+ .role-banner{grid-template-columns:32% minmax(0,1fr)}
+ .role-banner>canvas{max-height:min(43dvh,165px)}
+ .role-info{padding:7px;gap:4px;font-size:13px}
+ .role-info strong{font-size:19px}
+ .role-info .role-trade{padding-block:3px}
+ .role-choice{padding:6px 2px;gap:3px;min-height:62px;font-size:12px}
+ .role-choice canvas{width:36px;height:36px}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -908,6 +953,8 @@
   <script type="text/vacky-module" src="src/language-packs.js"></script>
   <script type="text/vacky-module" src="src/localization.js"></script>
   <script type="text/vacky-module" src="src/config.js"></script>
+  <script type="text/vacky-module" src="src/hero-roles.js"></script>
+  <script type="text/vacky-module" src="src/role-art.js"></script>
   <script type="text/vacky-module" src="src/camp-wardrobe.js"></script>
   <script type="text/vacky-module" src="src/camp-progress.js"></script>
   <script type="text/vacky-module" src="src/economy.js"></script>
@@ -937,6 +984,7 @@
   <script type="text/vacky-module" src="src/menu-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-help.js"></script>
   <script type="text/vacky-module" src="src/tutorial.js"></script>
+  <script type="text/vacky-module" src="src/role-picker.js"></script>
   <script type="text/vacky-module" src="src/camp-contracts.js"></script>
   <script type="text/vacky-module" src="src/camp-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-range.js"></script>

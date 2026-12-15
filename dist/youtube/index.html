@@ -664,6 +664,51 @@
 .camp-arsenal-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#786548;font:720 13px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
 .camp-arsenal-tabs button[aria-pressed=true]{color:#355647;border-bottom-color:#486a54}
 .camp-arsenal-tabs .camp-route-icon{width:18px;height:18px}
+.route-roles{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-5 8 5v5l-8-5-8 5zm0 8 8-5 8 5v5l-8-5-8 5z'/%3E%3C/svg%3E")}
+.camp-arsenal-tabs:not(.contract-tabs){gap:4px}
+.camp-arsenal-tabs:not(.contract-tabs) button{flex:1;min-width:0;padding:4px}
+.role-standard{--unit:#526846}.role-assault{--unit:#a24e27}.role-guard{--unit:#396983}.role-scout{--unit:#276f62}
+.role-picker{display:grid;gap:12px}
+.role-banner{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;border:1px solid #b4925b;border-radius:16px;background:linear-gradient(108deg,#f7eaca 10%,#fffaec 75%);box-shadow:0 3px 0 #84612f29;overflow:hidden;text-align:start}
+.role-banner>canvas{display:block;width:100%;height:auto;max-height:225px;object-fit:contain;mask-image:linear-gradient(90deg,black 77%,transparent)}
+.role-info{min-width:0;padding:16px 14px 16px 4px;display:grid;justify-items:start;gap:8px;color:#403122;font:650 15px/1.35 system-ui}
+.role-info small{color:#82653c;font:750 11px/1.3 system-ui;letter-spacing:.04em}
+.role-info strong{color:var(--unit);font:850 clamp(19px,4.6vw,27px)/1.1 system-ui}
+.role-info .role-trade{display:inline-flex;padding:5px 8px;border-radius:8px;border:1px solid #dcb692;color:#883e28;background:#f9e3ce;font:720 12px/1.25 system-ui}
+.role-standard .role-trade{color:#46603d;border-color:#a6b380;background:#edf0d8}
+.role-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.role-choice{min-height:77px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 3px;position:relative;border-radius:13px;border:1px solid #bba076;background:#fff9eb;color:#57442d;box-shadow:0 3px 0 #c6aa7766;font:740 13px/1.25 system-ui;cursor:pointer;touch-action:manipulation}
+.role-choice canvas{display:block;width:58px;height:58px;max-width:100%}
+.role-choice[aria-pressed=true]{color:var(--unit);background:#fcf1cd;border-color:var(--unit);box-shadow:inset 0 0 0 1px var(--unit),0 3px 0 #b5986266}
+.role-choice[aria-pressed=true]::after{content:'✓';position:absolute;inset-block-start:5px;inset-inline-end:5px;border-radius:50%;width:17px;height:17px;line-height:17px;text-align:center;background:var(--unit);color:#fff8e4;font-weight:850}
+.role-current{font:650 12px/1.4 system-ui;text-align:center;color:#705839}
+@media(max-width:500px){
+ .role-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .role-choice{font-size:12px;min-height:78px}
+ .role-choice canvas{width:44px;height:44px}
+ .role-info{font-size:13px;gap:6px;padding:12px 9px 12px 2px}
+ .role-info .role-trade{font-size:11px;padding:4px 6px}
+ .camp-arsenal-tabs:not(.contract-tabs) button{gap:4px;font-size:12px;padding:4px 1px}
+}
+@media(max-width:500px) and (max-height:620px){
+ .role-picker{gap:7px}
+ .role-choice{min-height:64px;gap:2px;padding:5px 3px}
+ .role-choice canvas{width:37px;height:37px}
+ .role-info{font-size:12px;gap:5px;padding-block:9px}
+}
+@media(max-height:500px) and (min-width:501px) and (max-width:980px){
+ #campPanel:has(#campArsenal-roles){position:relative}
+ #campPanel .camp-arsenal-tabs:has(#campArsenal-roles){position:absolute;z-index:3;inset-block-start:3px;inset-inline-end:62px;width:min(370px,57%);margin:0;border-bottom:0}
+ #campPanel .camp-arsenal-tabs:has(#campArsenal-roles) button{font-size:12px;gap:4px;padding:4px 1px}
+ .role-picker{gap:7px}
+ .role-banner{grid-template-columns:32% minmax(0,1fr)}
+ .role-banner>canvas{max-height:min(43dvh,165px)}
+ .role-info{padding:7px;gap:4px;font-size:13px}
+ .role-info strong{font-size:19px}
+ .role-info .role-trade{padding-block:3px}
+ .role-choice{padding:6px 2px;gap:3px;min-height:62px;font-size:12px}
+ .role-choice canvas{width:36px;height:36px}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -2915,7 +2960,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.218";
+const VERSION = "0.219";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3154,6 +3199,244 @@ function makePet(type) {
            cd: 0, drop: 0, state: "up", timer: 1400, aim: 0, recall: 0,
            r: 11, hp, hpMax: hp, hurt: 0, dead: 0,
            reviveMs: PETS[type].revive || 12000 };
+}
+
+/* ===== hero-roles.js ===== */
+"use strict";
+// A preference belongs to the camp. The active role and its timers belong to one run.
+const HERO_ROLES={
+ standard:{name:['Универсал','All-rounder'],color:'#526846',
+  skill:['Базовые характеристики','Base stats'],
+  trade:['Без ограничений','No penalties']},
+ assault:{name:['Штурмовик','Assault'],color:'#af552d',
+  skill:['4 врага → +25% темпа огня на 4 с','4 kills → +25% fire rate for 4s'],
+  trade:['−10% дальности','−10% range']},
+ guard:{name:['Страж','Guardian'],color:'#396983',
+  skill:['Щит на 1 удар. Восстановление за 25 с без урона','Block 1 hit. Recharge after 25s without damage'],
+  trade:['−8% скорости','−8% speed']},
+ scout:{name:['Разведчик','Scout'],color:'#28786b',
+  skill:['+10% скорости · В движении +35% к зарядке ульты','+10% speed · +35% passive ult charge while moving'],
+  trade:['−1 сердце','−1 max HP']}
+};
+const ROLE_BURST_MS=4000,ROLE_SHIELD_MS=25000;
+function validHeroRole(id){return typeof id==='string'&&Object.hasOwn(HERO_ROLES,id);}
+function heroRoleName(id){return gameText(...HERO_ROLES[validHeroRole(id)?id:'standard'].name);}
+function setRunRole(id,state){
+ P.role=validHeroRole(id)?id:'standard';
+ P.roleState={kills:state?.kills??0,burst:state?.burst??0,shield:state?.shield??0,flash:0,moving:false,dx:0,dy:0};
+}
+function saveRunRole(player){
+ const {kills,burst,shield}=P.roleState;
+ player.role=P.role;player.roleState={kills,burst,shield};
+}
+function validateRunRole(player){
+ if(!Object.hasOwn(player,'role')&&!Object.hasOwn(player,'roleState'))return;
+ const s=player.roleState;
+ if(!validHeroRole(player.role)||!s||typeof s!=='object'||Array.isArray(s)||
+    !Number.isInteger(s.kills)||s.kills<0||s.kills>3||
+    !Number.isFinite(s.burst)||s.burst<0||s.burst>ROLE_BURST_MS||
+    !Number.isFinite(s.shield)||s.shield<0||s.shield>ROLE_SHIELD_MS||
+    (s.kills&&s.burst)||(player.role!=='assault'&&(s.kills||s.burst))||
+    (player.role!=='guard'&&s.shield))throw Error('Invalid hero role');
+}
+// Always scale a fresh gear calculation. Levelling up or picking up a drop cannot stack perks.
+function applyRoleStats(stats){
+ if(P.role==='assault')stats.range*=.9;
+ if(P.role==='guard')stats.speed*=.92;
+ if(P.role==='scout'){stats.speed*=1.1;stats.hpMax=Math.max(1,stats.hpMax-1);}
+ return stats;
+}
+function roleOnKill(){
+ const s=P.roleState;
+ if(P.role!=='assault'||!s||s.burst>0||ult.on||dragonFinale)return;
+ if(++s.kills===4){
+  s.kills=0;s.burst=ROLE_BURST_MS;
+  pops.push({x:P.x,y:P.y-48,txt:gameText('ТЕМП +25%','FIRE RATE +25%'),life:1,col:'#a9471e'});
+ }
+}
+function guardIntercept(){
+ const s=P.roleState,ready=s.shield<=0;
+ s.shield=ROLE_SHIELD_MS;
+ if(!ready)return false;
+ P.hurt=P.iframe;s.flash=400;
+ pops.push({x:P.x,y:P.y-48,txt:gameText('БЛОК','BLOCK'),life:1,col:'#235679'});
+ if(typeof requestRunCheckpoint==='function')requestRunCheckpoint();
+ return true;
+}
+function updateRoleTimers(dt){
+ const s=P.roleState;
+ if(!s)return;
+ if(s.burst>0&&!ult.on&&!dragonFinale)s.burst=Math.max(0,s.burst-dt);
+ if(s.flash>0)s.flash=Math.max(0,s.flash-dt);
+ if(s.shield>0){
+  s.shield=Math.max(0,s.shield-dt);
+  if(!s.shield)pops.push({x:P.x,y:P.y-48,txt:gameText('ЩИТ ГОТОВ','SHIELD READY'),life:1,col:'#235679'});
+ }
+}
+function scoutMovement(dt,oldX,oldY,walked){
+ const s=P.roleState,dx=P.x-oldX,dy=P.y-oldY;
+ s.moving=walked&&!ult.on&&!dragonFinale&&dx*dx+dy*dy>.0001;
+ if(!s.moving)return;
+ s.dx=dx;s.dy=dy;
+ // Bonus applies only to passive charge, never to kill, item or boss bonuses.
+ ult.charge=Math.min(ULT_FULL,ult.charge+dt*.35);
+}
+
+/* ===== role-art.js ===== */
+"use strict";
+// Unit patches share a stitched border. The silhouette and device identify each
+// role even when the patch is displayed at icon size or without colour.
+const ROLE_ART={
+ standard:{cloth:'#526846',shade:'#3c5036',shape:[50,4,78,13,94,35,94,64,78,86,50,95,22,86,6,64,6,35,22,13]},
+ assault:{cloth:'#af552d',shade:'#853d25',shape:[50,4,93,26,93,68,50,95,7,68,7,26]},
+ guard:{cloth:'#396983',shade:'#284c68',shape:[50,4,72,12,91,14,89,51,82,69,68,84,50,95,32,84,18,69,11,51,9,14,28,12]},
+ scout:{cloth:'#28786b',shade:'#20574f',shape:[50,4,71,22,96,23,87,52,75,67,50,94,25,67,13,52,4,23,29,22]}
+};
+function drawRoleInsignia(g,id,x,y,size){
+ const art=ROLE_ART[id]||ROLE_ART.standard;
+ const ink='#47362b',brass='#e6ac50',gold='#ffd577',ivory='#fff1c8';
+ g.save();g.translate(x-size/2,y-size/2);g.scale(size/100,size/100);
+ g.lineCap='round';g.lineJoin='round';
+ const poly=(points,fill,outline,width=2.4)=>{
+  g.beginPath();g.moveTo(points[0],points[1]);
+  for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
+  g.closePath();
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(outline){g.strokeStyle=outline;g.lineWidth=width;g.stroke();}
+ };
+ const edge=(factor,fill,color,width)=>{
+  g.save();g.translate(50,50);g.scale(factor,factor);g.translate(-50,-50);
+  poly(art.shape,fill,color,width);g.restore();
+ };
+ g.save();g.translate(0,2);edge(1,'#965f32',ink,3.8);g.restore();
+ edge(1,brass,ink,3.3);
+ edge(.94,null,'#ffe79d',1.8);
+ edge(.865,art.cloth,ink,2.1);
+ g.save();g.clip();poly([0,72,100,30,100,100,0,100],art.shade);g.restore();
+ g.setLineDash([3.2,5.6]);edge(.76,null,'#eed89b',1.95);g.setLineDash([]);
+ if(id==='assault'){
+  for(const y0 of [23,45]){
+   const y=y0+14;
+   poly([25,y,50,y0,75,y,75,y+13,50,y0+13,25,y+13],y0===23?ivory:gold,ink,3.2);
+   poly([50,y0+2,73,y+1,73,y+10,50,y0+11],y0===23?gold:brass);
+  }
+  poly([45,73,50,69,55,73,50,77],gold);
+ }else if(id==='guard'){
+  poly([50,22,63,27,73,28,71,50,64,64,50,76,36,64,29,50,27,28,37,27],ivory,ink,3);
+  poly([50,24,63,29,71,30,69,49,62,63,50,73],gold);
+  poly([50,29,66,34,64,48,59,59,50,67,41,59,36,48,34,34],art.shade,ink,1.9);
+  poly([50,30,50,65,58,58,63,47,65,35],art.cloth);
+  poly([50,34,54,43,61,46,54,49,50,59,46,49,39,46,46,43],ivory);
+ }else if(id==='scout'){
+  for(const side of [-1,1]){
+   g.save();g.translate(50,0);g.scale(side,1);
+   poly([6,40,29,34,25,44,17,46,23,46,18,54,12,54,16,56,10,62,5,60],ivory,ink,2.6);
+   g.restore();
+  }
+  poly([53,22,42,45,38,53,48,52,43,74,63,43,53,44,62,24],gold,ink,3.2);
+  poly([53,25,46,40,41,51,49,50,58,26],ivory);
+ }else{
+  g.beginPath();g.arc(50,49,21,0,Math.PI*2);g.fillStyle=art.shade;g.fill();g.strokeStyle=brass;g.lineWidth=3;g.stroke();
+  poly([50,17,57,41,80,49,57,56,50,81,43,56,20,49,43,41],ivory,ink,3.2);
+  poly([50,23,50,49,56,42],brass);poly([50,49,74,49,56,55],brass);
+  poly([50,49,50,75,44,55],brass);poly([50,49,26,49,44,42],brass);
+  poly([50,44,55,49,50,54,45,49],ink);
+ }
+ g.restore();
+}
+
+// The level medallion always stays legible. Fill the narrow rim around it.
+function drawRoleDial(g,p,x,y){
+ const id=p.role,s=p.roleState;
+ if(!s||id==='standard'||!ROLE_ART[id])return;
+ const tau=2*Math.PI,start=-Math.PI/2,color=ROLE_ART[id].cloth;
+ g.save();g.lineWidth=3;g.lineCap='round';
+ const arc=(a,b,c)=>{
+  if(b<=a)return;
+  g.beginPath();g.arc(x,y,20.5,start+tau*a,start+tau*b);
+  g.strokeStyle=c;g.stroke();
+ };
+ if(id==='assault'){
+  for(let i=0;i<4;i++){
+   const a=i/4+.019,b=(i+1)/4-.019;
+   arc(a,b,'#dec7ae');
+   if(s.burst>0)arc(a,Math.min(b,s.burst/4000),'#e47221');
+   else if(i<s.kills)arc(a,b,color);
+  }
+ }else if(id==='guard'){
+  arc(0,1,'#c8d1d1');arc(0,Math.min(1,1-s.shield/25000),color);
+  if(s.shield<=0){
+   g.beginPath();g.moveTo(x-3.5,y+18);g.lineTo(x+3.5,y+18);g.lineTo(x,y+23);g.closePath();
+   g.fillStyle='#ffda7c';g.fill();g.lineWidth=1.5;g.strokeStyle=color;g.stroke();
+  }
+ }else if(id==='scout'){
+  for(let i=0;i<2;i++){
+   const a=i*.5+.025;
+   arc(a,a+.45,s.moving?color:'#abc2b3');
+   arc(a,a+.055,s.moving?'#e1a739':color);
+  }
+ }
+ g.restore();
+}
+
+function drawRoleWorld(g,p){
+ const id=p.role,s=p.roleState;
+ if(!s||id==='standard'||p.invT>0||p.hp<=0||p.runWon||
+    (typeof ult!=='undefined'&&ult.on)||(typeof dragonFinale!=='undefined'&&dragonFinale))return;
+ if(id==='guard'&&s.shield>0&&!s.flash||id==='assault'&&!(s.burst>0)||id==='scout'&&!s.moving)return;
+ const low=typeof visualFX==='function'&&visualFX('lowFX');
+ const reduced=low||(typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches);
+ const phase=reduced?0:(p.runMs||0)/1000;
+ g.save();g.lineJoin='round';g.lineCap='round';g.translate(p.x,p.y-7);
+ if(id==='guard'){
+  g.translate(0,-4);
+  if(s.flash>0){
+   // Pieces follow the shield's outline outwards. No full-screen flash.
+   const left=Math.min(1,s.flash/400),r=reduced?34:32+17*(1-left);
+   g.globalAlpha*=left;
+   for(let i=0;i<6;i++){
+    g.rotate(Math.PI/3);g.beginPath();g.moveTo(r-3,-4);g.lineTo(r+1,-8);
+    g.lineTo(r+3,4);g.lineTo(r-1,8);g.closePath();
+    g.fillStyle='#b8e4ed';g.fill();g.lineWidth=1.7;g.strokeStyle='#356986';g.stroke();
+   }
+  }else{
+   const r=33+Math.sin(phase*3)*.65;
+   g.beginPath();
+   for(let i=0;i<2;i++){
+    const a=i*Math.PI;
+    g.moveTo(Math.cos(a-.65)*r,Math.sin(a-.65)*r);g.arc(0,0,r,a-.65,a+.65);
+   }
+   g.lineWidth=3.6;g.strokeStyle='#335e72b8';g.stroke();
+   g.lineWidth=1.65;g.strokeStyle='#ace3f2';g.stroke();
+  }
+ }else if(id==='assault'){
+  g.globalAlpha*=Math.min(1,s.burst/260);
+  for(let i=0;i<2;i++){
+   g.save();g.scale(i?1:-1,1);g.translate(5,0);
+   const rise=2*Math.sin(phase*8+i*2);
+   g.beginPath();g.moveTo(16,18);g.lineTo(22,4-rise);
+   g.lineTo(23,11);g.lineTo(28,6-rise);g.lineTo(22,20);g.closePath();
+   g.fillStyle='#ffcc62';g.fill();g.strokeStyle='#af552d';g.lineWidth=1.6;g.stroke();
+   if(!reduced){
+    const v=(phase*1.7+i*.5)%1;
+    g.globalAlpha*=1-v;g.beginPath();g.moveTo(25,2-15*v);g.lineTo(27,-1-15*v);
+    g.lineWidth=2;g.strokeStyle='#db7329';g.stroke();
+   }
+   g.restore();
+  }
+ }else if(id==='scout'){
+  const target=typeof pointer!=='undefined'&&pointer?.active?pointer:null;
+  const dx=s.dx??(target?target.x-p.x:p.face),dy=s.dy??(target?target.y-p.y:0);
+  g.translate(0,13);g.rotate(Math.atan2(dy,dx));
+  g.beginPath();
+  for(let i=-1;i<=1;i++){
+   const offset=3*Math.sin(phase*11+i*2);
+   g.moveTo(-13+offset,i*5);g.lineTo(-33+Math.abs(i)*7+offset,i*5);
+  }
+  g.strokeStyle='#267968b0';g.lineWidth=2.8;g.stroke();
+  if(!low){g.strokeStyle='#c2ecd8';g.lineWidth=1;g.stroke();}
+ }
+ g.restore();
 }
 
 /* ===== camp-wardrobe.js ===== */
@@ -3680,7 +3963,7 @@ function checkpointContracts(next,run,fresh){
 function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
-  contracts:emptyContracts(),
+  contracts:emptyContracts(),role:'standard',
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -3714,6 +3997,7 @@ function loadCamp(){
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
+  if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   if(!Array.isArray(s.bossTypes)||!record(s.trialWins)||!record(s.best))throw Error('Invalid camp records');
@@ -3767,11 +4051,13 @@ function saveCamp(next){
 function campChoose(key,value){
  if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
  if(key==='weapon'&&!campWeaponOpen(value)||key==='style'&&!campStyleOpen(value)||key==='trial'&&(!CAMP_TRIALS.includes(value)||value!=='normal'&&!campUnlocked('clear')))return false;
- if(!['weapon','style','trial'].includes(key))return false;
+ if(key==='role'&&(typeof validHeroRole!=='function'||!validHeroRole(value)))return false;
+ if(!['weapon','style','trial','role'].includes(key))return false;
  if(campProfile[key]===value)return true;
  return saveCamp({... (campDraft||campProfile),[key]:value});
 }
 function beginCampRun(){
+ if(typeof setRunRole==='function')setRunRole(campProfile.role);
  P.wtype=campWeaponOpen(campProfile.weapon)?campProfile.weapon:'basic';
  P.campStyle=campStyleOpen(campProfile.style)?campProfile.style:'classic';
  P.trial=campUnlocked('clear')&&CAMP_TRIALS.includes(campProfile.trial)?campProfile.trial:'normal';
@@ -6745,10 +7031,11 @@ function weaponStats(w,g=P.gear,level=P.lvl){
 }
 function heroGearStats(g=P.gear,level=P.lvl,w=P.wtype){
   const stage=Math.max(1,level||1),weapon=weaponStats(w,g,stage);
-  return {...weapon,
+  const stats={...weapon,
     fireRate:Math.max(60,weapon.rate*Math.pow(.86,g.gloves)*Math.pow(.985,stage-1)),
     speed:(2.15+.42*g.boots)*(1+.08*meta.spd)*(1+Math.min(.22,(stage-1)*.025)),
     hpMax:5+meta.hp+g.helm+Math.floor((stage-1)/4),xpMult:1+.10*g.cape,iframe:950+320*g.jacket};
+  return typeof applyRoleStats==='function'?applyRoleStats(stats):stats;
 }
 function applyGear() {
   Object.assign(P,heroGearStats());
@@ -6825,7 +7112,9 @@ function refreshPauseStats(){
  field('pauseTime').textContent=formatRunTime(P.runMs);
  field('pauseDefeated').textContent=score;
  field('pauseTimeLabel').textContent=gameText('Время','Time');
- field('pauseMode').textContent=P.trial&&P.trial!=='normal'?campText(P.trial):'';
+ const activeRole=P.role&&typeof heroRoleName==='function'?heroRoleName(P.role):'';
+ const mode=P.trial&&P.trial!=='normal'?campText(P.trial+'Short'):'';
+ field('pauseMode').textContent=[activeRole,mode].filter(Boolean).join(' · ');
  field('pauseWalletLabel').textContent=gameText('Детали в рюкзаке','Parts carried');
  const balance=field('pauseWalletBalance');balance.replaceChildren();balance.appendChild(createPartsBadge(economyWallet()));
 }
@@ -6909,8 +7198,10 @@ let enemyRouteBudget=2;
 function hurtHero(damage,source={},roundHalf=false){
   if(P.hp<=0||P.invT>0||P.hurt>0||!Number.isFinite(damage)||damage<=0)return false;
   const before=P.hp,next=before-damage;
-  P.hp=Math.max(0,roundHalf?Math.round(next*2)/2:next);
-  const lost=before-P.hp;if(lost<=0)return false;
+  const after=Math.max(0,roundHalf?Math.round(next*2)/2:next);
+  const lost=before-after;if(lost<=0)return false;
+  if(P.role==='guard'&&guardIntercept())return false;
+  P.hp=after;
   P.damageHits=(P.damageHits||0)+1;
   const dx=source.x-P.x,dy=source.y-P.y;
   P.damageFeedback={life:1000,before,amount:lost,area:!!source.area||!Number.isFinite(dx+dy)||Math.hypot(dx,dy)<1,
@@ -7050,6 +7341,7 @@ function popEnemy(e) {
   if(e.huntStage&&typeof arenaHuntDefeated==='function')arenaHuntDefeated(e);
   if(!e.boss&&typeof noteContractKill==='function')noteContractKill();
   if(!e.boss)P.redKills=(P.redKills||0)+1;
+  if(!e.boss&&P.role==='assault')roleOnKill();
   gainXP(e.xp);
   if (e.xp >= 150)
     pops.push({ x:e.x, y:e.y-e.r-24, txt:"XP +"+e.xp, life:1.15, col:"#c79018" });
@@ -7374,7 +7666,7 @@ function updateHeroFire(dt){
   if(P.wtype==='laser'&&P.gear.gun===4){updateLaserBeam(dt,near[0]);return;}
   shotT-=dt;if(shotT>0)return;
   // Carry the fraction of a frame, but never bank shots while there is no target.
-  shotT+=P.fireRate*(P.hasteT>0?.55:1);SFX.shot();
+  shotT+=P.fireRate*(P.hasteT>0?.55:1)*(P.roleState?.burst>0?.8:1);SFX.shot();
   P.muzzle=P.wtype==='minigun'?60:100;
   P.recoilT=['sniper','goldSniper'].includes(P.wtype)&&P.gear.gun>=2?170:['shotgun','dropShotgun'].includes(P.wtype)?140:80;
   const origin=heroGunTip(),a=Math.atan2(near[0].y-origin.y,near[0].x-origin.x);
@@ -7399,7 +7691,8 @@ function updateLaserBeam(dt,target){
  P.beamSoundT=(P.beamSoundT||0)-dt;if(P.beamSoundT<=0){SFX.shot();P.beamSoundT=150;}
  P.laserTick=(P.laserTick||0)+Math.max(0,dt);
  const ticks=Math.min(10,Math.floor(P.laserTick/100));P.laserTick-=ticks*100;
- if(ticks)for(const {e} of contacts)if(e.hp>0)hit(e,P.damage*1000/P.fireRate*.1*ticks*(P.hasteT>0?1/.55:1),e.x,e.y);
+ const rateBonus=P.roleState?.burst>0?1.25:1;
+ if(ticks)for(const {e} of contacts)if(e.hp>0)hit(e,P.damage*1000/P.fireRate*.1*ticks*(P.hasteT>0?1/.55:1)*rateBonus,e.x,e.y);
 }
 function backpackTargetInRange(s,e){return e.hp>0&&dist(e,s.anchor)<=s.range;}
 function heroShotContacts(s,x0,y0){
@@ -9130,6 +9423,7 @@ function update(dt,activeMs=dt) {
   const lootScene=bossLootLocked();
   if(bossLoot)updateBossLoot(dt,activeMs);
   if(lootScene||bossLootLocked()||paused||!running)return;
+  if(P.roleState)updateRoleTimers(activeMs);
   updateDamageFeedback(activeMs);
   updateNightLighting(activeMs);
   if(!running)return;
@@ -9152,11 +9446,14 @@ function update(dt,activeMs=dt) {
   P.spinV = (P.spinV || 0) * .93;
   if (P.invT > 0) P.invT -= dt;
 
+  const walkX=P.x,walkY=P.y;
+  let walked=false;
   if (pointer.active && !ult.on && !dragonFinale) {
     const dx = pointer.x - P.x, dy = pointer.y - P.y, d = Math.hypot(dx, dy);
     if (d > 5) {
       const hs = P.hasteT > 0 ? 1.6 : 1;
       const v = Math.min(P.speed * hs * k, d);
+      walked=v>0;
       P.x += dx / d * v; P.y += dy / d * v; P.phase += .27 * hs * k;
       P.run += (1 - P.run) * .06 * k;          // плавно набирает
       P.stepT = (P.stepT || 0) - dt;
@@ -9182,6 +9479,7 @@ function update(dt,activeMs=dt) {
                   P.ghosts = P.ghosts.filter(g2 => g2.life > 0); }
   if (P.recoilT > 0) P.recoilT -= dt;
   pushOut(P);
+  if(P.role==='scout')scoutMovement(activeMs,walkX,walkY,walked);
   if (P.hurt > 0) P.hurt -= dt;
   P.orbA += .055 * k;
   cam.x = Math.max(0, Math.min(WORLD - W, P.x - W / 2));
@@ -11698,6 +11996,7 @@ function draw() {
   for (const q of allyTanks) drawAllyTank(ctx, q);
   if (running) {
     drawMoleBurrow(ctx,P.pet);
+    if(P.role&&P.role!=='standard'&&!ult.on&&!dragonFinale&&!bossLootLocked())drawRoleWorld(ctx,P);
     if (P.pet && P.pet.dead <= 0 && !(P.pet.hurt > 0 && Math.floor(t / 80) % 2 === 0)) {
       drawPet(ctx, P.pet.x, P.pet.y, P.pet.type, P.pet.lvl, P.pet.face, P.pet.phase, P.pet);
       if(P.pet.state!=='down'){
@@ -12672,6 +12971,77 @@ document.addEventListener("keydown",e=>{
 },true);
 addEventListener("resize",positionTutorial);
 
+/* ===== role-picker.js ===== */
+"use strict";
+// This drill is visual only. It never simulates hits or edits the active run.
+function drawRolePreview(now,force=false){
+ const canvas=document.getElementById('rolePreview');if(!canvas)return;
+ const reduced=(typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches)||visualFX('lowFX');
+ if(!force&&(reduced||now-arsenalPreviewLast<50))return;
+ arsenalPreviewLast=now;
+ const g=canvas.getContext('2d'),id=campProfile.role,scout=id==='scout',assault=id==='assault';
+ const t=reduced?.42:now/1000,cycle=t%3.8,flash=id==='guard'&&!reduced&&cycle>2.65&&cycle<3.05?(3.05-cycle)*1000:0;
+ const volley=assault&&!reduced&&cycle<2.4&&cycle%.45<.08;
+ g.save();g.scale(2,2);g.vackyStableSketch=true;g.clearRect(0,0,200,200);
+ // The signal flag carries the same insignia as the role selector.
+ const tint=HERO_ROLES[id].color;
+ g.lineJoin='round';g.lineCap='round';
+ g.fillStyle='#edcd83';g.beginPath();g.arc(147,50,24,0,7);g.fill();
+ g.fillStyle='#dbd3ad';g.beginPath();g.moveTo(0,90);g.lineTo(32,79);g.lineTo(83,111);
+ g.lineTo(146,81);g.lineTo(198,107);g.lineTo(198,151);g.lineTo(0,151);g.fill();
+ g.fillStyle='#ccc49e';g.beginPath();g.moveTo(0,104);g.quadraticCurveTo(100,145,200,109);g.lineTo(200,150);g.lineTo(0,150);g.fill();
+ g.fillStyle='#e7d8b2';g.fillRect(0,145,200,55);
+ g.fillStyle='#79674724';g.beginPath();g.ellipse(94,168,92,14,0,0,7);g.fill();
+ g.lineWidth=3.5;g.strokeStyle='#7b6040';sline(g,17,28,17,156);
+ const flutter=Math.sin(t*3)*2;
+ g.beginPath();g.moveTo(17,34);g.lineTo(62+flutter,37);g.lineTo(61+flutter,88);g.lineTo(40,79);g.lineTo(17,85);g.closePath();
+ g.fillStyle=tint;g.fill();g.lineWidth=2;g.stroke();drawRoleInsignia(g,id,39+flutter/2,57,38);
+ for(const [x,y] of [[37,165],[63,183],[164,157],[137,185]]){
+  g.strokeStyle='#9e9c72';g.lineWidth=1.6;sline(g,x-4,y-5,x,y);sline(g,x,y,x+2,y-6);
+ }
+ const gait=scout?t*10:Math.sin(t*2)*.28,x=104-(volley?3:0),y=166+(scout?Math.sin(t*20)*1.6:0);
+ g.save();g.translate(x,y);g.scale(1.95,1.95);
+ drawRoleWorld(g,{role:id,x:0,y:-17,hp:5,runMs:t*1000,roleState:{moving:scout,dx:1,dy:0,burst:assault?3100:0,shield:flash?25000:0,flash}});
+ g.restore();
+ const gear={_w:campProfile.weapon,_campStyle:campProfile.style,_holdWeapon:true,helm:0,jacket:0,gloves:0,boots:0,cape:0,gun:0,clip:0};
+ drawHero(g,x,y,1,gait,gear,2.1,0,volley?1:0,{lean:scout?.11:0,headTilt:Math.sin(t*2)*.02});
+ g.restore();
+}
+function renderRolePicker(content){
+ const id=campProfile.role,role=HERO_ROLES[id],page=campNode('div',undefined,'role-picker');
+ content.appendChild(page);
+ const banner=campNode('div',undefined,'role-banner role-'+id);
+ const scene=campNode('canvas');scene.id='rolePreview';scene.width=scene.height=400;scene.setAttribute('aria-hidden','true');
+ banner.appendChild(scene);
+ const info=campNode('div',undefined,'role-info');info.setAttribute('aria-live','polite');
+ info.appendChild(campNode('small',campText('nextRunShort')));
+ info.appendChild(campNode('strong',heroRoleName(id)));
+ info.appendChild(campNode('span',gameText(...role.skill),'role-perk'));
+ info.appendChild(campNode('span',gameText(...role.trade),'role-trade'));
+ banner.appendChild(info);page.appendChild(banner);
+ const list=campNode('div',undefined,'role-options');list.setAttribute('role','group');list.setAttribute('aria-label',campText('roles'));
+ for(const [key,details] of Object.entries(HERO_ROLES)){
+  const b=campNode('button',undefined,'role-choice role-'+key);b.id='role-'+key;b.type='button';
+  b.disabled=campReadOnly;b.setAttribute('aria-pressed',String(key===id));
+  b.setAttribute('aria-label',[heroRoleName(key),gameText(...details.skill),gameText(...details.trade)].join(' · '));
+  const icon=campNode('canvas');icon.width=icon.height=144;icon.setAttribute('aria-hidden','true');
+  drawRoleInsignia(icon.getContext('2d'),key,72,72,138);
+  b.appendChild(icon);b.appendChild(campNode('span',heroRoleName(key)));
+  b.onclick=()=>{
+   if(!campPanelActive||campActiveSection!=='campEquipment'||campArsenalView!=='roles'||document.getElementById(b.id)!==b||
+      Playables.blocked||campReadOnly||campProfile.role===key)return;
+   if(campChoose('role',key))menuScenePainted=false;
+   refreshCampMenu();document.getElementById(b.id)?.focus({preventScroll:true});
+  };
+  list.appendChild(b);
+ }
+ page.appendChild(list);
+ if(typeof menuHasRun!=='undefined'&&menuHasRun&&P.role!==id){
+  page.appendChild(campNode('div',gameText('В текущем забеге','Current run')+' · '+heroRoleName(P.role),'role-current'));
+ }
+ drawRolePreview(0,true);
+}
+
 /* ===== camp-contracts.js ===== */
 "use strict";
 // Three signed orders on the camp stand correspond to the same three journal entries.
@@ -12842,7 +13212,7 @@ Object.assign(CAMP_TEXT,{
  collectionReward:['Трофеи и плащ «Созвездия»','Trophies and Constellations cape']
 });
 Object.assign(CAMP_TEXT,{
- equipment:['Арсенал','Arsenal'],weapons:['Оружие','Weapons'],appearance:['Облик','Appearance'],
+ equipment:['Арсенал','Arsenal'],weapons:['Оружие','Weapons'],roles:['Роли','Roles'],appearance:['Облик','Appearance'],
  nextRunShort:['На следующий забег','For your next run'],evolveHint:['Старт с I · улучшения — в бою','Start at I · upgrade in battle'],
  capeHint:['Только облик · плащ нужно найти в бою','Cosmetic only · find a cape in battle'],
  assaultShort:['Штурм','Assault'],shotgunShort:['Дробь','Shotgun'],precisionShort:['Точность','Precision'],energyShort:['Энергия','Energy'],
@@ -12882,6 +13252,7 @@ function fireArsenalPreview(button,now=performance.now()){
 function drawArsenalPreview(now=0,force=false){
  if(campRangeOpen()&&typeof tickCampRange==='function'){tickCampRange(now,force);return;}
  if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
+ if(campArsenalView==='roles'){drawRolePreview(now,force);return;}
  const canvas=document.getElementById('arsenalPreview');if(!canvas||(!force&&now-arsenalPreviewLast<33))return;arsenalPreviewLast=now;
  const g=canvas.getContext('2d'),w=campProfile.weapon==='minigun'?'laser':campProfile.weapon,L=arsenalPreviewLevel;
  const reduced=typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches;
@@ -12967,7 +13338,7 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  campReturnFocus=document.activeElement;campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
- campArsenalView=section==='campEquipment'&&arsenalView==='range'?'range':'weapons';
+ campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';
  if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
  campExpandedGoal=null;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
@@ -12984,7 +13355,7 @@ function switchCampSection(section){
 }
 function switchCampArsenal(view){
  if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
- if(view===campArsenalView)return;
+ if(view===campArsenalView||!['weapons','roles','range'].includes(view))return;
  if(campRangeOpen())leaveCampRange();
  campArsenalView=view;renderCampPanel();resetCampScroll();
  document.getElementById('campArsenal-'+view)?.focus({preventScroll:true});
@@ -13085,7 +13456,7 @@ function renderCampPanel(){
  if(campActiveSection==='campEquipment'){
  heading('campEquipment',campText('equipment'));
  const tabs=campNode('nav',undefined,'camp-arsenal-tabs');tabs.setAttribute('aria-label',campText('equipment'));content.appendChild(tabs);
- for(const [view,key,icon] of [['weapons','weapons','arsenal'],['range','workshop','workshop']]){
+ for(const [view,key,icon] of [['weapons','weapons','arsenal'],['roles','roles','roles'],['range','workshop','workshop']]){
   const tab=campNode('button');tab.id='campArsenal-'+view;tab.type='button';
   const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');tab.appendChild(symbol);
   tab.appendChild(campNode('span',campText(key)));tab.setAttribute('aria-pressed',String(view===campArsenalView));
@@ -13093,9 +13464,10 @@ function renderCampPanel(){
  }
  }
  if(campRangeOpen())renderCampRange(content);
+ if(campActiveSection==='campEquipment'&&campArsenalView==='roles')renderRolePicker(content);
  if(campActiveSection==='campEquipment'&&campArsenalView==='weapons'){
  const selected=campProfile.weapon==='minigun'?'laser':campProfile.weapon;
- kitBar(campWeaponLabel(selected));
+ kitBar([campWeaponLabel(selected),heroRoleName(campProfile.role)].join(' · '));
  const fire=campNode('button',undefined,'arsenal-fire');fire.type='button';fire.id='arsenalFire';fire.setAttribute('aria-label',weaponFormName(selected,arsenalPreviewLevel)+' · '+bossText('Выстрелить — Enter или пробел','Fire — Enter or Space'));
  const preview=campNode('canvas');preview.id='arsenalPreview';preview.width=520;preview.height=230;preview.className='arsenal-preview';preview.setAttribute('aria-hidden','true');fire.appendChild(preview);content.appendChild(fire);
  fire.onclick=()=>fireArsenalPreview(fire);
@@ -13913,6 +14285,7 @@ function captureRunCheckpoint(){
  if(!running||P.runWon||P.hp<=0)return {version:1,active:false};
  const player={};for(const key of Object.keys(RUN_NUMBERS))player[key]=P[key]||0;
  Object.assign(player,{gear:{...P.gear},wtype:P.wtype,dropWeapon:P.dropWeapon,campStyle:P.campStyle,trial:P.trial,testRun:!!P.testRun,item:P.item});
+ if(typeof saveRunRole==='function')saveRunRole(player);
  const pet=P.pet?Object.fromEntries(['type','lvl','hp','dead','cd','drop','recall'].map(k=>[k,P.pet[k]??0])):null;
  if(pet)pet.hp=Math.max(0,pet.hp);
  const e=stageBoss?.enemy;
@@ -13945,6 +14318,7 @@ function validateRunCheckpoint(q){
  if(!q.active)return q;
  if(Object.hasOwn(q,'economy'))validateRunEconomy(q.economy);
  const p=q.player;if(!obj(p)||!obj(p.gear)||!obj(q.clocks)||!obj(q.camp))bad();
+ if(typeof validateRunRole==='function')validateRunRole(p);
  for(const [key,range] of Object.entries(RUN_NUMBERS))n(p[key],...range);
  for(const key of ['stage','lvl','redKills','damageHits','storedGunLevel'])if(!Number.isInteger(p[key]))bad();
  if(p.hp<=0)bad();
@@ -13991,6 +14365,7 @@ function loadRunCheckpoint(){
  // An admin-modified run must never become a ranked public continuation.
  if(q.player.testRun&&!Playables.testStorage){runSaveReadOnly=true;runSaveNotice='unreadable';return false;}
  Object.assign(P,q.player,{gear:{...q.player.gear},campRun:runCopy(q.camp),runWon:false,rankingRecorded:false,rankingQueued:false});
+ if(typeof setRunRole==='function')setRunRole(q.player.role,q.player.roleState);
  if(q.economy)P.economy={events:[],...runCopy(q.economy)};
  applyGear();P.hurt=1500;P.seen={x:P.x,y:P.y};pointer={x:P.x,y:P.y,active:false};
  ({t,spawnT,shotT,eliteT,chestT,healT,score,xpBoost,queuedLevels}=q.clocks);ult.charge=q.clocks.charge;
@@ -14443,6 +14818,7 @@ function drawTopHUD(g,width,p) {
   g.beginPath();g.arc(bx,by,17,0,Math.PI*2);g.fill();g.stroke();
   g.textAlign='center';g.fillStyle='#8b693a';g.font='800 8px system-ui';g.fillText(hudText('УР','LV'),bx,by-5);
   g.fillStyle=INK;g.font='900 15px system-ui';g.fillText(String(p.lvl),bx,by+10,29);
+  if(p.role&&p.role!=='standard'&&typeof drawRoleDial==='function')drawRoleDial(g,p,bx,by);
   const x=L.x+51,edge=L.x+L.w-11,hpMax=Math.max(1,p.hpMax||1);
   const hp=Math.max(0,Math.min(hpMax,p.hp||0)),healthW=Math.max(8,edge-x-39);
   const loss=p.damageFeedback,trail=loss&&loss.life>0?Math.min(hpMax,Math.max(hp,loss.before)):hp;

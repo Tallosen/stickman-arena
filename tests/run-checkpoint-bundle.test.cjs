@@ -15,6 +15,7 @@ const tick=async()=>{for(let i=0;i<40;i++)await Promise.resolve();};
 const copy=value=>JSON.parse(JSON.stringify(value));
 const exposed=`window.resumeTest={
  P,inventory,meta,start,gameOver,pauseGame,returnToMainMenu,requestRunRestart,confirmRunRestart,claimBossReward,
+ chooseRole:id=>campChoose('role',id),takeHit:()=>runSaveAction(()=>hurtHero(1)),
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
  wallet:economyWallet,buy:buyCaravanItem,build:buyRangeTier,approach:()=>{const c=P.economy.caravan;P.x=c.x;P.y=c.y;bossLootNotices.length=0;P.stagePulse=0;syncHUD();},
  active:()=>({running,paused,userPaused,menuHasRun}),pending:()=>bossRewardPending,
@@ -144,6 +145,57 @@ async function exercise(mode){
  console.log('PASS checkpoint bundle '+mode+': fresh-realm resume, boss/rare rewards, spending, finale, death, restart, airdrop, live boss and save failure');
 }
 
+async function roleJourney(mode){
+ const reload=db=>boot(db,mode),prefix=mode==='qa'?'vacky_qa_v1:':'';
+ let h=await reload(new Map()),a=h.api;
+ assert.equal(a.camp().role,'standard');assert(!a.chooseRole('unknown'));
+ assert(a.chooseRole('guard'));await tick();a.start();await tick();
+ assert.equal(a.P.role,'guard');
+ const guardSpeed=a.P.speed,fullHealth=a.P.hpMax;
+ a.P.runMs=9000;a.takeHit();await tick();
+ assert.equal(a.P.hp,fullHealth);
+ assert.deepEqual(JSON.parse(a.record()).player.roleState,{kills:0,burst:0,shield:25000},'A blocked hit immediately saves the spent shield, without the flash');
+ a.P.roleState.shield=18425;
+ assert(a.returnToMainMenu());await tick();
+ const snapshot=JSON.parse(a.record()),depleted={kills:0,burst:0,shield:18425};
+ assert.equal(snapshot.player.role,'guard');
+ assert.deepEqual(snapshot.player.roleState,depleted,'A partial shield cooldown must survive a camp visit');
+ assert(a.chooseRole('scout'));await tick();
+ assert.equal(a.P.role,'guard','The next loadout must not change an ongoing run');
+ assert.equal(a.P.speed,guardSpeed);assert.equal(a.P.hp,fullHealth);
+ const camp=copy(a.camp());
+ h=await reload(h.db);a=h.api;
+ assert(a.active().menuHasRun);assert.equal(a.camp().role,'scout');
+ await h.continue();assert.equal(a.P.role,'guard');assert.equal(a.P.speed,guardSpeed);
+ assert.equal(a.P.hp,fullHealth);assert.equal(a.P.roleState.shield,depleted.shield);
+ assert.equal(a.P.roleState.flash,0);assert.equal(a.P.roleState.moving,false);
+ assert(a.returnToMainMenu());await tick();assert(a.requestRunRestart('menu'));assert(a.confirmRunRestart());await tick();
+ assert.equal(a.P.role,'scout');assert.equal(a.P.hpMax,fullHealth-1);assert.equal(a.P.hp,a.P.hpMax);
+ assert.equal(a.P.roleState.shield,0,'A new role cannot inherit the last run’s cooldown');
+ h=await reload(h.db);a=h.api;assert.equal(a.P.role,'scout');assert.equal(a.P.hpMax,fullHealth-1);
+ assert(a.chooseRole('assault'));await tick();assert(a.requestRunRestart('menu'));assert(a.confirmRunRestart());await tick();
+ for(const state of [{kills:3,burst:0,shield:0},{kills:0,burst:2375,shield:0}]){
+  Object.assign(a.P.roleState,state);a.save();await tick();
+  h=await reload(h.db);a=h.api;assert(a.active().menuHasRun);await h.continue();
+  assert.equal(a.P.role,'assault');assert.equal(a.P.roleState.kills,state.kills);assert.equal(a.P.roleState.burst,state.burst);
+ }
+ // Start from independent, pre-envelope records so no newer atomic copy masks the fixture.
+ const imported=(record,profile=camp)=>reload(new Map([[prefix+RUN_KEY,JSON.stringify(record)],[prefix+'vacky_arena_camp_v1',JSON.stringify(profile)]]));
+ const legacy=copy(snapshot);delete legacy.player.role;delete legacy.player.roleState;
+ const migrated=await imported(legacy);
+ assert(migrated.api.active().menuHasRun);assert.equal(migrated.api.camp().role,'scout');
+ assert.equal(migrated.api.P.role,'standard','An old run cannot inherit the camp’s newly selected role');
+ assert.equal(migrated.api.P.hp,fullHealth);assert.equal(migrated.api.P.hpMax,fullHealth);
+ await migrated.continue();migrated.api.save();await tick();assert.equal(JSON.parse(migrated.api.record()).player.role,'standard');
+ const oldCamp=copy(camp);delete oldCamp.role;
+ const old=await imported(legacy,oldCamp);assert.equal(old.api.camp().role,'standard');assert(old.api.chooseRole('guard'));
+ for(const mutate of [p=>p.role='unknown',p=>delete p.role,p=>delete p.roleState,p=>p.roleState.shield=-1,p=>p.roleState.shield=25001,p=>p.role='scout']){
+  const invalid=copy(snapshot);mutate(invalid.player);
+  const broken=await imported(invalid);assert(!broken.api.active().menuHasRun);
+  broken.api.start();await tick();assert.equal(broken.api.record(),JSON.stringify(invalid),'Preserve malformed role checkpoints on disk');
+ }
+ console.log('PASS role checkpoints '+mode+': current and next loadouts, cooldowns, legacy saves and invalid records');
+}
 async function eventJourney(mode){
  const reload=db=>boot(db,mode,20800);
  let h=await reload(new Map()),a=h.api;a.start();a.ready();await tick();
@@ -189,7 +241,7 @@ async function economyJourney(mode){
 }
 (async()=>{
  for(const mode of ['local','qa','playgama']){
-  await exercise(mode);await economyJourney(mode);await eventJourney(mode);
+  await exercise(mode);await economyJourney(mode);await eventJourney(mode);await roleJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());

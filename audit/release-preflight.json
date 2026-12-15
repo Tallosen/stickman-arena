@@ -1,6 +1,6 @@
 {
-  "version": "0.218",
-  "checkedAt": "2026-12-14T21:56:54.613Z",
+  "version": "0.219",
+  "checkedAt": "2026-12-15T21:22:25.657Z",
   "artifactChecksPassed": true,
   "publishReady": false,
   "checks": [
@@ -73,8 +73,8 @@
   "artifacts": [
     {
       "file": "dist/playgama/index.html",
-      "bytes": 8001848,
-      "sha256": "fe5f12ddebb41365f7d4e91317738599316ef09f77bcf5297910ba84758a0364"
+      "bytes": 8022132,
+      "sha256": "2fdf866bafd97d7a1a07aa7aa818f39ded78b31007196e0740615f1eda2199c4"
     },
     {
       "file": "dist/playgama/playgama-bridge-config.json",
@@ -82,9 +82,9 @@
       "sha256": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb"
     },
     {
-      "file": "dist/StickmanArena_v0.218_QA.html",
-      "bytes": 7998781,
-      "sha256": "026349530b9ad50e996f0e8906b0c45dbc7c84d3a7bfbbe89ef43b3311ee49f3"
+      "file": "dist/StickmanArena_v0.219_QA.html",
+      "bytes": 8019065,
+      "sha256": "21c98bb5487ccaf3cdd0124a8d968e7f9b5f9c534da83145d62c54f6ae330113"
     }
   ]
 }

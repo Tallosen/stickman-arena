@@ -31,6 +31,7 @@ function captureRunCheckpoint(){
  if(!running||P.runWon||P.hp<=0)return {version:1,active:false};
  const player={};for(const key of Object.keys(RUN_NUMBERS))player[key]=P[key]||0;
  Object.assign(player,{gear:{...P.gear},wtype:P.wtype,dropWeapon:P.dropWeapon,campStyle:P.campStyle,trial:P.trial,testRun:!!P.testRun,item:P.item});
+ if(typeof saveRunRole==='function')saveRunRole(player);
  const pet=P.pet?Object.fromEntries(['type','lvl','hp','dead','cd','drop','recall'].map(k=>[k,P.pet[k]??0])):null;
  if(pet)pet.hp=Math.max(0,pet.hp);
  const e=stageBoss?.enemy;
@@ -63,6 +64,7 @@ function validateRunCheckpoint(q){
  if(!q.active)return q;
  if(Object.hasOwn(q,'economy'))validateRunEconomy(q.economy);
  const p=q.player;if(!obj(p)||!obj(p.gear)||!obj(q.clocks)||!obj(q.camp))bad();
+ if(typeof validateRunRole==='function')validateRunRole(p);
  for(const [key,range] of Object.entries(RUN_NUMBERS))n(p[key],...range);
  for(const key of ['stage','lvl','redKills','damageHits','storedGunLevel'])if(!Number.isInteger(p[key]))bad();
  if(p.hp<=0)bad();
@@ -109,6 +111,7 @@ function loadRunCheckpoint(){
  // An admin-modified run must never become a ranked public continuation.
  if(q.player.testRun&&!Playables.testStorage){runSaveReadOnly=true;runSaveNotice='unreadable';return false;}
  Object.assign(P,q.player,{gear:{...q.player.gear},campRun:runCopy(q.camp),runWon:false,rankingRecorded:false,rankingQueued:false});
+ if(typeof setRunRole==='function')setRunRole(q.player.role,q.player.roleState);
  if(q.economy)P.economy={events:[],...runCopy(q.economy)};
  applyGear();P.hurt=1500;P.seen={x:P.x,y:P.y};pointer={x:P.x,y:P.y,active:false};
  ({t,spawnT,shotT,eliteT,chestT,healT,score,xpBoost,queuedLevels}=q.clocks);ult.charge=q.clocks.charge;

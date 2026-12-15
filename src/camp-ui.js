@@ -52,7 +52,7 @@ Object.assign(CAMP_TEXT,{
  collectionReward:['Трофеи и плащ «Созвездия»','Trophies and Constellations cape']
 });
 Object.assign(CAMP_TEXT,{
- equipment:['Арсенал','Arsenal'],weapons:['Оружие','Weapons'],appearance:['Облик','Appearance'],
+ equipment:['Арсенал','Arsenal'],weapons:['Оружие','Weapons'],roles:['Роли','Roles'],appearance:['Облик','Appearance'],
  nextRunShort:['На следующий забег','For your next run'],evolveHint:['Старт с I · улучшения — в бою','Start at I · upgrade in battle'],
  capeHint:['Только облик · плащ нужно найти в бою','Cosmetic only · find a cape in battle'],
  assaultShort:['Штурм','Assault'],shotgunShort:['Дробь','Shotgun'],precisionShort:['Точность','Precision'],energyShort:['Энергия','Energy'],
@@ -92,6 +92,7 @@ function fireArsenalPreview(button,now=performance.now()){
 function drawArsenalPreview(now=0,force=false){
  if(campRangeOpen()&&typeof tickCampRange==='function'){tickCampRange(now,force);return;}
  if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
+ if(campArsenalView==='roles'){drawRolePreview(now,force);return;}
  const canvas=document.getElementById('arsenalPreview');if(!canvas||(!force&&now-arsenalPreviewLast<33))return;arsenalPreviewLast=now;
  const g=canvas.getContext('2d'),w=campProfile.weapon==='minigun'?'laser':campProfile.weapon,L=arsenalPreviewLevel;
  const reduced=typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches;
@@ -177,7 +178,7 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  campReturnFocus=document.activeElement;campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
- campArsenalView=section==='campEquipment'&&arsenalView==='range'?'range':'weapons';
+ campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';
  if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
  campExpandedGoal=null;
  campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
@@ -194,7 +195,7 @@ function switchCampSection(section){
 }
 function switchCampArsenal(view){
  if(!campPanelActive||campActiveSection!=='campEquipment'||(typeof Playables!=='undefined'&&Playables.blocked))return;
- if(view===campArsenalView)return;
+ if(view===campArsenalView||!['weapons','roles','range'].includes(view))return;
  if(campRangeOpen())leaveCampRange();
  campArsenalView=view;renderCampPanel();resetCampScroll();
  document.getElementById('campArsenal-'+view)?.focus({preventScroll:true});
@@ -295,7 +296,7 @@ function renderCampPanel(){
  if(campActiveSection==='campEquipment'){
  heading('campEquipment',campText('equipment'));
  const tabs=campNode('nav',undefined,'camp-arsenal-tabs');tabs.setAttribute('aria-label',campText('equipment'));content.appendChild(tabs);
- for(const [view,key,icon] of [['weapons','weapons','arsenal'],['range','workshop','workshop']]){
+ for(const [view,key,icon] of [['weapons','weapons','arsenal'],['roles','roles','roles'],['range','workshop','workshop']]){
   const tab=campNode('button');tab.id='campArsenal-'+view;tab.type='button';
   const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');tab.appendChild(symbol);
   tab.appendChild(campNode('span',campText(key)));tab.setAttribute('aria-pressed',String(view===campArsenalView));
@@ -303,9 +304,10 @@ function renderCampPanel(){
  }
  }
  if(campRangeOpen())renderCampRange(content);
+ if(campActiveSection==='campEquipment'&&campArsenalView==='roles')renderRolePicker(content);
  if(campActiveSection==='campEquipment'&&campArsenalView==='weapons'){
  const selected=campProfile.weapon==='minigun'?'laser':campProfile.weapon;
- kitBar(campWeaponLabel(selected));
+ kitBar([campWeaponLabel(selected),heroRoleName(campProfile.role)].join(' · '));
  const fire=campNode('button',undefined,'arsenal-fire');fire.type='button';fire.id='arsenalFire';fire.setAttribute('aria-label',weaponFormName(selected,arsenalPreviewLevel)+' · '+bossText('Выстрелить — Enter или пробел','Fire — Enter or Space'));
  const preview=campNode('canvas');preview.id='arsenalPreview';preview.width=520;preview.height=230;preview.className='arsenal-preview';preview.setAttribute('aria-hidden','true');fire.appendChild(preview);content.appendChild(fire);
  fire.onclick=()=>fireArsenalPreview(fire);

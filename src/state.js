@@ -86,10 +86,11 @@ function weaponStats(w,g=P.gear,level=P.lvl){
 }
 function heroGearStats(g=P.gear,level=P.lvl,w=P.wtype){
   const stage=Math.max(1,level||1),weapon=weaponStats(w,g,stage);
-  return {...weapon,
+  const stats={...weapon,
     fireRate:Math.max(60,weapon.rate*Math.pow(.86,g.gloves)*Math.pow(.985,stage-1)),
     speed:(2.15+.42*g.boots)*(1+.08*meta.spd)*(1+Math.min(.22,(stage-1)*.025)),
     hpMax:5+meta.hp+g.helm+Math.floor((stage-1)/4),xpMult:1+.10*g.cape,iframe:950+320*g.jacket};
+  return typeof applyRoleStats==='function'?applyRoleStats(stats):stats;
 }
 function applyGear() {
   Object.assign(P,heroGearStats());
@@ -166,7 +167,9 @@ function refreshPauseStats(){
  field('pauseTime').textContent=formatRunTime(P.runMs);
  field('pauseDefeated').textContent=score;
  field('pauseTimeLabel').textContent=gameText('Время','Time');
- field('pauseMode').textContent=P.trial&&P.trial!=='normal'?campText(P.trial):'';
+ const activeRole=P.role&&typeof heroRoleName==='function'?heroRoleName(P.role):'';
+ const mode=P.trial&&P.trial!=='normal'?campText(P.trial+'Short'):'';
+ field('pauseMode').textContent=[activeRole,mode].filter(Boolean).join(' · ');
  field('pauseWalletLabel').textContent=gameText('Детали в рюкзаке','Parts carried');
  const balance=field('pauseWalletBalance');balance.replaceChildren();balance.appendChild(createPartsBadge(economyWallet()));
 }

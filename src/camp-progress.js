@@ -105,7 +105,7 @@ function checkpointContracts(next,run,fresh){
 function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
-  contracts:emptyContracts(),
+  contracts:emptyContracts(),role:'standard',
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -139,6 +139,7 @@ function loadCamp(){
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
+  if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   if(!Array.isArray(s.bossTypes)||!record(s.trialWins)||!record(s.best))throw Error('Invalid camp records');
@@ -192,11 +193,13 @@ function saveCamp(next){
 function campChoose(key,value){
  if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
  if(key==='weapon'&&!campWeaponOpen(value)||key==='style'&&!campStyleOpen(value)||key==='trial'&&(!CAMP_TRIALS.includes(value)||value!=='normal'&&!campUnlocked('clear')))return false;
- if(!['weapon','style','trial'].includes(key))return false;
+ if(key==='role'&&(typeof validHeroRole!=='function'||!validHeroRole(value)))return false;
+ if(!['weapon','style','trial','role'].includes(key))return false;
  if(campProfile[key]===value)return true;
  return saveCamp({... (campDraft||campProfile),[key]:value});
 }
 function beginCampRun(){
+ if(typeof setRunRole==='function')setRunRole(campProfile.role);
  P.wtype=campWeaponOpen(campProfile.weapon)?campProfile.weapon:'basic';
  P.campStyle=campStyleOpen(campProfile.style)?campProfile.style:'classic';
  P.trial=campUnlocked('clear')&&CAMP_TRIALS.includes(campProfile.trial)?campProfile.trial:'normal';

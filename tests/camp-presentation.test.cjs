@@ -36,7 +36,7 @@ function setup(){
  h.run(`let uiLanguage='ru',menuScenePainted=false,menuHasRun=false,menuDeparture=null,languageMenuActive=false;
  function tutorialOpen(){return false;}function gameHelpOpen(){return false;}function settingsOpen(){return false;}
  function soundCue(){};reset();`);
- for(const file of ['camp-wardrobe','camp-progress','economy','camp-contracts','camp-ui'])h.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
+ for(const file of ['hero-roles','role-art','role-picker','camp-wardrobe','camp-progress','economy','camp-contracts','camp-ui'])h.run(fs.readFileSync(path.join(root,'src',file+'.js'),'utf8'));
  return {h,document,el:id=>document.getElementById(id)};
 }
 const {h,document,el}=setup();
@@ -62,6 +62,23 @@ for(const language of ['ru','en'])for(const complete of [false,true]){
   click(b);assert.equal(el('arsenal-level-'+level).getAttribute('aria-pressed'),'true');
  }
  assert(content().textContent.length<700,'Weapons view still reads like a long description');
+ const beforeRole=h.run('JSON.stringify(campProfile)'),roleTier=h.run('arsenalPreviewLevel');
+ click(el('campArsenal-roles'));
+ assert(!el('arsenalFire')&&!el('rangeBoard')&&el('rolePreview'));
+ assert.equal(content().querySelectorAll('.role-choice').length,4);
+ const staleRole=el('role-guard');
+ h.box.Playables.blocked=true;click(staleRole);h.box.Playables.blocked=false;
+ assert.equal(h.run('campProfile.role'),'standard');
+ for(const key of ['guard','scout','assault','standard']){
+  const b=el('role-'+key);assert(!b.disabled&&b.querySelector('canvas'));click(b);
+  assert.equal(h.run('campProfile.role'),key);
+  assert.equal(el('role-'+key).getAttribute('aria-pressed'),'true');
+  assert.equal(/[А-Яа-яЁё]/.test(content().querySelector('.role-picker').textContent),language==='ru');
+  assert.equal(snapshot(),before,'Role preview changed the current battle');
+ }
+ click(el('campArsenal-weapons'));click(staleRole);
+ assert.equal(h.run('JSON.stringify(campProfile)'),beforeRole);
+ assert.equal(h.run('arsenalPreviewLevel'),roleTier);
  const oldFire=el('arsenalFire'),oldLevel=el('arsenal-level-0'),oldWeapon=el('camp-weapon-basic');
  const stored=h.run('JSON.stringify(campProfile)'),preview=h.run('arsenalPreviewLevel');
  click(el('campNav-campShop'));

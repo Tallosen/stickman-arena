@@ -5,8 +5,10 @@ let enemyRouteBudget=2;
 function hurtHero(damage,source={},roundHalf=false){
   if(P.hp<=0||P.invT>0||P.hurt>0||!Number.isFinite(damage)||damage<=0)return false;
   const before=P.hp,next=before-damage;
-  P.hp=Math.max(0,roundHalf?Math.round(next*2)/2:next);
-  const lost=before-P.hp;if(lost<=0)return false;
+  const after=Math.max(0,roundHalf?Math.round(next*2)/2:next);
+  const lost=before-after;if(lost<=0)return false;
+  if(P.role==='guard'&&guardIntercept())return false;
+  P.hp=after;
   P.damageHits=(P.damageHits||0)+1;
   const dx=source.x-P.x,dy=source.y-P.y;
   P.damageFeedback={life:1000,before,amount:lost,area:!!source.area||!Number.isFinite(dx+dy)||Math.hypot(dx,dy)<1,
@@ -146,6 +148,7 @@ function popEnemy(e) {
   if(e.huntStage&&typeof arenaHuntDefeated==='function')arenaHuntDefeated(e);
   if(!e.boss&&typeof noteContractKill==='function')noteContractKill();
   if(!e.boss)P.redKills=(P.redKills||0)+1;
+  if(!e.boss&&P.role==='assault')roleOnKill();
   gainXP(e.xp);
   if (e.xp >= 150)
     pops.push({ x:e.x, y:e.y-e.r-24, txt:"XP +"+e.xp, life:1.15, col:"#c79018" });

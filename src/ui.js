@@ -94,6 +94,7 @@ function drawTopHUD(g,width,p) {
   g.beginPath();g.arc(bx,by,17,0,Math.PI*2);g.fill();g.stroke();
   g.textAlign='center';g.fillStyle='#8b693a';g.font='800 8px system-ui';g.fillText(hudText('УР','LV'),bx,by-5);
   g.fillStyle=INK;g.font='900 15px system-ui';g.fillText(String(p.lvl),bx,by+10,29);
+  if(p.role&&p.role!=='standard'&&typeof drawRoleDial==='function')drawRoleDial(g,p,bx,by);
   const x=L.x+51,edge=L.x+L.w-11,hpMax=Math.max(1,p.hpMax||1);
   const hp=Math.max(0,Math.min(hpMax,p.hp||0)),healthW=Math.max(8,edge-x-39);
   const loss=p.damageFeedback,trail=loss&&loss.life>0?Math.min(hpMax,Math.max(hp,loss.before)):hp;
