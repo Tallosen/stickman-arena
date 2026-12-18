@@ -299,6 +299,7 @@ function menuHit(x,y,time=menuSceneTime){
  if(x>hero.x-scale*27&&x<hero.x+scale*31&&y>root+(hero.head[1]-12)*scale&&y<root+Math.max(...[hero.lf[1],hero.lb[1]])*scale+8)return 'hero';
  if(x>=140&&x<=278&&y>=228&&y<=401)return 'rack';
  if(x>=650&&x<=773&&y>=323&&y<=420)return 'chest';
+ if(typeof campBuildingAt==='function')return campBuildingAt(x,y);
  return null;
 }
 function menuPoint(event,rect){
@@ -314,14 +315,15 @@ if(typeof document!=='undefined'){
   if(!menuCanReact(true))return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
   // Opening a sheet on touch release would send the following click to its buttons.
-  if(kind==='contracts'||kind==='workshop'){route=kind;return;}
+  if(kind==='contracts'||kind==='workshop'||(kind&&typeof CAMP_BUILDINGS!=='undefined'&&Object.hasOwn(CAMP_BUILDINGS,kind))){route=kind;return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
  });
  canvas?.addEventListener('click',e=>{
   const kind=route;route=null;if(!kind||!menuCanReact(true))return;
   e.preventDefault();e.stopPropagation();
   if(kind==='contracts')openCampPanel('campGoals','contracts');
-  else openCampPanel('campEquipment','range');
+  else if(kind==='workshop')openCampPanel('campEquipment','range');
+  else openCampPanel('campBuildings',kind);
  });
  canvas?.addEventListener('keydown',e=>{const kind=e.key==='ArrowLeft'?'rack':e.key==='ArrowRight'?'chest':e.key==='Enter'||e.key===' '?'hero':null;if(kind){e.preventDefault();e.stopPropagation();menuReact(kind);}});
 }
@@ -399,7 +401,9 @@ function drawMenuCampRewardDetails(g,time,rewards){
   g.strokeStyle='#e5c67b';g.lineWidth=2;sline(g,68,226,68,279);sline(g,94,230,94,279);
   g.fillStyle='#efd488';g.beginPath();g.moveTo(81,244);g.lineTo(89,257);g.lineTo(81,270);g.lineTo(73,257);g.closePath();g.fill();
  }
- if(rewards.clean){
+ if(rewards.clean&&rewards.built){
+  drawCampFestivalLights(g,time,rewards);
+ }else if(rewards.clean){
   g.strokeStyle='#9c895e';g.lineWidth=1.8;g.beginPath();g.moveTo(155,160);g.quadraticCurveTo(450,65,751,171);g.stroke();
   for(const [i,x] of [185,256,330,572,646,720].entries()){
    const u=(x-155)/596,y=(1-u)**2*160+2*(1-u)*u*65+u*u*171;
@@ -415,6 +419,7 @@ function drawMenuCampBackdrop(g,time,rewards=menuCampRewards()){
  g.bezierCurveTo(156,226,224,244,322,283);g.bezierCurveTo(458,212,575,234,690,280);
  g.bezierCurveTo(742,244,817,253,864,292);g.lineTo(864,317);g.lineTo(52,317);g.closePath();g.fill();
  // A pitched canvas tent: stitched panels, open doorway, guy ropes and pegs.
+ if(rewards.buildings?.keep){drawCampKeep(g,rewards.buildings.keep,time,rewards);g.restore();return;}
  if(rewards.complete){drawMenuChampionPavilion(g,time);g.restore();return;}
  g.strokeStyle='#a28c62';g.lineWidth=2;g.lineJoin='round';
  g.beginPath();g.ellipse(365,315,85,12,0,0,Math.PI*2);g.fillStyle='#9eaa7130';g.fill();
@@ -513,9 +518,12 @@ function drawMenuWeaponRack(g,rewards,weapon,reaction,propWeight){
  panel(153,387,111,7,2,'#a7885a','#816a46',1.5);
  g.restore();
 }
-function paintArenaCamp(g,w,h,time=0){
+function paintArenaCamp(g,w,h,time=0,site=null){
  const campRewards=menuCampRewards();
- const reaction=menuDeparture?{kind:'depart',start:menuDeparture.start,from:menuDeparture.from}:menuReaction;
+ const settlement=site||(typeof campProfile!=='undefined'?campProfile:null);
+ const buildings=typeof campBuilt==='function'?settlement?.buildings:null;
+ if(buildings){campRewards.buildings=buildings;campRewards.built=campBuilt(buildings);campRewards.sky=settlement.sky;}
+ const reaction=site?null:menuDeparture?{kind:'depart',start:menuDeparture.start,from:menuDeparture.from}:menuReaction;
  const propWeight=menuPropWeight(reaction,time),launch=menuDeparture?menuEase((time-menuDeparture.start)/.6):0;
  const sketchMode=g.vackyStableSketch;g.vackyStableSketch=true;
  g.save();g.setTransform(w/900,0,0,h/620,0,0);g.clearRect(0,0,900,620);
@@ -523,12 +531,14 @@ function paintArenaCamp(g,w,h,time=0){
  const ellipse=(x,y,rx,ry,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();};
  const shadow=(x,y,rx,ry)=>{g.save();g.globalAlpha=.07;ellipse(x-5,y+2,rx*1.2,ry*1.45,'#75674f');g.globalAlpha=.13;ellipse(x,y,rx,ry,'#75674f');g.restore();};
  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.strokeStyle='#66553d';g.lineWidth=3;g.beginPath();g.roundRect(x,y,w,h,9);g.fill();g.stroke();};
- ellipse(687,133,42,42,'#efd7aa');
+ if(campRewards.built)drawCampLandscape(g,campRewards,time);
+ else ellipse(687,133,42,42,'#efd7aa');
  // Quiet arena scenery in the distance.
  g.strokeStyle='#decba6';g.lineWidth=2;
  for(let i=0;i<2;i++){g.beginPath();g.moveTo(45,318-i*23);g.bezierCurveTo(220,250-i*14,540,285-i*20,850,322-i*13);g.stroke();}
- drawMenuCampBackdrop(g,time,campRewards);
+ if(!campRewards.built)drawMenuCampBackdrop(g,time,campRewards);
  for(const [x,y,s] of [[119,244,.82],[768,278,.70]]){
+  if(x<400?buildings?.armoury:buildings?.forge)continue;
   g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle='#9c8b67';g.lineWidth=7;sline(g,0,0,0,-65);
   ellipse(-18,-65,34,31,'#c4ce9f');ellipse(19,-79,39,40,'#b0c08b');ellipse(0,-111,31,28,'#d0d7a9');g.restore();
  }
@@ -539,14 +549,18 @@ function paintArenaCamp(g,w,h,time=0){
   const sway=Math.sin(time*.9+i)*2;g.strokeStyle='#a88e67';g.lineWidth=1.4;
   spoly(g,[[x-9,y],[x+9,y+1],[x+sway,y+22]],['#c8884f','#b0bf91','#dfc48c'][i%3]);
  }
+ if(campRewards.built)drawMenuCampBackdrop(g,time,campRewards);
  drawMenuCampGround(g,campRewards);
+ if(campRewards.built)drawCampCourtyard(g,campRewards);
  const sunlight=g.createRadialGradient(640,389,15,520,428,330);sunlight.addColorStop(0,'#fff7d54d');sunlight.addColorStop(1,'#fff7d500');
  ellipse(450,464,343,91,sunlight);
  // A freestanding wooden rack: supports, hooks and grain give objects a purpose.
  shadow(205,402,76,12);
+ if(buildings?.armoury)drawCampArmoury(g,buildings.armoury,time,campRewards);
  const rackStart=typeof campProfile!=='undefined'&&campWeaponOpen(campProfile.weapon)?campProfile.weapon:'basic';
  drawMenuWeaponRack(g,campRewards,rackStart,reaction,propWeight);
  // Braced workbench, folded cloth, individual trays, a cup with quiet steam.
+ if(buildings?.forge)drawCampForge(g,buildings.forge,time,campRewards);
  shadow(723,397,108,11);g.strokeStyle='#796246';g.lineWidth=7;
  for(const [x,y] of [[630,392],[646,379],[806,394],[787,378]])sline(g,x,279,x+(x<700?-5:5),y);
  g.lineWidth=4;sline(g,629,375,809,376);sline(g,648,291,793,374);
@@ -569,18 +583,24 @@ function paintArenaCamp(g,w,h,time=0){
  g.strokeStyle='#695434';g.lineWidth=2;sline(g,715,352,715,363);
  for(const x of [671,749]){box(x,368,7,34,'#b58d50');ellipse(x+3,377,1.4,1.4,'#fff0bc');}
  g.strokeStyle='#f3d893';sline(g,678,397,739,397);
+ if(buildings?.forge)drawCampVaultTrim(g,buildings.forge,open);
  // Keep the seat surface at y=363: both the seated pelvis and visiting cat use it.
+ if(buildings?.keep>=2)drawCampSeat(g,campRewards);
+ else{
  shadow(454,432,55,11);g.strokeStyle='#735a3d';g.lineWidth=3;
  g.beginPath();g.moveTo(413,363);g.lineTo(414,413);g.lineTo(403,429);g.quadraticCurveTo(450,445,505,429);g.lineTo(491,412);g.lineTo(494,363);g.closePath();g.fillStyle='#aa8150';g.fill();g.stroke();
  for(let i=0;i<6;i++){const x=420+i*13;g.strokeStyle=i%2?'#81613f':'#c59d64';g.lineWidth=i%2?2:4;g.beginPath();g.moveTo(x,376);g.quadraticCurveTo(x-4,401,x+(i<3?-5:5),426);g.stroke();}
  ellipse(453,363,41,12,'#dec18b');g.strokeStyle='#80603c';g.lineWidth=2;g.beginPath();g.ellipse(453,363,41,12,0,0,Math.PI*2);g.stroke();
  g.strokeStyle='#b18a56';g.lineWidth=1.3;for(const r of [12,24,33]){g.beginPath();g.ellipse(452,363,r,r*.25,0,0,Math.PI*2);g.stroke();}sline(g,477,355,466,361);
+ }
  const warmth=g.createRadialGradient(MENU_FIRE.x,MENU_FIRE.y,4,MENU_FIRE.x,MENU_FIRE.y,62);warmth.addColorStop(0,'#efaf4833');warmth.addColorStop(1,'#efaf4800');ellipse(MENU_FIRE.x,MENU_FIRE.y,62,23,warmth);
  drawMenuCampRewardDetails(g,time,campRewards);
  if(typeof drawCampMilestones==='function')drawCampMilestones(g,time);
  drawMenuScorePlaque(g);
  if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
+ if(campRewards.built)drawCampEvening(g,campRewards,time);
+ if(campRewards.built===9)drawCampTriumph(g,time,campRewards.sky);
  const hero=menuHeroPose(time,menuHeroSeed,reaction),gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
  const floor=440+80*hero.depth,scale=3+1.4*hero.depth;
  const pets=MENU_COMPANIONS.map(p=>p.type==='cat'?menuCatPose(time):p.type==='parrot'?menuParrotPose(time,menuHeroSeed,hero):menuCompanionPose(p,time)).map((p,i)=>launch?{...p,x:p.x+(hero.x+(i-2)*35-p.x)*launch*.3}:p).sort((a,b)=>a.y-b.y);
@@ -617,11 +637,16 @@ function drawArenaMenu(now,force=false){
  const menu=document.getElementById('start'),canvas=document.getElementById('menuScene');
  if(!canvas||!menu||menu.classList.contains('hidden'))return false;
  if(typeof Playables!=='undefined'&&Playables.blocked)return true;
+ if(typeof campBuilderVisible==='function'&&campBuilderVisible()){
+  menuSceneLast=now;tickCampBuilder(now,force);return true;
+ }
+ if(!force&&typeof campDialogOpen==='function'&&campDialogOpen()){menuSceneLast=now;return true;}
  if(menuDeparture&&((typeof gameHelpOpen==='function'&&gameHelpOpen())||(typeof tutorialOpen==='function'&&tutorialOpen())||(typeof languageMenuActive!=='undefined'&&languageMenuActive))){menuSceneLast=now;return true;}
  const reduced=!!menuMotionQuery?.matches;
  const width=Math.max(1,Math.min(900,Math.round((canvas.getBoundingClientRect().width||450)*Math.min(1.6,devicePixelRatio||1))));
  const height=Math.round(width*620/900),resized=canvas.width!==width||canvas.height!==height;
  if(!force&&!resized&&menuScenePainted&&reduced&&!menuDeparture)return true;
+ if(!force&&!resized&&menuScenePainted&&!menuDeparture&&!menuReaction&&now-menuSceneLast<32)return true;
  if(resized){canvas.width=width;canvas.height=height;}
  if(Number.isFinite(menuSceneLast))menuSceneTime+=Math.max(0,Math.min(.1,(now-menuSceneLast)/1000));
  menuSceneLast=now;menuScenePainted=true;

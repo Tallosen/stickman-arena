@@ -16,6 +16,7 @@ const copy=value=>JSON.parse(JSON.stringify(value));
 const exposed=`window.resumeTest={
  P,inventory,meta,start,gameOver,pauseGame,returnToMainMenu,requestRunRestart,confirmRunRestart,claimBossReward,
  chooseRole:id=>campChoose('role',id),takeHit:()=>runSaveAction(()=>hurtHero(1)),
+ upgrade:buyCampBuilding,sky:setCampSky,prices:id=>CAMP_BUILDINGS[id].costs,readOnly:()=>campReadOnly,
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
  wallet:economyWallet,buy:buyCaravanItem,build:buyRangeTier,approach:()=>{const c=P.economy.caravan;P.x=c.x;P.y=c.y;bossLootNotices.length=0;P.stagePulse=0;syncHUD();},
  active:()=>({running,paused,userPaused,menuHasRun}),pending:()=>bossRewardPending,
@@ -196,6 +197,75 @@ async function roleJourney(mode){
  }
  console.log('PASS role checkpoints '+mode+': current and next loadouts, cooldowns, legacy saves and invalid records');
 }
+async function buildingJourney(mode){
+ const reload=db=>boot(db,mode),key=(mode==='qa'?'vacky_qa_v1:':'')+'vacky_arena_camp_v1';
+ const empty={keep:0,armoury:0,forge:0},ids=Object.keys(empty);
+ let h=await reload(new Map()),a=h.api;
+ assert.deepEqual(copy(a.camp().buildings),empty);
+ const prices=Object.fromEntries(ids.map(id=>[id,copy(a.prices(id))]));
+ for(const costs of Object.values(prices)){
+  assert.equal(costs.length,3);assert(costs.every(n=>Number.isSafeInteger(n)&&n>0));
+ }
+ assert(!a.upgrade('keep',0));assert.equal(a.camp().parts,0);
+ assert(!a.sky(1));assert(!a.sky(2));assert(!a.sky(-1));assert(!a.sky(3));assert(!a.sky('0'));
+ const legacy=copy(a.camp());delete legacy.buildings;
+ legacy.parts=prices.keep[0]-1;legacy.rangeTier=2;legacy.rangeBest=8;
+ h=await reload(new Map([[key,JSON.stringify(legacy)]]));a=h.api;
+ assert(!a.readOnly());assert.deepEqual(copy(a.camp().buildings),empty);
+ assert(!a.upgrade('keep',0));assert.equal(a.camp().parts,legacy.parts);
+ assert.equal(a.camp().rangeTier,2);assert.equal(a.camp().rangeBest,8);
+ const total=Object.values(prices).flat().reduce((sum,n)=>sum+n,0);
+ a.bank(total*2);await tick();
+ for(const [id,level] of [['keep',1],['keep',-1],['keep','0'],['unknown',0],['__proto__',0],['constructor',0]]){
+  assert(!a.upgrade(id,level),'Invalid or stale purchase must be rejected');
+ }
+ assert.deepEqual(copy(a.camp().buildings),empty);assert.equal(a.camp().parts,total*2);
+ assert(a.upgrade('keep',0));await tick();
+ assert(!a.upgrade('keep',0));assert.equal(a.camp().parts,total*2-prices.keep[0]);
+ h=await reload(h.db);a=h.api;assert.equal(a.camp().buildings.keep,1);
+ assert(a.chooseRole('guard'));await tick();a.start();await tick();a.seed();await tick();
+ assert(!a.upgrade('armoury',0),'Combat cannot spend camp parts');
+ assert(a.collect());await tick();assert(a.wallet()>0);
+ assert(a.returnToMainMenu());await tick();
+ const before=copy(a.camp()),run=copy(a.checkpoint()),gear=heroReceipt(a),inventory=copy(a.inventory);
+ h.fail(true);a.upgrade('armoury',0);await tick();assert(a.blocked());
+ assert(!a.upgrade('forge',0),'A pending transaction blocks another purchase');
+ const old=await reload(new Map(h.db));
+ assert.deepEqual(copy(old.api.camp()),before,'Neither the upgrade nor its debit may persist alone');
+ assert.deepEqual(heroReceipt(old.api),gear);
+ h.fail(false);await h.retry();assert(!a.blocked());
+ h=await reload(h.db);a=h.api;
+ let balance=before.parts-prices.armoury[0];
+ const expected={keep:1,armoury:1,forge:0};
+ assert.deepEqual(copy(a.camp().buildings),expected);assert.equal(a.camp().parts,balance);
+ const writes=h.writes();
+ assert(!a.upgrade('armoury',0),'Retry must not recharge a stale purchase');
+ assert(!a.sky(2));await tick();assert.equal(h.writes(),writes,'Rejected purchases and locked skies must not write or block a valid purchase');
+ for(const id of ids){
+  while(expected[id]<3){
+   const level=expected[id]++;
+   assert(a.upgrade(id,level));await tick();balance-=prices[id][level];
+   assert(!a.upgrade(id,level));assert.deepEqual(copy(a.camp().buildings),expected);
+   assert.equal(a.camp().parts,balance);
+  }
+  assert(!a.upgrade(id,3),'A maxed building must not consume parts');
+ }
+ h=await reload(h.db);a=h.api;
+ assert.deepEqual(copy(a.camp()),{...before,parts:balance,buildings:expected});
+ assert(a.sky(2));await tick();h=await reload(h.db);a=h.api;
+ assert.equal(a.camp().sky,2);assert.equal(a.camp().parts,balance,'Lighting must be free');
+ assert(a.active().menuHasRun);assert.deepEqual(heroReceipt(a),gear);
+ assert.deepEqual(copy(a.inventory),inventory);assert.deepEqual(copy(a.checkpoint().player),run.player);
+ assert.deepEqual(copy(a.checkpoint().economy),run.economy,'Carried parts must stay untouched');
+ await h.continue();assert.deepEqual(heroReceipt(a),gear);
+ for(const level of [-1,1.5,4,'1']){
+  const raw=JSON.stringify({...legacy,parts:total,buildings:{...empty,forge:level}});
+  const bad=await reload(new Map([[key,raw]]));
+  assert(bad.api.readOnly());assert(!bad.api.upgrade('keep',0));await tick();
+  assert.equal(bad.db.get(key),raw,'A damaged building record must be preserved');
+ }
+ console.log('PASS camp buildings '+mode+': migration, all tiers, no duplicate charges, resume, retry and invalid saves');
+}
 async function eventJourney(mode){
  const reload=db=>boot(db,mode,20800);
  let h=await reload(new Map()),a=h.api;a.start();a.ready();await tick();
@@ -242,6 +312,7 @@ async function economyJourney(mode){
 (async()=>{
  for(const mode of ['local','qa','playgama']){
   await exercise(mode);await economyJourney(mode);await eventJourney(mode);await roleJourney(mode);
+  await buildingJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());

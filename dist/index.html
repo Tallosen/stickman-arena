@@ -708,6 +708,92 @@
  .role-choice{padding:6px 2px;gap:3px;min-height:62px;font-size:12px}
  .role-choice canvas{width:36px;height:36px}
 }
+.route-buildings{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 21V5h3v3h3V5h2v7h2V5h2v3h3V5h3v16H3zM10 21v-4a2 2 0 0 1 4 0v4M5 13h3m8 0h3'/%3E%3C/svg%3E")}
+#start #btnCampBuild{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-inline-start:auto;padding:5px 7px 5px 9px;border-radius:12px;border:1px solid #a68e60;background:linear-gradient(#fff9e8,#f1dfb8);color:#59472d;font:760 12px/1.1 system-ui;cursor:pointer;box-shadow:0 2px 0 #957b564d;touch-action:manipulation}
+#start #btnCampBuild:focus-visible{outline:3px solid #3a715d;outline-offset:1px}
+#btnCampBuild .camp-route-icon{height:20px;width:20px;color:#407160}
+#btnCampBuild #campDockBalance,#campBuildingFunds:not([hidden]){display:inline-flex;align-items:center;background:#fffbef;border:1px solid #c9ab7a;padding:3px 6px;border-radius:9px}
+#btnCampBuild .parts-badge{font-size:12px}
+#campBuildingFunds{margin-inline-start:auto;direction:ltr}
+#campBuildingFunds[hidden]{display:none}
+#campPanel:has(.site-plan){height:auto;max-height:100%}
+#campPanel:has(.site-plan) .camp-page-scroll{width:100%;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#campPanel:has(.site-plan) .camp-section-content{padding-top:10px}
+.site-plan,.site-view,.site-tools{display:grid;min-width:0;gap:11px}
+.site-view{position:relative;align-content:center;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;border:1px solid #c7a46d;border-radius:16px;background:linear-gradient(#fff9e9,#f0e2c5)}
+#campPanel #siteScene{display:block;width:100%;height:auto;max-height:40dvh;object-fit:contain;touch-action:pan-y;pointer-events:auto;cursor:pointer}
+.site-skies{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 6px;background:#fff9ebc9;border-top:1px solid #cdb687}
+.site-total{color:#654931;font:800 13px/1.2 system-ui;margin:0 6px;direction:ltr}
+.site-sky{min-height:44px;min-width:0;flex:1;display:flex;align-items:center;justify-content:center;gap:4px;color:#635239;background:transparent;font:730 13px/1 system-ui;border-radius:11px;border:1px solid transparent;touch-action:manipulation;cursor:pointer;padding:3px}
+.site-sky[aria-pressed=true]{background:#e8e9d1;border-color:#94a175;color:#405536}
+.site-sky canvas{width:22px;height:22px}
+.site-sky:disabled{opacity:1;color:#83745e;cursor:default}
+.site-sky:disabled canvas{opacity:.64;filter:grayscale(.85)}
+.site-lock{background:#e7d8ba;border:1px solid #c8b698;padding:3px 4px 2px;border-radius:5px;line-height:1;font-size:10px;color:#684c2f;position:relative}
+.site-lock::before{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);height:5px;width:6px;border:1.5px solid #a08a66;border-bottom:0;border-radius:6px 6px 0 0}
+.site-ghost{position:absolute;top:6px;left:6px;pointer-events:none;padding:6px 10px;border:1px solid #6d947e;background:#345a4b;color:#fff4d5;border-radius:8px;font:730 11px/1.1 system-ui}
+.site-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.site-choice{display:grid;align-content:center;justify-items:center;gap:3px;min-height:78px;border:1px solid #ba996c;border-radius:12px;padding:7px 2px;background:#fff9ec;color:#58442a;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #ad89584a;font:700 13px/1.25 system-ui}
+.site-choice[aria-pressed=true]{border-color:#385d4e;box-shadow:inset 0 0 0 1px #385d4e,0 2px 0 #385d4e25;color:#304e3e;background:#e5ead6}
+.site-choice canvas{display:block;width:34px;height:34px}
+.site-tiers{display:flex;gap:4px;justify-content:center;width:78%;max-width:85px;margin-top:3px}
+.site-tiers i{flex:1;height:6px;border-radius:5px;background:#e0d4bb;box-shadow:inset 0 1px 2px #79552a40}
+.site-tiers i.built{background:#e2a235;border:1px solid #ae6a1a}
+.site-order{display:grid;align-items:center;gap:10px;grid-template-columns:minmax(0,1fr) auto;padding:10px 12px 12px;border:1px solid #c6ac81;border-radius:15px;background:#fffaed}
+.site-info{display:flex;flex-direction:column;gap:3px;text-align:start;min-width:0}
+.site-info strong{color:#44321f;font:800 17px/1.2 system-ui}
+.site-info small{color:#836033;font:680 12px/1.3 system-ui}
+.site-compare{display:flex;align-items:stretch;min-height:44px;padding:3px;border-radius:12px;border:1px solid #ceb68f;background:#f1e5c9;color:#694d33;font:730 12px/1.1 system-ui;cursor:pointer;touch-action:manipulation}
+.site-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;border-radius:9px;background:transparent;color:inherit;font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.site-toggle[aria-pressed=true]{color:#fffce9;background:#3c604e}
+.site-buy{display:flex;grid-column:1/-1;align-items:center;justify-content:center;gap:12px;min-height:49px;cursor:pointer;touch-action:manipulation;border:1px solid #87471c;background:linear-gradient(#ed8a35,#cf5c19);color:#fffaf0;box-shadow:inset 0 2px 0 #ffeaaa80,0 3px 0 #8e451b;border-radius:12px;font:800 16px/1.2 system-ui}
+.site-buy .parts-badge{background:#fff1cf;border-radius:8px;padding:4px 9px}
+.site-buy:disabled{background:#e5dac4;box-shadow:0 2px 0 #bcab8c;border-color:#c7b18b;cursor:default;color:#756348;opacity:1}
+.site-complete{font:800 16px system-ui;color:#396247;background:#e9e9cc;border-radius:10px;padding:6px 13px}
+@media(max-width:390px){
+ #start .camp-dock>header{gap:4px}
+ #start .camp-dock-name{gap:4px}
+ #start .camp-dock-name strong{font-size:12px}
+ #start #btnCampBuild{font-size:11px;gap:4px;padding:4px}
+ #btnCampBuild #campDockBalance{padding:3px 4px}
+ #start #btnCampBuild .parts-badge{font-size:11px}
+ .site-total{font-size:12px;margin:0 2px}
+ .site-skies{padding-inline:3px;gap:2px}
+ .site-sky{font-size:11px;gap:3px;padding:2px}
+ .site-sky canvas{width:17px;height:17px}
+ .site-choice{font-size:12px}
+ .site-info strong{font-size:15px}
+ .site-toggle{padding:0 6px}
+ .site-order{padding:8px 8px 11px;gap:7px}
+}
+@media(max-width:345px){
+ #start #btnCampBuild>.camp-route-icon{display:none}
+ .site-choice{font-size:11px;min-height:67px;padding:6px 2px}
+ .site-choice canvas{width:27px;height:27px}
+ .site-plan,.site-tools{gap:8px}
+ .site-info small{font-size:11px}
+ .site-info strong{font-size:14px}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel:has(.site-plan){width:100%;max-width:920px}
+ #campPanel:has(.site-plan) .camp-section-content{padding-top:6px}
+ #campPanel:has(.site-plan) .camp-page-scroll{padding:0 7px 7px}
+ .site-plan{grid-template-columns:minmax(0,1.28fr) minmax(252px,1fr);align-items:center;gap:7px}
+ .site-view{align-self:stretch}
+ #campPanel #siteScene{max-height:calc(100dvh - 136px)}
+ .site-skies{padding:1px 3px;gap:1px}
+ .site-sky{font-size:11px;gap:3px;padding:2px 0}
+ .site-sky canvas{width:15px;height:15px}
+ .site-total{margin:0 3px;font-size:11px}
+ .site-tools,.site-options{gap:6px}
+ .site-choice{font-size:11px;min-height:68px;padding:5px 0}
+ .site-choice canvas{width:26px;height:26px}
+ .site-order{padding:6px 7px 9px;gap:6px}
+ .site-info small,.site-compare{font-size:11px}
+ .site-info strong{font-size:14px}
+ .site-toggle{padding:0 5px}
+ .site-buy{min-height:44px}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -877,7 +963,7 @@
   <p class="menu-camp-hint" data-i18n="campHint">Доска слева — контракты · Мишень справа — тир</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><span id="campDockBalance"></span></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="btnCampBuild" type="button"><span class="camp-route-icon route-buildings" aria-hidden="true"></span><span id="campBuildLabel">Постройки</span><span id="campDockBalance"></span></button></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
     <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
     <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
@@ -942,7 +1028,7 @@
 <div id="over" class="overlay hidden">
 <div class="camp-result-panel"><h2 id="overTitle">Забег окончен</h2><canvas id="overHero" width="420" height="245" aria-hidden="true"></canvas><p id="stats"></p><p id="overScoreStatus" role="status" style="font-size:13px;line-height:1.5;font-weight:700"></p><div id="overProgress" class="camp-result-progress"></div><button class="menu-secondary" id="btnOverRanking">🏆 Рейтинг / Leaderboard</button><div class="camp-result-actions"><button class="btn" id="btnOverRetry">ЕЩЁ ЗАБЕГ</button><button class="menu-secondary" id="btnOverMenu">В лагерь</button></div></div>
 </div>
-<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
+<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><span id="campBuildingFunds" hidden></span><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
 
 <section id="runConfirm" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="runConfirmTitle" aria-describedby="runConfirmHint"><div class="run-confirm-panel"><h2 id="runConfirmTitle"></h2><p id="runConfirmStats"></p><p id="runConfirmHint"></p><div class="run-confirm-actions"><button id="btnCancelNewRun" class="menu-secondary" type="button"></button><button id="btnConfirmNewRun" class="btn" type="button"></button></div></div></section>
 <script>
@@ -2959,7 +3045,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.219";
+const VERSION = "0.220";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3854,6 +3940,48 @@ function renderPetBoutique(content){
  content.appendChild(campNode('p',gameText('Облик появится, когда питомец присоединится в забеге.','The look appears when this pet joins your run.'),'pet-shop-hint camp-footnote'));
 }
 
+/* ===== camp-buildings.js ===== */
+"use strict";
+// Paid construction stays separate from quest rewards, arena stats, and the range.
+const CAMP_BUILDINGS={
+ armoury:{name:['Оружейная','Armoury'],x:206,costs:[20,54,104],
+  tiers:[['Стенд','Weapon rack'],['Крытая галерея','Timber gallery'],['Бастион','Bastion'],['Дозорная башня','Watchtower']]},
+ keep:{name:['Штаб','HQ'],x:450,costs:[28,66,132],
+  tiers:[['Палатка','Field tent'],['Походный шатёр','Command tent'],['Крепость','Fortress'],['Цитадель','Citadel']]},
+ forge:{name:['Кузница','Forge'],x:721,costs:[24,60,112],
+  tiers:[['Верстак','Workbench'],['Мастерская','Workshop'],['Плавильный горн','Furnace'],['Медная кузница','Copper forge']]}
+};
+const CAMP_SKIES=[['День','Day'],['Закат','Dusk'],['Ночь','Night']];
+function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
+function readCampBuildings(value){
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');
+ const result={};
+ for(const [id,b] of Object.entries(CAMP_BUILDINGS)){
+  const level=value[id];
+  if(!Number.isInteger(level)||level<0||level>b.costs.length)throw Error('Invalid building level');
+  result[id]=level;
+ }
+ return result;
+}
+function canChangeCampSite(){
+ return !campReadOnly&&!campSaveError&&!Playables.blocked&&(!running||menuHasRun);
+}
+function buyCampBuilding(id,expectedLevel){
+ if(!canChangeCampSite()||typeof id!=='string'||!Object.hasOwn(CAMP_BUILDINGS,id))return false;
+ const profile=campDraft||campProfile,level=profile.buildings[id],cost=CAMP_BUILDINGS[id].costs[level];
+ if(level!==expectedLevel||!Number.isSafeInteger(cost)||profile.parts<cost)return false;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>buyCampBuilding(id,expectedLevel));
+ return saveCamp({...profile,parts:profile.parts-cost,buildings:{...profile.buildings,[id]:level+1}});
+}
+function setCampSky(sky){
+ if(!canChangeCampSite()||!Number.isInteger(sky)||sky<0||sky>=CAMP_SKIES.length)return false;
+ const profile=campDraft||campProfile;
+ if(sky*3>campBuilt(profile.buildings))return false;
+ if(sky===profile.sky)return true;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>setCampSky(sky));
+ return saveCamp({...profile,sky});
+}
+
 /* ===== camp-progress.js ===== */
 "use strict";
 // Separate, versioned profile: no dragon data, inventory or legacy perks are rewritten.
@@ -3963,6 +4091,7 @@ function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
   contracts:emptyContracts(),role:'standard',
+  buildings:{keep:0,armoury:0,forge:0},sky:0,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -3996,6 +4125,8 @@ function loadCamp(){
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
+  if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
+  if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&s.sky*3<=p.buildings.keep+p.buildings.armoury+p.buildings.forge)p.sky=s.sky;
   if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -12158,6 +12289,675 @@ function draw() {
   if(!ult.on&&typeof drawArenaEventHUD==='function')drawArenaEventHUD(ctx);
 }
 
+/* ===== camp-keep.js ===== */
+"use strict";
+// Geometry is local to the camp's centre line. The open gate leaves the hero,
+// resting companions and their walking plane clear at every construction tier.
+const drawCampKeep=(()=>{
+ const ink='#71543a',bronze='#976536',gold='#e5ae55',sun='#ffdf86',sand='#e0c393';
+ const field={cloth:'#758458',light:'#a1ac78',fold:'#566543',roof:'#4b706d',tile:'#71918a',eave:'#37544f',flag:'#b95539'};
+ const tide={cloth:'#508886',light:'#86b4a9',fold:'#3b6865',roof:'#317770',tile:'#64a397',eave:'#285755',flag:'#397d79'};
+ const royal={cloth:'#855d8e',light:'#af83b0',fold:'#634770',roof:'#755183',tile:'#9b74a3',eave:'#563d66',flag:'#8e5596'};
+
+ function fill(g,color,edge=ink,width=2.6){
+  g.closePath();g.fillStyle=color;g.fill();
+  if(edge){g.strokeStyle=edge;g.lineWidth=width;g.stroke();}
+ }
+ function beam(g,x,y,w,h,color,edge=ink,width=2.5){
+  g.beginPath();g.roundRect(x,y,w,h,Math.min(3,h*.3));fill(g,color,edge,width);
+ }
+ function seam(g,x,y,u,v,color,width=2){
+  g.strokeStyle=color;g.lineWidth=width;sline(g,x,y,u,v);
+ }
+ function diamond(g,x,y,w,h,c,edge=ink){
+  g.beginPath();g.moveTo(x,y-h);g.lineTo(x+w,y);g.lineTo(x,y+h);g.lineTo(x-w,y);fill(g,c,edge,2);
+ }
+ function glint(g,x,y,time,offset){
+  const k=.5+.5*Math.sin(2.7*time+offset),r=2+k*k*7;
+  g.beginPath();g.moveTo(x-r,y);g.lineTo(x-r*.19,y-r*.2);g.lineTo(x,y-r*1.4);g.lineTo(x+r*.19,y-r*.2);
+  g.lineTo(x+r,y);g.lineTo(x+r*.19,y+r*.2);g.lineTo(x,y+r*1.4);g.lineTo(x-r*.19,y+r*.2);
+  fill(g,'#fff5b9','#d2983e',1);
+ }
+ function crown(g,y,time){
+  g.save();g.translate(0,y);
+  g.beginPath();g.moveTo(-29,-6);g.lineTo(-38,-40);g.lineTo(-16,-28);g.lineTo(0,-53);
+  g.lineTo(16,-28);g.lineTo(38,-40);g.lineTo(29,-6);fill(g,gold,ink,3.2);
+  g.beginPath();g.moveTo(-28,-11);g.lineTo(-34,-35);g.lineTo(-15,-23);g.lineTo(0,-48);
+  g.lineTo(15,-23);g.lineTo(33,-35);g.lineTo(11,-12);fill(g,sun,null);
+  beam(g,-31,-11,62,12,'#ffdc7f',ink,3);
+  seam(g,-26,-7,26,-7,'#fff6bb',2.4);
+  diamond(g,0,-23,7,10,'#92509a');
+  glint(g,30,-32,time,1);
+  g.restore();
+ }
+ function pennant(g,x,y,size,c,time){
+  g.save();g.translate(x,y);g.scale(size,size);
+  const a=Math.sin(time*2.6+x*.4)*4,b=Math.sin(time*2.6+x*.4-1.6)*6;
+  seam(g,0,2,0,64,ink,4.5);
+  g.beginPath();g.moveTo(1,8);g.bezierCurveTo(22,-1+a,42,18+b,73,9+b);
+  g.lineTo(59,25+b);g.lineTo(72,40+b);g.bezierCurveTo(40,47+b,28,30+a,1,39);
+  fill(g,c,ink,2.7);
+  g.lineWidth=2.5;g.strokeStyle=sun;g.beginPath();g.moveTo(3,34);g.bezierCurveTo(27,25+a,45,43+b,64,36+b);g.stroke();
+  diamond(g,22,21+a*.3,6,9,sun,null);
+  g.strokeStyle=ink;g.lineWidth=2;scircle(g,0,2,4.4,sun);
+  g.restore();
+ }
+ // A bright shield-shaped fastener on the tent becomes the gate's keystone.
+ function crest(g,y,p){
+  g.beginPath();g.moveTo(-22,y-15);g.lineTo(0,y-18);g.lineTo(22,y-15);g.lineTo(19,y+6);
+  g.quadraticCurveTo(17,y+14,0,y+23);g.quadraticCurveTo(-17,y+14,-19,y+6);fill(g,sun);
+  g.beginPath();g.moveTo(-15,y-10);g.lineTo(15,y-10);g.lineTo(13,y+4);g.lineTo(0,y+15);g.lineTo(-13,y+4);
+  fill(g,p.fold,bronze,1.8);diamond(g,0,y,6,9,sun,null);
+ }
+
+ function pavilion(g,p,time,champion){
+  const slope=Math.sin(time*1.1)*2.5;
+  for(let side=-1;side<=1;side+=2){
+   g.save();g.scale(side,1);
+   // Splayed wooden trusses and drawn-back, bound canvas door flaps.
+   seam(g,145,116,145,168,ink,6);
+   diamond(g,145,109,6,12,sun);
+   g.beginPath();g.moveTo(143,118);g.quadraticCurveTo(121,113+slope,98,124+slope);
+   g.lineTo(112,127+slope);g.lineTo(104,138+slope);g.quadraticCurveTo(124,130+slope,143,135);
+   fill(g,p.flag,ink,2.1);
+   seam(g,122,125+slope,138,125,sun);
+   g.beginPath();g.moveTo(80,164);g.lineTo(146,169);g.lineTo(158,329);g.lineTo(85,335);
+   g.quadraticCurveTo(124+slope,273,80,164);fill(g,p.fold);
+   beam(g,137,159,15,179,'#bb8952');seam(g,142,171,142,320,'#e6bb7c');
+   beam(g,130,320,29,20,'#cf9e60');beam(g,133,310,24,11,gold);
+   g.beginPath();g.moveTo(88,174);g.lineTo(100,174);g.lineTo(137,214);g.lineTo(137,230);fill(g,'#bd8e56');
+   g.beginPath();g.moveTo(55,164);g.lineTo(129,166);g.quadraticCurveTo(124,204,120+slope,252);
+   g.lineTo(137,310);g.lineTo(108+slope,325);g.lineTo(84+slope,314);g.quadraticCurveTo(109,275,104+slope,251);
+   g.quadraticCurveTo(65,218,55,164);fill(g,side===1?p.cloth:p.light);
+   g.beginPath();g.moveTo(94,176);g.lineTo(116+slope,251);g.lineTo(108+slope,313);g.lineTo(128,310);
+   g.lineTo(119+slope,251);g.lineTo(121,179);fill(g,p.fold,null);
+   g.strokeStyle=sun;g.lineWidth=3;g.beginPath();g.moveTo(68,177);g.quadraticCurveTo(76,214,109+slope,251);
+   g.quadraticCurveTo(106,282,95+slope,310);g.stroke();
+   beam(g,100+slope,247,26,12,gold,ink,2);diamond(g,112+slope,253,5,7,sun,bronze);
+   seam(g,77,174,77,207,ink,2);menuCampLantern(g,77,217,time,side);
+   g.restore();
+  }
+  g.beginPath();g.moveTo(-163,166);g.quadraticCurveTo(-52,140,0,101);g.quadraticCurveTo(53,140,163,166);
+  g.lineTo(153,177);g.lineTo(-153,177);fill(g,p.cloth);
+  for(let side=-1;side<=1;side+=2){
+   g.save();g.scale(side,1);
+   g.beginPath();g.moveTo(0,104);g.quadraticCurveTo(52,142,160,167);g.lineTo(99,171);g.quadraticCurveTo(54,151,0,104);
+   fill(g,side<0?p.light:p.fold,null);
+   g.beginPath();g.moveTo(0,104);g.quadraticCurveTo(49,146,101,171);g.lineTo(47,171);g.lineTo(0,104);
+   fill(g,side<0?p.cloth:p.light,ink,1.9);
+   g.beginPath();g.moveTo(0,103);g.lineTo(49,170);g.lineTo(0,172);fill(g,side<0?'#ead598':'#d7b87b',null);
+   g.strokeStyle=sun;g.lineWidth=3;g.beginPath();g.moveTo(1,107);g.quadraticCurveTo(52,145,153,167);g.stroke();
+   g.restore();
+  }
+  beam(g,-163,164,326,10,'#d9ab66');
+  for(let i=0;i<8;i++){
+   const x=-156+i*39;
+   g.beginPath();g.moveTo(x,174);g.lineTo(x+39,174);g.lineTo(x+36,187);
+   g.quadraticCurveTo(x+19,200,x+3,187);fill(g,i%2?p.cloth:p.fold,ink,2.2);
+   seam(g,x+8,186,x+30,186,sun,2.4);
+  }
+  crest(g,155,p);
+  if(champion)crown(g,103,time);else pennant(g,0,58,.84,p.flag,time);
+ }
+ // Buttressed sandstone tower, slit windows and the garrison colours.
+ function tower(g,p,side,time,royal){
+  const top=royal?146:161;
+  g.save();g.translate(side*123,0);
+  beam(g,-34,top,68,335-top,side<0?'#ead0a2':'#dab887');
+  g.fillStyle='#be996a';g.fillRect(19,top+2,13,327-top);
+  g.fillStyle='#fff0c1';g.fillRect(-32,top+4,5,314-top);
+  for(let j=0;j<5;j++){
+   const y=top+22+31*j;seam(g,-32,y,32,y,'#b3936a',1.8);
+   seam(g,j%2?-19:17,y-18,j%2?-19:17,y,'#b3936a',1.8);
+  }
+  beam(g,-40,330,80,17,'#b89365');
+  beam(g,-37,318,74,14,sand);
+  seam(g,-32,322,32,322,'#fff1c8');
+  g.fillStyle='#a98858';g.fillRect(-31,top+1,62,10);
+  // A pair of slit lights with distinct illuminated stone sills.
+  for(let j=-1;j<2;j+=2){
+   const x=j*13;
+   g.beginPath();g.moveTo(x-6,top+47);g.lineTo(x-6,top+25);g.quadraticCurveTo(x-4,top+17,x,top+16);
+   g.quadraticCurveTo(x+4,top+17,x+6,top+25);g.lineTo(x+6,top+47);fill(g,'#69513f',ink,2);
+   g.fillStyle='#ffda78';g.fillRect(x-3,top+26,6,19);
+   g.fillStyle='#fff8c2';g.fillRect(x-2,top+32+Math.sin(time*2+j)*2,4,11);
+   seam(g,x-8,top+48,x+8,top+48,bronze,3.5);
+  }
+  const y=top+64;
+  beam(g,-26,y-6,52,8,'#a27a48',ink,2);
+  g.beginPath();g.moveTo(-19,y);g.lineTo(19,y);g.lineTo(19,281);g.lineTo(0,300);g.lineTo(-19,281);
+  fill(g,royal?p.roof:p.flag);
+  g.beginPath();g.moveTo(-13,y+4);g.lineTo(-13,279);g.lineTo(0,292);g.lineTo(13,279);g.lineTo(13,y+4);
+  g.strokeStyle=sun;g.lineWidth=2.5;g.stroke();
+  diamond(g,0,253,9,16,sun,null);diamond(g,0,253,3.5,7,p.fold,null);
+  if(royal){
+   seam(g,-15,244,0,231,sun);seam(g,0,231,15,244,sun);
+   seam(g,-11,269,0,279,gold);seam(g,0,279,11,269,gold);
+  }
+  beam(g,-39,top-5,78,11,royal?gold:sand);
+  if(!royal){
+   beam(g,-40,top-30,80,25,'#ddc092');
+   for(let j=-1;j<=1;j++){
+    const x=j*30;
+    beam(g,x-10,top-47,20,23,'#edd3a6');seam(g,x-6,top-42,x+6,top-42,'#fff0c4');
+   }
+   for(let j=-1;j<=1;j++)beam(g,j*24-5,top-21,10,9,'#836045',ink,2);
+  }else{
+   // Ridged tile spires. A bright seam connects the finial and eaves.
+   g.beginPath();g.moveTo(-40,top-7);g.quadraticCurveTo(-12,103,0,64);g.quadraticCurveTo(12,103,40,top-7);fill(g,p.roof);
+   g.beginPath();g.moveTo(-37,top-8);g.quadraticCurveTo(-11,101,0,68);g.lineTo(-9,top-8);fill(g,p.tile,null);
+   g.beginPath();g.moveTo(1,70);g.lineTo(14,top-8);g.lineTo(37,top-8);fill(g,p.eave,null);
+   seam(g,0,72,-9,top-8,sun,2.2);seam(g,0,72,14,top-8,gold,2.2);
+   beam(g,-39,top-12,78,9,p.eave,ink,2);
+   g.scale(-side,1);
+   pennant(g,0,23,.84,p.flag,time+side);
+   diamond(g,0,70,7,12,sun);
+   glint(g,0,63,time,side*3);
+  }
+  g.restore();
+ }
+ function gatehouse(g,p,time,champion,royal){
+  // The cut-out follows a true arch so the busy masonry never meets the hero.
+  g.beginPath();g.moveTo(-112,royal?142:132);g.lineTo(112,royal?142:132);g.lineTo(112,344);
+  g.lineTo(82,344);g.lineTo(82,247);g.bezierCurveTo(82,169,-82,169,-82,247);
+  g.lineTo(-82,344);g.lineTo(-112,344);fill(g,sand);
+  g.beginPath();g.moveTo(-88,333);g.lineTo(-88,247);g.bezierCurveTo(-88,160,88,160,88,247);g.lineTo(88,333);
+  g.strokeStyle=ink;g.lineWidth=13;g.stroke();g.strokeStyle='#f3dfb2';g.lineWidth=7;g.stroke();
+  for(let i=-1;i<=1;i+=2){
+   seam(g,i*49,180,i*44,195,bronze,2.6);seam(g,i*73,202,i*65,209,bronze,2.6);
+  }
+  if(!royal){
+   beam(g,-110,146,220,15,'#c89e69');
+   for(let i=-2;i<=2;i++)beam(g,i*38-13,109,26,32,'#e8c99a');
+   beam(g,-104,131,208,15,'#eddbad');
+   seam(g,-99,135,99,135,'#fff2c3');
+   if(champion){
+    beam(g,-28,97,56,11,gold);crown(g,97,time);
+   }else pennant(g,0,44,1.04,p.flag,time);
+   crest(g,157,p);
+  }else{
+   g.beginPath();g.moveTo(-108,143);g.quadraticCurveTo(-68,122,0,71);g.quadraticCurveTo(68,122,108,143);fill(g,p.roof);
+   g.beginPath();g.moveTo(-104,141);g.quadraticCurveTo(-43,103,-2,75);g.lineTo(-49,141);fill(g,p.tile,null);
+   g.beginPath();g.moveTo(104,141);g.quadraticCurveTo(43,103,2,75);g.lineTo(49,141);fill(g,p.eave,null);
+   for(let side=-1;side<=1;side+=2){
+    seam(g,0,75,side*91,136,sun,3);seam(g,0,75,side*48,141,gold,2);
+   }
+   beam(g,-102,137,204,15,p.eave);beam(g,-101,151,202,9,gold);
+   seam(g,-83,142,83,142,sun);
+   if(champion)crown(g,75,time);else diamond(g,0,73,10,19,sun);
+   // Eight-pointed sun seal suspended above the arch.
+   g.save();g.translate(0,141);
+   g.strokeStyle=ink;g.lineWidth=3;scircle(g,0,0,38,p.eave);
+   g.lineWidth=2;g.strokeStyle=gold;scircle(g,0,0,32,p.roof);
+   for(let i=0;i<8;i++){
+    const r=i%2?23:30;
+    g.beginPath();g.moveTo(-7,-10);g.lineTo(0,-r);g.lineTo(7,-10);fill(g,i%2?gold:sun,null);
+    g.rotate(Math.PI/4);
+   }
+   g.lineWidth=2;g.strokeStyle=bronze;scircle(g,0,0,13,gold);diamond(g,0,0,7,10,'#fff5b8',bronze);
+   glint(g,24,-24,time,4);g.restore();
+  }
+  tower(g,p,-1,time,royal);tower(g,p,1,time,royal);
+ }
+ return function drawCampKeep(g,level,time=0,rewards={}){
+  if(!level)return;
+  const p=rewards.complete?royal:rewards.shotgun?tide:field;
+  g.save();g.translate(450,0);g.lineCap='round';g.lineJoin='round';
+  for(let side=-1;side<=1;side+=2){
+   g.fillStyle='#75532c2b';g.beginPath();g.ellipse(122*side,level===1?339:346,42,6,0,0,7);g.fill();
+  }
+  if(level===1)pavilion(g,p,time,rewards.complete);
+  else gatehouse(g,p,time,rewards.complete,level===3);
+  g.restore();
+ };
+})();
+
+/* ===== camp-workshops.js ===== */
+"use strict";
+// Both buildings frame the existing interactive props. Coordinates use the
+// 900 × 620 camp plane so that a rack, a trophy or an opening lid stays put.
+function campWorkshopTools(g){
+ const ink='#604b34';
+ function stroke(color,width){if(color){g.strokeStyle=color;g.lineWidth=width;g.stroke();}}
+ function shape(color,edge,width){g.fillStyle=color;g.fill();stroke(edge,width);}
+ function box(x,y,w,h,fill,edge=ink,r=2,width=2.6){
+  g.beginPath();g.roundRect(x,y,w,h,r);shape(fill,edge,width);
+ }
+ function poly(coords,fill,edge=ink,width=2.6){
+  g.beginPath();g.moveTo(coords[0],coords[1]);
+  for(let i=2;i<coords.length;i+=2)g.lineTo(coords[i],coords[i+1]);
+  g.closePath();shape(fill,edge,width);
+ }
+ function line(x,y,x2,y2,c=ink,w=2){
+  g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);stroke(c,w);
+ }
+ function disc(x,y,r,fill,edge=ink,width=1.8){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);shape(fill,edge,width);
+ }
+ function post(x,top,bottom){
+  box(x,top,13,bottom-top,'#b28253');
+  line(x+4,top+7,x+4,bottom-5,'#deb67a',2);
+  box(x-3,bottom-15,19,17,'#897a63');
+  box(x-2,top+7,17,8,'#d7ad6d');
+ }
+ function masonry(x,top,w,bottom,count){
+  const step=(bottom-top)/count;
+  box(x,top,w,bottom-top,'#c7ae88');
+  box(x+2,top+3,w*.22,bottom-top-4,'#e1cfa6',null);
+  box(x+w*.71,top+2,w*.24,bottom-top-4,'#a18c71',null);
+  for(let i=1;i<count;i++){
+   const y=top+step*i;
+   line(x+1,y,x+w-1,y,'#847057',1.8);
+   if(i%2)line(x+w*.55,y,x+w*.55,y+step,'#847057',1.8);
+  }
+  box(x-3,bottom-11,w+6,13,'#988467');
+ }
+ // A dark wrought frame makes the warm light visible on the paper backdrop.
+ function windowLight(x,y,t){
+  box(x-8,y,16,24,'#51412e',ink,6,2);
+  box(x-5,y+3,10,18,'#e7a644',null,4);
+  g.save();g.globalAlpha*=.7+.23*Math.sin(3*t+x);
+  box(x-4,y+6,8,14,'#fff6bf',null,3);g.restore();
+  line(x-6,y+11,x+6,y+11,ink,2.4);
+ }
+ function shield(x,y,tier){
+  g.save();g.translate(x,y);
+  poly([-18,-15,0,-20,18,-15,16,6,10,16,0,22,-11,15,-17,5],tier===1?'#bd955a':'#e5af53');
+  poly([-13,-11,0,-15,13,-11,12,4,8,12,0,16,-8,11,-12,4],'#356364','#724a26',1.5);
+  poly([0,-11,6,0,0,11,-6,0],'#ffe098',null);
+  poly([0,-11,6,0,0,11],'#dba148',null);g.restore();
+ }
+ return {ink,shape,box,poly,line,disc,post,masonry,windowLight,shield};
+}
+
+function drawCampArmoury(g,level,time=0,rewards={}){
+ if(!level)return;
+ const {ink,shape,box,poly,line,disc,post,masonry,windowLight,shield}=campWorkshopTools(g);
+ g.save();g.lineCap='round';g.lineJoin='round';
+ if(level===1){
+  // Open timber gallery with a taut striped sail and timber knee braces.
+  post(117,202,391);post(258,201,383);
+  poly([122,258,122,238,156,202,177,202],'#b88d59');
+  poly([265,251,265,231,236,202,216,202],'#b88d59');
+  box(112,197,167,13,'#865c3d');
+  poly([105,200,133,164,258,164,282,200],'#65938d');
+  poly([114,198,138,166,154,166,137,198],'#e9d8a2',null);
+  poly([242,166,254,166,276,198,258,198],'#e9d8a2',null);
+  line(159,166,147,198,'#396c6a');line(235,166,247,198,'#396c6a');
+  box(129,158,132,9,'#bc905a');
+  line(109,196,278,196,'#f8d684',3);
+  box(104,199,179,8,'#b38450');
+  shield(197,184,1);
+  // Tied canvas panel hanging down the outside of the rack.
+  poly([111,253,135,253,134,323,123,338,111,322],'#6f9387');
+  line(115,262,115,319,'#ecd793',2);line(130,262,130,319,'#ecd793',2);
+  box(107,246,31,9,'#c69052');
+ }else{
+  // Layered cut-stone base and a pair of solid side merlons.
+  masonry(109,181,31,389,9);
+  box(106,202,37,11,'#e0c599');
+  box(117,151,154,79,'#85765c');
+  if(level===2){
+   box(114,143,156,29,'#c4b391');
+   for(let i=0;i<5;i++){
+    const x=111+34*i;
+    box(x,129,24,21,'#cdbb94');
+    box(x-2,126,28,8,'#e6d3ac');
+   }
+   for(const x of [126,257])windowLight(x,145,time);
+   line(142,156,240,156,'#897457');
+  }else{
+   // Open watch gallery, copper-capped roof and a rippling unit standard.
+   line(187,121,187,78,'#694829',4);
+   const shift=3*Math.sin(time*2.7),lift=2*Math.sin(time*2.7+.85);
+   g.beginPath();g.moveTo(187,80);g.bezierCurveTo(202,74+lift,217,88,243,79+shift);
+   g.lineTo(234,91+lift);g.lineTo(245,99+shift);g.bezierCurveTo(222,108,205,93+lift,187,100);g.closePath();
+   shape(rewards.complete?'#855f8f':'#327570',ink,2.5);
+   poly([204,83+lift,210,90+lift,204,97+lift,198,90+lift],'#ffe09a',null);
+   disc(187,78,4,'#eec573');
+   box(127,135,135,47,'#473f32');
+   for(const x of [130,164,213,247])post(x,133,180);
+   for(const x of [154,194,237])windowLight(x,139,time);
+   poly([105,134,140,118,188,102,245,115,282,135,266,141,121,140],'#3d7375');
+   poly([188,102,151,134,108,134,143,117],'#649b93',null);
+   poly([188,102,237,134,278,134,246,117],'#315660',null);
+   line(188,104,151,135,'#f2cd72',3);line(188,104,237,135,'#f2cd72',3);
+   box(105,132,177,8,'#dfad52');
+   for(const x of [110,277])disc(x,131,5,'#efca72');
+   box(113,161,160,11,'#b4884c');
+   line(116,164,270,164,'#f7d185');
+   for(const x of [117,260])box(x,158,11,16,'#e7b958');
+  }
+  // Armoured eaves and lower hanging pennant leave the previous quest trim exposed.
+  poly([103,199,129,170,257,170,283,199,278,204,108,204],level===2?'#537c7a':'#326567');
+  for(const x of [145,168,216,239]){
+   const end=x<190?x-15:x+15;
+   line(x,171,end,198,'#2d5655',3);
+   line(x+3,172,end+3,198,'#80a997',1.7);
+  }
+  box(102,196,181,10,level===3?'#dca548':'#99794d');
+  line(105,199,281,199,'#f5d894');
+  shield(193,181,level);
+  poly([110,223,137,223,136,302,123,319,111,303],level===3?'#2a6065':'#3e7973');
+  line(115,232,115,300,'#e8c378');line(132,232,132,300,'#e8c378');
+  poly([123,243,130,257,123,270,116,257],'#f4d57d',null);
+  box(105,217,35,10,'#d9b469');
+  if(level===3){
+   line(115,282,123,291,'#e8c378',3);line(123,291,132,282,'#e8c378',3);
+   line(116,294,123,302,'#e8c378',3);line(123,302,131,294,'#e8c378',3);
+  }
+ }
+ g.restore();
+}
+
+function drawCampForge(g,level,time=0,rewards={}){
+ if(!level)return;
+ const {ink,shape,box,poly,line,disc,post,masonry,windowLight}=campWorkshopTools(g);
+ const grand=level===3;
+ const ember=grand?'#faca56':'#edb265',bronze=grand?'#cf8744':'#ac754e';
+ g.save();g.lineCap='round';g.lineJoin='round';
+ function anvil(x,y,scale){
+  g.save();g.translate(x,y);g.scale(scale,scale);
+  poly([-22,-10,15,-10,15,-7,26,-7,19,-1,8,2,7,5,16,10,16,13,-17,13,-17,9,-9,4,-9,1,-22,-3],'#4b4744','#473b2e',2);
+  line(-20,-8,13,-8,'#a8b7ae',2.8);line(-13,10,12,10,'#837b68');
+  g.restore();
+ }
+ function chimney(x,y){
+  for(let i=0;i<4;i++){
+   const u=(i*.25+time*.34)%1;
+   g.save();g.globalAlpha*=.43*(1-u);
+   disc(x+u*12+Math.sin(time*1.6+i*2+x)*6,y-u*32,5+u*6,'#a09683',null);g.restore();
+  }
+  box(x-13,y,26,166-y,'#b67a5e');
+  for(let n=0;n<4&&y+19+n*14<165;n++){
+   const b=y+16+n*14;
+   line(x-12,b,x+12,b,'#82513b',1.8);
+   line(x+(n%2?5:-5),b,x+(n%2?5:-5),b+13,'#82513b',1.8);
+  }
+  box(x-17,y,34,11,grand?'#694a39':'#856043');
+  box(x-16,y+11,32,6,grand?'#e4b263':'#c99862',ink,2,2);
+  line(x-12,y+4,x+12,y+4,'#cda068',2);
+ }
+ function roof(x,y,w,h,top,face){
+  const hip=(w-top)/2;
+  poly([x,y+h,x+hip,y,x+w-hip,y,x+w,y+h],face);
+  for(let i=1;i<8;i++){
+   const a=x+hip+top*i/8,b=x+w*i/8;
+   line(a,y+2,b,y+h-2,'#763f30',2.4);
+   line(a+3,y+3,b+3,y+h-4,'#e79559',2);
+  }
+  box(x+hip-5,y-3,top+10,7,bronze);
+  box(x,y+h-3,w,10,grand?'#985331':'#865236');
+  line(x+3,y+h,x+w-3,y+h,ember,2);
+ }
+ function furnace(cx,top,r){
+  const cy=top+r;
+  function arch(size,fill){
+   g.beginPath();g.moveTo(cx-size,234);g.lineTo(cx-size,cy);g.arc(cx,cy,size,Math.PI,Math.PI*2);g.lineTo(cx+size,234);g.closePath();shape(fill,ink,2.7);
+  }
+  arch(r+10,grand?'#e2af62':'#debb90');
+  for(let i=1;i<8;i++){
+   const a=i*Math.PI/8,dx=Math.cos(a),dy=Math.sin(a);
+   line(cx+r*dx,cy-r*dy,cx+(r+10)*dx,cy-(r+10)*dy,'#835139',2);
+  }
+  arch(r,'#553025');
+  g.save();g.clip();
+  const glow=g.createRadialGradient(cx,227,0,cx,227,r*1.34);
+  glow.addColorStop(0,'#ffb840');glow.addColorStop(.63,'#d25f28');glow.addColorStop(1,'#603123');
+  g.fillStyle=glow;g.fillRect(cx-r,top,2*r,234-top);
+  for(let i=0;i<6;i++){
+   const u=(i*.23+time*(.45+i*.036))%1;
+   const x=cx+Math.sin(i*42+u*2)*r*.77,y=230-u*r*1.35;
+   line(x,y,x+1,y-2.5,'#ffcd61',2);
+  }
+  function flame(x,w,h,phase,fill){
+   const lean=Math.sin(time*6+phase)*4,y=231-h-Math.sin(time*7+phase)*3;
+   g.beginPath();g.moveTo(x-w,234);
+   g.bezierCurveTo(x-w-3,218,x+lean+4,y+9,x+lean-2,y);
+   g.bezierCurveTo(x+lean+12,y+8,x+w+3,216,x+w,234);
+   g.closePath();g.fillStyle=fill;g.fill();
+  }
+  flame(cx-r*.5,11,r*.79,1,'#ff962c');flame(cx+r*.45,12,r*.68,2,'#ffb533');
+  flame(cx,16,r*1.21,0,'#ffd34d');flame(cx-2,10,r*.73,2,'#fff0a5');
+  g.restore();
+  box(cx-r-13,226,2*r+26,10,grand?'#705042':'#876045');
+  line(cx-r-6,229,cx+r+6,229,ember,2);
+ }
+ if(level===1){
+  // Open work shelter; the anvil sign hangs from the outer crossbeam.
+  post(628,191,382);post(803,191,385);
+  poly([634,243,634,225,658,199,678,199],'#ad8054');
+  poly([810,243,810,225,785,199,765,199],'#ad8054');
+  box(622,190,200,12,'#80543a');
+  poly([618,192,644,154,799,154,827,192],'#bf6c4a');
+  for(let i=0;i<7;i++){
+   const a=618+i*30,b=644+i*22;
+   if(i%2===1)poly([a,192,b,155,b+22,155,a+29,192],'#e1a56d',null);
+   g.beginPath();g.moveTo(a,192);g.lineTo(a+29,192);g.lineTo(a+29,201);
+   g.quadraticCurveTo(a+15,216,a,201);g.closePath();
+   shape(i%2?'#e5af78':'#af543c',ink,2.2);
+  }
+  box(639,149,164,9,'#b78659');
+  line(620,191,826,191,'#f8cb7d',3);
+  g.save();g.translate(722,194);g.rotate(Math.sin(time*1.7)*.055);
+  line(-18,1,-18,10,ink,3);line(18,1,18,10,ink,3);
+  box(-28,8,56,28,'#ddb170');anvil(0,21,.78);g.restore();
+ }else{
+  // High open hearth over the original supply counter. The chimney silhouette
+  // stays asymmetric until a second stack and the bellows loft are built.
+  const top=grand?132:149;
+  box(634,top,179,232-top,'#8e5e48');
+  box(640,231,174,140,'#d8b889');
+  for(const x of [638,791])masonry(x,168,26,219,3);
+  if(grand){
+   masonry(625,148,19,388,10);masonry(808,148,19,388,10);
+   for(const x of [636,817]){
+    box(x-12,166,23,11,bronze);box(x-12,211,23,9,'#daa156');
+    windowLight(x,182,time);
+   }
+  }else{
+   post(623,152,385);post(808,152,385);
+   box(656,174,110,56,'#986d54');
+  }
+  chimney(795,grand?88:100);
+  if(grand){
+   chimney(656,97);
+   box(678,117,95,31,'#643c2c');
+   for(const x of [687,712,738,763])windowLight(x,116,time);
+   roof(665,93,119,24,55,'#ac5636');
+   poly([713,98,725,83,737,98,725,110],'#eab152');
+   poly([720,97,725,90,730,97,725,103],'#fff0a9',null);
+   roof(619,134,215,22,157,'#b25736');
+   for(const x of [624,829])disc(x,151,6,'#f0c16d');
+  }else{
+   roof(617,127,211,36,137,'#bd6145');
+  }
+  furnace(708,grand?168:180,grand?49:38);
+  if(grand){
+   g.save();g.translate(708,149);
+   poly([-33,0,-23,-10,23,-10,33,0,23,10,-23,10],'#da9546');
+   disc(0,0,21,'#e7aa4e');disc(0,0,17,'#f8d57e');anvil(0,-1,.61);
+   g.restore();
+   for(const x of [663,766]){
+    box(x-5,169,10,19,bronze);
+    poly([x-9,183,x,178,x+9,183,x+7,200,x,206,x-7,200],'#fab349');
+    line(x-1,185,x-1,198,'#ffef9e',4);
+   }
+  }else{
+   box(746,133,44,28,'#edc486');anvil(769,147,.7);
+  }
+ }
+ g.restore();
+}
+
+/* ===== camp-landscape.js ===== */
+"use strict";
+// The panorama is bounded by the same irregular clearing as the original camp.
+const CAMP_HORIZONS=[
+ ['#c5dcd5','#f8eaca','#cdc6a4','#98a784','#f7da8d'],
+ ['#aa8492','#ffc473','#b67660','#865849','#fff3ae'],
+ ['#242c51','#676b92','#4d5574','#333e59','#fff1c1']
+];
+function drawCampLandscape(g,r,time){
+ const sky=r.sky||0,[top,bottom,ridge,pines,sun]=CAMP_HORIZONS[sky];
+ g.save();g.beginPath();g.moveTo(32,316);
+ g.bezierCurveTo(22,107,225,38,371,30);g.bezierCurveTo(569,3,871,75,868,316);
+ g.quadraticCurveTo(835,394,718,431);g.lineTo(163,431);g.quadraticCurveTo(54,408,32,316);g.clip();
+ const bg=g.createLinearGradient(0,20,0,320);bg.addColorStop(0,top);bg.addColorStop(.82,bottom);bg.addColorStop(1,ridge);
+ g.fillStyle=bg;g.fillRect(22,10,856,430);
+ const x=sky===1?138:sky===2?612:673,y=sky===1?124:sky===2?78:91;
+ g.fillStyle=sun;g.beginPath();g.arc(x,y,sky===2?27:39,0,7);g.fill();
+ if(sky===2){
+  g.fillStyle='#41476a';g.beginPath();g.arc(x+12,y-7,23,0,7);g.fill();
+  for(let i=0;i<54;i++){
+   const sx=64+(i*137)%774,sy=28+(i*73)%220;
+   g.fillStyle=i%3?'#fff5cd':'#afbfe2';g.globalAlpha=.72+.23*Math.sin(time*1.6+i);
+   g.beginPath();g.arc(sx,sy,i%7?1.4:2.4,0,7);g.fill();
+  }
+ }else{
+  g.globalAlpha=.51;g.fillStyle=sky?'#ffdab1':'#fff9e6';
+  for(let i=0;i<4;i++){
+   const cx=128+192*i+Math.sin(time*.14+i)*12,cy=[131,95,64,140][i];
+   g.beginPath();g.ellipse(cx,cy,57,6,0,0,7);g.ellipse(cx+10,cy-5,25,11,0,0,7);g.fill();
+  }
+ }
+ g.globalAlpha=.68;g.fillStyle=ridge;g.beginPath();g.moveTo(28,320);
+ for(const [a,b] of [[22,216],[105,153],[171,195],[245,119],[315,207],[391,167],[489,213],[577,122],[697,217],[796,166],[880,236]])g.lineTo(a,b);
+ g.lineTo(880,383);g.lineTo(22,383);g.fill();
+ g.globalAlpha=.8;g.fillStyle=pines;
+ for(let i=0;i<21;i++){
+  const cx=33+i*42,h=44+(i*29)%58,cy=302+32*Math.sin(i*.65);
+  g.beginPath();g.moveTo(cx-30,cy);g.lineTo(cx-9,cy-h*.44);g.lineTo(cx-19,cy-h*.39);g.lineTo(cx,cy-h);
+  g.lineTo(cx+19,cy-h*.39);g.lineTo(cx+10,cy-h*.44);g.lineTo(cx+31,cy);g.fill();
+ }
+ g.globalAlpha=1;
+ g.restore();
+}
+function drawCampTriumph(g,time,sky){
+ g.save();
+ for(const [x,y,delay] of [[88,106,.23],[756,41,.63],[541,170,.82],[355,166,.4]]){
+  const t=(time*.42+delay)%1;
+  if(t>.72)continue;
+  const small=y>140,size=small?12:37;
+  const f=t/.72;g.globalAlpha=Math.min(1,f*9,2-2*f);
+  for(let i=0;i<9;i++){
+   const a=6.283*i/9+delay,dx=Math.cos(a),dy=Math.sin(a);
+   const d=(.3+f)*size,tail=d-size*(.38-f*.3),fall=f*f*size*.5;
+   g.strokeStyle=sky===2||small?'#fff0a7':'#ce742a';g.lineWidth=small?1.8:3;
+   sline(g,x+dx*tail,y+dy*tail+fall,x+dx*d,y+dy*d+fall);
+   g.fillStyle=sky===2||small?'#fff9db':'#efa535';g.beginPath();g.arc(x+dx*d,y+dy*d+fall,small?1.4:2.6,0,7);g.fill();
+  }
+ }
+ g.restore();
+}
+function drawCampSeat(g,r){
+ const top=r.buildings.keep===3,tone=r.complete?'#795477':r.shotgun?'#4b8788':'#456e65';
+ const ink='#604930',brass='#e6b95d';
+ g.save();g.fillStyle='#77502136';g.beginPath();g.ellipse(450,432,75,13,0,0,7);g.fill();
+ const box=(x,y,w,h,fill,k=3)=>{
+  g.beginPath();g.roundRect(x,y,w,h,k);g.fillStyle=fill;g.fill();g.lineWidth=2.7;g.strokeStyle=ink;g.stroke();
+ };
+ if(top){
+  spoly(g,[[391,363],[391,304],[450,281],[509,304],[509,363]],brass);
+  spoly(g,[[399,359],[399,311],[450,291],[501,311],[501,359]],tone);
+  for(const x of [393,507]){
+   box(x-6,301,12,100,'#a67b45');box(x-9,300,18,8,brass);
+   spoly(g,[[x,280],[x+8,291],[x,301],[x-8,291]],brass);
+  }
+ }
+ box(392,413,116,18,'#ae8b62');box(383,426,134,9,'#d7bb8e');
+ box(401,370,98,46,top?'#94633c':'#d6b485');box(410,379,80,30,top?tone:'#b99969');
+ box(397,358,106,16,tone,6);
+ for(const x of [389,495]){
+  box(x,359,16,62,top?'#bc8c49':'#b89b76');box(x-4,350,24,14,top?brass:'#e1c49a');
+  box(x-3,409,22,12,top?brass:'#dbc196');
+ }
+ if(top)spoly(g,[[450,378],[462,393],[450,408],[438,393]],brass);
+ g.restore();
+}
+function drawCampCourtyard(g,r){
+ const n=r.built,k=r.buildings.keep;
+ g.save();g.lineWidth=1.6;
+ // Stone approaches grow in from each occupied wing.
+ for(const side of [-1,1]){
+  const lv=side<0?r.buildings.armoury:r.buildings.forge;
+  for(let i=0;i<lv*2;i++){
+   const x=450+side*(223-i*17),y=420+i*14;
+   g.fillStyle=(i+lv)%2?'#d9c59e':'#dfceab';g.strokeStyle='#c2ab7e';
+   g.beginPath();g.ellipse(x,y,18,6,-side*.14,0,7);g.fill();g.stroke();
+  }
+ }
+ if(k){
+  // Flank the quest carpet instead of painting over it.
+  for(const sign of [-1,1]){
+   const x=450+sign*89;g.strokeStyle='#937650';g.lineWidth=2.3;
+   spoly(g,[[x,354],[x+sign*37,354],[x+sign*66,397],[x+sign*23,397]],k>1?'#bc9e74':'#bb8952');
+   g.strokeStyle='#ecd7a0';sline(g,x+sign*8,358,x+sign*26,392);
+   if(k===3){
+    g.strokeStyle='#835e36';g.lineWidth=2;
+    spoly(g,[[x+sign*8,366],[x+sign*31,366],[x+sign*49,389],[x+sign*25,389]],r.complete?'#8a647c':'#467672');
+    g.fillStyle='#efd384';g.beginPath();g.arc(x+sign*28,376,5,0,7);g.fill();
+   }
+  }
+ }
+ if(n>=6){
+  g.strokeStyle='#b79860';g.lineWidth=3;g.beginPath();g.moveTo(218,522);g.quadraticCurveTo(449,601,680,524);g.stroke();
+  for(let i=0;i<9;i++){
+   const f=i/8,x=218+462*f,y=522+158*f*(1-f);
+   g.lineWidth=1.8;g.strokeStyle='#795b3b';
+   spoly(g,[[x,y-6],[x+6,y],[x,y+6],[x-6,y]],i<n?'#f0bc56':'#bfa37c');
+  }
+ }
+ g.restore();
+}
+function drawCampVaultTrim(g,level,open){
+ g.save();g.lineWidth=2;g.strokeStyle='#705237';g.fillStyle=level===1?'#b07644':'#78472e';
+ for(const x of [671,749]){
+  g.fillRect(x-1,368,9,38);g.strokeRect(x-1,368,9,38);
+  for(const y of [373,400]){g.fillStyle='#f9d38c';g.beginPath();g.arc(x+3,y,2,0,7);g.fill();}
+  g.fillStyle=level===1?'#b07644':'#78472e';
+ }
+ if(level>1){
+  g.fillStyle=level===3?'#385761':'#95543c';g.beginPath();g.roundRect(687,366,52,40,4);g.fill();g.stroke();
+  spoly(g,[[713,370],[727,384],[713,401],[699,384]],'#f6ca63');
+  if(level===3)spoly(g,[[713,376],[720,384],[713,394],[706,384]],'#5bc1ba');
+  if(!open){g.strokeStyle='#7d4d2d';g.lineWidth=3;sline(g,666,338,701,338);sline(g,730,338,757,338);}
+ }
+ g.restore();
+}
+function drawCampFestivalLights(g,time,r){
+ // Lanterns earned in quests hang from the eaves as the skyline grows.
+ for(const [x,y] of [[124,230],[276,226],[619,225],[821,222]]){
+  g.strokeStyle='#98764b';g.lineWidth=2;sline(g,x,y-18,x,y-8);menuCampLantern(g,x,y,time,x);
+ }
+ if(!r.buildings.keep){
+  g.strokeStyle='#a18a69';g.lineWidth=1.8;g.beginPath();g.moveTo(280,144);g.quadraticCurveTo(450,189,620,144);g.stroke();
+  for(const x of [322,378,522,578])menuCampLantern(g,x,174-Math.abs(450-x)*.12,time,x);
+ }
+}
+function drawCampEvening(g,r,time){
+ const sky=r.sky;
+ if(!sky)return;
+ g.save();
+ // Fade towards the paper edges. The hero and companions stay in the firelight.
+ const haze=g.createRadialGradient(450,325,20,450,325,473);
+ haze.addColorStop(0,sky===2?'#19295326':'#ffb04e1a');haze.addColorStop(.8,sky===2?'#24254932':'#e26f391a');haze.addColorStop(1,'#362c5b00');
+ g.save();g.translate(0,100);g.scale(1,.70);g.fillStyle=haze;g.fillRect(0,-150,900,930);g.restore();
+ for(const [x,y,radius] of [[570,464,121],[450,394,125],[716,221,r.buildings.forge>1?87:35],[210,257,66]]){
+  const light=g.createRadialGradient(x,y,1,x,y,radius+4*Math.sin(time*3));
+  light.addColorStop(0,'#ffb63552');light.addColorStop(1,'#ffbb4a00');g.fillStyle=light;g.fillRect(x-radius-5,y-radius-5,2*radius+10,2*radius+10);
+ }
+ if(sky===2){
+  for(const [x,y] of [[122,232],[281,230],[617,230],[829,224],[653,190],[776,190]]){
+   if(x>620&&r.buildings.forge<2&&!r.clean||x<290&&!r.buildings.armoury&&!r.clean)continue;
+   const light=g.createRadialGradient(x,y,1,x,y,36);
+   light.addColorStop(0,'#fff09d88');light.addColorStop(.48,'#ffd2674d');light.addColorStop(1,'#ffdf8200');
+   g.fillStyle=light;g.fillRect(x-36,y-36,72,72);
+  }
+ }
+ g.restore();
+}
+
 /* ===== menu-scene.js ===== */
 "use strict";
 // The camp uses the arena's own drawing functions. No game state, audio or timers.
@@ -12460,6 +13260,7 @@ function menuHit(x,y,time=menuSceneTime){
  if(x>hero.x-scale*27&&x<hero.x+scale*31&&y>root+(hero.head[1]-12)*scale&&y<root+Math.max(...[hero.lf[1],hero.lb[1]])*scale+8)return 'hero';
  if(x>=140&&x<=278&&y>=228&&y<=401)return 'rack';
  if(x>=650&&x<=773&&y>=323&&y<=420)return 'chest';
+ if(typeof campBuildingAt==='function')return campBuildingAt(x,y);
  return null;
 }
 function menuPoint(event,rect){
@@ -12475,14 +13276,15 @@ if(typeof document!=='undefined'){
   if(!menuCanReact(true))return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
   // Opening a sheet on touch release would send the following click to its buttons.
-  if(kind==='contracts'||kind==='workshop'){route=kind;return;}
+  if(kind==='contracts'||kind==='workshop'||(kind&&typeof CAMP_BUILDINGS!=='undefined'&&Object.hasOwn(CAMP_BUILDINGS,kind))){route=kind;return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
  });
  canvas?.addEventListener('click',e=>{
   const kind=route;route=null;if(!kind||!menuCanReact(true))return;
   e.preventDefault();e.stopPropagation();
   if(kind==='contracts')openCampPanel('campGoals','contracts');
-  else openCampPanel('campEquipment','range');
+  else if(kind==='workshop')openCampPanel('campEquipment','range');
+  else openCampPanel('campBuildings',kind);
  });
  canvas?.addEventListener('keydown',e=>{const kind=e.key==='ArrowLeft'?'rack':e.key==='ArrowRight'?'chest':e.key==='Enter'||e.key===' '?'hero':null;if(kind){e.preventDefault();e.stopPropagation();menuReact(kind);}});
 }
@@ -12560,7 +13362,9 @@ function drawMenuCampRewardDetails(g,time,rewards){
   g.strokeStyle='#e5c67b';g.lineWidth=2;sline(g,68,226,68,279);sline(g,94,230,94,279);
   g.fillStyle='#efd488';g.beginPath();g.moveTo(81,244);g.lineTo(89,257);g.lineTo(81,270);g.lineTo(73,257);g.closePath();g.fill();
  }
- if(rewards.clean){
+ if(rewards.clean&&rewards.built){
+  drawCampFestivalLights(g,time,rewards);
+ }else if(rewards.clean){
   g.strokeStyle='#9c895e';g.lineWidth=1.8;g.beginPath();g.moveTo(155,160);g.quadraticCurveTo(450,65,751,171);g.stroke();
   for(const [i,x] of [185,256,330,572,646,720].entries()){
    const u=(x-155)/596,y=(1-u)**2*160+2*(1-u)*u*65+u*u*171;
@@ -12576,6 +13380,7 @@ function drawMenuCampBackdrop(g,time,rewards=menuCampRewards()){
  g.bezierCurveTo(156,226,224,244,322,283);g.bezierCurveTo(458,212,575,234,690,280);
  g.bezierCurveTo(742,244,817,253,864,292);g.lineTo(864,317);g.lineTo(52,317);g.closePath();g.fill();
  // A pitched canvas tent: stitched panels, open doorway, guy ropes and pegs.
+ if(rewards.buildings?.keep){drawCampKeep(g,rewards.buildings.keep,time,rewards);g.restore();return;}
  if(rewards.complete){drawMenuChampionPavilion(g,time);g.restore();return;}
  g.strokeStyle='#a28c62';g.lineWidth=2;g.lineJoin='round';
  g.beginPath();g.ellipse(365,315,85,12,0,0,Math.PI*2);g.fillStyle='#9eaa7130';g.fill();
@@ -12674,9 +13479,12 @@ function drawMenuWeaponRack(g,rewards,weapon,reaction,propWeight){
  panel(153,387,111,7,2,'#a7885a','#816a46',1.5);
  g.restore();
 }
-function paintArenaCamp(g,w,h,time=0){
+function paintArenaCamp(g,w,h,time=0,site=null){
  const campRewards=menuCampRewards();
- const reaction=menuDeparture?{kind:'depart',start:menuDeparture.start,from:menuDeparture.from}:menuReaction;
+ const settlement=site||(typeof campProfile!=='undefined'?campProfile:null);
+ const buildings=typeof campBuilt==='function'?settlement?.buildings:null;
+ if(buildings){campRewards.buildings=buildings;campRewards.built=campBuilt(buildings);campRewards.sky=settlement.sky;}
+ const reaction=site?null:menuDeparture?{kind:'depart',start:menuDeparture.start,from:menuDeparture.from}:menuReaction;
  const propWeight=menuPropWeight(reaction,time),launch=menuDeparture?menuEase((time-menuDeparture.start)/.6):0;
  const sketchMode=g.vackyStableSketch;g.vackyStableSketch=true;
  g.save();g.setTransform(w/900,0,0,h/620,0,0);g.clearRect(0,0,900,620);
@@ -12684,12 +13492,14 @@ function paintArenaCamp(g,w,h,time=0){
  const ellipse=(x,y,rx,ry,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();};
  const shadow=(x,y,rx,ry)=>{g.save();g.globalAlpha=.07;ellipse(x-5,y+2,rx*1.2,ry*1.45,'#75674f');g.globalAlpha=.13;ellipse(x,y,rx,ry,'#75674f');g.restore();};
  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.strokeStyle='#66553d';g.lineWidth=3;g.beginPath();g.roundRect(x,y,w,h,9);g.fill();g.stroke();};
- ellipse(687,133,42,42,'#efd7aa');
+ if(campRewards.built)drawCampLandscape(g,campRewards,time);
+ else ellipse(687,133,42,42,'#efd7aa');
  // Quiet arena scenery in the distance.
  g.strokeStyle='#decba6';g.lineWidth=2;
  for(let i=0;i<2;i++){g.beginPath();g.moveTo(45,318-i*23);g.bezierCurveTo(220,250-i*14,540,285-i*20,850,322-i*13);g.stroke();}
- drawMenuCampBackdrop(g,time,campRewards);
+ if(!campRewards.built)drawMenuCampBackdrop(g,time,campRewards);
  for(const [x,y,s] of [[119,244,.82],[768,278,.70]]){
+  if(x<400?buildings?.armoury:buildings?.forge)continue;
   g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle='#9c8b67';g.lineWidth=7;sline(g,0,0,0,-65);
   ellipse(-18,-65,34,31,'#c4ce9f');ellipse(19,-79,39,40,'#b0c08b');ellipse(0,-111,31,28,'#d0d7a9');g.restore();
  }
@@ -12700,14 +13510,18 @@ function paintArenaCamp(g,w,h,time=0){
   const sway=Math.sin(time*.9+i)*2;g.strokeStyle='#a88e67';g.lineWidth=1.4;
   spoly(g,[[x-9,y],[x+9,y+1],[x+sway,y+22]],['#c8884f','#b0bf91','#dfc48c'][i%3]);
  }
+ if(campRewards.built)drawMenuCampBackdrop(g,time,campRewards);
  drawMenuCampGround(g,campRewards);
+ if(campRewards.built)drawCampCourtyard(g,campRewards);
  const sunlight=g.createRadialGradient(640,389,15,520,428,330);sunlight.addColorStop(0,'#fff7d54d');sunlight.addColorStop(1,'#fff7d500');
  ellipse(450,464,343,91,sunlight);
  // A freestanding wooden rack: supports, hooks and grain give objects a purpose.
  shadow(205,402,76,12);
+ if(buildings?.armoury)drawCampArmoury(g,buildings.armoury,time,campRewards);
  const rackStart=typeof campProfile!=='undefined'&&campWeaponOpen(campProfile.weapon)?campProfile.weapon:'basic';
  drawMenuWeaponRack(g,campRewards,rackStart,reaction,propWeight);
  // Braced workbench, folded cloth, individual trays, a cup with quiet steam.
+ if(buildings?.forge)drawCampForge(g,buildings.forge,time,campRewards);
  shadow(723,397,108,11);g.strokeStyle='#796246';g.lineWidth=7;
  for(const [x,y] of [[630,392],[646,379],[806,394],[787,378]])sline(g,x,279,x+(x<700?-5:5),y);
  g.lineWidth=4;sline(g,629,375,809,376);sline(g,648,291,793,374);
@@ -12730,18 +13544,24 @@ function paintArenaCamp(g,w,h,time=0){
  g.strokeStyle='#695434';g.lineWidth=2;sline(g,715,352,715,363);
  for(const x of [671,749]){box(x,368,7,34,'#b58d50');ellipse(x+3,377,1.4,1.4,'#fff0bc');}
  g.strokeStyle='#f3d893';sline(g,678,397,739,397);
+ if(buildings?.forge)drawCampVaultTrim(g,buildings.forge,open);
  // Keep the seat surface at y=363: both the seated pelvis and visiting cat use it.
+ if(buildings?.keep>=2)drawCampSeat(g,campRewards);
+ else{
  shadow(454,432,55,11);g.strokeStyle='#735a3d';g.lineWidth=3;
  g.beginPath();g.moveTo(413,363);g.lineTo(414,413);g.lineTo(403,429);g.quadraticCurveTo(450,445,505,429);g.lineTo(491,412);g.lineTo(494,363);g.closePath();g.fillStyle='#aa8150';g.fill();g.stroke();
  for(let i=0;i<6;i++){const x=420+i*13;g.strokeStyle=i%2?'#81613f':'#c59d64';g.lineWidth=i%2?2:4;g.beginPath();g.moveTo(x,376);g.quadraticCurveTo(x-4,401,x+(i<3?-5:5),426);g.stroke();}
  ellipse(453,363,41,12,'#dec18b');g.strokeStyle='#80603c';g.lineWidth=2;g.beginPath();g.ellipse(453,363,41,12,0,0,Math.PI*2);g.stroke();
  g.strokeStyle='#b18a56';g.lineWidth=1.3;for(const r of [12,24,33]){g.beginPath();g.ellipse(452,363,r,r*.25,0,0,Math.PI*2);g.stroke();}sline(g,477,355,466,361);
+ }
  const warmth=g.createRadialGradient(MENU_FIRE.x,MENU_FIRE.y,4,MENU_FIRE.x,MENU_FIRE.y,62);warmth.addColorStop(0,'#efaf4833');warmth.addColorStop(1,'#efaf4800');ellipse(MENU_FIRE.x,MENU_FIRE.y,62,23,warmth);
  drawMenuCampRewardDetails(g,time,campRewards);
  if(typeof drawCampMilestones==='function')drawCampMilestones(g,time);
  drawMenuScorePlaque(g);
  if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
+ if(campRewards.built)drawCampEvening(g,campRewards,time);
+ if(campRewards.built===9)drawCampTriumph(g,time,campRewards.sky);
  const hero=menuHeroPose(time,menuHeroSeed,reaction),gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
  const floor=440+80*hero.depth,scale=3+1.4*hero.depth;
  const pets=MENU_COMPANIONS.map(p=>p.type==='cat'?menuCatPose(time):p.type==='parrot'?menuParrotPose(time,menuHeroSeed,hero):menuCompanionPose(p,time)).map((p,i)=>launch?{...p,x:p.x+(hero.x+(i-2)*35-p.x)*launch*.3}:p).sort((a,b)=>a.y-b.y);
@@ -12778,11 +13598,16 @@ function drawArenaMenu(now,force=false){
  const menu=document.getElementById('start'),canvas=document.getElementById('menuScene');
  if(!canvas||!menu||menu.classList.contains('hidden'))return false;
  if(typeof Playables!=='undefined'&&Playables.blocked)return true;
+ if(typeof campBuilderVisible==='function'&&campBuilderVisible()){
+  menuSceneLast=now;tickCampBuilder(now,force);return true;
+ }
+ if(!force&&typeof campDialogOpen==='function'&&campDialogOpen()){menuSceneLast=now;return true;}
  if(menuDeparture&&((typeof gameHelpOpen==='function'&&gameHelpOpen())||(typeof tutorialOpen==='function'&&tutorialOpen())||(typeof languageMenuActive!=='undefined'&&languageMenuActive))){menuSceneLast=now;return true;}
  const reduced=!!menuMotionQuery?.matches;
  const width=Math.max(1,Math.min(900,Math.round((canvas.getBoundingClientRect().width||450)*Math.min(1.6,devicePixelRatio||1))));
  const height=Math.round(width*620/900),resized=canvas.width!==width||canvas.height!==height;
  if(!force&&!resized&&menuScenePainted&&reduced&&!menuDeparture)return true;
+ if(!force&&!resized&&menuScenePainted&&!menuDeparture&&!menuReaction&&now-menuSceneLast<32)return true;
  if(resized){canvas.width=width;canvas.height=height;}
  if(Number.isFinite(menuSceneLast))menuSceneTime+=Math.max(0,Math.min(.1,(now-menuSceneLast)/1000));
  menuSceneLast=now;menuScenePainted=true;
@@ -13156,6 +13981,187 @@ function renderRunReceipt(root){
  }
 }
 
+/* ===== camp-builder.js ===== */
+"use strict";
+let campBuilder=null;
+function campBuildingAt(x,y){
+ if(x>=284&&x<=616&&y>=18&&y<=332)return 'keep';
+ if(x>=102&&x<284&&y>=75&&y<=383)return 'armoury';
+ if(x>616&&x<=839&&y>=74&&y<=398)return 'forge';
+ return null;
+}
+function campBuilderVisible(){return !!campBuilder&&campPanelActive&&campActiveSection==='campBuildings';}
+function beginCampBuilder(id){
+ const levels=campProfile.buildings;
+ if(!Object.hasOwn(CAMP_BUILDINGS,id)){
+  const order=['keep','armoury','forge'];
+  id=order.find(k=>CAMP_BUILDINGS[k].costs[levels[k]]<=campProfile.parts)||order.find(k=>levels[k]<3)||'keep';
+ }
+ campBuilder={id,preview:false,canvas:null,animation:null,last:-Infinity,time:0,lockUntil:0};
+}
+function endCampBuilder(){campBuilder=null;menuScenePainted=false;}
+function drawBuildingIcon(g,id){
+ g.save();g.scale(2,2);g.strokeStyle='#493622';g.lineWidth=2;g.lineJoin='round';g.lineCap='round';
+ if(id==='keep'){
+  g.fillStyle='#c9a270';g.fillRect(6,15,28,18);g.strokeRect(6,15,28,18);
+  for(const x of [3,26])spoly(g,[[x,32],[x,9],[x+3,9],[x+3,13],[x+8,13],[x+8,9],[x+11,9],[x+11,32]],'#e3c18c');
+  g.beginPath();g.moveTo(16,33);g.lineTo(16,26);g.arc(20,26,4,Math.PI,0);g.lineTo(24,33);g.fillStyle='#76533c';g.fill();g.stroke();
+  sline(g,19,6,19,15);spoly(g,[[19,4],[30,5],[27,8],[30,10],[19,10]],'#c96840');
+ }else if(id==='armoury'){
+  spoly(g,[[6,26],[6,9],[20,5],[34,9],[34,26],[20,36]],'#467575');
+  spoly(g,[[11,15],[20,10],[29,15],[29,20],[20,15],[11,20]],'#ffdd94');
+  spoly(g,[[11,24],[20,19],[29,24],[29,29],[20,24],[11,29]],'#edbe62');
+ }else{
+  spoly(g,[[4,17],[29,17],[37,20],[31,24],[25,24],[25,29],[30,33],[8,33],[13,28],[13,24],[6,23]],'#778387');
+  spoly(g,[[16,15],[12,9],[18,11],[22,3],[25,11],[29,8],[26,15]],'#e89138');
+  g.strokeStyle='#fff0c1';sline(g,8,20,26,20);
+ }
+ g.restore();
+}
+function builderSkyIcon(sky){
+ const icon=campNode('canvas');icon.width=icon.height=48;icon.setAttribute('aria-hidden','true');
+ const g=icon.getContext('2d');g.scale(2,2);g.lineWidth=1.7;g.strokeStyle='#624b30';g.lineCap='round';
+ if(sky===2){
+  g.beginPath();g.arc(12,12,9,-.85,3.8);g.quadraticCurveTo(8,19,18,5);g.closePath();g.fillStyle='#7fa0bd';g.fill();g.stroke();
+  g.fillStyle='#bd8533';g.fillRect(8,5,3,3);
+ }else{
+  g.save();if(sky){sline(g,2,17,22,17);sline(g,7,21,17,21);g.beginPath();g.rect(0,0,24,17);g.clip();g.translate(0,4);}
+  g.beginPath();g.arc(12,12,5.5,0,7);g.fillStyle=sky?'#e9844a':'#f6c454';g.fill();g.stroke();
+  for(let i=0;i<8;i++){const a=i*.7854;sline(g,12+8*Math.cos(a),12+8*Math.sin(a),12+10.5*Math.cos(a),12+10.5*Math.sin(a));}
+  g.restore();
+ }
+ return icon;
+}
+function builderReducedMotion(){return (typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches)||visualFX('lowFX');}
+function renderCampBuilder(content){
+ const state=campBuilder,id=state.id,building=CAMP_BUILDINGS[id],levels=campProfile.buildings;
+ const total=campBuilt(levels),lv=levels[id],cost=building.costs[lv],max=lv===3;
+ const parent=campNode('div',undefined,'site-plan');content.appendChild(parent);
+ const redraw=focus=>{renderCampPanel();document.getElementById(focus)?.focus({preventScroll:true});};
+ const control=(name,cls,pressed,action)=>{
+  const b=campNode('button',undefined,cls);b.id=name;b.type='button';
+  if(pressed!==null)b.setAttribute('aria-pressed',String(pressed));
+  b.onclick=()=>{
+   if(!campBuilderVisible()||campBuilder!==state||Playables.blocked||document.getElementById(name)!==b||b.disabled)return;
+   action();
+  };
+  return b;
+ };
+ const select=k=>{
+  if(k===state.id)return;
+  state.id=k;state.preview=false;state.animation=null;redraw('site-'+k);
+ };
+ const view=campNode('div',undefined,'site-view');parent.appendChild(view);
+ const image=campNode('canvas');image.width=900;image.height=620;image.id='siteScene';state.canvas=image;
+ image.setAttribute('aria-hidden','true');view.appendChild(image);
+ image.onclick=e=>{
+  if(!campBuilderVisible()||state.canvas!==image||Playables.blocked)return;
+  const p=menuPoint(e,image.getBoundingClientRect()),key=campBuildingAt(p.x,p.y);
+  if(key)select(key);
+ };
+ const strip=campNode('div',undefined,'site-skies');view.appendChild(strip);
+ const count=campNode('span',total+'/9','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/9');strip.appendChild(count);
+ CAMP_SKIES.forEach((names,i)=>{
+  const locked=i*3>total,label=gameText(...names);
+  const b=control('siteSky-'+i,'site-sky',i===campProfile.sky,()=>{
+   if(i===campProfile.sky)return;
+   if(setCampSky(i)){state.animation=null;menuScenePainted=false;}
+   refreshCampMenu();document.getElementById('siteSky-'+i)?.focus({preventScroll:true});
+  });
+  b.disabled=locked||campReadOnly||campSaveError;
+  b.title=label+(locked?gameText(' · нужно улучшений ',' · upgrades needed ')+i*3:'');
+  b.setAttribute('aria-label',b.title);b.appendChild(builderSkyIcon(i));b.appendChild(campNode('span',label));
+  if(locked)b.appendChild(campNode('small',String(i*3),'site-lock'));
+  strip.appendChild(b);
+ });
+ const tools=campNode('div',undefined,'site-tools');parent.appendChild(tools);
+ const options=campNode('div',undefined,'site-options');tools.appendChild(options);
+ options.setAttribute('role','group');options.setAttribute('aria-label',gameText('Выбери постройку','Select a building'));
+ for(const [key,def] of Object.entries(CAMP_BUILDINGS)){
+  const b=control('site-'+key,'site-choice',key===id,()=>select(key));
+  const icon=campNode('canvas');icon.width=icon.height=80;icon.setAttribute('aria-hidden','true');
+  drawBuildingIcon(icon.getContext('2d'),key);b.appendChild(icon);b.appendChild(campNode('strong',gameText(...def.name)));
+  const meter=campNode('span',undefined,'site-tiers');
+  for(let i=0;i<3;i++)meter.appendChild(campNode('i',undefined,i<levels[key]?'built':''));
+  b.appendChild(meter);b.setAttribute('aria-label',gameText(...def.name)+' · '+levels[key]+'/3');options.appendChild(b);
+ }
+ const order=campNode('div',undefined,'site-order');tools.appendChild(order);
+ const info=campNode('div',undefined,'site-info');info.setAttribute('aria-live','polite');order.appendChild(info);
+ const step=lv+(max?0:1),name=gameText(...building.tiers[step]);
+ info.appendChild(campNode('small',max?gameText('Высший уровень','Max level'):gameText('Уровень ','Level ')+lv+' → '+step));
+ info.appendChild(campNode('strong',name));
+ if(!max){
+  const compare=campNode('div',undefined,'site-compare');compare.setAttribute('role','group');
+  for(const [key,preview,label] of [['siteNow',false,gameText('Сейчас','Now')],['siteCompare',true,gameText('После','After')]]){
+   const tab=control(key,'site-toggle',preview===state.preview,()=>{
+    if(state.preview===preview)return;
+    state.preview=preview;state.animation=null;redraw(key);
+   });
+   tab.textContent=label;compare.appendChild(tab);
+  }
+  compare.setAttribute('aria-label',gameText('Сравнить до и после','Compare before and after'));
+  order.appendChild(compare);
+  if(state.preview)view.appendChild(campNode('span',gameText('После улучшения','After upgrade'),'site-ghost'));
+  const insufficient=campProfile.parts<cost;
+  const buy=control('siteBuy','site-buy',null,()=>{
+   const now=performance.now();if(now<state.lockUntil)return;
+   const before=document.createElement('canvas');before.width=900;before.height=620;
+   if(!builderReducedMotion())paintArenaCamp(before.getContext('2d'),900,620,state.time,campProfile);
+   if(!buyCampBuilding(id,lv)){refreshCampMenu();return;}
+   state.lockUntil=now+880;state.preview=false;menuScenePainted=false;
+   state.animation={before,start:now,level:lv+1,id,title:name};
+   if(typeof SFX!=='undefined')SFX.build?.();
+   refreshCampMenu();document.getElementById('site-'+id)?.focus({preventScroll:true});
+  });
+  buy.disabled=insufficient||campReadOnly||campSaveError;
+  buy.appendChild(campNode('span',insufficient?gameText('Не хватает','Need more'):lv?gameText('Улучшить','Upgrade'):gameText('Построить','Build')));
+  buy.appendChild(createPartsBadge(insufficient?cost-campProfile.parts:cost));order.appendChild(buy);
+  if(insufficient)info.firstChild.textContent+=' · '+gameText('Цена ','Cost ')+cost;
+ }else{
+  order.appendChild(campNode('span','✓ III','site-complete'));
+  const done=control('siteDone','site-buy',null,closeCampPanel);done.textContent=gameText('В лагерь','Return to camp');order.appendChild(done);
+ }
+ state.last=-Infinity;tickCampBuilder(performance.now(),true);
+}
+function tickCampBuilder(now,force=false){
+ const state=campBuilder;
+ if(!state?.canvas||!campBuilderVisible()||Playables.blocked)return;
+ const reduced=builderReducedMotion(),a=state.animation;
+ if(!force&&((reduced&&!a)||now-state.last<(a?32:55)))return;
+ if(Number.isFinite(state.last)&&!reduced)state.time+=Math.min(.1,Math.max(0,now-state.last)/1000);
+ state.last=now;
+ const g=state.canvas.getContext('2d'),id=state.id,levels=campProfile.buildings;
+ const site=state.preview?{...campProfile,buildings:{...levels,[id]:Math.min(3,levels[id]+1)}}:campProfile;
+ paintArenaCamp(g,900,620,state.time,site);
+ if(!a)return;
+ const age=Math.max(0,now-a.start);
+ if(age>=1900){state.animation=null;return;}
+ const x=CAMP_BUILDINGS[a.id].x,u=Math.min(1,age/800);
+ g.save();g.lineCap='round';
+ if(!reduced&&u<1){
+  const y=585-585*(1-(1-u)**2);
+  g.save();g.beginPath();g.rect(0,0,900,y);g.clip();g.clearRect(0,0,900,620);g.drawImage(a.before,0,0);g.restore();
+  const light=g.createLinearGradient(0,y-18,0,y+48);
+  light.addColorStop(0,'#ffec8c00');light.addColorStop(.24,'#fff2abce');light.addColorStop(1,'#ffde7200');
+  g.fillStyle=light;g.fillRect(x-154,y-18,308,66);
+  for(let i=0;i<22;i++){
+   const k=(i*.382+u)%1,px=x+Math.sin(i*53)*125,py=y+65*k;
+   g.globalAlpha=1-k;g.fillStyle=i%2?'#e7aa3c':'#fff4bf';g.fillRect(px,py,6,6);
+  }
+ }
+ if(u>.4||reduced){
+  g.globalAlpha=reduced?1:Math.min(1,(age-320)/140,(1900-age)/320);
+  const total=campBuilt(levels);
+  const label=total===9?gameText('Лагерь полностью улучшен','Camp fully upgraded'):
+   total===3||total===6?gameText('Открыто','Unlocked')+' · '+gameText(...CAMP_SKIES[total/3]):a.title+'  ✓';
+  g.font='800 31px system-ui';g.textAlign='center';g.textBaseline='middle';
+  const w=Math.min(810,g.measureText(label).width+62);
+  g.beginPath();g.roundRect(450-w/2,519,w,65,21);g.fillStyle='#334d3cf5';g.fill();g.strokeStyle='#f6d681';g.lineWidth=3;g.stroke();
+  g.fillStyle='#fff6d8';g.fillText(label,450,551,w-24);
+ }
+ g.restore();
+}
+
 /* ===== camp-ui.js ===== */
 "use strict";
 const CAMP_TEXT={
@@ -13311,6 +14317,8 @@ function campGoalText(g){return g?campText(g.id)+' · '+Math.min(g.target,g.valu
 function refreshCampMenu(){
  const button=document.getElementById('btnCamp');if(!button)return;
  document.getElementById('campMenuLabel').textContent=campText('tasks');
+ const buildLabel=document.getElementById('campBuildLabel');
+ if(buildLabel)buildLabel.textContent=gameText('Постройки','Buildings');
  const complete=CAMP_GOALS.every(g=>campUnlocked(g.id));
  document.getElementById('campDockTitle').textContent=campText(complete?'champion':'title');
  document.getElementById('campDock').classList.toggle('is-complete',complete);
@@ -13340,7 +14348,8 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';
  if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
  campExpandedGoal=null;
- campActiveSection=CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
+ if(section==='campBuildings')beginCampBuilder(arsenalView);
+ campActiveSection=section==='campBuildings'||CAMP_SECTIONS.some(([id])=>id===section)?section:'campGoals';
  document.getElementById('campDialog').classList.remove('hidden');renderCampPanel();
  resetCampScroll();
  const focusId=campActiveSection==='campGoals'?'campTitle':campRangeOpen()?'campArsenal-range':campActiveSection;
@@ -13360,6 +14369,7 @@ function switchCampArsenal(view){
  document.getElementById('campArsenal-'+view)?.focus({preventScroll:true});
 }
 function closeCampPanel(){
+ if(campActiveSection==='campBuildings')endCampBuilder();
  if(typeof leaveCampRange==='function')leaveCampRange();
  arsenalPreviewShot=null;campPanelActive=false;document.getElementById('campDialog').classList.add('hidden');
  campReturnFocus?.focus?.({preventScroll:true});campReturnFocus=null;menuScenePainted=false;
@@ -13394,13 +14404,16 @@ function renderCampPanel(){
  arsenalPreviewShot=null;arsenalPreviewLast=-Infinity;
  const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
  const focusedId=document.getElementById('campContent').contains(document.activeElement)?document.activeElement.id:null;
- const [,sectionLabel,route]=CAMP_SECTIONS.find(([id])=>id===campActiveSection);
- document.getElementById('campTitle').textContent=campText(sectionLabel);
+ const building=campActiveSection==='campBuildings';
+ const [,sectionLabel,route]=building?['campBuildings','buildings','buildings']:CAMP_SECTIONS.find(([id])=>id===campActiveSection);
+ document.getElementById('campTitle').textContent=building?gameText('Постройки','Buildings'):campText(sectionLabel);
+ const funds=document.getElementById('campBuildingFunds');
+ if(funds){funds.hidden=!building;funds.replaceChildren();if(building)funds.appendChild(createPartsBadge(campProfile.parts));}
  const stamp=document.getElementById('campTitleIcon');if(stamp)stamp.className='camp-route-icon route-'+route;
  document.getElementById('btnCloseCamp').textContent='×';document.getElementById('btnCloseCamp').setAttribute('aria-label',campText('close'));
  const root=document.getElementById('campContent');root.innerHTML='';
  document.getElementById('campDialog').setAttribute('dir',typeof uiLanguage!=='undefined'&&uiLanguage==='ar'?'rtl':'ltr');
- const nav=campNode('nav',undefined,'camp-section-nav');nav.setAttribute('aria-label',campText('title'));root.appendChild(nav);
+ const nav=campNode('nav',undefined,'camp-section-nav');nav.setAttribute('aria-label',campText('title'));if(!building)root.appendChild(nav);
  for(const [id,key,route] of CAMP_SECTIONS){
   const button=campNode('button');button.id='campNav-'+id;button.type='button';
   const symbol=campNode('span',undefined,'camp-route-icon route-'+route);symbol.setAttribute('aria-hidden','true');
@@ -13416,6 +14429,7 @@ function renderCampPanel(){
  }
  const content=campNode('section',undefined,'camp-section-content');content.id='campSectionContent';content.setAttribute('aria-labelledby',campActiveSection);page.appendChild(content);
  const heading=(id,text)=>{const h=campNode('h3',text,'camp-sr-only');h.id=id;h.tabIndex=-1;content.appendChild(h);};
+ if(building){heading('campBuildings',gameText('Развитие лагеря','Camp construction'));renderCampBuilder(content);}
  const kitBar=text=>{const bar=campNode('div',undefined,'camp-kit-bar');bar.appendChild(campNode('span',campText('nextRunShort')));bar.appendChild(campNode('strong',text));content.appendChild(bar);};
  if(campActiveSection==='campGoals'){
  heading('campGoals',campText('journal'));
@@ -13576,6 +14590,7 @@ function initCampUI(){
   }
  },true);
  document.getElementById('btnCamp').onclick=()=>openCampPanel('campGoals');
+ const buildings=document.getElementById('btnCampBuild');if(buildings)buildings.onclick=()=>openCampPanel('campBuildings');
  document.getElementById('btnCampEquipment').onclick=()=>openCampPanel('campEquipment');
  const shop=document.getElementById('campShopLaunch');if(shop)shop.onclick=()=>openCampPanel('campShop');
  document.getElementById('btnCampTrials').onclick=()=>openCampPanel('campTrials');
@@ -14484,7 +15499,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{
@@ -14553,6 +15568,10 @@ function initAdminUI(){
  let grid=group('Быстрая проверка лагеря','Все 8 заданий и их награды одним нажатием. Работает и во время забега: герой, снаряжение и текущий бой не меняются. Только QA-профиль.');
  button(grid,'Завершить все задания лагеря',()=>adminCampFixture('all'));
  button(grid,'Лагерь · +56 деталей',()=>runSaveAction(()=>{const next=campDraft||campProfile;const ok=saveCamp({...next,parts:Math.min(1e9,next.parts+56)});if(ok)refreshCampMenu();return ok;},true));
+ button(grid,'Постройки · +600 деталей',()=>runSaveAction(()=>{
+  const next=campDraft||campProfile,ok=saveCamp({...next,parts:Math.min(1e9,next.parts+600)});
+  if(ok)refreshCampMenu();return ok;
+ },true)).id='adminBuildingParts';
  button(grid,'Выполнить следующее задание → лагерь',adminNextCampGoal,()=>!!campNextGoal());
  adminNodes.reset=button(grid,'Сбросить все задания лагеря',()=>{
   if(!adminResetArmed){adminResetArmed=true;return true;}
