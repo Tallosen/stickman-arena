@@ -177,7 +177,9 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(runConfirmOpen())return false;
  if(document.getElementById('start').classList.contains('hidden'))return false;
  if((typeof Playables!=='undefined'&&Playables.blocked)||tutorialOpen()||gameHelpOpen()||languageMenuActive||menuDeparture)return false;
- campReturnFocus=document.activeElement;campPanelActive=true;pointer.active=false;
+ if(!campPanelActive)campReturnFocus=document.activeElement;
+ if(campPanelActive&&campActiveSection==='campBuildings')endCampBuilder();
+ campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';

@@ -372,6 +372,7 @@
   .wardrobe-controls{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;padding:12px}
   .wardrobe-wallet{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#eddfbb;font:650 12px/1.2 system-ui}
   .wardrobe-wallet .parts-badge{padding:3px 7px;border-radius:9px;background:#f6e8c6;color:#5a4328}
+  .wardrobe-wallet .forge-saving{color:#ffe29a;font:800 12px/1.2 system-ui}
   .wardrobe-chosen{font:800 clamp(16px,2.4vw,22px)/1.12 system-ui;overflow-wrap:break-word}
   .wardrobe-status{color:#e0e5cf;font:12px/1.3 system-ui}
   .wardrobe-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px;margin-top:3px}
@@ -722,7 +723,7 @@
 #campPanel:has(.site-plan) .camp-section-content{padding-top:10px}
 .site-plan,.site-view,.site-tools{display:grid;min-width:0;gap:11px}
 .site-view{position:relative;align-content:center;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;border:1px solid #c7a46d;border-radius:16px;background:linear-gradient(#fff9e9,#f0e2c5)}
-#campPanel #siteScene{display:block;width:100%;height:auto;max-height:40dvh;object-fit:contain;touch-action:pan-y;pointer-events:auto;cursor:pointer}
+#campPanel #siteScene{display:block;width:100%;height:auto;max-height:clamp(128px,100dvh - 423px,39dvh);object-fit:contain;touch-action:pan-y;pointer-events:auto;cursor:pointer}
 .site-skies{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 6px;background:#fff9ebc9;border-top:1px solid #cdb687}
 .site-total{color:#654931;font:800 13px/1.2 system-ui;margin:0 6px;direction:ltr}
 .site-sky{min-height:44px;min-width:0;flex:1;display:flex;align-items:center;justify-content:center;gap:4px;color:#635239;background:transparent;font:730 13px/1 system-ui;border-radius:11px;border:1px solid transparent;touch-action:manipulation;cursor:pointer;padding:3px}
@@ -751,6 +752,23 @@
 .site-buy .parts-badge{background:#fff1cf;border-radius:8px;padding:4px 9px}
 .site-buy:disabled{background:#e5dac4;box-shadow:0 2px 0 #bcab8c;border-color:#c7b18b;cursor:default;color:#756348;opacity:1}
 .site-complete{font:800 16px system-ui;color:#396247;background:#e9e9cc;border-radius:10px;padding:6px 13px}
+.site-benefit{grid-column:1/-1;min-width:0;display:flex;align-items:center;min-height:46px;gap:8px;text-align:start;padding:5px 11px;background:linear-gradient(100deg,#e1ebd8,#edf1dc);border:1px solid #a1ae81;color:#355643;border-radius:11px;cursor:pointer;touch-action:manipulation}
+.site-benefit:hover,.site-benefit:focus-visible{background:#d7e6cc;border-color:#58754a}
+.site-benefit::after{content:'';width:7px;height:7px;flex-shrink:0;border:solid #527456;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 2px}
+.site-benefit:dir(rtl)::after{transform:rotate(-135deg)}
+.site-perk-label{display:grid;gap:2px;margin-inline-end:auto;min-width:0}
+.site-perk-label strong{font:780 13px/1.15 system-ui}
+.site-perk-label small{font:580 11px/1.2 system-ui;color:#506445}
+.site-perk-values{display:flex;align-items:center;gap:5px;direction:ltr;white-space:nowrap;font:680 12px/1.2 system-ui;font-variant-numeric:tabular-nums;color:#5c7053}
+.site-perk-values b,.site-perk-values .parts-badge{display:inline-flex;align-items:center;background:#fffcdf;color:#34513a;font:820 14px/1.1 system-ui;padding:3px 6px;min-height:26px;border-radius:8px;box-shadow:0 1px 2px #4e482528}
+@media(max-width:355px),(max-height:500px){
+ .site-benefit{gap:4px;padding:4px 6px;min-height:44px}
+ .site-benefit .camp-route-icon{width:17px;height:17px}
+ .site-perk-label strong{font-size:12px}
+ .site-perk-label small{font-size:10px}
+ .site-perk-values{gap:3px;font-size:11px}
+ .site-perk-values b,.site-perk-values .parts-badge{font-size:12px;padding:3px 4px}
+}
 @media(max-width:390px){
  #start .camp-dock>header{gap:4px}
  #start .camp-dock-name{gap:4px}
@@ -806,7 +824,8 @@
 .contract-order{background:linear-gradient(115deg,#fffbef,#fff4da);border:1px solid #ba9967;box-shadow:0 2px 0 #bd935744;border-radius:12px;padding:12px 10px 12px 6px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;font:650 14px/1.35 system-ui}
 .contract-order>canvas{display:block;width:100%;height:auto}
 .contract-order strong{font:740 14px/1.32 system-ui}
-.contract-order .parts-badge{align-self:stretch;border-inline-start:1px dashed #c8a576;padding-inline-start:10px}
+.contract-pay{display:grid;align-content:center;justify-items:center;gap:3px;align-self:stretch;border-inline-start:1px dashed #c8a576;padding-inline-start:9px}
+.contract-pay small{color:#426249;font:735 11px/1.1 system-ui;white-space:nowrap}
 .contract-gauge{display:flex;align-items:center;gap:8px;font:700 11px/1.2 system-ui;color:#785b33;margin-top:6px;font-variant-numeric:tabular-nums}
 .contract-gauge progress{appearance:none;flex:1;min-width:0;width:10px;height:7px;overflow:hidden;border:0;border-radius:10px;background:#ead9b9;accent-color:#cc792f}
 .contract-gauge progress::-webkit-progress-bar{background:#ead9b9}
@@ -839,7 +858,7 @@
 @media(max-width:440px),(max-height:500px){
  .contract-order{grid-template-columns:41px minmax(0,1fr) auto;gap:6px;padding:10px 7px 10px 3px}
  .contract-order strong,.contract-order .parts-badge{font-size:13px}
- .contract-order .parts-badge{padding-inline-start:6px}
+ .contract-pay{padding-inline-start:6px}
  .contract-board ol{gap:7px;padding:7px}
  .contract-bar{padding:10px;font-size:14px}
  .contract-board>p{font-size:11px;margin:2px 8px 8px}
@@ -870,6 +889,17 @@
 .range-controls{grid-area:controls;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:8px 14px;align-items:center;padding:12px 14px}
 .range-controls .range-status{margin:0;min-width:0;color:#554b37;text-align:start;font:650 13px/1.35 system-ui;font-variant-numeric:tabular-nums}
 .range-prize{grid-column:1/-1;color:#716342;font:11px/1.35 system-ui}
+.range-bounty{grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0;padding:5px 9px;border-radius:9px;border:1px solid #d6bd89;background:#f3e7cb;font:700 12px/1.2 system-ui;color:#644622;text-align:start}
+.range-bounty>canvas{width:21px;height:21px;flex:none}
+.range-bounty>span:not(.parts-badge){flex:1}
+.range-bounty>strong{font-variant-numeric:tabular-nums}
+.range-bounty>.parts-badge{font-size:13px;border-radius:7px;background:#fff9e4;padding:3px 6px}
+.range-bounty.is-ready,.range-bounty.is-paid{border-color:#9cac77;background:#e4eed6;color:#37573c}
+@media(max-height:500px),(max-width:355px){
+ .range-bounty{gap:4px;padding:4px 5px;font-size:11px}
+ .range-bounty>canvas{width:17px;height:17px}
+ .range-bounty>.parts-badge{font-size:11px;padding:2px 3px}
+}
 .range-action,.range-clock{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;box-sizing:border-box;margin:0;padding:8px 12px;border-radius:10px;font:750 14px/1.15 system-ui}
 .range-action{border:1px solid #925020;background:linear-gradient(#eaa14e,#d48235);color:#322617;box-shadow:inset 0 1px 0 #ffd398,0 2px 0 #935528;cursor:pointer;touch-action:manipulation}
 #rangeStart::before{content:"";display:inline-block;width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -3046,7 +3076,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.220";
+const VERSION = "0.221";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3565,6 +3595,14 @@ function wardrobeOwned(item,wardrobe,profile){
  if(item.quest)return wardrobeQuestMet(item.quest,profile);
  return !item.parts||wardrobe.owned.includes(item.id);
 }
+function wardrobeDiscount(profile){
+ const level=profile.buildings?.forge||0;
+ return level?campBuildingBenefit('forge',level):0;
+}
+function wardrobePrice(item,profile){
+ // Round each price separately so the fitting room total matches the price tags.
+ return Math.ceil(item.parts*(100-wardrobeDiscount(profile))/100);
+}
 function readCampWardrobe(raw,profile){
  const w=emptyWardrobe();if(raw===undefined)return w;
  if(!raw||raw.version!==1||!Array.isArray(raw.owned)||!raw.look||typeof raw.look!=='object'||Array.isArray(raw.look))throw Error('Invalid wardrobe');
@@ -3601,7 +3639,7 @@ function wardrobeQuote(look,profile){
   if(!item)return null;
   if(wardrobeOwned(item,wardrobe,profile))continue;
   if(item.quest){locked=locked||item;continue;}
-  cost+=item.parts;purchases.push(item.id);
+  cost+=wardrobePrice(item,profile);purchases.push(item.id);
  }
  // Existing callers submit just the three accessories; capes keep their established camp field.
  const cape=Object.hasOwn(look,'cape')?look.cape:profile.style;
@@ -3618,7 +3656,7 @@ function saveWardrobeLook(look,displayedCost){
   const outfit=Object.fromEntries(WARDROBE_SLOTS.map(slot=>[slot,look[slot]]));
   return saveCamp({...profile,style:offer.cape,parts:profile.parts-offer.cost,wardrobe:{...prior,owned:[...prior.owned,...offer.purchases],look:outfit}});
  };
- return typeof runSaveAction==='function'?runSaveAction(save,true):save();
+ return typeof runSaveAction==='function'?runSaveAction(save):save();
 }
 function wardrobeCondition(quest,profile){
  switch(quest){
@@ -3715,8 +3753,10 @@ function shopButton(id,label,fn,cls){
  b.onclick=()=>{if(shopControlIsCurrent(b))fn();};return b;
 }
 function shopWallet(profile){
- const wallet=campNode('div',undefined,'wardrobe-wallet');
- wallet.appendChild(campNode('span',gameText('Детали','Parts')));wallet.appendChild(createPartsBadge(profile.parts));
+ const wallet=campNode('div',undefined,'wardrobe-wallet'),discount=wardrobeDiscount(profile);
+ if(discount)wallet.appendChild(campNode('span',gameText('Кузница','Forge')+' −'+discount+'%','forge-saving'));
+ else wallet.appendChild(campNode('span',gameText('Детали','Parts')));
+ wallet.appendChild(createPartsBadge(profile.parts));
  return wallet;
 }
 function renderWardrobe(content){
@@ -3801,7 +3841,7 @@ function renderWardrobe(content){
   const tag=campNode('small');if(item&&item.id===(item.slot==='cape'?profile.style:w.look[item.slot]))tag.textContent=gameText('Надето','Worn');
   else if(item&&!wardrobeOwned(item,w,profile)){
    if(item.quest){tag.textContent=wardrobeCondition(item.quest,profile);b.classList.add('quest-piece');}
-   else tag.appendChild(createPartsBadge(item.parts));
+   else tag.appendChild(createPartsBadge(wardrobePrice(item,profile)));
   }else tag.textContent=item?gameText('В коллекции','Owned'):'';
   b.appendChild(tag);shelf.appendChild(b);
  }
@@ -3812,7 +3852,7 @@ function petSkinQuote(pet,id,profile){
  const skin=petSkinById.get(id);
  if(id!==null&&skin?.pet!==pet)return null;
  const wardrobe=profile.wardrobe||emptyWardrobe(),owned=wardrobe.ownedPetSkins||[];
- return {skin,cost:skin&&!owned.includes(id)?skin.parts:0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
+ return {skin,cost:skin&&!owned.includes(id)?wardrobePrice(skin,profile):0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
 }
 function savePetSkin(pet,id,displayedCost){
  if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
@@ -3825,7 +3865,7 @@ function savePetSkin(pet,id,displayedCost){
   if(offer.cost)ownedPetSkins.push(id);
   return saveCamp({...profile,parts:profile.parts-offer.cost,wardrobe:{...wardrobe,ownedPetSkins,petLooks}});
  };
- return typeof runSaveAction==='function'?runSaveAction(save,true):save();
+ return typeof runSaveAction==='function'?runSaveAction(save):save();
 }
 function paintPetShop(canvas,pet,id,showScene){
  const g=canvas.getContext('2d');g.save();
@@ -3943,16 +3983,20 @@ function renderPetBoutique(content){
 
 /* ===== camp-buildings.js ===== */
 "use strict";
-// Paid construction stays separate from quest rewards, arena stats, and the range.
+// Per-level benefits change camp earnings and shopping, never the combat wallet.
 const CAMP_BUILDINGS={
- armoury:{name:['Оружейная','Armoury'],x:206,costs:[20,54,104],
+ armoury:{name:['Оружейная','Armoury'],x:206,costs:[20,54,104],benefit:4,
   tiers:[['Стенд','Weapon rack'],['Крытая галерея','Timber gallery'],['Бастион','Bastion'],['Дозорная башня','Watchtower']]},
- keep:{name:['Штаб','HQ'],x:450,costs:[28,66,132],
+ keep:{name:['Штаб','HQ'],x:450,costs:[28,66,132],benefit:2,
   tiers:[['Палатка','Field tent'],['Походный шатёр','Command tent'],['Крепость','Fortress'],['Цитадель','Citadel']]},
- forge:{name:['Кузница','Forge'],x:721,costs:[24,60,112],
+ forge:{name:['Кузница','Forge'],x:721,costs:[24,60,112],benefit:10,
   tiers:[['Верстак','Workbench'],['Мастерская','Workshop'],['Плавильный горн','Furnace'],['Медная кузница','Copper forge']]}
 };
 const CAMP_SKIES=[['День','Day'],['Закат','Dusk'],['Ночь','Night']];
+function campBuildingBenefit(id,level){
+ const def=Object.hasOwn(CAMP_BUILDINGS,id)&&CAMP_BUILDINGS[id];
+ return def&&Number.isInteger(level)&&level>0&&level<=def.costs.length?level*def.benefit:0;
+}
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');
@@ -4021,26 +4065,55 @@ const CONTRACT_ROTATION=[['reds100','partner','clean10'],['reds150','event','bos
 function contractDay(){return Math.floor(Date.now()/86400000);}
 function contractIds(day){return CONTRACT_ROTATION[day%CONTRACT_ROTATION.length];}
 function contractTitle(id){const title=DAILY_CONTRACTS[id].title;return typeof gameText==='function'?gameText(...title):title[0];}
-function emptyContracts(day=contractDay()){return {day,progress:[0,0,0]};}
+function emptyContracts(day=contractDay()){return {day,progress:[0,0,0],paid:[null,null,null]};}
+function contractBonus(level){
+ return typeof campBuildingBenefit==='function'?campBuildingBenefit('keep',level):0;
+}
+// Both the board and the receipt remember what was actually paid. A later
+// upgrade to HQ must only increase offers that are still open.
+function contractPayment(id,profile){
+ return {id,reward:DAILY_CONTRACTS[id].reward+contractBonus(profile.buildings?.keep||0)};
+}
+function contractCredited(payment){return payment.credited??payment.reward;}
+function contractHQShare(payment){return Math.max(0,contractCredited(payment)-DAILY_CONTRACTS[payment.id].reward);}
 function contractBoard(profile=campProfile){
  const day=contractDay(),board=profile.contracts;
  return contractIds(day).map((id,i)=>{
-  const {target,reward}=DAILY_CONTRACTS[id],progress=board?.day===day?board.progress[i]:0;
-  return {id,title:contractTitle(id),progress,target,reward,done:progress===target};
+  const {target}=DAILY_CONTRACTS[id],progress=board?.day===day?board.progress[i]:0,done=progress===target;
+  const payment=done?board.paid[i]:contractPayment(id,profile);
+  return {id,title:contractTitle(id),progress,target,done,reward:contractCredited(payment),hq:contractHQShare(payment),limited:payment.credited!==undefined};
  });
 }
 function contractCount(n,max){return Number.isSafeInteger(n)&&n>=0&&n<=max;}
-function readContracts(board){
+function readContractPayment(item,keep){
+ const id=item?.id,reward=item?.reward;
+ if(typeof id!=='string'||!Object.hasOwn(DAILY_CONTRACTS,id)||
+   ![0,1,2,3].some(level=>level<=keep&&reward===DAILY_CONTRACTS[id].reward+contractBonus(level)))throw Error('Invalid contract payment');
+ if(!Object.hasOwn(item,'credited'))return {id,reward};
+ if(!contractCount(item.credited,reward-1))throw Error('Invalid capped payment');
+ return {id,reward,credited:item.credited};
+}
+function readContracts(board,keep){
  if(!contractCount(board?.day,1e8)||!Array.isArray(board.progress)||board.progress.length!==3||
    !contractIds(board.day).every((id,i)=>contractCount(board.progress[i],DAILY_CONTRACTS[id].target)))throw Error('Invalid contract board');
- return {day:board.day,progress:[...board.progress]};
+ const legacy=!Object.hasOwn(board,'paid');
+ if(!legacy&&(!Array.isArray(board.paid)||board.paid.length!==3))throw Error('Invalid contract payments');
+ const paid=contractIds(board.day).map((id,i)=>{
+  const {target,reward}=DAILY_CONTRACTS[id],done=board.progress[i]===target;
+  if(legacy)return done?{id,reward}:null;
+  const item=board.paid[i];
+  if(done?item?.id!==id:item!==null)throw Error('Payment does not match progress');
+  return done?readContractPayment(item,keep):null;
+ });
+ return {day:board.day,progress:[...board.progress],paid};
 }
 function validateRunContracts(run,player,economy){
  if(!Object.hasOwn(run,'contracts')&&!Object.hasOwn(run,'contractsPaid'))return; // pre-contract save
  const mark=run.contracts,paid=run.contractsPaid;
  if(!contractCount(mark?.day,1e8)||!contractCount(mark.redKills,player.redKills)||
    !contractCount(mark.events,economy?.events?.length||0)||!contractCount(mark.eventBase,mark.events)||
-   !Array.isArray(paid)||paid.length>24||!paid.every(o=>typeof o?.id==='string'&&Object.hasOwn(DAILY_CONTRACTS,o.id)&&o.reward===DAILY_CONTRACTS[o.id].reward))throw Error('Invalid run contracts');
+   !Array.isArray(paid)||paid.length>24)throw Error('Invalid run contracts');
+ for(const payment of paid)readContractPayment(payment,campProfile.buildings.keep);
 }
 function beginRunContracts(run){
  const events=P.economy?.events?.length||0;
@@ -4077,13 +4150,16 @@ function checkpointContracts(next,run,fresh){
   clean10:fresh.some(b=>b.stage===10&&b.clean)?1:0,boss15:fresh.some(b=>b.stage===15)?1:0};
  const progress=next.contracts.progress;
  contractIds(day).forEach((id,i)=>{
-  const {target,reward}=DAILY_CONTRACTS[id];
+  const {target}=DAILY_CONTRACTS[id];
   if(progress[i]===target)return;
   const value=id==='events'?Math.max(progress[i],events-mark.eventBase):progress[i]+(i===0?reds:gains[id]);
   progress[i]=Math.min(target,value);
   if(progress[i]===target){
-   next.parts=Math.min(1e9,next.parts+reward);
-   run.contractsPaid.push({id,reward});
+   const payment=contractPayment(id,next);
+   if(next.parts+payment.reward>1e9)payment.credited=1e9-next.parts;
+   next.parts+=contractCredited(payment);
+   next.contracts.paid[i]=payment;
+   run.contractsPaid.push(payment);
    if(run.contractsPaid.length>24)run.contractsPaid.shift();
   }
  });
@@ -4092,7 +4168,7 @@ function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
   contracts:emptyContracts(),role:'standard',
-  buildings:{keep:0,armoury:0,forge:0},sky:0,
+  buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -4125,8 +4201,14 @@ function loadCamp(){
    if(!Object.hasOwn(s,key))continue;
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
-  if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
+  if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
+  if(s.rangeClaim!=null){
+   const {day,paid}=s.rangeClaim;
+   if(!contractCount(day,1e8)||!p.buildings.armoury||
+      !contractCount(paid,campBuildingBenefit('armoury',p.buildings.armoury))||!paid)throw Error('Invalid range claim');
+   p.rangeClaim={day,paid};
+  }
   if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&s.sky*3<=p.buildings.keep+p.buildings.armoury+p.buildings.forge)p.sky=s.sky;
   if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
@@ -4342,12 +4424,47 @@ function buyRangeTier(expectedTier){
   if(expectedTier!==next.rangeTier||cost===undefined||next.parts<cost)return false;
   return saveCamp({...next,parts:next.parts-cost,rangeTier:next.rangeTier+1});
 }
+const ARMOURY_HITS=8;
+function rangeBounty(profile=campProfile){
+  const tier=profile.buildings?.armoury;
+  const amount=tier?campBuildingBenefit('armoury',tier):0;
+  const day=amount?contractDay():-1,claim=profile.rangeClaim;
+  // Sharing the claim across both modes also prevents collecting again after an upgrade.
+  return {amount,target:ARMOURY_HITS,day,claimed:!!amount&&claim?.day>=day,paid:claim?.day===day?claim.paid:0};
+}
+function rangeResultValid(hits,points){
+  return Number.isSafeInteger(hits)&&hits>=1&&hits<=1000&&Number.isSafeInteger(points)&&points>=0&&points<=hits*6;
+}
+function rangeRecords(profile,hits,points){
+  const rangeBest=Math.max(profile.rangeBest,hits),rangeScoreBest=Math.max(profile.rangeScoreBest||0,points);
+  if(rangeBest===profile.rangeBest&&rangeScoreBest===(profile.rangeScoreBest||0))return profile;
+  return {...profile,rangeBest,rangeScoreBest};
+}
 function recordRangeBest(hits,points=0){
-  if(!Number.isSafeInteger(hits)||hits<1||hits>1000||!Number.isSafeInteger(points)||points<0||points>hits*6||Playables.blocked||campReadOnly)return false;
-  const next=campDraft||campProfile,rangeBest=Math.max(next.rangeBest,hits),rangeScoreBest=Math.max(next.rangeScoreBest||0,points);
-  if(rangeBest===next.rangeBest&&rangeScoreBest===(next.rangeScoreBest||0))return false;
-  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits,points),true);
-  return saveCamp({...next,rangeBest,rangeScoreBest});
+  if(!rangeResultValid(hits,points)||Playables.blocked||campReadOnly)return false;
+  const profile=campDraft||campProfile,next=rangeRecords(profile,hits,points);
+  if(next===profile)return false;
+  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits,points));
+  return saveCamp(next);
+}
+// Only the timer ending in the range calls this. Keep the claim, wallet and
+// optional drill record in one save, even when a campaign is paused in the menu.
+function settleRangeRound(hits,points,rhythm){
+  if(!rangeResultValid(hits,points)||typeof rhythm!=='boolean'||Playables.blocked||campReadOnly)return 0;
+  if(typeof canChangeCampSite==='function'&&!canChangeCampSite())return 0;
+  const profile=campDraft||campProfile;
+  if(rhythm?(hits>RANGE_RHYTHM_CHART.length||points<hits*2||points>hits*3):profile.rangeTier!==2)return 0;
+  const task=rangeBounty(profile);
+  const paid=hits>=task.target&&!task.claimed?Math.min(task.amount,1e9-profile.parts):0;
+  if(!paid){
+    if(!rhythm)recordRangeBest(hits,points);
+    return 0;
+  }
+  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>settleRangeRound(hits,points,rhythm));
+  const records=rhythm?profile:rangeRecords(profile,hits,points);
+  const next={...records,parts:profile.parts+paid,rangeClaim:{day:task.day,paid}};
+  if(!saveCamp(next)){campDraft=next;return 0;}
+  return paid;
 }
 
 /* ===== map-art.js ===== */
@@ -13898,7 +14015,7 @@ function contractInsignia(order){
  const art=campNode('canvas');art.width=art.height=128;art.setAttribute('aria-hidden','true');
  const g=art.getContext('2d'),id=order.id;
  g.scale(2,2);g.lineJoin='round';g.lineCap='round';
- const ink='#493728',dark=order.done?'#46604b':order.reward===10?'#85503f':order.reward===15?'#3e5e66':'#5f4b65';
+ const ink='#493728',base=DAILY_CONTRACTS[id].reward,dark=order.done?'#46604b':base===10?'#85503f':base===15?'#3e5e66':'#5f4b65';
  const line=(points,fill,edge=ink,width=2.5)=>{
   g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);
   if(fill){g.closePath();g.fillStyle=fill;g.fill();}g.lineWidth=width;g.strokeStyle=edge;g.stroke();
@@ -13959,21 +14076,29 @@ function renderContractTabs(content){
   const copy=campNode('div');row.appendChild(copy);copy.appendChild(campNode('strong',order.title));
   const gauge=campNode('div',undefined,'contract-gauge'),progress=campNode('progress');copy.appendChild(gauge);
   progress.max=order.target;progress.value=order.progress;progress.setAttribute('aria-label',order.title);
-  gauge.appendChild(progress);gauge.appendChild(campNode('span',order.done?gameText('Получено','Paid'):order.progress+'/'+order.target));
-  row.appendChild(createPartsBadge(order.reward,true));
+  const status=order.limited?gameText('Лимит','Capped'):order.done?gameText('Получено','Paid'):order.progress+'/'+order.target;
+  gauge.appendChild(progress);gauge.appendChild(campNode('span',status));
+  const pay=campNode('div',undefined,'contract-pay');row.appendChild(pay);
+  pay.appendChild(createPartsBadge(order.reward,true));
+  if(order.hq){
+   pay.title=gameText('Включая бонус штаба +','Includes HQ bonus +')+order.hq;
+   const label=campNode('small',gameText('Штаб +','HQ +')+order.hq);label.setAttribute('aria-label',pay.title);
+   pay.appendChild(label);
+  }
  }
  board.appendChild(campNode('p',gameText('Только обычные забеги · Детали сразу в лагерь','Normal runs only · Parts go straight to camp')));
 }
 function renderRunReceipt(root){
  const {earned,spent,banked,events}=P.economy,bonus=(events?.length||0)*4;
  const paid=P.testRun||P.trial!=='normal'?[]:P.campRun?.contractsPaid||[];
- const contracts=paid.reduce((sum,item)=>sum+item.reward,0),details=[];
+ const contracts=paid.reduce((sum,item)=>sum+contractCredited(item),0),hq=paid.reduce((sum,item)=>sum+contractHQShare(item),0),details=[];
  const receipt=campNode('div',undefined,'camp-delivery');
  receipt.appendChild(campNode('strong',gameText('В лагерь за забег','Banked this run')));
  receipt.appendChild(createPartsBadge(banked+contracts,true));root.appendChild(receipt);
  if(earned>bonus)details.push(gameText('Добыча','Loot')+' +'+(earned-bonus));
  if(bonus)details.push(gameText('События','Events')+' +'+bonus);
- if(contracts)details.push(gameText('Контракты','Contracts')+' +'+contracts);
+ if(contracts)details.push(gameText('Контракты','Contracts')+' +'+(contracts-hq));
+ if(hq)details.push(gameText('Штаб','HQ')+' +'+hq);
  if(spent)details.push(gameText('Караван','Caravan')+' −'+spent);
  if(bonus||contracts||spent)receipt.appendChild(campNode('small',details.join(' · ')));
  if(!P.testRun&&P.trial==='normal'&&!paid.length){
@@ -14034,6 +14159,38 @@ function builderSkyIcon(sky){
  return icon;
 }
 function builderReducedMotion(){return (typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches)||visualFX('lowFX');}
+function buildingBenefitRow(control,id,level,step){
+ const shop=id==='forge',range=id==='armoury';
+ const current=campBuildingBenefit(id,level),next=campBuildingBenefit(id,step);
+ const button=control('siteBenefit','site-benefit',null,()=>{
+  if(range){
+   // The first paid range tier is untimed practice. Start on a qualifying mode.
+   rangeSession=newRangeSession(economyRangeTier()===2?'practice':'rhythm');
+   openCampPanel('campEquipment','range');
+  }else if(shop)openCampPanel('campShop');
+  else openCampPanel('campGoals','contracts');
+ });
+ const icon=campNode('span',undefined,'camp-route-icon route-'+(range?'workshop':shop?'shop':'journal'));
+ icon.setAttribute('aria-hidden','true');button.appendChild(icon);
+ const text=campNode('span',undefined,'site-perk-label');
+ const title=shop?gameText('Скидка в магазине','Shop discount'):range?gameText('Тир · ','Range · ')+ARMOURY_HITS+gameText(' попаданий',' hits'):gameText('За контракт','Per contract');
+ const sub=shop?gameText('Герой и питомцы','Hero and pets'):range?
+  (rangeBounty().claimed?gameText('На сегодня выполнено','Done for today'):gameText('За раунд · раз в день','In one round · daily')):
+  gameText('В обычных забегах','In normal runs');
+ text.appendChild(campNode('strong',title));text.appendChild(campNode('small',sub));button.appendChild(text);
+ const values=campNode('span',undefined,'site-perk-values');
+ const value=n=>shop?(n?'−':'')+n+'%':(n?'+':'')+n;
+ if(current!==next)values.appendChild(campNode('span',value(current)+' →'));
+ if(shop)values.appendChild(campNode('b',value(next)));
+ else values.appendChild(createPartsBadge(next,true));
+ button.appendChild(values);
+ const target=shop?gameText('В магазин','Open shop'):range?gameText('В тир','Open range'):gameText('К контрактам','Open contracts');
+ button.title=target;
+ const describe=n=>shop?n+'%':partsLabel(n);
+ const summary=current===next?describe(current):describe(current)+' → '+describe(next);
+ button.setAttribute('aria-label',[title,sub,summary,target].join('. '));
+ return button;
+}
 function renderCampBuilder(content){
  const state=campBuilder,id=state.id,building=CAMP_BUILDINGS[id],levels=campProfile.buildings;
  const total=campBuilt(levels),lv=levels[id],cost=building.costs[lv],max=lv===3;
@@ -14091,6 +14248,7 @@ function renderCampBuilder(content){
  const step=lv+(max?0:1),name=gameText(...building.tiers[step]);
  info.appendChild(campNode('small',max?gameText('Высший уровень','Max level'):gameText('Уровень ','Level ')+lv+' → '+step));
  info.appendChild(campNode('strong',name));
+ const perk=buildingBenefitRow(control,id,lv,step);
  if(!max){
   const compare=campNode('div',undefined,'site-compare');compare.setAttribute('role','group');
   for(const [key,preview,label] of [['siteNow',false,gameText('Сейчас','Now')],['siteCompare',true,gameText('После','After')]]){
@@ -14102,6 +14260,7 @@ function renderCampBuilder(content){
   }
   compare.setAttribute('aria-label',gameText('Сравнить до и после','Compare before and after'));
   order.appendChild(compare);
+  order.appendChild(perk);
   if(state.preview)view.appendChild(campNode('span',gameText('После улучшения','After upgrade'),'site-ghost'));
   const insufficient=campProfile.parts<cost;
   const buy=control('siteBuy','site-buy',null,()=>{
@@ -14120,6 +14279,7 @@ function renderCampBuilder(content){
   if(insufficient)info.firstChild.textContent+=' · '+gameText('Цена ','Cost ')+cost;
  }else{
   order.appendChild(campNode('span','✓ III','site-complete'));
+  order.appendChild(perk);
   const done=control('siteDone','site-buy',null,closeCampPanel);done.textContent=gameText('В лагерь','Return to camp');order.appendChild(done);
  }
  state.last=-Infinity;tickCampBuilder(performance.now(),true);
@@ -14343,7 +14503,9 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(runConfirmOpen())return false;
  if(document.getElementById('start').classList.contains('hidden'))return false;
  if((typeof Playables!=='undefined'&&Playables.blocked)||tutorialOpen()||gameHelpOpen()||languageMenuActive||menuDeparture)return false;
- campReturnFocus=document.activeElement;campPanelActive=true;pointer.active=false;
+ if(!campPanelActive)campReturnFocus=document.activeElement;
+ if(campPanelActive&&campActiveSection==='campBuildings')endCampBuilder();
+ campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';
@@ -14642,6 +14804,47 @@ function refreshRangeDock(){
   }
 }
 
+function addRangeBounty(board,controls){
+  if(typeof rangeBounty!=='function'||!rangeBounty().amount)return;
+  const row=campNode('div',undefined,'range-bounty');
+  row.id='rangeBounty';row.setAttribute('role','status');
+  if(typeof drawBuildingIcon==='function'){
+    const icon=campNode('canvas');icon.width=icon.height=80;icon.setAttribute('aria-hidden','true');
+    drawBuildingIcon(icon.getContext('2d'),'armoury');row.appendChild(icon);
+  }
+  const label=campNode('span'),count=campNode('strong');
+  row.appendChild(label);row.appendChild(count);controls.appendChild(row);
+  board.bounty={row,label,count};
+}
+
+function updateRangeBounty(ui,s){
+  // Keep the idle board current at midnight without rewriting the live region on each shot.
+  if(ui.day===contractDay()&&ui.hits===Math.min(s.hits,ui.target)&&ui.playing===s.playing)return;
+  const {amount,target,claimed,day,paid}=rangeBounty();
+  const capacity=1e9-economyCampBalance(),full=!claimed&&capacity===0;
+  const eligible=s.mode==='rhythm'||economyRangeTier()===2;
+  const hits=eligible&&(!s.finished||s.finishedDay===day)?Math.min(s.hits,target):0;
+  const ready=!claimed&&!full&&hits===target&&s.playing;
+  ui.hits=Math.min(s.hits,target);ui.target=target;ui.day=day;ui.playing=s.playing;
+  ui.row.classList.toggle('is-ready',ready);
+  ui.row.classList.toggle('is-paid',paid>0);
+  ui.label.textContent=paid?gameText('Сегодня получено','Earned today'):
+    claimed?gameText('Задание закрыто','Goal closed'):
+    full?gameText('Лимит деталей','Parts limit reached'):
+    ready?gameText('Доиграй раунд','Finish the round'):
+    !eligible?gameText('Цель дня в «Ритме»','Daily goal in Rhythm'):
+    s.playing?gameText('Цель дня · попадания','Daily target · hits'):
+    gameText('Попадания за раунд','Hits in one round');
+  ui.count.textContent=paid?'✓':claimed||full?'':hits+'/'+target;
+  ui.row.title=gameText('Оружейная · '+target+' попаданий за раунд, раз в день','Armoury · '+target+' hits in one round, once per day');
+  const value=claimed?paid:Math.min(amount,capacity);
+  if(ui.value!==value){
+    if(ui.badge)ui.badge.remove();
+    ui.value=value;ui.badge=value?createPartsBadge(value,true):null;
+    if(ui.badge)ui.row.appendChild(ui.badge);
+  }
+}
+
 function leaveCampRange(){
   rangeBoard?.observer?.disconnect();
   rangeMusicStop();
@@ -14915,8 +15118,10 @@ function renderCampRange(content){
     meter.setAttribute('aria-hidden','true');clock.hidden=!rangeSession.playing;
     Object.assign(rangeBoard,{start,clock,remaining,fill});
   }
+  addRangeBounty(rangeBoard,controls);
   if(!rhythm&&tier===2&&campProfile.rangeBest<12){
-    controls.appendChild(campNode('small',gameText('12 попаданий за серию — эмблема компаса','12 hits in a round unlock the compass emblem'),'range-prize'));
+    rangeBoard.prize=campNode('small',gameText('12 попаданий за серию — эмблема компаса','12 hits in a round unlock the compass emblem'),'range-prize');
+    controls.appendChild(rangeBoard.prize);
   }
   sizeTarget();
 }
@@ -15120,12 +15325,20 @@ function tickCampRange(now,force=false){
     if(s.elapsed>=duration){
       s.elapsed=duration;s.playing=false;s.finished=true;force=true;
       if(rhythm)rangeMusicStop();
-      else{
-        const hadCompass=campProfile.rangeBest>=12;
-        recordRangeBest(s.hits,s.points);s.compassUnlocked=!hadCompass&&campProfile.rangeBest>=12;
+      const hadCompass=campProfile.rangeBest>=12;
+      if(board.bounty)s.finishedDay=contractDay();
+      if(typeof settleRangeRound==='function'){
+        const reward=settleRangeRound(s.hits,s.points,rhythm);
+        if(reward>0)refreshRangeDock();
+      }else if(!rhythm)recordRangeBest(s.hits,s.points);
+      if(!rhythm){
+        s.compassUnlocked=!hadCompass&&campProfile.rangeBest>=12;
+        if(s.compassUnlocked&&board.prize)board.prize.hidden=true;
       }
+      if(typeof campSaveError!=='undefined'&&campSaveError&&typeof refreshCampMenu==='function'){refreshCampMenu();return;}
     }
   }
+  if(board.bounty)updateRangeBounty(board.bounty,s);
   if(!force&&(!s.playing&&now-s.lastShot>550&&s.lastPaint>=s.lastShot+460||now-s.lastPaint<32))return;
   s.lastPaint=now;
   const tier=economyRangeTier(),g=board.canvas.getContext('2d');
@@ -15500,7 +15713,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{

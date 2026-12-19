@@ -35,26 +35,55 @@ const CONTRACT_ROTATION=[['reds100','partner','clean10'],['reds150','event','bos
 function contractDay(){return Math.floor(Date.now()/86400000);}
 function contractIds(day){return CONTRACT_ROTATION[day%CONTRACT_ROTATION.length];}
 function contractTitle(id){const title=DAILY_CONTRACTS[id].title;return typeof gameText==='function'?gameText(...title):title[0];}
-function emptyContracts(day=contractDay()){return {day,progress:[0,0,0]};}
+function emptyContracts(day=contractDay()){return {day,progress:[0,0,0],paid:[null,null,null]};}
+function contractBonus(level){
+ return typeof campBuildingBenefit==='function'?campBuildingBenefit('keep',level):0;
+}
+// Both the board and the receipt remember what was actually paid. A later
+// upgrade to HQ must only increase offers that are still open.
+function contractPayment(id,profile){
+ return {id,reward:DAILY_CONTRACTS[id].reward+contractBonus(profile.buildings?.keep||0)};
+}
+function contractCredited(payment){return payment.credited??payment.reward;}
+function contractHQShare(payment){return Math.max(0,contractCredited(payment)-DAILY_CONTRACTS[payment.id].reward);}
 function contractBoard(profile=campProfile){
  const day=contractDay(),board=profile.contracts;
  return contractIds(day).map((id,i)=>{
-  const {target,reward}=DAILY_CONTRACTS[id],progress=board?.day===day?board.progress[i]:0;
-  return {id,title:contractTitle(id),progress,target,reward,done:progress===target};
+  const {target}=DAILY_CONTRACTS[id],progress=board?.day===day?board.progress[i]:0,done=progress===target;
+  const payment=done?board.paid[i]:contractPayment(id,profile);
+  return {id,title:contractTitle(id),progress,target,done,reward:contractCredited(payment),hq:contractHQShare(payment),limited:payment.credited!==undefined};
  });
 }
 function contractCount(n,max){return Number.isSafeInteger(n)&&n>=0&&n<=max;}
-function readContracts(board){
+function readContractPayment(item,keep){
+ const id=item?.id,reward=item?.reward;
+ if(typeof id!=='string'||!Object.hasOwn(DAILY_CONTRACTS,id)||
+   ![0,1,2,3].some(level=>level<=keep&&reward===DAILY_CONTRACTS[id].reward+contractBonus(level)))throw Error('Invalid contract payment');
+ if(!Object.hasOwn(item,'credited'))return {id,reward};
+ if(!contractCount(item.credited,reward-1))throw Error('Invalid capped payment');
+ return {id,reward,credited:item.credited};
+}
+function readContracts(board,keep){
  if(!contractCount(board?.day,1e8)||!Array.isArray(board.progress)||board.progress.length!==3||
    !contractIds(board.day).every((id,i)=>contractCount(board.progress[i],DAILY_CONTRACTS[id].target)))throw Error('Invalid contract board');
- return {day:board.day,progress:[...board.progress]};
+ const legacy=!Object.hasOwn(board,'paid');
+ if(!legacy&&(!Array.isArray(board.paid)||board.paid.length!==3))throw Error('Invalid contract payments');
+ const paid=contractIds(board.day).map((id,i)=>{
+  const {target,reward}=DAILY_CONTRACTS[id],done=board.progress[i]===target;
+  if(legacy)return done?{id,reward}:null;
+  const item=board.paid[i];
+  if(done?item?.id!==id:item!==null)throw Error('Payment does not match progress');
+  return done?readContractPayment(item,keep):null;
+ });
+ return {day:board.day,progress:[...board.progress],paid};
 }
 function validateRunContracts(run,player,economy){
  if(!Object.hasOwn(run,'contracts')&&!Object.hasOwn(run,'contractsPaid'))return; // pre-contract save
  const mark=run.contracts,paid=run.contractsPaid;
  if(!contractCount(mark?.day,1e8)||!contractCount(mark.redKills,player.redKills)||
    !contractCount(mark.events,economy?.events?.length||0)||!contractCount(mark.eventBase,mark.events)||
-   !Array.isArray(paid)||paid.length>24||!paid.every(o=>typeof o?.id==='string'&&Object.hasOwn(DAILY_CONTRACTS,o.id)&&o.reward===DAILY_CONTRACTS[o.id].reward))throw Error('Invalid run contracts');
+   !Array.isArray(paid)||paid.length>24)throw Error('Invalid run contracts');
+ for(const payment of paid)readContractPayment(payment,campProfile.buildings.keep);
 }
 function beginRunContracts(run){
  const events=P.economy?.events?.length||0;
@@ -91,13 +120,16 @@ function checkpointContracts(next,run,fresh){
   clean10:fresh.some(b=>b.stage===10&&b.clean)?1:0,boss15:fresh.some(b=>b.stage===15)?1:0};
  const progress=next.contracts.progress;
  contractIds(day).forEach((id,i)=>{
-  const {target,reward}=DAILY_CONTRACTS[id];
+  const {target}=DAILY_CONTRACTS[id];
   if(progress[i]===target)return;
   const value=id==='events'?Math.max(progress[i],events-mark.eventBase):progress[i]+(i===0?reds:gains[id]);
   progress[i]=Math.min(target,value);
   if(progress[i]===target){
-   next.parts=Math.min(1e9,next.parts+reward);
-   run.contractsPaid.push({id,reward});
+   const payment=contractPayment(id,next);
+   if(next.parts+payment.reward>1e9)payment.credited=1e9-next.parts;
+   next.parts+=contractCredited(payment);
+   next.contracts.paid[i]=payment;
+   run.contractsPaid.push(payment);
    if(run.contractsPaid.length>24)run.contractsPaid.shift();
   }
  });
@@ -106,7 +138,7 @@ function blankCamp(){
  return {version:2,kills:0,bosses:0,midBossWins:0,stage:0,wins:0,shotgunStage:0,clean:0,
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
   contracts:emptyContracts(),role:'standard',
-  buildings:{keep:0,armoury:0,forge:0},sky:0,
+  buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -139,8 +171,14 @@ function loadCamp(){
    if(!Object.hasOwn(s,key))continue;
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
-  if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts);
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
+  if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
+  if(s.rangeClaim!=null){
+   const {day,paid}=s.rangeClaim;
+   if(!contractCount(day,1e8)||!p.buildings.armoury||
+      !contractCount(paid,campBuildingBenefit('armoury',p.buildings.armoury))||!paid)throw Error('Invalid range claim');
+   p.rangeClaim={day,paid};
+  }
   if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&s.sky*3<=p.buildings.keep+p.buildings.armoury+p.buildings.forge)p.sky=s.sky;
   if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);

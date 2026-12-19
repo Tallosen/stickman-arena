@@ -1,14 +1,14 @@
 {
-  "version": "0.220",
+  "version": "0.221",
   "artifactHashes": {
-    "dist/playgama/index.html": "1618810051ef48980038131a0024b7c2c1dd8e9b687cda038ad83324393a5fd5",
+    "dist/playgama/index.html": "3118a16592e0896480d2e1603ea2ca102f5d22cbfc16cf15da14f340c3679643",
     "dist/playgama/playgama-bridge-config.json": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb",
-    "dist/StickmanArena_v0.220_QA.html": "0e55e276b7166f80c298d4e0cc7e1e39730061f29c949781daf1b5da37cc8668"
+    "dist/StickmanArena_v0.221_QA.html": "aa116d1ee08a9e6a6d12fbf15d374f62b3da0511ecb3213decb04f7e3d65eb06"
   },
-  "startedAt": "2026-12-18T11:34:29.550Z",
-  "finishedAt": "2026-12-18T11:34:48.237Z",
+  "startedAt": "2026-12-18T11:43:23.643Z",
+  "finishedAt": "2026-12-18T11:43:38.185Z",
   "node": "v26.13.0",
-  "sourceFingerprint": "079025ae303f1a9467d132c504b32bcd0bbb58bd12504dd73f3db3ce4223b57e",
+  "sourceFingerprint": "23cca928109c689d0fccfbf1cddaa0ed8516f91ce788e8118c33a182551c603b",
   "sourceUnchanged": true,
   "exitCode": 0,
   "signal": null,
@@ -112,7 +112,10 @@
     "tests/mobile-hud.test.cjs",
     "tests/arena-events.test.cjs",
     "tests/hero-roles.test.cjs",
-    "tests/buildings-visual.test.cjs"
+    "tests/buildings-visual.test.cjs",
+    "tests/forge-prices.test.cjs",
+    "tests/hq-bonus.test.cjs",
+    "tests/armoury-training.test.cjs"
   ],
   "scope": "Automated Node/VM and native Canvas checks; not a browser, device or live platform certification."
 }

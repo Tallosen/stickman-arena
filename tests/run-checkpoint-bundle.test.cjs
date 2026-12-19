@@ -17,6 +17,7 @@ const exposed=`window.resumeTest={
  P,inventory,meta,start,gameOver,pauseGame,returnToMainMenu,requestRunRestart,confirmRunRestart,claimBossReward,
  chooseRole:id=>campChoose('role',id),takeHit:()=>runSaveAction(()=>hurtHero(1)),
  upgrade:buyCampBuilding,sky:setCampSky,prices:id=>CAMP_BUILDINGS[id].costs,readOnly:()=>campReadOnly,
+ round:settleRangeRound,bounty:rangeBounty,orders:contractBoard,
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
  wallet:economyWallet,buy:buyCaravanItem,build:buyRangeTier,approach:()=>{const c=P.economy.caravan;P.x=c.x;P.y=c.y;bossLootNotices.length=0;P.stagePulse=0;syncHUD();},
  active:()=>({running,paused,userPaused,menuHasRun}),pending:()=>bossRewardPending,
@@ -266,6 +267,41 @@ async function buildingJourney(mode){
  }
  console.log('PASS camp buildings '+mode+': migration, all tiers, no duplicate charges, resume, retry and invalid saves');
 }
+async function campBenefitJourney(mode){
+ const reload=(db,day=20799)=>boot(db,mode,day);
+ let h=await reload(new Map()),a=h.api;
+ a.bank(200);await tick();
+ for(const id of ['keep','armoury','forge']){assert(a.upgrade(id,0));await tick();}
+ assert.equal(a.camp().parts,128);
+ assert(!a.round(7,14,true));assert(!a.round(8,8,false),'Untimed drills cannot pay');
+ h.fail(true);a.round(8,18,true);await tick();assert(a.blocked());
+ const old=await reload(new Map(h.db));
+ assert.equal(old.api.camp().parts,128);assert(!old.api.bounty().claimed);
+ h.fail(false);await h.retry();h=await reload(h.db);a=h.api;
+ assert.equal(a.camp().parts,132);assert.equal(a.bounty().paid,4);
+ assert(a.upgrade('armoury',1));await tick();
+ assert.equal(a.bounty().amount,8);assert.equal(a.bounty().paid,4);
+ const writes=h.writes(),look={head:'plume',scarf:'ribbon',emblem:'bolt'};
+ assert(!a.round(12,30,true));assert(!a.wear(look,44));await tick();
+ assert.equal(h.writes(),writes,'A repeated reward or stale full price should not lock the next action');
+ assert(a.wear(look,41));await tick();assert.equal(a.camp().parts,37);
+ a.start();await tick();a.seed();await tick();
+ assert.equal(a.camp().parts,66);assert.equal(a.wallet(),0);
+ assert(!a.round(8,18,true),'Battles cannot issue range rewards');
+ const checkpoint=copy(a.checkpoint());
+ h=await reload(h.db);a=h.api;assert(a.active().menuHasRun);
+ assert.deepEqual(copy(a.P.campRun.contractsPaid),[{id:'reds100',reward:12},{id:'partner',reward:17}]);
+ assert(a.upgrade('keep',1));await tick();
+ assert.deepEqual(copy(a.orders().map(x=>x.reward)),[12,17,29]);
+ h=await reload(h.db,20800);a=h.api;assert(a.active().menuHasRun);
+ assert.equal(a.round(8,18,true),8);await tick();
+ h=await reload(h.db,20800);a=h.api;assert.equal(a.camp().parts,8);
+ assert.deepEqual(copy(a.checkpoint().player),checkpoint.player);
+ assert.deepEqual(copy(a.checkpoint().economy),checkpoint.economy);
+ await h.continue();a.die();await tick();
+ h=await reload(h.db,20800);assert.equal(h.api.camp().parts,8);
+ console.log('PASS camp benefits '+mode+': atomic payout, upgrade, discount, UTC reset and saved battle');
+}
 async function eventJourney(mode){
  const reload=db=>boot(db,mode,20800);
  let h=await reload(new Map()),a=h.api;a.start();a.ready();await tick();
@@ -312,7 +348,7 @@ async function economyJourney(mode){
 (async()=>{
  for(const mode of ['local','qa','playgama']){
   await exercise(mode);await economyJourney(mode);await eventJourney(mode);await roleJourney(mode);
-  await buildingJourney(mode);
+  await buildingJourney(mode);await campBenefitJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());

@@ -49,6 +49,38 @@ function builderSkyIcon(sky){
  return icon;
 }
 function builderReducedMotion(){return (typeof menuMotionQuery!=='undefined'&&menuMotionQuery?.matches)||visualFX('lowFX');}
+function buildingBenefitRow(control,id,level,step){
+ const shop=id==='forge',range=id==='armoury';
+ const current=campBuildingBenefit(id,level),next=campBuildingBenefit(id,step);
+ const button=control('siteBenefit','site-benefit',null,()=>{
+  if(range){
+   // The first paid range tier is untimed practice. Start on a qualifying mode.
+   rangeSession=newRangeSession(economyRangeTier()===2?'practice':'rhythm');
+   openCampPanel('campEquipment','range');
+  }else if(shop)openCampPanel('campShop');
+  else openCampPanel('campGoals','contracts');
+ });
+ const icon=campNode('span',undefined,'camp-route-icon route-'+(range?'workshop':shop?'shop':'journal'));
+ icon.setAttribute('aria-hidden','true');button.appendChild(icon);
+ const text=campNode('span',undefined,'site-perk-label');
+ const title=shop?gameText('Скидка в магазине','Shop discount'):range?gameText('Тир · ','Range · ')+ARMOURY_HITS+gameText(' попаданий',' hits'):gameText('За контракт','Per contract');
+ const sub=shop?gameText('Герой и питомцы','Hero and pets'):range?
+  (rangeBounty().claimed?gameText('На сегодня выполнено','Done for today'):gameText('За раунд · раз в день','In one round · daily')):
+  gameText('В обычных забегах','In normal runs');
+ text.appendChild(campNode('strong',title));text.appendChild(campNode('small',sub));button.appendChild(text);
+ const values=campNode('span',undefined,'site-perk-values');
+ const value=n=>shop?(n?'−':'')+n+'%':(n?'+':'')+n;
+ if(current!==next)values.appendChild(campNode('span',value(current)+' →'));
+ if(shop)values.appendChild(campNode('b',value(next)));
+ else values.appendChild(createPartsBadge(next,true));
+ button.appendChild(values);
+ const target=shop?gameText('В магазин','Open shop'):range?gameText('В тир','Open range'):gameText('К контрактам','Open contracts');
+ button.title=target;
+ const describe=n=>shop?n+'%':partsLabel(n);
+ const summary=current===next?describe(current):describe(current)+' → '+describe(next);
+ button.setAttribute('aria-label',[title,sub,summary,target].join('. '));
+ return button;
+}
 function renderCampBuilder(content){
  const state=campBuilder,id=state.id,building=CAMP_BUILDINGS[id],levels=campProfile.buildings;
  const total=campBuilt(levels),lv=levels[id],cost=building.costs[lv],max=lv===3;
@@ -106,6 +138,7 @@ function renderCampBuilder(content){
  const step=lv+(max?0:1),name=gameText(...building.tiers[step]);
  info.appendChild(campNode('small',max?gameText('Высший уровень','Max level'):gameText('Уровень ','Level ')+lv+' → '+step));
  info.appendChild(campNode('strong',name));
+ const perk=buildingBenefitRow(control,id,lv,step);
  if(!max){
   const compare=campNode('div',undefined,'site-compare');compare.setAttribute('role','group');
   for(const [key,preview,label] of [['siteNow',false,gameText('Сейчас','Now')],['siteCompare',true,gameText('После','After')]]){
@@ -117,6 +150,7 @@ function renderCampBuilder(content){
   }
   compare.setAttribute('aria-label',gameText('Сравнить до и после','Compare before and after'));
   order.appendChild(compare);
+  order.appendChild(perk);
   if(state.preview)view.appendChild(campNode('span',gameText('После улучшения','After upgrade'),'site-ghost'));
   const insufficient=campProfile.parts<cost;
   const buy=control('siteBuy','site-buy',null,()=>{
@@ -135,6 +169,7 @@ function renderCampBuilder(content){
   if(insufficient)info.firstChild.textContent+=' · '+gameText('Цена ','Cost ')+cost;
  }else{
   order.appendChild(campNode('span','✓ III','site-complete'));
+  order.appendChild(perk);
   const done=control('siteDone','site-buy',null,closeCampPanel);done.textContent=gameText('В лагерь','Return to camp');order.appendChild(done);
  }
  state.last=-Infinity;tickCampBuilder(performance.now(),true);

@@ -84,10 +84,45 @@ function buyRangeTier(expectedTier){
   if(expectedTier!==next.rangeTier||cost===undefined||next.parts<cost)return false;
   return saveCamp({...next,parts:next.parts-cost,rangeTier:next.rangeTier+1});
 }
+const ARMOURY_HITS=8;
+function rangeBounty(profile=campProfile){
+  const tier=profile.buildings?.armoury;
+  const amount=tier?campBuildingBenefit('armoury',tier):0;
+  const day=amount?contractDay():-1,claim=profile.rangeClaim;
+  // Sharing the claim across both modes also prevents collecting again after an upgrade.
+  return {amount,target:ARMOURY_HITS,day,claimed:!!amount&&claim?.day>=day,paid:claim?.day===day?claim.paid:0};
+}
+function rangeResultValid(hits,points){
+  return Number.isSafeInteger(hits)&&hits>=1&&hits<=1000&&Number.isSafeInteger(points)&&points>=0&&points<=hits*6;
+}
+function rangeRecords(profile,hits,points){
+  const rangeBest=Math.max(profile.rangeBest,hits),rangeScoreBest=Math.max(profile.rangeScoreBest||0,points);
+  if(rangeBest===profile.rangeBest&&rangeScoreBest===(profile.rangeScoreBest||0))return profile;
+  return {...profile,rangeBest,rangeScoreBest};
+}
 function recordRangeBest(hits,points=0){
-  if(!Number.isSafeInteger(hits)||hits<1||hits>1000||!Number.isSafeInteger(points)||points<0||points>hits*6||Playables.blocked||campReadOnly)return false;
-  const next=campDraft||campProfile,rangeBest=Math.max(next.rangeBest,hits),rangeScoreBest=Math.max(next.rangeScoreBest||0,points);
-  if(rangeBest===next.rangeBest&&rangeScoreBest===(next.rangeScoreBest||0))return false;
-  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits,points),true);
-  return saveCamp({...next,rangeBest,rangeScoreBest});
+  if(!rangeResultValid(hits,points)||Playables.blocked||campReadOnly)return false;
+  const profile=campDraft||campProfile,next=rangeRecords(profile,hits,points);
+  if(next===profile)return false;
+  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>recordRangeBest(hits,points));
+  return saveCamp(next);
+}
+// Only the timer ending in the range calls this. Keep the claim, wallet and
+// optional drill record in one save, even when a campaign is paused in the menu.
+function settleRangeRound(hits,points,rhythm){
+  if(!rangeResultValid(hits,points)||typeof rhythm!=='boolean'||Playables.blocked||campReadOnly)return 0;
+  if(typeof canChangeCampSite==='function'&&!canChangeCampSite())return 0;
+  const profile=campDraft||campProfile;
+  if(rhythm?(hits>RANGE_RHYTHM_CHART.length||points<hits*2||points>hits*3):profile.rangeTier!==2)return 0;
+  const task=rangeBounty(profile);
+  const paid=hits>=task.target&&!task.claimed?Math.min(task.amount,1e9-profile.parts):0;
+  if(!paid){
+    if(!rhythm)recordRangeBest(hits,points);
+    return 0;
+  }
+  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>settleRangeRound(hits,points,rhythm));
+  const records=rhythm?profile:rangeRecords(profile,hits,points);
+  const next={...records,parts:profile.parts+paid,rangeClaim:{day:task.day,paid}};
+  if(!saveCamp(next)){campDraft=next;return 0;}
+  return paid;
 }

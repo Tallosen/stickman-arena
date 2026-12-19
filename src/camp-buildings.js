@@ -1,14 +1,18 @@
 "use strict";
-// Paid construction stays separate from quest rewards, arena stats, and the range.
+// Per-level benefits change camp earnings and shopping, never the combat wallet.
 const CAMP_BUILDINGS={
- armoury:{name:['Оружейная','Armoury'],x:206,costs:[20,54,104],
+ armoury:{name:['Оружейная','Armoury'],x:206,costs:[20,54,104],benefit:4,
   tiers:[['Стенд','Weapon rack'],['Крытая галерея','Timber gallery'],['Бастион','Bastion'],['Дозорная башня','Watchtower']]},
- keep:{name:['Штаб','HQ'],x:450,costs:[28,66,132],
+ keep:{name:['Штаб','HQ'],x:450,costs:[28,66,132],benefit:2,
   tiers:[['Палатка','Field tent'],['Походный шатёр','Command tent'],['Крепость','Fortress'],['Цитадель','Citadel']]},
- forge:{name:['Кузница','Forge'],x:721,costs:[24,60,112],
+ forge:{name:['Кузница','Forge'],x:721,costs:[24,60,112],benefit:10,
   tiers:[['Верстак','Workbench'],['Мастерская','Workshop'],['Плавильный горн','Furnace'],['Медная кузница','Copper forge']]}
 };
 const CAMP_SKIES=[['День','Day'],['Закат','Dusk'],['Ночь','Night']];
+function campBuildingBenefit(id,level){
+ const def=Object.hasOwn(CAMP_BUILDINGS,id)&&CAMP_BUILDINGS[id];
+ return def&&Number.isInteger(level)&&level>0&&level<=def.costs.length?level*def.benefit:0;
+}
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');

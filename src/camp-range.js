@@ -23,6 +23,47 @@ function refreshRangeDock(){
   }
 }
 
+function addRangeBounty(board,controls){
+  if(typeof rangeBounty!=='function'||!rangeBounty().amount)return;
+  const row=campNode('div',undefined,'range-bounty');
+  row.id='rangeBounty';row.setAttribute('role','status');
+  if(typeof drawBuildingIcon==='function'){
+    const icon=campNode('canvas');icon.width=icon.height=80;icon.setAttribute('aria-hidden','true');
+    drawBuildingIcon(icon.getContext('2d'),'armoury');row.appendChild(icon);
+  }
+  const label=campNode('span'),count=campNode('strong');
+  row.appendChild(label);row.appendChild(count);controls.appendChild(row);
+  board.bounty={row,label,count};
+}
+
+function updateRangeBounty(ui,s){
+  // Keep the idle board current at midnight without rewriting the live region on each shot.
+  if(ui.day===contractDay()&&ui.hits===Math.min(s.hits,ui.target)&&ui.playing===s.playing)return;
+  const {amount,target,claimed,day,paid}=rangeBounty();
+  const capacity=1e9-economyCampBalance(),full=!claimed&&capacity===0;
+  const eligible=s.mode==='rhythm'||economyRangeTier()===2;
+  const hits=eligible&&(!s.finished||s.finishedDay===day)?Math.min(s.hits,target):0;
+  const ready=!claimed&&!full&&hits===target&&s.playing;
+  ui.hits=Math.min(s.hits,target);ui.target=target;ui.day=day;ui.playing=s.playing;
+  ui.row.classList.toggle('is-ready',ready);
+  ui.row.classList.toggle('is-paid',paid>0);
+  ui.label.textContent=paid?gameText('Сегодня получено','Earned today'):
+    claimed?gameText('Задание закрыто','Goal closed'):
+    full?gameText('Лимит деталей','Parts limit reached'):
+    ready?gameText('Доиграй раунд','Finish the round'):
+    !eligible?gameText('Цель дня в «Ритме»','Daily goal in Rhythm'):
+    s.playing?gameText('Цель дня · попадания','Daily target · hits'):
+    gameText('Попадания за раунд','Hits in one round');
+  ui.count.textContent=paid?'✓':claimed||full?'':hits+'/'+target;
+  ui.row.title=gameText('Оружейная · '+target+' попаданий за раунд, раз в день','Armoury · '+target+' hits in one round, once per day');
+  const value=claimed?paid:Math.min(amount,capacity);
+  if(ui.value!==value){
+    if(ui.badge)ui.badge.remove();
+    ui.value=value;ui.badge=value?createPartsBadge(value,true):null;
+    if(ui.badge)ui.row.appendChild(ui.badge);
+  }
+}
+
 function leaveCampRange(){
   rangeBoard?.observer?.disconnect();
   rangeMusicStop();
@@ -296,8 +337,10 @@ function renderCampRange(content){
     meter.setAttribute('aria-hidden','true');clock.hidden=!rangeSession.playing;
     Object.assign(rangeBoard,{start,clock,remaining,fill});
   }
+  addRangeBounty(rangeBoard,controls);
   if(!rhythm&&tier===2&&campProfile.rangeBest<12){
-    controls.appendChild(campNode('small',gameText('12 попаданий за серию — эмблема компаса','12 hits in a round unlock the compass emblem'),'range-prize'));
+    rangeBoard.prize=campNode('small',gameText('12 попаданий за серию — эмблема компаса','12 hits in a round unlock the compass emblem'),'range-prize');
+    controls.appendChild(rangeBoard.prize);
   }
   sizeTarget();
 }
@@ -501,12 +544,20 @@ function tickCampRange(now,force=false){
     if(s.elapsed>=duration){
       s.elapsed=duration;s.playing=false;s.finished=true;force=true;
       if(rhythm)rangeMusicStop();
-      else{
-        const hadCompass=campProfile.rangeBest>=12;
-        recordRangeBest(s.hits,s.points);s.compassUnlocked=!hadCompass&&campProfile.rangeBest>=12;
+      const hadCompass=campProfile.rangeBest>=12;
+      if(board.bounty)s.finishedDay=contractDay();
+      if(typeof settleRangeRound==='function'){
+        const reward=settleRangeRound(s.hits,s.points,rhythm);
+        if(reward>0)refreshRangeDock();
+      }else if(!rhythm)recordRangeBest(s.hits,s.points);
+      if(!rhythm){
+        s.compassUnlocked=!hadCompass&&campProfile.rangeBest>=12;
+        if(s.compassUnlocked&&board.prize)board.prize.hidden=true;
       }
+      if(typeof campSaveError!=='undefined'&&campSaveError&&typeof refreshCampMenu==='function'){refreshCampMenu();return;}
     }
   }
+  if(board.bounty)updateRangeBounty(board.bounty,s);
   if(!force&&(!s.playing&&now-s.lastShot>550&&s.lastPaint>=s.lastShot+460||now-s.lastPaint<32))return;
   s.lastPaint=now;
   const tier=economyRangeTier(),g=board.canvas.getContext('2d');

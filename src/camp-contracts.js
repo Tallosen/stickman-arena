@@ -28,7 +28,7 @@ function contractInsignia(order){
  const art=campNode('canvas');art.width=art.height=128;art.setAttribute('aria-hidden','true');
  const g=art.getContext('2d'),id=order.id;
  g.scale(2,2);g.lineJoin='round';g.lineCap='round';
- const ink='#493728',dark=order.done?'#46604b':order.reward===10?'#85503f':order.reward===15?'#3e5e66':'#5f4b65';
+ const ink='#493728',base=DAILY_CONTRACTS[id].reward,dark=order.done?'#46604b':base===10?'#85503f':base===15?'#3e5e66':'#5f4b65';
  const line=(points,fill,edge=ink,width=2.5)=>{
   g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);
   if(fill){g.closePath();g.fillStyle=fill;g.fill();}g.lineWidth=width;g.strokeStyle=edge;g.stroke();
@@ -89,21 +89,29 @@ function renderContractTabs(content){
   const copy=campNode('div');row.appendChild(copy);copy.appendChild(campNode('strong',order.title));
   const gauge=campNode('div',undefined,'contract-gauge'),progress=campNode('progress');copy.appendChild(gauge);
   progress.max=order.target;progress.value=order.progress;progress.setAttribute('aria-label',order.title);
-  gauge.appendChild(progress);gauge.appendChild(campNode('span',order.done?gameText('Получено','Paid'):order.progress+'/'+order.target));
-  row.appendChild(createPartsBadge(order.reward,true));
+  const status=order.limited?gameText('Лимит','Capped'):order.done?gameText('Получено','Paid'):order.progress+'/'+order.target;
+  gauge.appendChild(progress);gauge.appendChild(campNode('span',status));
+  const pay=campNode('div',undefined,'contract-pay');row.appendChild(pay);
+  pay.appendChild(createPartsBadge(order.reward,true));
+  if(order.hq){
+   pay.title=gameText('Включая бонус штаба +','Includes HQ bonus +')+order.hq;
+   const label=campNode('small',gameText('Штаб +','HQ +')+order.hq);label.setAttribute('aria-label',pay.title);
+   pay.appendChild(label);
+  }
  }
  board.appendChild(campNode('p',gameText('Только обычные забеги · Детали сразу в лагерь','Normal runs only · Parts go straight to camp')));
 }
 function renderRunReceipt(root){
  const {earned,spent,banked,events}=P.economy,bonus=(events?.length||0)*4;
  const paid=P.testRun||P.trial!=='normal'?[]:P.campRun?.contractsPaid||[];
- const contracts=paid.reduce((sum,item)=>sum+item.reward,0),details=[];
+ const contracts=paid.reduce((sum,item)=>sum+contractCredited(item),0),hq=paid.reduce((sum,item)=>sum+contractHQShare(item),0),details=[];
  const receipt=campNode('div',undefined,'camp-delivery');
  receipt.appendChild(campNode('strong',gameText('В лагерь за забег','Banked this run')));
  receipt.appendChild(createPartsBadge(banked+contracts,true));root.appendChild(receipt);
  if(earned>bonus)details.push(gameText('Добыча','Loot')+' +'+(earned-bonus));
  if(bonus)details.push(gameText('События','Events')+' +'+bonus);
- if(contracts)details.push(gameText('Контракты','Contracts')+' +'+contracts);
+ if(contracts)details.push(gameText('Контракты','Contracts')+' +'+(contracts-hq));
+ if(hq)details.push(gameText('Штаб','HQ')+' +'+hq);
  if(spent)details.push(gameText('Караван','Caravan')+' −'+spent);
  if(bonus||contracts||spent)receipt.appendChild(campNode('small',details.join(' · ')));
  if(!P.testRun&&P.trial==='normal'&&!paid.length){

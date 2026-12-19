@@ -37,6 +37,14 @@ function wardrobeOwned(item,wardrobe,profile){
  if(item.quest)return wardrobeQuestMet(item.quest,profile);
  return !item.parts||wardrobe.owned.includes(item.id);
 }
+function wardrobeDiscount(profile){
+ const level=profile.buildings?.forge||0;
+ return level?campBuildingBenefit('forge',level):0;
+}
+function wardrobePrice(item,profile){
+ // Round each price separately so the fitting room total matches the price tags.
+ return Math.ceil(item.parts*(100-wardrobeDiscount(profile))/100);
+}
 function readCampWardrobe(raw,profile){
  const w=emptyWardrobe();if(raw===undefined)return w;
  if(!raw||raw.version!==1||!Array.isArray(raw.owned)||!raw.look||typeof raw.look!=='object'||Array.isArray(raw.look))throw Error('Invalid wardrobe');
@@ -73,7 +81,7 @@ function wardrobeQuote(look,profile){
   if(!item)return null;
   if(wardrobeOwned(item,wardrobe,profile))continue;
   if(item.quest){locked=locked||item;continue;}
-  cost+=item.parts;purchases.push(item.id);
+  cost+=wardrobePrice(item,profile);purchases.push(item.id);
  }
  // Existing callers submit just the three accessories; capes keep their established camp field.
  const cape=Object.hasOwn(look,'cape')?look.cape:profile.style;
@@ -90,7 +98,7 @@ function saveWardrobeLook(look,displayedCost){
   const outfit=Object.fromEntries(WARDROBE_SLOTS.map(slot=>[slot,look[slot]]));
   return saveCamp({...profile,style:offer.cape,parts:profile.parts-offer.cost,wardrobe:{...prior,owned:[...prior.owned,...offer.purchases],look:outfit}});
  };
- return typeof runSaveAction==='function'?runSaveAction(save,true):save();
+ return typeof runSaveAction==='function'?runSaveAction(save):save();
 }
 function wardrobeCondition(quest,profile){
  switch(quest){
@@ -187,8 +195,10 @@ function shopButton(id,label,fn,cls){
  b.onclick=()=>{if(shopControlIsCurrent(b))fn();};return b;
 }
 function shopWallet(profile){
- const wallet=campNode('div',undefined,'wardrobe-wallet');
- wallet.appendChild(campNode('span',gameText('Детали','Parts')));wallet.appendChild(createPartsBadge(profile.parts));
+ const wallet=campNode('div',undefined,'wardrobe-wallet'),discount=wardrobeDiscount(profile);
+ if(discount)wallet.appendChild(campNode('span',gameText('Кузница','Forge')+' −'+discount+'%','forge-saving'));
+ else wallet.appendChild(campNode('span',gameText('Детали','Parts')));
+ wallet.appendChild(createPartsBadge(profile.parts));
  return wallet;
 }
 function renderWardrobe(content){
@@ -273,7 +283,7 @@ function renderWardrobe(content){
   const tag=campNode('small');if(item&&item.id===(item.slot==='cape'?profile.style:w.look[item.slot]))tag.textContent=gameText('Надето','Worn');
   else if(item&&!wardrobeOwned(item,w,profile)){
    if(item.quest){tag.textContent=wardrobeCondition(item.quest,profile);b.classList.add('quest-piece');}
-   else tag.appendChild(createPartsBadge(item.parts));
+   else tag.appendChild(createPartsBadge(wardrobePrice(item,profile)));
   }else tag.textContent=item?gameText('В коллекции','Owned'):'';
   b.appendChild(tag);shelf.appendChild(b);
  }
@@ -284,7 +294,7 @@ function petSkinQuote(pet,id,profile){
  const skin=petSkinById.get(id);
  if(id!==null&&skin?.pet!==pet)return null;
  const wardrobe=profile.wardrobe||emptyWardrobe(),owned=wardrobe.ownedPetSkins||[];
- return {skin,cost:skin&&!owned.includes(id)?skin.parts:0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
+ return {skin,cost:skin&&!owned.includes(id)?wardrobePrice(skin,profile):0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
 }
 function savePetSkin(pet,id,displayedCost){
  if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
@@ -297,7 +307,7 @@ function savePetSkin(pet,id,displayedCost){
   if(offer.cost)ownedPetSkins.push(id);
   return saveCamp({...profile,parts:profile.parts-offer.cost,wardrobe:{...wardrobe,ownedPetSkins,petLooks}});
  };
- return typeof runSaveAction==='function'?runSaveAction(save,true):save();
+ return typeof runSaveAction==='function'?runSaveAction(save):save();
 }
 function paintPetShop(canvas,pet,id,showScene){
  const g=canvas.getContext('2d');g.save();
