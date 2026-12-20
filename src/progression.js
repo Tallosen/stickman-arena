@@ -10,7 +10,7 @@ function enterRunStage(stage,parts=0){
  P.stage=stage;P.stageMs=0;P.stagePulse=1600;
  spawnT=Math.min(spawnT,stageWave(stage).interval);eliteT=Math.min(eliteT,stageWave(stage).eliteInterval);
  if(isBossStage(stage))startStageBoss();
- if(typeof checkpointCamp==='function')checkpointCamp();
+ if(typeof checkpointCamp==='function')checkpointCamp(parts>0);
 }
 function updateRunProgress(dt){
  if(typeof runSaveAction==='function'&&!runSaveDepth)return runSaveAction(()=>updateRunProgress(dt));

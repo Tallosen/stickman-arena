@@ -139,6 +139,7 @@ function blankCamp(){
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
   contracts:emptyContracts(),role:'standard',
   buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
+  harbour:typeof newHarbour==='function'?newHarbour():undefined,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -172,6 +173,7 @@ function loadCamp(){
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
+  if(typeof readHarbour==='function')p.harbour=readHarbour(s.harbour);
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
   if(s.rangeClaim!=null){
    const {day,paid}=s.rangeClaim;
@@ -179,7 +181,7 @@ function loadCamp(){
       !contractCount(paid,campBuildingBenefit('armoury',p.buildings.armoury))||!paid)throw Error('Invalid range claim');
    p.rangeClaim={day,paid};
   }
-  if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&s.sky*3<=p.buildings.keep+p.buildings.armoury+p.buildings.forge)p.sky=s.sky;
+  if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&(!s.sky||typeof campDevelopment==='function'&&s.sky*3<=campDevelopment(p)))p.sky=s.sky;
   if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -251,7 +253,7 @@ function beginCampRun(){
 // Idempotent checkpoints. A failed write keeps its delta available for the next attempt.
 // Cheats never unlock live progress. Only the isolated, local QA profile may earn it.
 function campTestProgressAllowed(){return typeof Playables!=='undefined'&&Playables.testStorage===true&&!Playables.cloud;}
-function checkpointCamp(){
+function checkpointCamp(waveCleared=false){
  const run=P.campRun;if(!run||(P.testRun&&!campTestProgressAllowed())||!(P.runMs>0)||campReadOnly)return false;
  const next=JSON.parse(JSON.stringify(campDraft||campProfile));
  const kills=Math.max(0,Math.floor(Number(score)||0));next.kills=Math.min(1e9,next.kills+Math.max(0,kills-run.kills));
@@ -259,6 +261,9 @@ function checkpointCamp(){
  if(run.shotgunOnly&&P.wtype==='shotgun')next.shotgunStage=Math.max(next.shotgunStage,Math.min(20,P.stage));
  const logs=typeof bossRunLog==='undefined'?[]:bossRunLog;
  const fresh=logs.filter(log=>!run.bosses.includes(log.stage));
+ // A paid wave and a newly logged boss are each one stage. Re-saving,
+ // collecting the boss bag, or resuming an old run must never add another.
+ if(!P.testRun&&next.harbour?.voyage)progressVoyage(next.harbour,fresh.length+(waveCleared===true?1:0));
  checkpointContracts(next,run,fresh);
  for(const log of fresh){
   next.bosses=Math.min(1e9,next.bosses+1);

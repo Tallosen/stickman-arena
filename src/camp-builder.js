@@ -8,17 +8,22 @@ function campBuildingAt(x,y){
 }
 function campBuilderVisible(){return !!campBuilder&&campPanelActive&&campActiveSection==='campBuildings';}
 function beginCampBuilder(id){
- const levels=campProfile.buildings;
- if(!Object.hasOwn(CAMP_BUILDINGS,id)){
-  const order=['keep','armoury','forge'];
-  id=order.find(k=>CAMP_BUILDINGS[k].costs[levels[k]]<=campProfile.parts)||order.find(k=>levels[k]<3)||'keep';
+ const port=id==='harbour'||Object.hasOwn(HARBOUR_SITES,id);
+ const sites=port?HARBOUR_SITES:CAMP_BUILDINGS;
+ const levels=port?campProfile.harbour.levels:campProfile.buildings;
+ const sailing=port&&id==='harbour'&&!!campProfile.harbour.voyage;
+ if(!Object.hasOwn(sites,id)){
+  const order=port?['yard','beacon','market']:['keep','armoury','forge'];
+  id=order.find(k=>sites[k].costs[levels[k]]<=campProfile.parts)||order.find(k=>levels[k]<3)||order[0];
  }
- campBuilder={id,preview:false,canvas:null,animation:null,last:-Infinity,time:0,lockUntil:0};
+ campBuilder={id,port,routes:sailing,route:campProfile.harbour.voyage?.route??campProfile.harbour.levels.beacon,
+  preview:false,canvas:null,animation:null,last:-Infinity,time:0,lockUntil:0};
 }
 function endCampBuilder(){campBuilder=null;menuScenePainted=false;}
 function drawBuildingIcon(g,id){
  g.save();g.scale(2,2);g.strokeStyle='#493622';g.lineWidth=2;g.lineJoin='round';g.lineCap='round';
- if(id==='keep'){
+ if(typeof HARBOUR_SITES!=='undefined'&&Object.hasOwn(HARBOUR_SITES,id))drawHarbourIcon(g,id);
+ else if(id==='keep'){
   g.fillStyle='#c9a270';g.fillRect(6,15,28,18);g.strokeRect(6,15,28,18);
   for(const x of [3,26])spoly(g,[[x,32],[x,9],[x+3,9],[x+3,13],[x+8,13],[x+8,9],[x+11,9],[x+11,32]],'#e3c18c');
   g.beginPath();g.moveTo(16,33);g.lineTo(16,26);g.arc(20,26,4,Math.PI,0);g.lineTo(24,33);g.fillStyle='#76533c';g.fill();g.stroke();
@@ -82,9 +87,11 @@ function buildingBenefitRow(control,id,level,step){
  return button;
 }
 function renderCampBuilder(content){
- const state=campBuilder,id=state.id,building=CAMP_BUILDINGS[id],levels=campProfile.buildings;
- const total=campBuilt(levels),lv=levels[id],cost=building.costs[lv],max=lv===3;
+ const state=campBuilder,id=state.id,port=state.port;
+ const sites=port?HARBOUR_SITES:CAMP_BUILDINGS,levels=port?campProfile.harbour.levels:campProfile.buildings;
+ const building=sites[id],total=campDevelopment(campProfile),lv=levels[id],cost=building.costs[lv],max=lv===building.costs.length;
  const parent=campNode('div',undefined,'site-plan');content.appendChild(parent);
+ if(port)parent.classList.add('port-plan');
  const redraw=focus=>{renderCampPanel();document.getElementById(focus)?.focus({preventScroll:true});};
  const control=(name,cls,pressed,action)=>{
   const b=campNode('button',undefined,cls);b.id=name;b.type='button';
@@ -96,19 +103,29 @@ function renderCampBuilder(content){
   return b;
  };
  const select=k=>{
-  if(k===state.id)return;
-  state.id=k;state.preview=false;state.animation=null;redraw('site-'+k);
+  if(k===state.id&&!state.routes)return;
+  state.id=k;state.preview=false;state.animation=null;state.routes=false;state.receipt=null;redraw('site-'+k);
  };
+ const showRoutes=(active,route)=>{
+  state.routes=active;state.preview=false;state.animation=null;state.receipt=null;
+  const trip=campProfile.harbour.voyage;
+  state.route=trip?.route??route??state.route;
+  redraw(active?(trip?'voyageAction':'voyage-'+state.route):'site-'+state.id);
+ };
+ renderDistricts(state,control);
  const view=campNode('div',undefined,'site-view');parent.appendChild(view);
  const image=campNode('canvas');image.width=900;image.height=620;image.id='siteScene';state.canvas=image;
  image.setAttribute('aria-hidden','true');view.appendChild(image);
  image.onclick=e=>{
   if(!campBuilderVisible()||state.canvas!==image||Playables.blocked)return;
-  const p=menuPoint(e,image.getBoundingClientRect()),key=campBuildingAt(p.x,p.y);
+  const p=menuPoint(e,image.getBoundingClientRect()),key=port?harbourSiteAt(p.x,p.y):campBuildingAt(p.x,p.y);
+  if(key==='voyage'){showRoutes(true);return;}
   if(key)select(key);
  };
+ if(port)renderHarbourStrip(view,state,control,showRoutes,redraw);
+ else{
  const strip=campNode('div',undefined,'site-skies');view.appendChild(strip);
- const count=campNode('span',total+'/9','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/9');strip.appendChild(count);
+ const count=campNode('span',total+'/18','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/18');strip.appendChild(count);
  CAMP_SKIES.forEach((names,i)=>{
   const locked=i*3>total,label=gameText(...names);
   const b=control('siteSky-'+i,'site-sky',i===campProfile.sky,()=>{
@@ -122,10 +139,15 @@ function renderCampBuilder(content){
   if(locked)b.appendChild(campNode('small',String(i*3),'site-lock'));
   strip.appendChild(b);
  });
+ }
  const tools=campNode('div',undefined,'site-tools');parent.appendChild(tools);
+ if(port&&state.routes){
+  renderSeaRoutes(tools,state,control,redraw,select,showRoutes);
+  state.last=-Infinity;tickCampBuilder(performance.now(),true);return;
+ }
  const options=campNode('div',undefined,'site-options');tools.appendChild(options);
  options.setAttribute('role','group');options.setAttribute('aria-label',gameText('Выбери постройку','Select a building'));
- for(const [key,def] of Object.entries(CAMP_BUILDINGS)){
+ for(const [key,def] of Object.entries(sites)){
   const b=control('site-'+key,'site-choice',key===id,()=>select(key));
   const icon=campNode('canvas');icon.width=icon.height=80;icon.setAttribute('aria-hidden','true');
   drawBuildingIcon(icon.getContext('2d'),key);b.appendChild(icon);b.appendChild(campNode('strong',gameText(...def.name)));
@@ -138,7 +160,7 @@ function renderCampBuilder(content){
  const step=lv+(max?0:1),name=gameText(...building.tiers[step]);
  info.appendChild(campNode('small',max?gameText('Высший уровень','Max level'):gameText('Уровень ','Level ')+lv+' → '+step));
  info.appendChild(campNode('strong',name));
- const perk=buildingBenefitRow(control,id,lv,step);
+ const perk=port?harbourBenefit(control,id,lv,step,showRoutes):buildingBenefitRow(control,id,lv,step);
  if(!max){
   const compare=campNode('div',undefined,'site-compare');compare.setAttribute('role','group');
   for(const [key,preview,label] of [['siteNow',false,gameText('Сейчас','Now')],['siteCompare',true,gameText('После','After')]]){
@@ -156,10 +178,11 @@ function renderCampBuilder(content){
   const buy=control('siteBuy','site-buy',null,()=>{
    const now=performance.now();if(now<state.lockUntil)return;
    const before=document.createElement('canvas');before.width=900;before.height=620;
-   if(!builderReducedMotion())paintArenaCamp(before.getContext('2d'),900,620,state.time,campProfile);
+   if(!builderReducedMotion())paintBuildingView(before.getContext('2d'),state,false);
    if(!buyCampBuilding(id,lv)){refreshCampMenu();return;}
+   if(id==='beacon')state.route=lv+1;
    state.lockUntil=now+880;state.preview=false;menuScenePainted=false;
-   state.animation={before,start:now,level:lv+1,id,title:name};
+   state.animation={before,start:now,level:lv+1,id,title:name,unlocked:total+1};
    if(typeof SFX!=='undefined')SFX.build?.();
    refreshCampMenu();document.getElementById('site-'+id)?.focus({preventScroll:true});
   });
@@ -170,24 +193,44 @@ function renderCampBuilder(content){
  }else{
   order.appendChild(campNode('span','✓ III','site-complete'));
   order.appendChild(perk);
-  const done=control('siteDone','site-buy',null,closeCampPanel);done.textContent=gameText('В лагерь','Return to camp');order.appendChild(done);
+  const done=control('siteDone','site-buy',null,port?()=>showRoutes(true):closeCampPanel);
+  done.textContent=port?gameText('К рейсам','Voyages'):gameText('В лагерь','Return to camp');order.appendChild(done);
  }
  state.last=-Infinity;tickCampBuilder(performance.now(),true);
+}
+function paintBuildingView(g,state,preview){
+ const {time,id,port}=state;
+ if(port){
+  const h=campProfile.harbour,shown=preview?upgradeHarbour(h,id):h;
+  const sketch=g.vackyStableSketch;g.vackyStableSketch=true;
+  g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,900,620);
+  g.lineJoin=g.lineCap='round';
+  const trip=shown.voyage;
+  const sailed=trip?trip.progress/voyageOffer(shown,trip.route).goal:0;
+  const launch=state.departedAt===undefined||builderReducedMotion()?1:Math.min(1,(time-state.departedAt)/1.65);
+  const distance=(.62+.38*sailed)*launch*launch*(3-2*launch);
+  drawHarbourScene(g,shown.levels,campProfile.sky,time,voyagePhase(shown),distance);
+  g.restore();g.vackyStableSketch=sketch;
+ }else{
+  const levels=campProfile.buildings;
+  const site=preview?{...campProfile,buildings:{...levels,[id]:levels[id]+1}}:campProfile;
+  paintArenaCamp(g,900,620,time,site);
+ }
 }
 function tickCampBuilder(now,force=false){
  const state=campBuilder;
  if(!state?.canvas||!campBuilderVisible()||Playables.blocked)return;
  const reduced=builderReducedMotion(),a=state.animation;
- if(!force&&((reduced&&!a)||now-state.last<(a?32:55)))return;
+ // A save can block the forced first paint. Even a still scene needs that frame on resume.
+ if(!force&&Number.isFinite(state.last)&&((reduced&&!a)||now-state.last<(a?32:55)))return;
  if(Number.isFinite(state.last)&&!reduced)state.time+=Math.min(.1,Math.max(0,now-state.last)/1000);
  state.last=now;
- const g=state.canvas.getContext('2d'),id=state.id,levels=campProfile.buildings;
- const site=state.preview?{...campProfile,buildings:{...levels,[id]:Math.min(3,levels[id]+1)}}:campProfile;
- paintArenaCamp(g,900,620,state.time,site);
+ const g=state.canvas.getContext('2d');
+ paintBuildingView(g,state,state.preview);
  if(!a)return;
  const age=Math.max(0,now-a.start);
  if(age>=1900){state.animation=null;return;}
- const x=CAMP_BUILDINGS[a.id].x,u=Math.min(1,age/800);
+ const x=(state.port?HARBOUR_SITES:CAMP_BUILDINGS)[a.id].x,u=Math.min(1,age/800);
  g.save();g.lineCap='round';
  if(!reduced&&u<1){
   const y=585-585*(1-(1-u)**2);
@@ -202,8 +245,10 @@ function tickCampBuilder(now,force=false){
  }
  if(u>.4||reduced){
   g.globalAlpha=reduced?1:Math.min(1,(age-320)/140,(1900-age)/320);
-  const total=campBuilt(levels);
-  const label=total===9?gameText('Лагерь полностью улучшен','Camp fully upgraded'):
+  const total=a.unlocked;
+  const full=state.port?harbourBuilt(campProfile.harbour)===9:campBuilt(campProfile.buildings)===9;
+  const label=total===18?gameText('Все постройки улучшены','All buildings upgraded'):
+   full?(state.port?gameText('Гавань полностью улучшена','Harbour fully upgraded'):gameText('Лагерь полностью улучшен','Camp fully upgraded')):
    total===3||total===6?gameText('Открыто','Unlocked')+' · '+gameText(...CAMP_SKIES[total/3]):a.title+'  ✓';
   g.font='800 31px system-ui';g.textAlign='center';g.textBaseline='middle';
   const w=Math.min(810,g.measureText(label).width+62);

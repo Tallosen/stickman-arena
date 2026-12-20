@@ -4,6 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
 const root=path.join(__dirname,'..'),RUN_KEY='vacky_arena_run_v1';
 const noop=()=>{},paint=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),measureText:s=>({width:String(s).length*7})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
 class Element{
+ get firstChild(){return this.children[0];}
  constructor(tag='div'){this.tag=tag;this.children=[];this.dataset={};this.style={};this.attrs={};this.events={};this.value='all';this.isConnected=true;this.classes=new Set();this.width=720;this.height=480;this.scrollTop=0;this.classList={add:(...s)=>s.forEach(x=>this.classes.add(x)),remove:(...s)=>s.forEach(x=>this.classes.delete(x)),contains:s=>this.classes.has(s),toggle:(s,on)=>{on=on??!this.classes.has(s);on?this.classes.add(s):this.classes.delete(s);return on;}};}
  appendChild(e){this.children.push(e);return e;}replaceChildren(){this.children=[];}setAttribute(k,v){this.attrs[k]=v;}getAttribute(k){return this.attrs[k];}contains(e){return this===e||this.children.some(c=>c.contains(e));}
  set innerHTML(v){this.children=[];for(const m of v.matchAll(/<(canvas|div|button|b|span)\b/g))this.children.push(new Element(m[1]));}get innerHTML(){return '';}
@@ -17,6 +18,9 @@ const exposed=`window.resumeTest={
  P,inventory,meta,start,gameOver,pauseGame,returnToMainMenu,requestRunRestart,confirmRunRestart,claimBossReward,
  chooseRole:id=>campChoose('role',id),takeHit:()=>runSaveAction(()=>hurtHero(1)),
  upgrade:buyCampBuilding,sky:setCampSky,prices:id=>CAMP_BUILDINGS[id].costs,readOnly:()=>campReadOnly,
+ sail:dispatchVoyage,chest:collectVoyage,phase:()=>voyagePhase(campProfile.harbour),
+ sitePainted:()=>Number.isFinite(campBuilder?.last),
+ receipt:()=>{const el=document.createElement('div');renderRunReceipt(el);return el.firstChild.children.map(c=>c.textContent).join(' ');},
  round:settleRangeRound,bounty:rangeBounty,orders:contractBoard,
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
  wallet:economyWallet,buy:buyCaravanItem,build:buyRangeTier,approach:()=>{const c=P.economy.caravan;P.x=c.x;P.y=c.y;bossLootNotices.length=0;P.stagePulse=0;syncHUD();},
@@ -302,6 +306,59 @@ async function campBenefitJourney(mode){
  h=await reload(h.db,20800);assert.equal(h.api.camp().parts,8);
  console.log('PASS camp benefits '+mode+': atomic payout, upgrade, discount, UTC reset and saved battle');
 }
+async function harbourJourney(mode){
+ const reload=db=>boot(db,mode),key=(mode==='qa'?'vacky_qa_v1:':'')+'vacky_arena_camp_v1';
+ const fresh=await reload(new Map()),legacy=copy(fresh.api.camp());delete legacy.harbour;
+ for(const button of ['btnHarbour','siteVoyages','voyageAction'])fresh.el(button).click();
+ await tick();await fresh.frame(100);
+ assert.equal(fresh.api.phase(),'sailing');
+ assert(fresh.api.sitePainted(),'A pending save must not leave the reduced motion scene blank');
+ legacy.parts=600;legacy.buildings={keep:2,armoury:1,forge:0};legacy.sky=1;
+ let h=await reload(new Map([[key,JSON.stringify(legacy)]])),a=h.api;
+ assert(!a.readOnly());assert.equal(a.phase(),'idle');assert(!a.sail(1));
+ assert(a.upgrade('beacon',0));await tick();assert(a.sail(1));await tick();
+ assert(!a.sail(0));assert.equal(a.camp().parts,572);assert.equal(a.camp().sky,1);
+ const outfit={head:null,scarf:null,emblem:'wheel'};
+ assert(!a.wear(outfit,0));assert(!a.chest(a.camp().harbour.voyage));
+ a.start();a.ready();await tick();
+ for(let stage=1;stage<=4;stage++){a.crossStage();await tick();}
+ assert.equal(a.camp().harbour.voyage.progress,4);assert(!a.upgrade('market',0));
+ assert.match(a.receipt(),/4\/10/);
+ h.fail(true);a.defeat();await tick();assert(a.blocked());
+ const prior=await reload(new Map(h.db));
+ assert.equal(prior.api.P.stage,5);assert.equal(prior.api.camp().harbour.voyage.progress,4);
+ h.fail(false);await h.retry();h=await reload(h.db);a=h.api;
+ assert.equal(a.P.stage,6);assert.equal(a.camp().harbour.voyage.progress,5);
+ await h.continue();assert(a.collect());await tick();a.save();await tick();
+ assert.equal(a.camp().harbour.voyage.progress,5,'No second stage for a boss bag or save');
+ a.die();await tick();
+ h=await reload(h.db);a=h.api;
+ assert.equal(a.phase(),'sailing');assert.equal(a.camp().harbour.voyage.progress,5);
+ a.start();a.ready();await tick();
+ for(let stage=1;stage<=4;stage++){a.crossStage();await tick();}
+ assert.equal(a.camp().harbour.voyage.progress,9);assert.equal(a.phase(),'sailing');
+ assert(a.returnToMainMenu());await tick();
+ const checkpoint=copy(a.checkpoint());
+ assert(a.upgrade('market',0));await tick();assert(a.upgrade('yard',0));await tick();
+ assert.equal(a.phase(),'ready');assert(!a.wear(outfit,0),'An unclaimed chest must not unlock an outfit');
+ const before=copy(a.camp()),trip=a.camp().harbour.voyage;
+ h.fail(true);a.chest(trip);await tick();assert(a.blocked());assert(!a.chest(trip));
+ const saved=await reload(new Map(h.db));
+ assert.deepEqual(copy(saved.api.camp()),before,'The chest, payout and outfit must commit together');
+ h.fail(false);await h.retry();h=await reload(h.db);a=h.api;
+ assert(a.active().menuHasRun);assert.equal(a.phase(),'idle');assert(!a.chest(trip));
+ assert.deepEqual(copy(a.camp().harbour.claimed),[1]);
+ assert.equal(a.camp().parts,before.parts+12);assert.deepEqual(copy(a.camp().buildings),legacy.buildings);
+ assert.deepEqual(copy(a.camp().wardrobe.look),legacy.wardrobe.look);
+ assert(a.wear(outfit,0));await tick();assert(a.sail(0));await tick();
+ h=await reload(h.db);a=h.api;
+ assert.equal(a.camp().parts,before.parts+12);assert.equal(a.camp().wardrobe.look.emblem,'wheel');
+ assert.deepEqual(copy(a.checkpoint().player),checkpoint.player);
+ assert.deepEqual(copy(a.checkpoint().economy),checkpoint.economy);
+ assert.equal(a.camp().harbour.voyage.progress,0,'A new voyage starts at the current stage');
+ await h.continue();a.defeat();await tick();assert.equal(a.camp().harbour.voyage.progress,1);
+ console.log('PASS harbour journey '+mode+': legacy saves, voyages across runs, upgrades, retries and outfit');
+}
 async function eventJourney(mode){
  const reload=db=>boot(db,mode,20800);
  let h=await reload(new Map()),a=h.api;a.start();a.ready();await tick();
@@ -348,7 +405,7 @@ async function economyJourney(mode){
 (async()=>{
  for(const mode of ['local','qa','playgama']){
   await exercise(mode);await economyJourney(mode);await eventJourney(mode);await roleJourney(mode);
-  await buildingJourney(mode);await campBenefitJourney(mode);
+  await buildingJourney(mode);await campBenefitJourney(mode);await harbourJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());

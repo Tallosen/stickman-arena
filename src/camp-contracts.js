@@ -114,6 +114,12 @@ function renderRunReceipt(root){
  if(hq)details.push(gameText('Штаб','HQ')+' +'+hq);
  if(spent)details.push(gameText('Караван','Caravan')+' −'+spent);
  if(bonus||contracts||spent)receipt.appendChild(campNode('small',details.join(' · ')));
+ const h=campProfile.harbour,trip=h?.voyage;
+ if(!P.testRun&&trip){
+  const status=voyagePhase(h)==='ready'?gameText('Сундук готов','Chest ready'):
+   voyageName(trip.route)+' '+trip.progress+'/'+voyageOffer(h,trip.route).goal;
+  receipt.appendChild(campNode('small',gameText('Гавань · ','Harbour · ')+status));
+ }
  if(!P.testRun&&P.trial==='normal'&&!paid.length){
   const next=contractBoard().find(o=>!o.done&&o.progress>0);
   if(next)root.appendChild(campNode('p',next.title+' · '+next.progress+'/'+next.target,'camp-explainer'));

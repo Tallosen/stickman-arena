@@ -14,6 +14,9 @@ function campBuildingBenefit(id,level){
  return def&&Number.isInteger(level)&&level>0&&level<=def.costs.length?level*def.benefit:0;
 }
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
+function campDevelopment(profile){
+ return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0);
+}
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');
  const result={};
@@ -28,16 +31,20 @@ function canChangeCampSite(){
  return !campReadOnly&&!campSaveError&&!Playables.blocked&&(!running||menuHasRun);
 }
 function buyCampBuilding(id,expectedLevel){
- if(!canChangeCampSite()||typeof id!=='string'||!Object.hasOwn(CAMP_BUILDINGS,id))return false;
- const profile=campDraft||campProfile,level=profile.buildings[id],cost=CAMP_BUILDINGS[id].costs[level];
+ if(!canChangeCampSite()||typeof id!=='string')return false;
+ const profile=campDraft||campProfile,port=!!profile.harbour&&Object.hasOwn(HARBOUR_SITES,id);
+ const sites=port?HARBOUR_SITES:CAMP_BUILDINGS;
+ if(!Object.hasOwn(sites,id))return false;
+ const level=(port?profile.harbour.levels:profile.buildings)[id],cost=sites[id].costs[level];
  if(level!==expectedLevel||!Number.isSafeInteger(cost)||profile.parts<cost)return false;
  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>buyCampBuilding(id,expectedLevel));
- return saveCamp({...profile,parts:profile.parts-cost,buildings:{...profile.buildings,[id]:level+1}});
+ const changed=port?{harbour:upgradeHarbour(profile.harbour,id)}:{buildings:{...profile.buildings,[id]:level+1}};
+ return saveCamp({...profile,parts:profile.parts-cost,...changed});
 }
 function setCampSky(sky){
  if(!canChangeCampSite()||!Number.isInteger(sky)||sky<0||sky>=CAMP_SKIES.length)return false;
  const profile=campDraft||campProfile;
- if(sky*3>campBuilt(profile.buildings))return false;
+ if(sky*3>campDevelopment(profile))return false;
  if(sky===profile.sky)return true;
  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>setCampSky(sky));
  return saveCamp({...profile,sky});

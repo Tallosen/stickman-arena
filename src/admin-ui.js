@@ -82,7 +82,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{
@@ -155,6 +155,12 @@ function initAdminUI(){
   const next=campDraft||campProfile,ok=saveCamp({...next,parts:Math.min(1e9,next.parts+600)});
   if(ok)refreshCampMenu();return ok;
  },true)).id='adminBuildingParts';
+ button(grid,'Гавань · вернуть корабль',()=>runSaveAction(()=>{
+  const next=JSON.parse(JSON.stringify(campProfile));
+  progressVoyage(next.harbour,20);
+  if(!saveCamp(next))return false;
+  refreshCampMenu();return true;
+ }),()=>!!campProfile.harbour?.voyage&&canChangeCampSite()&&voyagePhase(campProfile.harbour)==='sailing').id='adminVoyageReturn';
  button(grid,'Выполнить следующее задание → лагерь',adminNextCampGoal,()=>!!campNextGoal());
  adminNodes.reset=button(grid,'Сбросить все задания лагеря',()=>{
   if(!adminResetArmed){adminResetArmed=true;return true;}

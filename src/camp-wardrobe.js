@@ -10,6 +10,7 @@ const WARDROBE_ITEMS=[
  {id:'pilot',slot:'head',name:['Очки пилота','Pilot goggles'],parts:62},
  {id:'tricorn',slot:'head',name:['Треуголка','Tricorn'],parts:138},
  {id:'centurion',slot:'head',name:['Шлем центуриона','Centurion helm'],parts:108},
+ {id:'bicorne',slot:'head',name:['Двууголка адмирала','Admiral’s bicorne'],quest:'voyage3'},
  {id:'kerchief',slot:'scarf',name:['Косынка','Neckerchief']},
  {id:'ribbon',slot:'scarf',name:['Шёлковые ленты','Silk ribbons'],parts:16},
  {id:'cravat',slot:'scarf',name:['Шейный бант','Silk bow'],parts:20},
@@ -17,20 +18,27 @@ const WARDROBE_ITEMS=[
  {id:'mantle',slot:'scarf',name:['Пелерина','Mantle'],quest:'collection'},
  {id:'fur',slot:'scarf',name:['Меховой воротник','Fur collar'],parts:84},
  {id:'rangerWrap',slot:'scarf',name:['Полевой шарф','Field scarf'],parts:58},
+ {id:'storm',slot:'scarf',name:['Штормовой воротник','Storm collar'],quest:'voyage2'},
  {id:'bolt',slot:'emblem',name:['Молния','Lightning bolt']},
  {id:'compass',slot:'emblem',name:['Компас стрелка','Marksman compass'],quest:'range'},
  {id:'anchor',slot:'emblem',name:['Якорь','Anchor'],parts:24},
  {id:'firefly',slot:'emblem',name:['Светлячок','Firefly'],quest:'crowd'},
  {id:'fox',slot:'emblem',name:['Лиса','Fox'],parts:44},
  {id:'chevron',slot:'emblem',name:['Шеврон отряда','Squad chevron'],parts:32},
- {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'}
+ {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'},
+ {id:'wheel',slot:'emblem',name:['Штурвал','Ship’s wheel'],quest:'voyage1'}
 ];
+const WARDROBE_VOYAGES={voyage1:1,voyage2:2,voyage3:3};
 const WARDROBE_SLOT_NAMES={head:['Голова','Head'],scarf:['Шея','Neck'],emblem:['Эмблемы','Emblems'],cape:['Плащи','Capes']};
 const WARDROBE_SOURCES={all:['Все вещи','All items'],affordable:['По карману','Within budget'],owned:['Мои вещи','My items'],parts:['За детали','For parts'],quest:['За задания','Quest rewards']};
 function wardrobeCape(id){return {slot:'cape',id,quest:CAMP_STYLE_GOALS[id]};}
 function wardrobeName(item){return item.slot==='cape'?campText(item.id):gameText(...item.name);}
 function emptyWardrobe(){return {version:1,owned:[],look:{head:null,scarf:null,emblem:null},ownedPetSkins:[],petLooks:{}};}
 function wardrobeQuestMet(quest,profile){
+ if(Object.hasOwn(WARDROBE_VOYAGES,quest)){
+  const claimed=profile.harbour?.claimed;
+  return Array.isArray(claimed)&&claimed.includes(WARDROBE_VOYAGES[quest]);
+ }
  return quest==='range'?profile.rangeBest>=12:campUnlocked(quest,profile);
 }
 function wardrobeOwned(item,wardrobe,profile){
@@ -101,6 +109,10 @@ function saveWardrobeLook(look,displayedCost){
  return typeof runSaveAction==='function'?runSaveAction(save):save();
 }
 function wardrobeCondition(quest,profile){
+ if(Object.hasOwn(WARDROBE_VOYAGES,quest)){
+  const route=WARDROBE_VOYAGES[quest];
+  return gameText('Сундук · ','Chest · ')+(typeof voyageName==='function'?voyageName(route):route);
+ }
  switch(quest){
   case 'first':return gameText('Боссы','Bosses')+' '+Math.min(3,profile.bosses)+' / 3';
   case 'shotgun':return gameText('С дробовиком · стадия ','Shotgun run · stage ')+Math.min(10,profile.shotgunStage)+' / 10';

@@ -812,6 +812,87 @@
  .site-toggle{padding:0 5px}
  .site-buy{min-height:44px}
 }
+.route-harbour{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='5' r='2.6'/%3E%3Cpath d='M12 8v13M7 11h10M3 14c1 4 5 6 9 7 4-1 8-3 9-7M3 17v-3l3 1M21 17v-3l-3 1'/%3E%3C/svg%3E")}
+#start #btnHarbour{display:flex;align-items:center;justify-content:center;flex-shrink:0;gap:5px;margin-inline-start:auto;min-height:44px;background:linear-gradient(#e9f1e7,#d1e4dc);border:1px solid #6c9389;box-shadow:0 2px 0 #47685440;border-radius:12px;padding:4px 8px;color:#2e5b55;font:780 12px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+#start #btnHarbour .camp-route-icon{width:19px;height:19px}
+#start #btnCampBuild{margin-inline-start:0;flex-shrink:0}
+#start .camp-dock>header{gap:6px}
+#start .camp-dock-name{gap:5px;text-align:start}
+#start #btnHarbour.has-cargo,.port-jump.has-cargo{background:linear-gradient(#ffe49b,#efb74f);border-color:#b08135;color:#5a3715}
+#campPanel:has(.site-plan)>header{gap:7px}
+#campPanel:has(.site-plan) .camp-page-title{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+#campDistricts:not([hidden]){display:flex;align-items:center;gap:3px}
+.district-tab{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font:780 14px/1.1 system-ui;cursor:pointer;padding:5px 12px;touch-action:manipulation;border:1px solid transparent;border-radius:11px;background:none;color:#715534}
+.district-tab[aria-pressed=true]{color:#fff8df;background:#405d49;box-shadow:inset 0 1px 0 #ffffff35,0 2px 0 #463b2b21}
+#districtHarbour[aria-pressed=true]{background:#295965}
+.port-plan .site-view{background:linear-gradient(#fdf6e5,#f4e3bf 85%);border-color:#bc9f6b}
+.port-strip{display:flex;gap:5px;padding:4px;background:#fff9ebbd;border-top:1px solid #cdb687}
+.port-jump,.port-light{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:10px;font:780 13px/1.2 system-ui;touch-action:manipulation;padding:3px 8px;cursor:pointer}
+.port-jump{flex:1;background:linear-gradient(#386e77,#27545e);color:#fff6da;border:1px solid #254b54;box-shadow:inset 0 1px 0 #ffffff35;position:relative}
+.port-jump:after{content:'';border-block-start:2px solid currentColor;border-inline-end:2px solid currentColor;width:6px;height:6px;transform:rotate(45deg);margin:0 4px;flex-shrink:0}
+.port-jump b{color:#384c42;background:#fff4cd;border-radius:7px;padding:3px 6px;font-variant-numeric:tabular-nums}
+.port-light{border:1px solid #c9b380;background:#fff8e6;color:#644c34;direction:ltr}
+.port-light:disabled{opacity:1;cursor:default}
+.port-light canvas{width:21px;height:21px}
+.port-plan .site-choice[aria-pressed=true],.sea-route[aria-pressed=true]{background:#d7e9e3;border-color:#326675;color:#234a4d;box-shadow:inset 0 0 0 1px #326675,0 2px 0 #385d4e25}
+.port-plan .site-toggle[aria-pressed=true]{background:#315c65}
+.port-plan .sea-perk{background:linear-gradient(115deg,#dcebe3,#e7efdf);border-color:#99b2a1;color:#315b57}
+.sea-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sea-route{display:grid;min-height:78px;justify-items:center;align-content:center;gap:4px;position:relative;padding:6px 1px;border-radius:12px;color:#5d432c;font:750 12px/1.15 system-ui;background:#fff8e7;border:1px solid #bca071;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #7856272b}
+.sea-route canvas{display:block;width:46px;height:auto}
+.sea-route:disabled{cursor:default;opacity:1}
+.sea-route:disabled:not([aria-pressed=true]){opacity:.7}
+.sea-route i{position:absolute;inset-block-start:3px;inset-inline-end:3px;background:#f8eaca;border:1px solid #bca176;min-width:17px;border-radius:5px;font:800 10px/1.3 system-ui;padding:1px 2px}
+.sea-route .sea-earned{background:#386251;border-color:#31513d;color:#fff4c4}
+.sea-ticket{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:8px;min-height:163px;padding:11px 12px 13px;border:1px solid #c6ac81;border-radius:15px;background:#fffaed;color:#3e3827}
+.sea-line,.sea-progress,.sea-loot{display:flex;gap:7px;align-items:center;justify-content:space-between;font:680 12px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.sea-line strong{font:800 17px/1.2 system-ui;text-align:start}
+.sea-line .parts-badge{background:#f9e9c5;border-radius:8px;padding:3px 7px}
+.sea-progress{color:#6a5730;text-align:start}
+.sea-progress progress{flex:1;min-width:30px;width:auto;accent-color:#346469;height:12px}
+.sea-loot{justify-content:flex-start;background:#f0e9ce;color:#604428;border:1px solid #dfcd9e;border-radius:9px;padding:1px 7px}
+.sea-loot canvas{width:30px;height:30px}
+.sea-ticket>.at-sea{background:linear-gradient(#39757c,#2c5d64);border-color:#264d52;box-shadow:0 2px 0 #294249}
+@media(max-width:440px),(max-height:540px){
+ #start #btnHarbour{font-size:11px;gap:3px;padding:3px 6px}
+ #start .camp-dock-name strong{font-size:12px}
+ #start #btnCampBuild{gap:4px;padding:4px;font-size:11px}
+ #start .camp-dock-name{flex-wrap:wrap;gap:3px}
+ #start .camp-dock>header{gap:4px}
+ .district-tab{padding:4px 7px;gap:4px;font-size:12px}
+ .district-tab .camp-route-icon{width:19px;height:19px}
+}
+@media(max-width:370px),(max-height:540px){
+ #start #btnCampBuild>.camp-route-icon{display:none}
+ .port-jump,.port-light{font-size:11px;gap:4px;padding:2px 5px}
+ .port-light canvas,.port-jump .camp-route-icon{width:17px;height:17px}
+ .sea-routes{gap:4px}
+ .sea-route{min-height:65px;font-size:11px;gap:3px;padding:3px 0}
+ .sea-route canvas{width:38px}
+ .sea-line strong{font-size:15px}
+ .sea-ticket{gap:5px;padding:6px 7px 9px;min-height:140px}
+ .sea-progress,.sea-loot{font-size:11px}
+ .sea-loot canvas{width:26px;height:26px}
+}
+@media(max-width:355px){
+ #campPanel:has(.site-plan)>header{gap:4px;padding-inline:5px}
+ .district-tab{padding-inline:6px}
+ .district-tab .camp-route-icon{display:none}
+ #start #btnHarbour .camp-route-icon{width:16px;height:16px}
+ #start .camp-dock-name strong{font-size:11px}
+ #start #campDockProgress{padding:2px 5px}
+}
+@media(orientation:portrait) and (max-height:690px){
+ #start .main-menu-shell{gap:6px;padding:4px}
+ #start .menu-eyebrow,#start .menu-camp-hint{display:none}
+ #start #menuScene{max-height:34dvh}
+ #start .primary-menu-action>#btnStart{min-height:50px;padding-block:9px}
+ #start .menu-build-info{margin-top:5px}
+}
+@media(orientation:portrait) and (max-height:610px){
+ #start p[data-i18n=tagline]{display:none}
+ #start #menuScene{max-height:32dvh}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -993,7 +1074,7 @@
   <p class="menu-camp-hint" data-i18n="campHint">Доска слева — контракты · Мишень справа — тир</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="btnCampBuild" type="button"><span class="camp-route-icon route-buildings" aria-hidden="true"></span><span id="campBuildLabel">Постройки</span><span id="campDockBalance"></span></button></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="btnHarbour" type="button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-harbour" aria-hidden="true"></span><span id="harbourLabel">Гавань</span></button><button id="btnCampBuild" type="button"><span class="camp-route-icon route-buildings" aria-hidden="true"></span><span id="campBuildLabel">Постройки</span><span id="campDockBalance"></span></button></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
     <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
     <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
@@ -1058,7 +1139,7 @@
 <div id="over" class="overlay hidden">
 <div class="camp-result-panel"><h2 id="overTitle">Забег окончен</h2><canvas id="overHero" width="420" height="245" aria-hidden="true"></canvas><p id="stats"></p><p id="overScoreStatus" role="status" style="font-size:13px;line-height:1.5;font-weight:700"></p><div id="overProgress" class="camp-result-progress"></div><button class="menu-secondary" id="btnOverRanking">🏆 Рейтинг / Leaderboard</button><div class="camp-result-actions"><button class="btn" id="btnOverRetry">ЕЩЁ ЗАБЕГ</button><button class="menu-secondary" id="btnOverMenu">В лагерь</button></div></div>
 </div>
-<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><span id="campBuildingFunds" hidden></span><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
+<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><div id="campDistricts" role="group" hidden></div><span id="campBuildingFunds" hidden></span><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
 
 <section id="runConfirm" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="runConfirmTitle" aria-describedby="runConfirmHint"><div class="run-confirm-panel"><h2 id="runConfirmTitle"></h2><p id="runConfirmStats"></p><p id="runConfirmHint"></p><div class="run-confirm-actions"><button id="btnCancelNewRun" class="menu-secondary" type="button"></button><button id="btnConfirmNewRun" class="btn" type="button"></button></div></div></section>
   <script src="src/playables.js"></script>
@@ -1073,6 +1154,7 @@
   <script type="text/vacky-module" src="src/role-art.js"></script>
   <script type="text/vacky-module" src="src/camp-wardrobe.js"></script>
   <script type="text/vacky-module" src="src/camp-buildings.js"></script>
+  <script type="text/vacky-module" src="src/harbour.js"></script>
   <script type="text/vacky-module" src="src/camp-progress.js"></script>
   <script type="text/vacky-module" src="src/economy.js"></script>
   <script type="text/vacky-module" src="src/map-art.js"></script>
@@ -1101,11 +1183,14 @@
   <script type="text/vacky-module" src="src/camp-keep.js"></script>
   <script type="text/vacky-module" src="src/camp-workshops.js"></script>
   <script type="text/vacky-module" src="src/camp-landscape.js"></script>
+  <script type="text/vacky-module" src="src/harbour-ship.js"></script>
+  <script type="text/vacky-module" src="src/harbour-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-help.js"></script>
   <script type="text/vacky-module" src="src/tutorial.js"></script>
   <script type="text/vacky-module" src="src/role-picker.js"></script>
   <script type="text/vacky-module" src="src/camp-contracts.js"></script>
+  <script type="text/vacky-module" src="src/harbour-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-builder.js"></script>
   <script type="text/vacky-module" src="src/camp-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-range.js"></script>

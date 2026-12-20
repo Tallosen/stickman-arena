@@ -7,7 +7,7 @@ function boot(){
  return code=>vm.runInContext(code,box);
 }
 let run=boot();run(`
-assert.equal(WARDROBE_ITEMS.length,22);assert.equal(campProfile.parts,0);
+assert.equal(WARDROBE_ITEMS.length,25);assert.equal(campProfile.parts,0);
 const free={head:null,scarf:'kerchief',emblem:'bolt'};
 assert(saveWardrobeLook(free,0));assert.equal(campProfile.wardrobe.look.emblem,'bolt');
 const desired={head:'plume',scarf:'ribbon',emblem:'fox'};

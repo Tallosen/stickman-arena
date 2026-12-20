@@ -531,7 +531,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  const ellipse=(x,y,rx,ry,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();};
  const shadow=(x,y,rx,ry)=>{g.save();g.globalAlpha=.07;ellipse(x-5,y+2,rx*1.2,ry*1.45,'#75674f');g.globalAlpha=.13;ellipse(x,y,rx,ry,'#75674f');g.restore();};
  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.strokeStyle='#66553d';g.lineWidth=3;g.beginPath();g.roundRect(x,y,w,h,9);g.fill();g.stroke();};
- if(campRewards.built)drawCampLandscape(g,campRewards,time);
+ if(campRewards.built||campRewards.sky)drawCampLandscape(g,campRewards,time);
  else ellipse(687,133,42,42,'#efd7aa');
  // Quiet arena scenery in the distance.
  g.strokeStyle='#decba6';g.lineWidth=2;
@@ -599,7 +599,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  drawMenuScorePlaque(g);
  if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
- if(campRewards.built)drawCampEvening(g,campRewards,time);
+ if(campRewards.built||campRewards.sky)drawCampEvening(g,campRewards,time);
  if(campRewards.built===9)drawCampTriumph(g,time,campRewards.sky);
  const hero=menuHeroPose(time,menuHeroSeed,reaction),gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
  const floor=440+80*hero.depth,scale=3+1.4*hero.depth;

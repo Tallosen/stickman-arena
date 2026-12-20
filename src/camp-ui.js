@@ -154,6 +154,7 @@ function refreshCampMenu(){
  document.getElementById('campMenuLabel').textContent=campText('tasks');
  const buildLabel=document.getElementById('campBuildLabel');
  if(buildLabel)buildLabel.textContent=gameText('Постройки','Buildings');
+ if(typeof refreshHarbourDock==='function')refreshHarbourDock();
  const complete=CAMP_GOALS.every(g=>campUnlocked(g.id));
  document.getElementById('campDockTitle').textContent=campText(complete?'champion':'title');
  document.getElementById('campDock').classList.toggle('is-complete',complete);
@@ -181,6 +182,13 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(campPanelActive&&campActiveSection==='campBuildings')endCampBuilder();
  campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
+ if(section==='campShop'&&Number.isInteger(arsenalView)&&campProfile.harbour?.claimed.includes(arsenalView)){
+  const item=voyageItem(arsenalView);
+  if(item){
+   wardrobeSlot=item.slot;wardrobeSource='quest';
+   wardrobeDraft={...campProfile.wardrobe.look,cape:campProfile.style,[item.slot]:item.id};
+  }
+ }
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';
  if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
@@ -242,6 +250,8 @@ function renderCampPanel(){
  const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
  const focusedId=document.getElementById('campContent').contains(document.activeElement)?document.activeElement.id:null;
  const building=campActiveSection==='campBuildings';
+ const districts=document.getElementById('campDistricts');
+ if(districts){districts.hidden=!building;districts.replaceChildren();}
  const [,sectionLabel,route]=building?['campBuildings','buildings','buildings']:CAMP_SECTIONS.find(([id])=>id===campActiveSection);
  document.getElementById('campTitle').textContent=building?gameText('Постройки','Buildings'):campText(sectionLabel);
  const funds=document.getElementById('campBuildingFunds');
@@ -428,6 +438,7 @@ function initCampUI(){
  },true);
  document.getElementById('btnCamp').onclick=()=>openCampPanel('campGoals');
  const buildings=document.getElementById('btnCampBuild');if(buildings)buildings.onclick=()=>openCampPanel('campBuildings');
+ const harbour=document.getElementById('btnHarbour');if(harbour)harbour.onclick=()=>openCampPanel('campBuildings','harbour');
  document.getElementById('btnCampEquipment').onclick=()=>openCampPanel('campEquipment');
  const shop=document.getElementById('campShopLaunch');if(shop)shop.onclick=()=>openCampPanel('campShop');
  document.getElementById('btnCampTrials').onclick=()=>openCampPanel('campTrials');

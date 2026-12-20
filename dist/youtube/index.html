@@ -813,6 +813,87 @@
  .site-toggle{padding:0 5px}
  .site-buy{min-height:44px}
 }
+.route-harbour{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='5' r='2.6'/%3E%3Cpath d='M12 8v13M7 11h10M3 14c1 4 5 6 9 7 4-1 8-3 9-7M3 17v-3l3 1M21 17v-3l-3 1'/%3E%3C/svg%3E")}
+#start #btnHarbour{display:flex;align-items:center;justify-content:center;flex-shrink:0;gap:5px;margin-inline-start:auto;min-height:44px;background:linear-gradient(#e9f1e7,#d1e4dc);border:1px solid #6c9389;box-shadow:0 2px 0 #47685440;border-radius:12px;padding:4px 8px;color:#2e5b55;font:780 12px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+#start #btnHarbour .camp-route-icon{width:19px;height:19px}
+#start #btnCampBuild{margin-inline-start:0;flex-shrink:0}
+#start .camp-dock>header{gap:6px}
+#start .camp-dock-name{gap:5px;text-align:start}
+#start #btnHarbour.has-cargo,.port-jump.has-cargo{background:linear-gradient(#ffe49b,#efb74f);border-color:#b08135;color:#5a3715}
+#campPanel:has(.site-plan)>header{gap:7px}
+#campPanel:has(.site-plan) .camp-page-title{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+#campDistricts:not([hidden]){display:flex;align-items:center;gap:3px}
+.district-tab{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font:780 14px/1.1 system-ui;cursor:pointer;padding:5px 12px;touch-action:manipulation;border:1px solid transparent;border-radius:11px;background:none;color:#715534}
+.district-tab[aria-pressed=true]{color:#fff8df;background:#405d49;box-shadow:inset 0 1px 0 #ffffff35,0 2px 0 #463b2b21}
+#districtHarbour[aria-pressed=true]{background:#295965}
+.port-plan .site-view{background:linear-gradient(#fdf6e5,#f4e3bf 85%);border-color:#bc9f6b}
+.port-strip{display:flex;gap:5px;padding:4px;background:#fff9ebbd;border-top:1px solid #cdb687}
+.port-jump,.port-light{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:10px;font:780 13px/1.2 system-ui;touch-action:manipulation;padding:3px 8px;cursor:pointer}
+.port-jump{flex:1;background:linear-gradient(#386e77,#27545e);color:#fff6da;border:1px solid #254b54;box-shadow:inset 0 1px 0 #ffffff35;position:relative}
+.port-jump:after{content:'';border-block-start:2px solid currentColor;border-inline-end:2px solid currentColor;width:6px;height:6px;transform:rotate(45deg);margin:0 4px;flex-shrink:0}
+.port-jump b{color:#384c42;background:#fff4cd;border-radius:7px;padding:3px 6px;font-variant-numeric:tabular-nums}
+.port-light{border:1px solid #c9b380;background:#fff8e6;color:#644c34;direction:ltr}
+.port-light:disabled{opacity:1;cursor:default}
+.port-light canvas{width:21px;height:21px}
+.port-plan .site-choice[aria-pressed=true],.sea-route[aria-pressed=true]{background:#d7e9e3;border-color:#326675;color:#234a4d;box-shadow:inset 0 0 0 1px #326675,0 2px 0 #385d4e25}
+.port-plan .site-toggle[aria-pressed=true]{background:#315c65}
+.port-plan .sea-perk{background:linear-gradient(115deg,#dcebe3,#e7efdf);border-color:#99b2a1;color:#315b57}
+.sea-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sea-route{display:grid;min-height:78px;justify-items:center;align-content:center;gap:4px;position:relative;padding:6px 1px;border-radius:12px;color:#5d432c;font:750 12px/1.15 system-ui;background:#fff8e7;border:1px solid #bca071;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #7856272b}
+.sea-route canvas{display:block;width:46px;height:auto}
+.sea-route:disabled{cursor:default;opacity:1}
+.sea-route:disabled:not([aria-pressed=true]){opacity:.7}
+.sea-route i{position:absolute;inset-block-start:3px;inset-inline-end:3px;background:#f8eaca;border:1px solid #bca176;min-width:17px;border-radius:5px;font:800 10px/1.3 system-ui;padding:1px 2px}
+.sea-route .sea-earned{background:#386251;border-color:#31513d;color:#fff4c4}
+.sea-ticket{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:8px;min-height:163px;padding:11px 12px 13px;border:1px solid #c6ac81;border-radius:15px;background:#fffaed;color:#3e3827}
+.sea-line,.sea-progress,.sea-loot{display:flex;gap:7px;align-items:center;justify-content:space-between;font:680 12px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.sea-line strong{font:800 17px/1.2 system-ui;text-align:start}
+.sea-line .parts-badge{background:#f9e9c5;border-radius:8px;padding:3px 7px}
+.sea-progress{color:#6a5730;text-align:start}
+.sea-progress progress{flex:1;min-width:30px;width:auto;accent-color:#346469;height:12px}
+.sea-loot{justify-content:flex-start;background:#f0e9ce;color:#604428;border:1px solid #dfcd9e;border-radius:9px;padding:1px 7px}
+.sea-loot canvas{width:30px;height:30px}
+.sea-ticket>.at-sea{background:linear-gradient(#39757c,#2c5d64);border-color:#264d52;box-shadow:0 2px 0 #294249}
+@media(max-width:440px),(max-height:540px){
+ #start #btnHarbour{font-size:11px;gap:3px;padding:3px 6px}
+ #start .camp-dock-name strong{font-size:12px}
+ #start #btnCampBuild{gap:4px;padding:4px;font-size:11px}
+ #start .camp-dock-name{flex-wrap:wrap;gap:3px}
+ #start .camp-dock>header{gap:4px}
+ .district-tab{padding:4px 7px;gap:4px;font-size:12px}
+ .district-tab .camp-route-icon{width:19px;height:19px}
+}
+@media(max-width:370px),(max-height:540px){
+ #start #btnCampBuild>.camp-route-icon{display:none}
+ .port-jump,.port-light{font-size:11px;gap:4px;padding:2px 5px}
+ .port-light canvas,.port-jump .camp-route-icon{width:17px;height:17px}
+ .sea-routes{gap:4px}
+ .sea-route{min-height:65px;font-size:11px;gap:3px;padding:3px 0}
+ .sea-route canvas{width:38px}
+ .sea-line strong{font-size:15px}
+ .sea-ticket{gap:5px;padding:6px 7px 9px;min-height:140px}
+ .sea-progress,.sea-loot{font-size:11px}
+ .sea-loot canvas{width:26px;height:26px}
+}
+@media(max-width:355px){
+ #campPanel:has(.site-plan)>header{gap:4px;padding-inline:5px}
+ .district-tab{padding-inline:6px}
+ .district-tab .camp-route-icon{display:none}
+ #start #btnHarbour .camp-route-icon{width:16px;height:16px}
+ #start .camp-dock-name strong{font-size:11px}
+ #start #campDockProgress{padding:2px 5px}
+}
+@media(orientation:portrait) and (max-height:690px){
+ #start .main-menu-shell{gap:6px;padding:4px}
+ #start .menu-eyebrow,#start .menu-camp-hint{display:none}
+ #start #menuScene{max-height:34dvh}
+ #start .primary-menu-action>#btnStart{min-height:50px;padding-block:9px}
+ #start .menu-build-info{margin-top:5px}
+}
+@media(orientation:portrait) and (max-height:610px){
+ #start p[data-i18n=tagline]{display:none}
+ #start #menuScene{max-height:32dvh}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -994,7 +1075,7 @@
   <p class="menu-camp-hint" data-i18n="campHint">Доска слева — контракты · Мишень справа — тир</p>
   <p id="menuRecord" class="hidden" dir="auto"></p>
   <section id="campDock" class="camp-dock" aria-labelledby="campDockTitle">
-   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="btnCampBuild" type="button"><span class="camp-route-icon route-buildings" aria-hidden="true"></span><span id="campBuildLabel">Постройки</span><span id="campDockBalance"></span></button></header>
+   <header><div class="camp-dock-name"><strong id="campDockTitle">Мой лагерь</strong><span id="campDockProgress"></span></div><button id="btnHarbour" type="button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-harbour" aria-hidden="true"></span><span id="harbourLabel">Гавань</span></button><button id="btnCampBuild" type="button"><span class="camp-route-icon route-buildings" aria-hidden="true"></span><span id="campBuildLabel">Постройки</span><span id="campDockBalance"></span></button></header>
    <nav class="camp-dock-nav" aria-label="Мой лагерь" id="campDockNav">
     <button id="btnCamp" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-journal" aria-hidden="true"></span><strong id="campMenuLabel">Задания</strong></button>
     <button id="btnCampEquipment" type="button" class="camp-dock-button" aria-haspopup="dialog" aria-controls="campDialog"><span class="camp-route-icon route-arsenal" aria-hidden="true"></span><strong id="campEquipmentLabel">Арсенал</strong></button>
@@ -1059,7 +1140,7 @@
 <div id="over" class="overlay hidden">
 <div class="camp-result-panel"><h2 id="overTitle">Забег окончен</h2><canvas id="overHero" width="420" height="245" aria-hidden="true"></canvas><p id="stats"></p><p id="overScoreStatus" role="status" style="font-size:13px;line-height:1.5;font-weight:700"></p><div id="overProgress" class="camp-result-progress"></div><button class="menu-secondary" id="btnOverRanking">🏆 Рейтинг / Leaderboard</button><div class="camp-result-actions"><button class="btn" id="btnOverRetry">ЕЩЁ ЗАБЕГ</button><button class="menu-secondary" id="btnOverMenu">В лагерь</button></div></div>
 </div>
-<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><span id="campBuildingFunds" hidden></span><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
+<section id="campDialog" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="campTitle"><div class="camp-panel" id="campPanel"><header><div class="camp-page-title"><span id="campTitleIcon" class="camp-route-icon route-journal" aria-hidden="true"></span><h2 id="campTitle" tabindex="-1">Мой лагерь</h2></div><div id="campDistricts" role="group" hidden></div><span id="campBuildingFunds" hidden></span><button id="btnCloseCamp" type="button" aria-label="Закрыть">×</button></header><div id="campContent"></div></div></section>
 
 <section id="runConfirm" class="camp-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="runConfirmTitle" aria-describedby="runConfirmHint"><div class="run-confirm-panel"><h2 id="runConfirmTitle"></h2><p id="runConfirmStats"></p><p id="runConfirmHint"></p><div class="run-confirm-actions"><button id="btnCancelNewRun" class="menu-secondary" type="button"></button><button id="btnConfirmNewRun" class="btn" type="button"></button></div></div></section>
 <script>
@@ -3076,7 +3157,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.221";
+const VERSION = "0.222";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3568,6 +3649,7 @@ const WARDROBE_ITEMS=[
  {id:'pilot',slot:'head',name:['Очки пилота','Pilot goggles'],parts:62},
  {id:'tricorn',slot:'head',name:['Треуголка','Tricorn'],parts:138},
  {id:'centurion',slot:'head',name:['Шлем центуриона','Centurion helm'],parts:108},
+ {id:'bicorne',slot:'head',name:['Двууголка адмирала','Admiral’s bicorne'],quest:'voyage3'},
  {id:'kerchief',slot:'scarf',name:['Косынка','Neckerchief']},
  {id:'ribbon',slot:'scarf',name:['Шёлковые ленты','Silk ribbons'],parts:16},
  {id:'cravat',slot:'scarf',name:['Шейный бант','Silk bow'],parts:20},
@@ -3575,20 +3657,27 @@ const WARDROBE_ITEMS=[
  {id:'mantle',slot:'scarf',name:['Пелерина','Mantle'],quest:'collection'},
  {id:'fur',slot:'scarf',name:['Меховой воротник','Fur collar'],parts:84},
  {id:'rangerWrap',slot:'scarf',name:['Полевой шарф','Field scarf'],parts:58},
+ {id:'storm',slot:'scarf',name:['Штормовой воротник','Storm collar'],quest:'voyage2'},
  {id:'bolt',slot:'emblem',name:['Молния','Lightning bolt']},
  {id:'compass',slot:'emblem',name:['Компас стрелка','Marksman compass'],quest:'range'},
  {id:'anchor',slot:'emblem',name:['Якорь','Anchor'],parts:24},
  {id:'firefly',slot:'emblem',name:['Светлячок','Firefly'],quest:'crowd'},
  {id:'fox',slot:'emblem',name:['Лиса','Fox'],parts:44},
  {id:'chevron',slot:'emblem',name:['Шеврон отряда','Squad chevron'],parts:32},
- {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'}
+ {id:'star',slot:'emblem',name:['Полярная звезда','North Star'],quest:'trial'},
+ {id:'wheel',slot:'emblem',name:['Штурвал','Ship’s wheel'],quest:'voyage1'}
 ];
+const WARDROBE_VOYAGES={voyage1:1,voyage2:2,voyage3:3};
 const WARDROBE_SLOT_NAMES={head:['Голова','Head'],scarf:['Шея','Neck'],emblem:['Эмблемы','Emblems'],cape:['Плащи','Capes']};
 const WARDROBE_SOURCES={all:['Все вещи','All items'],affordable:['По карману','Within budget'],owned:['Мои вещи','My items'],parts:['За детали','For parts'],quest:['За задания','Quest rewards']};
 function wardrobeCape(id){return {slot:'cape',id,quest:CAMP_STYLE_GOALS[id]};}
 function wardrobeName(item){return item.slot==='cape'?campText(item.id):gameText(...item.name);}
 function emptyWardrobe(){return {version:1,owned:[],look:{head:null,scarf:null,emblem:null},ownedPetSkins:[],petLooks:{}};}
 function wardrobeQuestMet(quest,profile){
+ if(Object.hasOwn(WARDROBE_VOYAGES,quest)){
+  const claimed=profile.harbour?.claimed;
+  return Array.isArray(claimed)&&claimed.includes(WARDROBE_VOYAGES[quest]);
+ }
  return quest==='range'?profile.rangeBest>=12:campUnlocked(quest,profile);
 }
 function wardrobeOwned(item,wardrobe,profile){
@@ -3659,6 +3748,10 @@ function saveWardrobeLook(look,displayedCost){
  return typeof runSaveAction==='function'?runSaveAction(save):save();
 }
 function wardrobeCondition(quest,profile){
+ if(Object.hasOwn(WARDROBE_VOYAGES,quest)){
+  const route=WARDROBE_VOYAGES[quest];
+  return gameText('Сундук · ','Chest · ')+(typeof voyageName==='function'?voyageName(route):route);
+ }
  switch(quest){
   case 'first':return gameText('Боссы','Bosses')+' '+Math.min(3,profile.bosses)+' / 3';
   case 'shotgun':return gameText('С дробовиком · стадия ','Shotgun run · stage ')+Math.min(10,profile.shotgunStage)+' / 10';
@@ -3998,6 +4091,9 @@ function campBuildingBenefit(id,level){
  return def&&Number.isInteger(level)&&level>0&&level<=def.costs.length?level*def.benefit:0;
 }
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
+function campDevelopment(profile){
+ return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0);
+}
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');
  const result={};
@@ -4012,19 +4108,105 @@ function canChangeCampSite(){
  return !campReadOnly&&!campSaveError&&!Playables.blocked&&(!running||menuHasRun);
 }
 function buyCampBuilding(id,expectedLevel){
- if(!canChangeCampSite()||typeof id!=='string'||!Object.hasOwn(CAMP_BUILDINGS,id))return false;
- const profile=campDraft||campProfile,level=profile.buildings[id],cost=CAMP_BUILDINGS[id].costs[level];
+ if(!canChangeCampSite()||typeof id!=='string')return false;
+ const profile=campDraft||campProfile,port=!!profile.harbour&&Object.hasOwn(HARBOUR_SITES,id);
+ const sites=port?HARBOUR_SITES:CAMP_BUILDINGS;
+ if(!Object.hasOwn(sites,id))return false;
+ const level=(port?profile.harbour.levels:profile.buildings)[id],cost=sites[id].costs[level];
  if(level!==expectedLevel||!Number.isSafeInteger(cost)||profile.parts<cost)return false;
  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>buyCampBuilding(id,expectedLevel));
- return saveCamp({...profile,parts:profile.parts-cost,buildings:{...profile.buildings,[id]:level+1}});
+ const changed=port?{harbour:upgradeHarbour(profile.harbour,id)}:{buildings:{...profile.buildings,[id]:level+1}};
+ return saveCamp({...profile,parts:profile.parts-cost,...changed});
 }
 function setCampSky(sky){
  if(!canChangeCampSite()||!Number.isInteger(sky)||sky<0||sky>=CAMP_SKIES.length)return false;
  const profile=campDraft||campProfile;
- if(sky*3>campBuilt(profile.buildings))return false;
+ if(sky*3>campDevelopment(profile))return false;
  if(sky===profile.sky)return true;
  if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>setCampSky(sky));
  return saveCamp({...profile,sky});
+}
+
+/* ===== harbour.js ===== */
+"use strict";
+// The harbour has its own three sites so existing camp saves keep the original layout.
+const HARBOUR_SITES={
+ yard:{name:['Верфь','Shipyard'],x:187,costs:[24,62,110],benefit:1,
+  tiers:[['Рыбацкая лодка','Fishing boat'],['Шлюп','Sloop'],['Бриг','Brig'],['Флагман','Flagship']]},
+ beacon:{name:['Маяк','Lighthouse'],x:450,costs:[28,68,124],benefit:1,
+  tiers:[['Сигнальный костёр','Signal fire'],['Дозорный огонь','Signal tower'],['Каменный маяк','Stone beacon'],['Башня приливов','Tide tower']]},
+ market:{name:['Рынок','Market'],x:732,costs:[20,56,108],benefit:20,
+  tiers:[['Пристань','Quay'],['Лавка купца','Merchant stall'],['Торговый ряд','Market hall'],['Торговый дом','Trading house']]}
+};
+const SEA_ROUTES=[
+ {name:['Тихая бухта','Quiet Bay'],stages:6,parts:5},
+ {name:['Рифы','Reefs'],stages:10,parts:10},
+ {name:['Фьорд','Fjord'],stages:15,parts:18},
+ {name:['Остров короны','Crown Isle'],stages:20,parts:28}
+];
+function voyageName(route){return gameText(...SEA_ROUTES[route].name);}
+function newHarbour(){return {levels:{yard:0,beacon:0,market:0},voyage:null,claimed:[]};}
+function harbourBuilt(h){return h?h.levels.yard+h.levels.beacon+h.levels.market:0;}
+function voyageOffer(h,route){
+ const base=SEA_ROUTES[route],levels=h.levels;
+ return {route,open:levels.beacon>=route,goal:base.stages-levels.yard*HARBOUR_SITES.yard.benefit,
+  parts:Math.floor(base.parts*(100+levels.market*HARBOUR_SITES.market.benefit)/100)};
+}
+function readHarbour(raw){
+ if(raw===undefined)return newHarbour();
+ if(!raw||Array.isArray(raw)||!raw.levels||Object.keys(raw.levels).length!==3)throw Error('Invalid harbour');
+ const h=newHarbour();
+ for(const [id,def] of Object.entries(HARBOUR_SITES)){
+  const lv=raw.levels[id];
+  if(!Number.isInteger(lv)||lv<0||lv>def.costs.length)throw Error('Invalid harbour level');
+  h.levels[id]=lv;
+ }
+ const open=route=>Number.isInteger(route)&&route>=0&&route<=h.levels.beacon;
+ if(!Array.isArray(raw.claimed)||raw.claimed.length>SEA_ROUTES.length||
+    new Set(raw.claimed).size!==raw.claimed.length||!raw.claimed.every(open))throw Error('Invalid voyage chests');
+ h.claimed=[...raw.claimed];
+ if(raw.voyage!==null){
+  const {route,progress}=raw.voyage||{};
+  if(!open(route)||!Number.isInteger(progress)||progress<0||progress>voyageOffer(h,route).goal)throw Error('Invalid voyage');
+  h.voyage={route,progress};
+ }
+ return h;
+}
+function voyagePhase(h){
+ if(!h?.voyage)return 'idle';
+ return h.voyage.progress>=voyageOffer(h,h.voyage.route).goal?'ready':'sailing';
+}
+function upgradeHarbour(h,id){
+ const levels={...h.levels,[id]:h.levels[id]+1},next={...h,levels};
+ // A ship refit benefits the trip in progress, even if it completes the crossing.
+ if(h.voyage){
+  const {route,progress}=h.voyage;
+  next.voyage={route,progress:Math.min(progress,voyageOffer(next,route).goal)};
+ }
+ return next;
+}
+function dispatchVoyage(route){
+ if(!canChangeCampSite()||!Number.isInteger(route)||route<0||route>=SEA_ROUTES.length)return false;
+ const profile=campDraft||campProfile,h=profile.harbour;
+ if(h.voyage||!voyageOffer(h,route).open)return false;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>dispatchVoyage(route));
+ return saveCamp({...profile,harbour:{...h,voyage:{route,progress:0}}});
+}
+function progressVoyage(h,stages){
+ if(h?.voyage&&stages>0){
+  const trip=h.voyage;
+  trip.progress=Math.min(voyageOffer(h,trip.route).goal,trip.progress+stages);
+ }
+}
+function collectVoyage(expected){
+ if(!canChangeCampSite())return null;
+ const profile=campDraft||campProfile,h=profile.harbour;
+ if(h.voyage!==expected||voyagePhase(h)!=='ready')return null;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>collectVoyage(expected));
+ const {route}=expected,amount=Math.min(1e9-profile.parts,voyageOffer(h,route).parts);
+ const first=!h.claimed.includes(route),claimed=first?[...h.claimed,route]:h.claimed;
+ const next={...profile,parts:profile.parts+amount,harbour:{...h,claimed,voyage:null}};
+ return saveCamp(next)?{route,amount,first}:null;
 }
 
 /* ===== camp-progress.js ===== */
@@ -4169,6 +4351,7 @@ function blankCamp(){
   legacyWeaponGoals:[],bossTypes:[],trialWins:{},best:{},weapon:'basic',style:'classic',trial:'normal',
   contracts:emptyContracts(),role:'standard',
   buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
+  harbour:typeof newHarbour==='function'?newHarbour():undefined,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -4202,6 +4385,7 @@ function loadCamp(){
    if(!Number.isSafeInteger(s[key])||s[key]<0||s[key]>max)throw Error('Invalid workshop');p[key]=s[key];
   }
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
+  if(typeof readHarbour==='function')p.harbour=readHarbour(s.harbour);
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
   if(s.rangeClaim!=null){
    const {day,paid}=s.rangeClaim;
@@ -4209,7 +4393,7 @@ function loadCamp(){
       !contractCount(paid,campBuildingBenefit('armoury',p.buildings.armoury))||!paid)throw Error('Invalid range claim');
    p.rangeClaim={day,paid};
   }
-  if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&s.sky*3<=p.buildings.keep+p.buildings.armoury+p.buildings.forge)p.sky=s.sky;
+  if(Number.isInteger(s.sky)&&s.sky>=0&&s.sky<3&&(!s.sky||typeof campDevelopment==='function'&&s.sky*3<=campDevelopment(p)))p.sky=s.sky;
   if(typeof validHeroRole==='function'&&validHeroRole(s.role))p.role=s.role;
   p.stage=Math.min(20,p.stage);p.shotgunStage=Math.min(20,p.shotgunStage);
   const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -4281,7 +4465,7 @@ function beginCampRun(){
 // Idempotent checkpoints. A failed write keeps its delta available for the next attempt.
 // Cheats never unlock live progress. Only the isolated, local QA profile may earn it.
 function campTestProgressAllowed(){return typeof Playables!=='undefined'&&Playables.testStorage===true&&!Playables.cloud;}
-function checkpointCamp(){
+function checkpointCamp(waveCleared=false){
  const run=P.campRun;if(!run||(P.testRun&&!campTestProgressAllowed())||!(P.runMs>0)||campReadOnly)return false;
  const next=JSON.parse(JSON.stringify(campDraft||campProfile));
  const kills=Math.max(0,Math.floor(Number(score)||0));next.kills=Math.min(1e9,next.kills+Math.max(0,kills-run.kills));
@@ -4289,6 +4473,9 @@ function checkpointCamp(){
  if(run.shotgunOnly&&P.wtype==='shotgun')next.shotgunStage=Math.max(next.shotgunStage,Math.min(20,P.stage));
  const logs=typeof bossRunLog==='undefined'?[]:bossRunLog;
  const fresh=logs.filter(log=>!run.bosses.includes(log.stage));
+ // A paid wave and a newly logged boss are each one stage. Re-saving,
+ // collecting the boss bag, or resuming an old run must never add another.
+ if(!P.testRun&&next.harbour?.voyage)progressVoyage(next.harbour,fresh.length+(waveCleared===true?1:0));
  checkpointContracts(next,run,fresh);
  for(const log of fresh){
   next.bosses=Math.min(1e9,next.bosses+1);
@@ -7406,7 +7593,7 @@ function enterRunStage(stage,parts=0){
  P.stage=stage;P.stageMs=0;P.stagePulse=1600;
  spawnT=Math.min(spawnT,stageWave(stage).interval);eliteT=Math.min(eliteT,stageWave(stage).eliteInterval);
  if(isBossStage(stage))startStageBoss();
- if(typeof checkpointCamp==='function')checkpointCamp();
+ if(typeof checkpointCamp==='function')checkpointCamp(parts>0);
 }
 function updateRunProgress(dt){
  if(typeof runSaveAction==='function'&&!runSaveDepth)return runSaveAction(()=>updateRunProgress(dt));
@@ -10859,6 +11046,31 @@ function drawWardrobeHead(g,id,side=0,rear=0){
     g.quadraticCurveTo(-1,-14,-6,-5);g.closePath();g.fillStyle='#b35344';g.fill();g.stroke();
     g.strokeStyle='#f0bd83';g.lineWidth=1.05;sline(g,-14,-16,-7,-7);
     g.strokeStyle='#56402e';scircle(g,-6.5,-5.5,1.65,'#d7ad64');
+  }else if(id==='bicorne'){
+    // Two long swept points and a raised fore-and-aft crown. The cockade
+    // follows the brow as the hero turns away from the viewer.
+    g.scale(1-Math.abs(side)*.1,1);
+    g.beginPath();g.moveTo(-7,-12);
+    g.quadraticCurveTo(-11,-15,-13,-23);
+    g.lineTo(-8,-20);g.lineTo(-9,-23);
+    g.quadraticCurveTo(-2,-20,-3,-13);g.closePath();
+    g.fillStyle='#387ea6';g.fill();g.stroke();
+    g.lineWidth=1;g.strokeStyle='#a5deee';sline(g,-10.3,-20,-5.7,-14);
+    g.lineWidth=1.4;g.strokeStyle=INK;
+    g.beginPath();g.moveTo(-16,-7);
+    g.bezierCurveTo(-10,-8,-10,-16,-4,-16.5);g.lineTo(3,-16.5);
+    g.bezierCurveTo(10,-16,10,-8,16,-7);
+    g.lineTo(15,-4.5);g.quadraticCurveTo(0,-2.8,-15,-4.5);g.closePath();
+    g.fillStyle='#293e54';g.fill();g.stroke();
+    g.lineWidth=1.3;g.strokeStyle='#e6b559';
+    g.beginPath();g.moveTo(-12.2,-7.2);
+    g.bezierCurveTo(-9,-9,-8,-15,-4,-15);g.lineTo(3,-15);
+    g.bezierCurveTo(8,-15,9,-9,12.2,-7.2);g.stroke();
+    g.lineWidth=.85;g.strokeStyle='#ffe29a';sline(g,-14,-5.8,14,-5.8);
+    g.save();g.globalAlpha*=1-rear;g.translate(-3+side*2,-10);
+    g.lineWidth=.9;g.strokeStyle=INK;
+    spoly(g,[[-2,-3],[2,-3],[1.3,1],[-1.3,1]],'#efd58d');
+    scircle(g,0,1.3,2.4,'#e8ae43');scircle(g,0,1.3,.96,'#659fb6');g.restore();
   }else if(id==='tricorn'){
     spoly(g,[[-9,-7],[-7,-14],[0,-17],[7,-14],[10,-7]],'#425766');
     g.beginPath();g.moveTo(-14,-10);g.quadraticCurveTo(-8,-10,-4,-7);
@@ -10912,6 +11124,18 @@ function drawWardrobeScarf(g,id,wind=0,rear=0){
     spoly(g,[[-1,1],[4,2],[5,11],[1,9],[-2,11]],'#a54959');
     spoly(g,[[0,0],[-7,-3],[-7,4],[-1,3],[1,3],[7,5],[8,-2],[2,-.5]],'#c97780');
     g.lineWidth=.9;spoly(g,[[-1.8,-.4],[2,-.3],[1.6,3],[-1.7,3]],'#e4b974');g.restore();
+  }else if(id==='storm'){
+    // Waxed canvas collar with a high turned edge and a brass toggle.
+    const tip=wind*.33;
+    spoly(g,[[-8,-2],[7,-2],[13,1],[15,6+tip],[8,5],[1,9],[-8,5],[-15,7+tip],[-13,1]],'#304962');
+    g.strokeStyle='#dda94e';g.lineWidth=1.15;
+    for(const dir of [-1,1])sline(g,dir*8,3,dir*13,4+tip);
+    g.strokeStyle=INK;g.lineWidth=1.2;
+    spoly(g,[[-11,-6+tip],[-5,-4],[0,-1],[6,-4],[11,-6+tip],[9,.4],[1,6],[-8,1]],'#4d83a2');
+    g.beginPath();g.moveTo(-9,-4+tip);g.lineTo(0,1.1);g.lineTo(9,-4+tip);
+    g.strokeStyle='#caebed';g.lineWidth=1.25;g.stroke();
+    g.globalAlpha*=1-rear;g.strokeStyle=INK;g.lineWidth=.9;
+    spoly(g,[[-3,1.5],[3,1.5],[2,4.2],[-2,4.2]],'#f6c867');
   }else if(id==='fur'){
     spoly(g,[[-5,-3],[-9,-2],[-12,0],[-10,1],[-13,4],[-9,4],[-10,7],[-5,5],[-4,8],[0,6],[3,8],[5,4],[9,6],[8,3],[12,3],[10,0],[6,-3],[3,-1],[-1,0]],'#a0b7bc');
     g.strokeStyle='#e2e8de';g.lineWidth=1.35;sline(g,-7,0,-8,2.5);sline(g,4,.2,6,1.8);
@@ -10927,6 +11151,18 @@ function drawWardrobeEmblem(g,id){
   }else if(id==='bolt'){
     spoly(g,[[-4.5,-3.8],[0,-5],[4.5,-3.8],[4,2],[0,5.4],[-4,2]],'#447b7a');
     g.fillStyle='#ffcf70';g.beginPath();g.moveTo(.4,-3.7);g.lineTo(-2,1);g.lineTo(.1,.8);g.lineTo(-.6,3.9);g.lineTo(2.9,-1);g.lineTo(.9,-.9);g.closePath();g.fill();
+  }else if(id==='wheel'){
+    // Eight gold grips with a darker edge keep the rim distinct on armour.
+    g.lineWidth=1.1;scircle(g,0,0,4.6,'#24445c');
+    for(const [color,width] of [[INK,2.15],['#f5c769',1.05]]){
+      g.strokeStyle=color;g.lineWidth=width;g.beginPath();
+      g.moveTo(0,-5.8);g.lineTo(0,5.8);g.moveTo(-5.8,0);g.lineTo(5.8,0);
+      g.moveTo(-4.1,-4.1);g.lineTo(4.1,4.1);g.moveTo(-4.1,4.1);g.lineTo(4.1,-4.1);
+      g.stroke();
+    }
+    g.lineWidth=1.1;g.strokeStyle='#e9ac45';
+    g.beginPath();g.arc(0,0,3.8,0,2*Math.PI);g.stroke();
+    g.lineWidth=.8;g.strokeStyle=INK;scircle(g,0,0,1.55,'#ffecaa');
   }else if(id==='anchor'){
     g.lineJoin='round';
     scircle(g,0,-4,1.65,'#dcb36e');
@@ -10965,7 +11201,7 @@ function drawWardrobeEmblem(g,id){
 function drawWardrobeIcon(g,slot,id,x,y,size){
   g.save();g.translate(x,y);g.lineJoin='round';g.lineCap='round';
   if(!id){g.strokeStyle='#a18f74';g.lineWidth=size*.065;sline(g,-size*.16,0,size*.16,0);}
-  else if(slot==='head'){g.scale(size/36,size/36);g.translate(id==='plume'?4:0,id==='laurel'?7:10);drawWardrobeHead(g,id);}
+  else if(slot==='head'){g.scale(size/36,size/36);g.translate(id==='plume'?4:0,id==='laurel'?7:id==='bicorne'?13:10);drawWardrobeHead(g,id);}
   else if(slot==='scarf'){g.scale(size/35,size/35);g.translate(id==='ribbon'?5:0,-3);drawWardrobeScarf(g,id);}
   else if(slot==='emblem'){g.scale(size/15,size/15);drawWardrobeEmblem(g,id);}
   g.restore();
@@ -11169,7 +11405,11 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
       g.globalAlpha*=1-Math.min(1,rear/.65);
       g.strokeStyle='#74634b';g.lineWidth=1.2;
       if(!gear.jacket){sline(g,-3,2,offset,depth-2);sline(g,3,2,offset,depth-2);}
-      g.translate(offset,depth);drawWardrobeEmblem(g,look.emblem);
+      // On armour the wheel doubles as a belt buckle below the gauntlets.
+      if(gear.jacket&&look.emblem==='wheel'){
+        g.translate(0,Q.hip-Q.neck-2);g.scale(.79,.79);
+      }else g.translate(offset,depth);
+      drawWardrobeEmblem(g,look.emblem);
     }
     g.restore();
   }
@@ -13076,6 +13316,655 @@ function drawCampEvening(g,r,time){
  g.restore();
 }
 
+/* ===== harbour-ship.js ===== */
+"use strict";
+// Side view of the harbour fleet. The keel pivots at the waterline, while
+// ripples, reflections and spray remain in the world plane.
+function drawHarbourShip(g,level,sky,time,phase){
+ const {shape,box,poly,line,disc}=campWorkshopTools(g);
+ const sail=phase==='sailing',ready=phase==='ready',flagship=level===3;
+ const ink='#57402d',rope='#7d6040',gold='#efbc59',gleam='#ffecac';
+ const cloth=['#ffefcc','#ffdea6','#ece1c4'][sky],shade=['#dfbe89','#dc9a68','#afa89d'][sky];
+ const enamel=['#497573','#2c746d','#a74930','#226068'][level];
+ const trim=flagship?gold:'#d69a58',deep=flagship?'#283f54':'#88502e';
+ const t=time,roll=Math.sin(t*1.72),wind=Math.sin(t*3.1+.2),swell=Math.sin(t*2.35);
+ const center=184+(sail?3:1.5)*roll,radius=[72,95,115,128][level];
+ const deck=[353,345,334,324][level],water=389+(sail?3.5:2.4)*swell;
+ const foam=['#f5fff6','#fff0ca','#bcdadd'][sky];
+ g.save();g.lineJoin=g.lineCap='round';
+ function oval(x,y,rx,ry,c){
+  g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();
+ }
+ function glow(x,y,r,a){
+  const light=g.createRadialGradient(x,y,0,x,y,r);
+  light.addColorStop(0,'rgba(255,221,104,'+a+')');light.addColorStop(1,'#ffb62e00');
+  g.fillStyle=light;g.fillRect(x-r,y-r,2*r,2*r);
+ }
+ function spar(x,y,x2,y2,w){
+  line(x,y,x2,y2,ink,w+3);line(x,y,x2,y2,'#ac733b',w);
+ }
+ function mast(x,y){
+  spar(x,y,x,deck,5);
+  disc(x,y-2,4,trim,ink);
+  const a=Math.sin(t*3.5+x)*3,b=Math.sin(t*3.5+x-1)*4;
+  g.beginPath();g.moveTo(x,y+3);
+  g.bezierCurveTo(x+14,y+1+a,x+24,y+10+b,x+41,y+3+b);
+  g.lineTo(x+31,y+12+b);g.lineTo(x+37,y+18+b);
+  g.quadraticCurveTo(x+22,y+21+a,x,y+14);
+  g.closePath();shape(flagship?'#c95432':enamel,ink,2);
+  poly([x+5,y+5,x+15,y+9+a*.6,x+5,y+13],gleam,null);
+ }
+ // The luff and the foot flex separately as wind fills the sail.
+ function canvas(x,y,w,h,crest){
+  const bow=(sail?18:6)+Math.sin(t*2.8+x)*2.5;
+  const dx=bow*.55,dy=(sail?7:-1)+Math.cos(t*2.35+x)*1.7;
+  const half=w*.5,foot=h+dy;
+  g.save();g.translate(x,y);
+  g.beginPath();g.moveTo(-half+5,0);
+  g.quadraticCurveTo(-half+bow*1.65,h*.5,-half+dx-3,foot);
+  g.quadraticCurveTo(dx,h-11,half+dx+2,foot+3);
+  g.quadraticCurveTo(half+bow*1.6,h*.5,half-4,0);g.closePath();
+  const flag=crest&&flagship;
+  shape(flag?enamel:cloth,ink,2.7);
+  g.save();g.clip();
+  g.beginPath();g.moveTo(-half+11,0);g.quadraticCurveTo(-half+11+bow*2,h*.45,-half+dx+11,foot-10);
+  g.lineTo(half+6,foot-8);g.lineTo(half+6,h+12);g.lineTo(-half-6,h+12);g.lineTo(-half-6,0);g.closePath();
+  shape(flag?'#174555':shade);
+  g.fillStyle=flag?'#589097':'#fff9e058';g.fillRect(-half,0,w,8);
+  g.beginPath();g.moveTo(-half+dx-3,foot-8);g.quadraticCurveTo(dx,h-21,half+dx+4,foot-6);
+  g.strokeStyle=flag?gold:enamel;g.lineWidth=4;g.stroke();
+  g.restore();
+  if(crest){
+   g.save();g.translate(dx*1.4,h*.44);
+   const r=Math.min(w,h)*.3;
+   if(flagship){
+    disc(0,0,r*.76,'#29415b',gold,2.4);
+    for(let i=0;i<4;i++){
+     g.rotate(Math.PI/2);
+     poly([0,-r*1.23,r*.25,-r*.23,r*.58,-r*.58,r*.22,0,-r*.22,0],gleam,null);
+     poly([0,-r*1.23,r*.25,-r*.23,0,0],gold,null);
+    }
+    disc(0,0,r*.26,'#da7840',ink,2);
+   }else{
+    poly([0,-r,r*.75,0,0,r,-r*.75,0],enamel,ink,1.8);
+    poly([0,-r*.6,r*.35,0,0,r*.6,-r*.35,0],gold,null);
+   }
+   g.restore();
+  }
+  spar(-half-2,0,half+2,0,3);
+  g.restore();
+ }
+ function jib(x,y,right,bottom,mastX,stayY){
+  const bend=(sail?15:8)+wind*2;
+  line(mastX,stayY,right+3,bottom+2,rope,2);
+  g.beginPath();g.moveTo(x+3,y+1);g.lineTo(right,bottom-1);
+  g.quadraticCurveTo((x+right)/2,bottom-13,x-3,bottom+5);
+  g.quadraticCurveTo(x+bend,(y+bottom)/2,x+3,y+1);g.closePath();shape(cloth,ink,2.5);
+  g.save();g.clip();
+  poly([x+3,y+1,x+13,bottom-7,right,bottom-1,x-10,bottom+10],shade,null);
+  line(x+13,y+11,right,bottom+10,enamel,6);
+  g.restore();
+ }
+ function lantern(x,y){
+  if(sky)glow(x,y,Math.min(x-45,sky===2?37:23),.7);
+  box(x-6,y-9,12,17,sky?'#ffcd58':'#ca7f37',ink,3,2);
+  box(x-3,y-6,6,9,sky?'#fffad0':'#ffe6a3',null);
+  line(x-7,y-10,x+7,y-10,ink,3);
+ }
+ // Broken reflection and wake on the water.
+ for(let i=0;i<5;i++){
+  const u=i*.2,f=Math.sin(t*2+i);
+  oval(center+2+f*10,392+6*i,radius*(.91-u*.75),4-u*2,i%2?'#36242b3b':'#352a3740');
+  if(sky)line(center-radius*.64+i*3+f*4,393+i*6,center-radius*.64+13+f*6,393+i*6,'#ffe284b0',3-u);
+ }
+ if(sail)for(let i=0;i<10;i++){
+  const u=(t*.8+i/10)%1,x=center-radius*.55-u*(radius*.1+44),y=388+u*19+Math.sin(i*9)*6;
+  g.save();g.globalAlpha*=1-u;
+  oval(x,y,9+4*u,3.8,foam);g.restore();
+ }
+ g.save();g.translate(center,water);g.rotate(sail?-.015+roll*.021:roll*.012);g.translate(-184,-389);
+ if(!level){
+  if(!sail){
+   // Flexible fishing pole and line over the stern.
+   g.beginPath();g.moveTo(145,359);g.quadraticCurveTo(117,280,74,306+wind*2);
+   g.lineWidth=3.2;g.strokeStyle=ink;g.stroke();
+   line(74,306+wind*2,72,386,rope,1.4);disc(72,386,5,'#df623a',ink);
+  }
+  box(192,328,30,30,'#ae8050',ink,7);
+  for(const y of [334,348])line(193,y,221,y,'#675445',4);
+  spar(218,350,240,313,3);
+  lantern(238,326);
+ }else if(level===1){
+  line(98,344,161,235,rope,2);
+  mast(161,211);jib(170,243,288,312,161,237);
+  const curve=wind*3+(sail?14:4);
+  g.beginPath();g.moveTo(156,235);g.lineTo(91,267);
+  g.quadraticCurveTo(82+curve,297,91,325);
+  g.quadraticCurveTo(123,316,156,334);
+  g.quadraticCurveTo(152+curve,282,156,235);g.closePath();shape(cloth,ink,2.8);
+  g.save();g.clip();poly([86,267,106,261,116,321,86,328],enamel,null);g.restore();
+  poly([129,261,145,288,131,307,115,286],enamel,ink,2);
+  poly([129,269,138,287,131,298,123,286],gold,null);
+  spar(88,267,159,232,3);spar(86,325,162,336,3);
+  lantern(173,329);
+ }else{
+  const rear=flagship?146:139,front=236,top=flagship?89:151;
+  line(67,307,rear,top+14,rope,2);
+  line(rear,top+14,front,top+37,rope,2);
+  line(front,top+37,288,337,rope,2);
+  line(rear,top+20,217,deck+12,rope,2);
+  if(flagship){
+   mast(84,186);
+   poly([79,219,55,247,83,275],shade,ink,2.5);
+   spar(55,247,84,216,3);
+  }
+  mast(rear,top);mast(front,top+40);
+  jib(front+28,flagship?195:245,flagship?321:308,flagship?291:301,front,flagship?145:210);
+  if(flagship){
+   canvas(145,119,72,59,false);
+   canvas(143,189,111,100,true);
+   canvas(232,161,44,44,false);
+   canvas(232,214,56,70,false);
+   box(129,175,33,10,'#b67c40',ink,2.5,2);
+   line(129,175,162,175,gold,2.5);
+  }else{
+   canvas(139,181,70,44,false);
+   canvas(138,235,95,69,true);
+   canvas(229,212,59,86,false);
+  }
+ }
+ // The sheer of the gunwale and the decorative bands share a hull curve.
+ const left=184-radius,right=184+radius;
+ const mid=deck+6,stern=deck-(level?12:5),bow=deck-(level?17:9);
+ if(level)spar(right-31,deck+8,right+12,bow-14,4);
+ if(level>=2){
+  const roof=stern-(flagship?29:19);
+  box(left+8,roof,flagship?55:48,35,deep,ink,2);
+  for(let i=0;i<3;i++){
+   const x=left+14+i*(flagship?15:13);
+   box(x,roof+6,flagship?11:9,flagship?17:11,sky?'#ffde7a':'#a7cdd2',ink,2,1.8);
+   line(x+2,roof+10,x+6,roof+10,'#fff0bb',1.8);
+  }
+  box(left+3,roof-4,flagship?64:57,8,trim,ink,2,2);
+  if(flagship){
+   poly([left+9,roof-4,left+19,roof-15,left+50,roof-15,left+60,roof-4],enamel,ink,2.3);
+   line(left+19,roof-14,left+50,roof-14,gold,2);
+  }
+  line(left+7,roof-14,left+7,roof,ink,3);
+  lantern(left+7,roof-14);
+ }
+ function sheer(){
+  g.moveTo(left,stern);
+  g.bezierCurveTo(left+49,mid+4,right-47,mid+4,right,bow);
+ }
+ g.beginPath();sheer();
+ g.quadraticCurveTo(right-13,371,right-46,389);
+ g.lineTo(left+35,389);g.quadraticCurveTo(left+8,381,left,stern);
+ g.closePath();shape(flagship?'#295568':'#bc7943',ink,3.8);
+ g.save();g.clip();
+ for(let i=0;i<3;i++){
+  g.save();g.translate(0,[10,20,36][i]);
+  g.beginPath();sheer();g.lineWidth=[4,12,3][i];
+  g.strokeStyle=i===1?deep:i===0?trim:'#864829';g.stroke();g.restore();
+ }
+ g.fillStyle=flagship?'#783c32':'#864730';
+ g.fillRect(40,level===3?369:380,285,18);
+ if(level===3)line(57,369,306,369,trim,3);
+ g.restore();
+ g.beginPath();sheer();g.strokeStyle=ink;g.lineWidth=8;g.stroke();
+ g.strokeStyle=trim;g.lineWidth=4;g.stroke();
+ if(level){
+  const n=level*2+1;
+  for(let i=0;i<n;i++){
+   const dx=(i-(n-1)/2)*(flagship?25:26);
+   const y=mid+19-Math.pow(dx/radius,2)*19;
+   if(flagship){
+    box(179+dx,y-6,12,13,'#232a33','#e4a948',2,2);
+    line(177+dx,y-7,193+dx,y-7,'#ffdd8a',3);
+   }else disc(184+dx,y,6,'#354949',trim,2.6);
+  }
+  if(flagship){
+   // Golden wing at the prow.
+   poly([262,327,281,313,269,296,287,302,300,317,286,328],gold,ink,2.6);
+   poly([281,313,264,309,247,293,276,300,289,315],gold,ink,2.3);
+   line(261,300,280,308,gleam,2);
+   disc(293,317,9,gold,ink,2.3);disc(293,317,4,'#478280',ink,1.5);
+   line(77,321,94,363,gold,4);line(89,324,103,360,trim,2.6);
+  }
+ }else{
+  const swing=sail?Math.sin(t*5):.1;
+  g.save();g.translate(151,357);g.rotate(.75+swing*.55);
+  spar(0,-29,0,49,4);box(-7,33,14,30,'#dda55a',ink,5);
+  g.restore();
+ }
+ if(ready){
+  g.save();g.translate(185,deck+6);
+  glow(0,-27,64,.85);
+  box(-34,-37,68,37,'#a56530',ink,5,3.5);
+  box(-36,-55,72,24,'#e8a73c',ink,7,3.5);
+  for(const side of [-1,1])box(side*24-4,-52,8,50,gold,ink,2,2);
+  line(-16,-49,16,-49,gleam,3);
+  box(-12,-37,24,20,'#ffe18b',ink,4,3);
+  poly([0,-34,6,-27,0,-20,-6,-27],'#267871',ink,2);
+  for(let i=0;i<4;i++){
+   const a=t*3+i*1.7,x=(i%2?-1:1)*(41+4*Math.sin(a)),y=-30-i*12,r=6+3*Math.sin(a);
+   poly([x-r,y,x-2,y-2,x,y-r*1.6,x+2,y-2,x+r,y,x+2,y+2,x,y+r*1.6,x-2,y+2],'#fffab7',null);
+  }
+  g.restore();
+ }
+ g.restore();
+ const bowX=center+radius-40;
+ if(sail){
+  g.save();g.translate(bowX,water-1);
+  g.beginPath();g.moveTo(-67,6);
+  g.quadraticCurveTo(-31,-3,-9,-5);g.quadraticCurveTo(8,-5,19+wind*3,-21);
+  g.quadraticCurveTo(17,-4,30,1);g.quadraticCurveTo(-21,2,-67,6);
+  g.fillStyle=foam;g.fill();g.restore();
+ }
+ for(let i=0;i<4;i++){
+  const u=(i*.25+t*(sail?.78:.21))%1;
+  oval(bowX-3-u*radius*.59,390+u*7,6+u*6,1.7,foam);
+  if(sail)oval(bowX+30-31*u,379-Math.sin(u*Math.PI)*18,4-u*2.8,4-u*2.8,foam);
+ }
+ g.restore();
+}
+
+/* ===== harbour-scene.js ===== */
+"use strict";
+// Draw on the same 900 × 620 paper stage as the main camp.
+function drawHarbourScene(g,levels,sky=0,time=0,phase='idle',distance=.62){
+ const {yard,beacon,market}=levels;
+ const tools=campWorkshopTools(g),{ink,shape,box,poly,line,disc}=tools;
+ const night=sky===2,dusk=sky===1,t=time;
+ const gold='#e6ac52',cream='#ffe4a0',teal='#30636a';
+ const [top,horizon,hills,shore,far,near,foam]=[
+  ['#abd6d6','#fff0c8','#a7bcb1','#668e83','#5c9da0','#a2d9c8','#effde1'],
+  ['#837fac','#ffd29b','#c18479','#865e62','#8b7182','#e1b395','#ffe2b7'],
+  ['#202949','#716d91','#484e73','#2f3c58','#233e59','#497a86','#9ed6cd']
+ ][sky];
+ function oval(x,y,rx,ry,c){
+  g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);shape(c);
+ }
+ function glow(x,y,r,light='#ffde75b0'){
+  const gradient=g.createRadialGradient(x,y,0,x,y,r);gradient.addColorStop(0,light);gradient.addColorStop(1,'#ffb83500');
+  g.fillStyle=gradient;g.fillRect(x-r,y-r,2*r,2*r);
+ }
+ function fade(top,bottom,y,end){
+  const gradient=g.createLinearGradient(0,y,0,end);gradient.addColorStop(0,top);gradient.addColorStop(1,bottom);
+  g.fillStyle=gradient;g.fillRect(0,y,900,end-y);
+ }
+ function wave(x,y,w,c){
+  g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x,y+5,x+w,y);g.strokeStyle=c;g.lineWidth=2.5;g.stroke();
+ }
+ function lantern(x,y){
+  box(x-8,y-11,16,24,night?'#ffd36b':'#e59637',ink,4,2.4);
+  box(x-5,y-7,10,14,'#fff2b0',null,2);line(x-9,y-12,x+9,y-12,ink,4);
+  if(sky)glow(x,y,42);
+ }
+ function pennant(x,y,color){
+  const breeze=Math.sin(3*t+x)*3;
+  line(x,y,x,y+34,ink,4);disc(x,y,4,gold);
+  g.beginPath();g.moveTo(x,y+5);g.bezierCurveTo(x+13,y+1,x+26,y+12+breeze,x+43,y+5+breeze);
+  g.lineTo(x+34,y+15+breeze);g.lineTo(x+42,y+24+breeze);
+  g.bezierCurveTo(x+26,y+28+breeze,x+15,y+17,x,y+23);g.closePath();shape(color,ink,2.2);
+  poly([x+11,y+9,x+16,y+14,x+11,y+19,x+6,y+14],cream,null);
+ }
+ g.save();g.lineCap='round';g.lineJoin='round';
+ // Reuse the silhouette to stop the light from sweeping across the paper.
+ function shoreClip(){
+  g.beginPath();g.moveTo(31,332);g.bezierCurveTo(10,125,236,23,448,22);
+  g.bezierCurveTo(716,20,871,150,870,321);g.bezierCurveTo(867,465,728,559,449,568);
+  g.bezierCurveTo(202,574,46,489,31,332);g.clip();
+ }
+ g.save();shoreClip();
+ fade(top,horizon,15,277);
+ const sunX=night?584:dusk?263:306,sunY=night?83:dusk?180:111;
+ if(night){
+  for(let i=0;i<60;i++){
+   const x=40+(i*137+i*i*9)%819,y=31+(i*81+i*i*3)%211;
+   g.globalAlpha=.72+.25*Math.sin(t*1.6+i);
+   disc(x,y,i%6?1.6:2.6,'#fff1c7',null);
+  }
+  g.globalAlpha=1;
+ }
+ glow(sunX,sunY,sky===1?138:98,night?'#e1ddff59':'#ffe66bbe');
+ disc(sunX,sunY,dusk?43:32,night?'#fff5cd':dusk?'#ffeb9e':'#ffdd82',null);
+ if(night)disc(sunX+12,sunY-8,30,'#373d60',null);
+ for(let i=0;i<4;i++){
+  const x=107+199*i+Math.sin(.36*t+i)*18,y=[172,144,122,166][i];
+  const c=night?'#d8d1ff20':'#fffad074';
+  oval(x,y,54,6,c);oval(x-12,y-6,29,9,c);
+ }
+ poly([0,151,117,185,158,231,236,204,290,243,373,174,494,252,569,173,653,211,708,169,868,226,900,302,0,304],hills,null);
+ poly([313,224,373,174,403,193,375,185,368,201,363,192],night?'#666583':dusk?'#ffcd98':'#e2ebcc',null);
+ poly([532,212,569,173,607,190,576,186,571,196,560,190],night?'#666583':dusk?'#ffcd98':'#e2ebcc',null);
+ poly([0,185,91,212,159,260,256,269,342,274,490,267,612,244,680,246,797,204,900,195,900,285,0,285],shore,null);
+ for(let i=0;i<2;i++){
+  g.save();if(i){g.translate(860,0);g.scale(-1,1);}
+  for(let j=0;j<7;j++){
+   const x=53+j*15,h=25+(j*19)%28,y=209+j*9;
+   poly([x-11,y+9,x,y-h,x+13,y+9],shore,null);
+  }
+  g.restore();
+ }
+ for(let i=0;i<3;i++){
+  const x=536+i*49+Math.sin(t*.7+i)*16,y=145-(i%2)*33+Math.sin(t*1.35+i)*6,h=7+Math.sin(4*t+i)*3;
+  g.beginPath();g.moveTo(x-13,y-h);g.quadraticCurveTo(x-3,y-h+1,x,y);g.quadraticCurveTo(x+3,y-h-1,x+12,y-h+2);
+  g.lineWidth=3;g.strokeStyle=night?'#d6c6ab':'#556760';g.stroke();
+ }
+ fade(far,near,274,575);
+ line(12,276,872,276,foam,2);
+ for(let i=0;i<55;i++){
+  const y=281+i*83%275,x=32+i*143%831+Math.sin(t*1.35+i)*7;
+  wave(x,y,9+i*7%25,i%3?'#ffffff56':'#16434b30');
+ }
+ for(let i=0;i<14;i++){
+  const x=sunX+Math.cos(i*3+t)*15,y=281+i*8,w=13+10*Math.sin(i+t);
+  line(x-w,y,x+w,y,night?'#ffefb37a':'#ffe397ad',3);
+ }
+ g.restore();
+ function pier(x,y,w,depth){
+  oval(x+w/2,y+depth+20,w*.49,16,'#3b342942');
+  for(const px of [x+14,x+w-26])box(px,y+3,14,depth+30,'#876347');
+  poly([x+12,y,x+w-12,y,x+w,y+depth,x,y+depth],night?'#a48160':'#d9aa6d');
+  for(let i=1;i<5;i++){
+   const inset=12-2.4*i,yy=y+i*depth*.2;
+   line(x+inset,yy,x+w-inset,yy,'#886345',2);
+   line(x+inset+5,yy+3,x+w-inset-4,yy+3,night?'#c19c72':'#ebbf7a',2);
+   for(const px of [x+inset+9,x+w-inset-9])disc(px,yy-3,1.35,'#684a30',null);
+  }
+  box(x-1,y+depth,w+2,13,'#9b7049');
+  for(const px of [x+9,x+w-9]){
+   box(px-7,y+depth-10,14,32,'#ae8050');
+   line(px-7,y+depth-4,px+7,y+depth-4,cream,3);
+  }
+ }
+ function crate(x,y,s){
+  box(x,y,s,s,'#af7644');box(x+5,y+5,s-10,s-10,'#dca661');
+  line(x+5,y+s-5,x+s-5,y+5,ink,7);line(x+5,y+s-5,x+s-5,y+5,'#e7bf80',3.5);
+ }
+ // Rocks hold the light above the working harbour.
+ oval(451,333,118,16,'#2333424a');
+ poly([341,324,374,284,390,263,438,257,534,272,557,318,536,328,415,337],'#918573');
+ poly([343,324,376,284,389,267,423,283,409,313,383,325],'#ccb593',null);
+ poly([383,274,398,257,466,250,522,258,536,279,492,289,414,287],night?'#789188':'#a3b87c');
+ poly([465,288,492,290,536,282,553,315,543,310,534,295,493,297,472,316],'#6c6258',null);
+ poly([385,318,419,288,434,288,408,316,407,326,389,328],'#b29b7a',null);
+ for(let i=0;i<6;i++)line(439-i*4,291+i*6,467-i*4,291+i*6,i%2?'#e7cf9f':'#585044',4);
+ for(const [x,y,r] of [[350,314,16],[327,321,11],[540,319,19],[562,321,10]]){
+  poly([x-r,y+r*.5,x-r*.7,y-r*.56,x+r*.23,y-r,x+r,y,x+r*.78,y+r*.55],night?'#696775':'#afa58b',ink,2);
+  line(x-r*.44,y-r*.5,x+r*.14,y-r*.8,'#efd59c',2);
+ }
+ wave(440,339,94,foam);wave(412,348,57,foam);
+ wave(349+Math.sin(t)*3,328,28,foam);wave(553+Math.cos(t)*3,332,24,foam);
+ function signalFire(x,y){
+  const lean=Math.sin(3*t)*4;
+  for(let i=0;i<3;i++){
+   const h=[40,64,32][i]+Math.sin(3.2*t+i*2)*6,px=x-15+i*15;
+   g.beginPath();g.moveTo(px-13,y);g.bezierCurveTo(px-14,y-h*.7,px+5,y-h*.4,px+lean,y-h);
+   g.bezierCurveTo(px+9,y-h*.5,px+16+lean,y-h*.35,px+10,y);g.closePath();shape(i===1?'#ff9b37':'#dd672a');
+  }
+  poly([x-15,y,x-5,y-17,x+5+lean,y-36,x+15,y],'#fff4a8',null);
+  glow(x,y-20,61+5*Math.sin(t*5));
+  poly([x-30,y,x+30,y,x+20,y+19,x-20,y+19],'#805539');box(x-32,y-1,64,7,'#c59052');
+ }
+ if(beacon===0)signalFire(449,245);
+ else if(beacon===1){
+  for(const side of [-1,1]){
+   for(const [x,y,xx,yy] of [[450+side*39,265,450-side*35,180],[450+side*45,268,450+side*34,171]]){
+    line(x,y,xx,yy,ink,16);line(x,y,xx,yy,'#bc8850',10);
+   }
+  }
+  box(390,168,120,16,'#a6733c');box(387,162,126,9,'#e5bf7d');
+  signalFire(450,144);line(395,169,395,93,ink,5);pennant(395,80,teal);
+  for(const side of [-1,1])lantern(450+side*53,191);
+ }else{
+  const royal=beacon===3;
+  const trim=royal?gold:'#a95b43',roof=royal?teal:'#bd5740';
+  const sill=royal?131:171,focus=sill-29;
+  // The lens turns around a vertical axle. Its beam falls away beyond the water.
+  const sweep=Math.sin(t*.92+.45);
+  if(Math.abs(sweep)>.03){
+   g.save();shoreClip();g.translate(450,focus);g.scale(sweep,1);
+   const beam=g.createLinearGradient(0,0,350,0);
+   beam.addColorStop(0,night?'#ffe6a5ca':'#fff3b880');beam.addColorStop(1,'#ffef9a00');
+   poly([0,-11,335,-61,335,116,0,10],beam,null);g.restore();
+  }
+  const stone=night?'#beb7a1':'#fff0c8';
+  poly([393,270,408,sill,492,sill,507,270],stone);
+  g.save();g.clip();
+  if(!royal){
+   poly([384,169,517,189,515,216,382,196],roof,null);
+   poly([384,223,517,243,515,270,382,250],roof,null);
+  }else{
+   for(let i=0;i<4;i++)line(392,sill+14+i*27,515,sill+14+i*27,'#b59262');
+   poly([417,sill,483,sill,477,191,450,210,423,191],teal);
+   poly([450,151,459,164,472,167,459,172,450,189,442,172,428,167,442,164],cream,null);
+   disc(450,168,5,gold);
+  }
+  poly([470,sill,503,sill,515,269,478,269],'#5c412c49',null);
+  g.restore();
+  box(388,258,124,15,'#997653');line(390,259,510,259,cream,3);
+  box(433,royal?215:220,34,48,'#654830',ink,15);
+  box(438,royal?220:225,24,44,'#987450',ink,11);
+  if(!royal)tools.windowLight(450,sill+13,t);
+  for(const side of [-1,1]){
+   if(royal){
+    const x=450+side*55;
+    tools.masonry(x-16,181,32,270,4);
+    poly([x-22,184,x,137,x+22,184],teal);disc(x,142,5,gold);box(x-21,180,42,9,gold);
+    tools.windowLight(x,203,t);
+   }else lantern(450+side*35,241);
+  }
+  box(402,sill-57,96,60,'#4e4b46');
+  box(409,sill-52,82,45,night?'#ffb747':'#e7a95c',null);
+  for(const x of [424,476])line(x,sill-53,x,sill-4,ink,5);
+  disc(450,focus,18,'#fff2ad',gold,3);
+  disc(449+sweep*7,focus,10,'#fffce2',null);
+  for(const side of [-1,1])for(let i=0;i<3;i++){
+   const x=450+side*(42+10*i);line(x,sill,x,sill-24,ink,3);
+  }
+  for(const side of [-1,1])line(450+side*39,sill-24,450+side*64,sill-24,ink,4);
+  box(383,sill-4,134,13,trim);line(386,sill-1,514,sill-1,cream,2);
+  poly([391,sill-56,450,sill-101,509,sill-56],roof);
+  poly([450,sill-99,469,sill-58,501,sill-58],'#3326303d',null);
+  for(const s of [-1,1])line(450,sill-98,450+24*s,sill-58,royal?gold:'#e99169',3);
+  box(389,sill-61,122,10,trim);disc(450,sill-99,5,gold);
+  if(royal){
+   poly([440,39,433,16,445,23,450,9,457,23,468,16,460,39],gold);
+   box(438,36,24,6,cream);
+  }
+  glow(450,focus,night?100:67,night?'#ffe492e0':'#ffe99b88');
+  for(let i=0;i<5;i++)line(422-i+Math.sin(t*3+i)*8,342+i*7,461-4*i,342+i*7,'#ffdf84aa',4-i*.45);
+ }
+ function barrel(x,y){
+  poly([x-17,y,x-21,y-20,x-17,y-47,x+17,y-47,x+21,y-20,x+17,y],'#b78147');
+  for(const z of [-8,6])line(x+z,y-43,x+z,y-4,'#e1aa6a');
+  for(const z of [-36,-11])box(x-20,y+z,40,6,'#88948a',ink,2,2);
+  oval(x,y-47,17,5,'#e7bd77');g.strokeStyle=ink;g.lineWidth=2;g.stroke();
+ }
+ function canopy(x,y,width,c,height){
+  const n=7,sw=width/n;
+  for(let i=0;i<n;i++){
+   const left=x+i*sw,inner=x+22+i*(width-44)/n,right=inner+(width-44)/n;
+   poly([inner,y,right,y,left+sw,y+height,left,y+height],i%2?'#f8e2ad':c,ink,1.8);
+   g.beginPath();g.moveTo(left,y+height);g.lineTo(left+sw,y+height);g.lineTo(left+sw,y+height+6);
+   g.quadraticCurveTo(left+sw*.5,y+height+28,left,y+height+6);g.closePath();shape(i%2?'#dfb983':c,ink,2);
+  }
+  box(x+15,y-4,width-30,9,'#c38d4c');
+ }
+ pier(603,354,246,55);
+ if(!market){
+  barrel(779,387);barrel(638,393);
+  crate(706,329,60);crate(661,348,49);crate(703,291,39);
+  line(666,344,666,241,ink,6);pennant(666,233,'#b9603b');
+ }else{
+  const grand=market===3;
+  const roof=market===1?231:market===2?217:205;
+  if(market>=2){
+   box(634,roof,182,163,'#cb9d68');
+   for(let i=0;i<8;i++)line(640+i*23,roof,640+i*23,372,'#a27a53');
+   box(653,roof+37,142,99,'#6b5545');
+   if(grand){
+    box(616,148,212,80,'#ebc98e');
+    for(const x of [638,804]){
+     box(x-12,166,24,44,'#704936',ink,10);
+     tools.windowLight(x,174,t);box(x-16,203,32,8,gold);
+    }
+    poly([592,160,642,104,803,104,851,160],teal);
+    for(let i=0;i<8;i++)line(650+i*21,108,611+i*31,155,'#79a69b',3);
+    box(594,155,255,11,gold);
+    poly([651,160,722,91,790,160],'#995935');
+    line(649,156,721,87,gold,7);line(721,87,791,156,gold,7);
+    pennant(721,62,'#be4d32');
+    disc(721,153,37,'#eabc62',ink,3);disc(721,153,30,teal);
+    // Merchant guild crest, an anchor with its stock and curved arms.
+    disc(721,137,6,teal,cream,4);line(721,143,721,175,cream,4);
+    line(708,148,734,148,cream,4);
+    g.beginPath();g.moveTo(701,155);g.quadraticCurveTo(721,191,741,155);
+    g.strokeStyle=cream;g.lineWidth=4;g.stroke();
+    for(const s of [-1,1])poly([721+20*s,153,721+10*s,158,721+22*s,165],cream,null);
+   }else{
+    poly([617,233,680,169,770,169,835,233],'#b46c3b');
+    box(666,163,116,12,'#dc9f4b');
+    pennant(694,129,'#ca5230');
+    for(const x of [681,721,761])tools.windowLight(x,183,t);
+   }
+  }
+  for(const x of [627,803])tools.post(x,roof+5,388);
+  if(market===1)pennant(646,197,'#43837c');
+  if(grand)for(const x of [608,834]){
+   tools.masonry(x-11,169,22,386,8);
+   box(x-14,366,28,21,gold);box(x-14,168,28,12,gold);
+  }
+  const counter=grand?342:356;
+  // The fishmonger looks up from sorting the crates.
+  const nod=Math.sin(t*1.7);
+  g.save();g.translate(722,grand?291:market===1?305:298);
+  line(0,9,0,48,'#493827',6);
+  poly([-12,24,0,16,12,24,16,51,-16,51],grand?'#40615d':'#8c6240');
+  for(const s of [-1,1]){
+   line(s*5,22,s*19,28,'#453a2e',4);
+   line(s*19,28,s*27,18+s*nod*4,'#453a2e',4);
+   disc(s*27,18+s*nod*4,4,'#ffd9a1',ink,2);
+  }
+  g.translate(0,nod*2);g.rotate(nod*.045);
+  disc(0,0,16,'#f8deb4',ink,3);
+  for(const x of [-7,3])disc(x,0,2.4,'#523722',null);
+  poly([-14,-10,-11,-20,7,-24,16,-18,14,-10],teal);
+  box(-19,-13,36,7,gold,ink,3,2);
+  g.restore();
+  box(645,counter,153,390-counter,market===1?'#c79351':grand?teal:'#97523a');
+  for(let i=0;i<3;i++){
+   const x=670+i*51,c=['#d7582d','#b7c45d','#f6bc4d'][i];
+   for(let j=0;j<3;j++)disc(x+12*j-12,counter-7,9,c,ink,1.7);
+   for(let j=0;j<2;j++)disc(x+11*j-5,counter-17,8,c,ink,1.6);
+   poly([x-24,counter-7,x+24,counter-7,x+18,counter+7,x-18,counter+7],'#ae7a42');
+   if(grand)poly([x,counter+17,x+10,counter+29,x,counter+41,x-10,counter+29],gold);
+  }
+  box(638,counter+4,166,10,grand?gold:'#ecc78b');
+  for(const x of [644,799]){
+   line(x,roof+35,x,roof+66,ink,2.4);lantern(x,roof+78);
+  }
+  if(market===1)canopy(608,roof,228,'#c76140',31);
+  else canopy(593,roof,257,grand?'#c25132':'#42817a',43);
+  if(market>=2){barrel(607,396);barrel(834,390);}
+ }
+ // Move the entire hull, rigging, reflection and bow spray away from the pier together.
+ g.save();
+ if(phase==='sailing'){
+  const scale=1-distance*(yard?.43:.32);
+  const cx=184+distance*(41+4*Math.sin(time*.7)),cy=389-83*distance;
+  for(let i=0;i<15;i++){
+   const u=(i/15+time*.37)%1;
+   const x=cx-scale*(yard?62:37)-u*94*distance;
+   const y=cy+u*distance*56+Math.sin(time*3+i*7)*4;
+   g.globalAlpha=.72*(1-u)*distance;
+   wave(x,y,4+u*12,foam);
+  }
+  g.globalAlpha=1;
+  g.translate(cx,cy);g.scale(scale,scale);g.translate(-184,-389);
+ }
+ drawHarbourShip(g,yard,sky,time,phase);
+ g.restore();
+ // Join the landing to both sides. Show more equipment as the dry dock grows.
+ poly([529,452,642,379,681,390,575,479],night?'#9c7951':'#ca9a5d');
+ for(let i=1;i<7;i++){
+  const u=i/7;
+  line(529+113*u,452-73*u,575+106*u,479-89*u,'#886341');
+ }
+ box(250,451,113,36,'#cf9b66');line(254,470,350,470,'#8e603b');
+ pier(88,441,215,41);
+ if(!yard){
+  crate(182,427,43);
+  for(const x of [136,261]){
+   box(x-6,423,12,42,'#90603b');box(x-10,427,20,7,'#e3bf89');
+  }
+ }else{
+  barrel(127,472);crate(243,430,39);
+  box(149,444,94,12,'#8c5634');
+  for(const x of [156,220])box(x,454,11,21,'#b4844d');
+  if(yard===1){
+   box(171,422,51,21,'#edae5d');line(171,431,222,431,ink,3);box(182,411,26,10,'#b08557');
+  }else{
+   const crane=yard===3;
+   box(168,426,75,20,crane?teal:'#aa663d');
+   box(173,415,58,14,'#885739');
+   box(186,389,34,40,'#9b7955');
+   for(const x of [192,214])line(x,397,x,417,'#e6b66d',4);
+   if(crane){
+    line(199,415,269,406,ink,15);line(199,415,269,406,'#e5a84c',9);
+    line(199,419,290,362,ink,18);line(199,419,290,362,'#b57240',11);
+    line(290,362,269,406,ink,3);
+    line(289,363,289,396,ink,3);
+    disc(290,362,10,gold);disc(290,362,5,ink);
+    const swing=Math.sin(t*2)*4;
+    g.beginPath();g.moveTo(289,396);g.quadraticCurveTo(300+swing,418,282+swing,411);
+    g.lineWidth=5;g.strokeStyle=ink;g.stroke();
+   }
+   disc(203,405,21,crane?teal:'#70482e',ink,3);
+   for(let i=0;i<6;i++)line(203,405,203+26*Math.cos(i*Math.PI/3+t*.3),405+26*Math.sin(i*Math.PI/3+t*.3),gold,5);
+   disc(203,405,7,gold);
+  }
+ }
+ pier(305,430,292,93);
+ for(const x of [322,571]){
+  box(x-6,397,12,71,'#885a3b');
+  box(x-10,411,20,12,'#ddb373');
+  if(yard>1||market>1)lantern(x,395);
+ }
+ // A ring buoy stays strapped to the pier just above the waterline.
+ g.save();g.translate(357,490);g.rotate(-.16);
+ for(const [w,c] of [[15,ink],[10,'#f8eaca']]){
+  g.beginPath();g.arc(0,0,20,0,Math.PI*2);g.strokeStyle=c;g.lineWidth=w;g.stroke();
+ }
+ g.lineCap='butt';g.strokeStyle='#c95439';g.lineWidth=10;
+ for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.arc(0,0,20,-.41,.41);g.stroke();}
+ g.restore();
+ if(typeof drawHero==='function'&&typeof menuLegRig==='function'){
+  const breath=Math.sin(t*1.55),look=Math.sin(t*.68);
+  const yaw=-.35+.24*look;
+  const hero={yaw,headYaw:yaw+.31*look,headTilt:.046*breath,turn:1,hip:-36,neck:-60+.4*breath,
+   head:[look,-75+.5*breath],lf:[6,0],lb:[-6,0],lean:0,activity:'stand',phase:t*.6};
+  const legs=menuLegRig(hero,yaw);
+  for(const [suffix,leg,sign] of [['f',legs[0],1],['b',legs[1],-1]]){
+   hero['l'+suffix]=leg.end;hero['k'+suffix]=leg.joint;hero['h'+suffix]=leg.root;
+   const shoulder=hero['s'+suffix]=[sign*8,hero.neck+4];
+   const arm=menuLimb(shoulder,[sign*15,-33+.5*breath],12,13,sign);
+   hero['a'+suffix]=arm.end;hero['e'+suffix]=arm.joint;
+  }
+  hero.legDepthF=legs[0].depth;hero.legDepthB=legs[1].depth;
+  const gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
+  oval(445,503,47,10,'#482d1d46');drawHero(g,445,499,1,t*.6,gear,1.5,0,0,hero,1);
+ }
+ if(typeof drawPet==='function'){
+  oval(538,503,35,7,'#482d1d46');
+  g.save();g.translate(539,501);g.scale(1.48,1.48);
+  drawPet(g,0,0,'dog',1,-1,0,{state:'up',menuTime:t,menuScene:true,menuHappy:phase==='ready'?.8:0});g.restore();
+ }
+ g.restore();
+}
+
 /* ===== menu-scene.js ===== */
 "use strict";
 // The camp uses the arena's own drawing functions. No game state, audio or timers.
@@ -13610,7 +14499,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  const ellipse=(x,y,rx,ry,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();};
  const shadow=(x,y,rx,ry)=>{g.save();g.globalAlpha=.07;ellipse(x-5,y+2,rx*1.2,ry*1.45,'#75674f');g.globalAlpha=.13;ellipse(x,y,rx,ry,'#75674f');g.restore();};
  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.strokeStyle='#66553d';g.lineWidth=3;g.beginPath();g.roundRect(x,y,w,h,9);g.fill();g.stroke();};
- if(campRewards.built)drawCampLandscape(g,campRewards,time);
+ if(campRewards.built||campRewards.sky)drawCampLandscape(g,campRewards,time);
  else ellipse(687,133,42,42,'#efd7aa');
  // Quiet arena scenery in the distance.
  g.strokeStyle='#decba6';g.lineWidth=2;
@@ -13678,7 +14567,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  drawMenuScorePlaque(g);
  if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
- if(campRewards.built)drawCampEvening(g,campRewards,time);
+ if(campRewards.built||campRewards.sky)drawCampEvening(g,campRewards,time);
  if(campRewards.built===9)drawCampTriumph(g,time,campRewards.sky);
  const hero=menuHeroPose(time,menuHeroSeed,reaction),gear={...MENU_HERO_GEAR,_campStyle:typeof campProfile==='undefined'?'classic':campProfile.style};
  const floor=440+80*hero.depth,scale=3+1.4*hero.depth;
@@ -14101,10 +14990,231 @@ function renderRunReceipt(root){
  if(hq)details.push(gameText('Штаб','HQ')+' +'+hq);
  if(spent)details.push(gameText('Караван','Caravan')+' −'+spent);
  if(bonus||contracts||spent)receipt.appendChild(campNode('small',details.join(' · ')));
+ const h=campProfile.harbour,trip=h?.voyage;
+ if(!P.testRun&&trip){
+  const status=voyagePhase(h)==='ready'?gameText('Сундук готов','Chest ready'):
+   voyageName(trip.route)+' '+trip.progress+'/'+voyageOffer(h,trip.route).goal;
+  receipt.appendChild(campNode('small',gameText('Гавань · ','Harbour · ')+status));
+ }
  if(!P.testRun&&P.trial==='normal'&&!paid.length){
   const next=contractBoard().find(o=>!o.done&&o.progress>0);
   if(next)root.appendChild(campNode('p',next.title+' · '+next.progress+'/'+next.target,'camp-explainer'));
  }
+}
+
+/* ===== harbour-ui.js ===== */
+"use strict";
+function voyageItem(n){return n?WARDROBE_ITEMS.find(item=>item.quest==='voyage'+n):null;}
+function harbourSiteAt(x,y){
+ if(x>=30&&x<336&&y>=72&&y<=534)return 'yard';
+ if(x>=336&&x<594&&y>=12&&y<=440)return 'beacon';
+ if(x>=594&&x<=878&&y>=95&&y<=506)return 'market';
+ if(x>=336&&x<594&&y>440&&y<567)return 'voyage';
+ return null;
+}
+function refreshHarbourDock(){
+ const button=document.getElementById('btnHarbour'),label=document.getElementById('harbourLabel');
+ if(!button||!label)return;
+ const h=campProfile.harbour,phase=voyagePhase(h),v=h.voyage;
+ let title=gameText('Гавань','Harbour');
+ if(phase==='ready')title=gameText('Сундук','Chest');
+ else if(v)title+=' '+v.progress+'/'+voyageOffer(h,v.route).goal;
+ label.textContent=title;button.classList.toggle('has-cargo',phase==='ready');
+ button.setAttribute('aria-label',phase==='ready'?gameText('Гавань · Забрать сундук','Harbour · Collect chest'):title);
+}
+function renderDistricts(state,control){
+ const nav=document.getElementById('campDistricts');if(!nav)return;
+ nav.setAttribute('aria-label',gameText('Район лагеря','Camp district'));
+ for(const [id,port,name,icon] of [
+  ['districtCamp',false,gameText('Лагерь','Camp'),'buildings'],
+  ['districtHarbour',true,gameText('Гавань','Harbour'),'harbour']]){
+  const b=control(id,'district-tab',port===state.port,()=>{
+   if(port===state.port)return;
+   beginCampBuilder(port?'harbour':'keep');renderCampPanel();resetCampScroll();
+   document.getElementById(id)?.focus({preventScroll:true});
+  });
+  const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');
+  b.appendChild(symbol);b.appendChild(campNode('span',name));nav.appendChild(b);
+ }
+}
+function drawHarbourIcon(g,id){
+ const {poly,line,box,disc}=campWorkshopTools(g);
+ const ink='#493b2b',cream='#fff0c8',ochre='#eba84a',sea='#417b7b';
+ g.lineCap='round';g.lineJoin='round';
+ if(id==='yard'){
+  line(20,5,20,29,ink,2.4);
+  poly([20,4,30,7,20,10],ochre,ink,1.8);
+  poly([17,9,17,24,4,24],cream,ink,2);
+  poly([23,12,23,24,35,24],sea,ink,2);
+  poly([3,27,37,27,30,34,10,34],ochre,ink,2);
+  for(const x of [13,20,27])disc(x,30.5,1.15,ink,null);
+ }else if(id==='beacon'){
+  poly([14,14,26,14,30,35,10,35],cream,ink,2);
+  poly([13.5,18,26.5,18,28,25,12,25],'#b95842',ink,1.5);
+  box(14,8,12,7,'#ffd965',ink,1,2);
+  poly([11,8,20,2,29,8],'#bc5d43',ink,2);
+  for(const x of [5,29])line(x,11,x+6,10,ochre,2.1);
+  line(11,15,29,15,ink,2.8);box(18,29,4,6,sea,ink,1,1.6);
+ }else{
+  box(7,15,26,19,cream,ink,1,2.3);box(11,22,9,7,'#855539',ink,1,1.6);
+  box(23,21,6,13,sea,ink,1,2);
+  poly([8,6,32,6,37,16,3,16],sea,ink,2);
+  for(let i=0;i<5;i++){
+   const x=3+i*6.8;box(x,14,6.8,5.5,i%2?cream:ochre,ink,2,1.4);
+   if(i%2)poly([8+4.8*i,7,8+4.8*(i+1),7,x+6.6,14,x,14],cream,null);
+  }
+ }
+}
+function harbourBenefit(control,id,lv,step,showRoutes){
+ const lighthouse=id==='beacon',yard=id==='yard',amount=HARBOUR_SITES[id].benefit;
+ const button=control('siteBenefit','site-benefit sea-perk',null,()=>showRoutes(true,lighthouse?step:undefined));
+ const icon=campNode('span',undefined,'camp-route-icon route-harbour');
+ const text=campNode('span',undefined,'site-perk-label');
+ const title=lighthouse?voyageName(step):yard?gameText('Длина рейса','Voyage length'):gameText('Детали за рейс','Voyage parts');
+ const sub=lighthouse?(lv===step?gameText('Все пути открыты','All routes open'):gameText('Новый маршрут','New route')):
+  yard?gameText('Меньше стадий','Fewer stages'):gameText('Бонус к добыче','Extra cargo');
+ text.appendChild(campNode('strong',title));text.appendChild(campNode('small',sub));
+ const numbers=campNode('span',undefined,'site-perk-values');
+ const value=n=>lighthouse?(n+1)+'/4':yard?(n?'−':'')+n*amount:(n?'+':'')+(n*amount)+'%';
+ if(lv!==step)numbers.appendChild(campNode('span',value(lv)+' →'));
+ numbers.appendChild(campNode('b',value(step)));button.appendChild(icon);button.appendChild(text);button.appendChild(numbers);
+ button.title=gameText('К рейсам','View voyages');
+ return button;
+}
+function renderHarbourStrip(view,state,control,showRoutes,redraw){
+ const h=campProfile.harbour,v=h.voyage,phase=voyagePhase(h),total=campDevelopment(campProfile);
+ const strip=campNode('div',undefined,'port-strip');view.appendChild(strip);
+ const button=control('siteVoyages','port-jump',null,()=>showRoutes(!state.routes));
+ const symbol=campNode('span',undefined,'camp-route-icon route-'+(state.routes?'buildings':'harbour'));
+ button.appendChild(symbol);
+ const title=state.routes?gameText('Постройки','Buildings'):phase==='ready'?gameText('Корабль вернулся','Ship returned'):
+  phase==='sailing'?voyageName(v.route):gameText('Морские рейсы','Sea voyages');
+ button.appendChild(campNode('span',title));
+ if(!state.routes&&v){
+  button.appendChild(campNode('b',phase==='ready'?gameText('Сундук','Chest'):v.progress+'/'+voyageOffer(h,v.route).goal));
+ }
+ if(!state.routes&&phase==='ready')button.classList.add('has-cargo');
+ strip.appendChild(button);
+ const sky=control('siteHarbourSky','port-light',null,()=>{
+  const next=(campProfile.sky+1)%(Math.min(2,Math.floor(total/3))+1);
+  if(setCampSky(next)){state.animation=null;menuScenePainted=false;}
+  refreshCampMenu();document.getElementById('siteHarbourSky')?.focus({preventScroll:true});
+ });
+ sky.disabled=total<3||campReadOnly||campSaveError;
+ sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/18'));
+ sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/18');
+ strip.appendChild(sky);
+}
+function drawSeaDestination(g,route){
+ const {disc,poly,line,box}=campWorkshopTools(g);
+ g.lineCap=g.lineJoin='round';g.save();g.scale(2,2);
+ const sky=['#f7d893','#ffc09a','#9ecddc','#393e69'][route];
+ const water=['#75b3ab','#4a989f','#588eae','#527595'][route];
+ disc(30,27,25,sky,'#735331',2);
+ g.save();g.clip();
+ disc(41,15,6.5,'#fff2b0',null);
+ if(route===3)disc(38,13,6,'#393e69',null);
+ box(2,30,56,24,water,null,0);
+ for(const [x,y,w] of [[4,37,10],[24,44,13],[37,39,12],[12,47,7],[20,35,5]])line(x,y,x+w,y,'#d7f0d7',1.8);
+ if(route===0){
+  poly([8,34,17,29,28,27,41,31,49,35],'#f6cf84','#695338',1.7);
+  line(23,29,28,14,'#885833',3);
+  for(const [x,y] of [[12,18],[18,10],[36,9],[43,19],[32,24]])
+   poly([28,15,(28+x)/2,Math.min(12,y-3),x,y],'#557855','#405441',1.8);
+ }else if(route===1){
+  poly([4,31,15,19,25,30,38,25,54,33],'#85695e','#60514c',1.5);
+  for(const [x,y,u,w] of [[29,36,29,14],[29,27,20,22],[20,22,20,15],[29,32,39,25],[39,25,39,18],[39,23,45,20]]){
+   line(x,y,u,w,'#803e32',5.3);line(x,y,u,w,'#fb8256',2.4);
+  }
+ }else if(route===2){
+  poly([3,32,17,12,24,23,32,7,45,27,53,18,60,32],'#48677c','#405469',1.7);
+  poly([24,23,32,7,41,21,34,18,32,23,29,19],'#f4fcff',null);
+  poly([4,33,16,24,24,35,13,39],'#f1ffff','#759baa',1.6);
+ }else{
+  poly([7,34,22,28,42,30,53,36],'#93806d','#59453b',1.6);
+  poly([12,16,23,21,29,9,36,21,46,16,41,32,17,32],'#f6c451','#714429',2.1);
+  poly([26,24,29,20,33,24,29,28],'#bd5e42','#8a4929',1.4);
+ }
+ g.restore();g.restore();
+}
+function seaRewardIcon(item){
+ const image=campNode('canvas');image.width=image.height=88;image.setAttribute('aria-hidden','true');
+ drawWardrobeIcon(image.getContext('2d'),item.slot,item.id,44,44,78);
+ return image;
+}
+function stageLabel(n){
+ const unit=n===1?'стадия':n>=2&&n<=4?'стадии':'стадий';
+ return gameText(n+' '+unit,n+' stages');
+}
+function renderSeaRoutes(tools,state,control,redraw,select,showRoutes){
+ const h=campProfile.harbour,trip=h.voyage,phase=voyagePhase(h),receipt=state.receipt;
+ const route=trip?.route??state.route,offer=voyageOffer(h,route),item=voyageItem(route);
+ const first=receipt?receipt.first:!h.claimed.includes(route);
+ const heading=campNode('div',undefined,'sea-routes');tools.appendChild(heading);
+ for(let i=0;i<SEA_ROUTES.length;i++){
+  const locked=i>h.levels.beacon,done=h.claimed.includes(i);
+  const b=control('voyage-'+i,'sea-route',i===route,()=>{
+   if(trip||i===state.route&&!receipt)return;
+   state.route=i;state.receipt=null;redraw('voyage-'+i);
+  });
+  const img=campNode('canvas');img.width=120;img.height=108;img.setAttribute('aria-hidden','true');drawSeaDestination(img.getContext('2d'),i);
+  b.appendChild(img);b.disabled=!!trip;
+  b.appendChild(campNode('span',gameText(...[['Бухта','Bay'],['Рифы','Reefs'],['Фьорд','Fjord'],['Корона','Crown']][i])));
+  if(locked||done)b.appendChild(campNode('i',locked?['','I','II','III'][i]:'✓',locked?'sea-locked':'sea-earned'));
+  b.setAttribute('aria-label',voyageName(i)+(locked?' · '+gameText('Маяк ','Lighthouse ')+i:done?gameText(' · Получено',' · Claimed'):''));
+  heading.appendChild(b);
+ }
+ const ticket=campNode('div',undefined,'sea-ticket');ticket.setAttribute('aria-live','polite');tools.appendChild(ticket);
+ const line=campNode('div',undefined,'sea-line');ticket.appendChild(line);
+ const title=receipt?gameText('Груз получен','Cargo received'):voyageName(route);
+ line.appendChild(campNode('strong',title));
+ line.appendChild(createPartsBadge(receipt?receipt.amount:offer.parts,true));
+ const goal=trip?trip.progress+'/'+offer.goal:stageLabel(offer.goal);
+ if(!receipt){
+  const progress=campNode('div',undefined,'sea-progress');
+  if(trip){
+   const meter=campNode('progress');meter.value=trip.progress;meter.max=offer.goal;meter.setAttribute('aria-label',voyageName(route));progress.appendChild(meter);
+   progress.appendChild(campNode('span',gameText('Пройдено стадий ','Stages cleared ')+goal));
+  }else progress.appendChild(campNode('span',goal+gameText(' · за один или несколько забегов',' · across one or more runs')));
+  ticket.appendChild(progress);
+ }
+ if(item&&(!receipt||first)){
+  const row=campNode('div',undefined,'sea-loot');row.appendChild(seaRewardIcon(item));
+  row.appendChild(campNode('span',(first?'':'✓ ')+wardrobeName(item)));ticket.appendChild(row);
+ }else if(receipt){
+  ticket.appendChild(campNode('small',gameText('Детали доставлены в лагерь','Parts delivered to camp')));
+ }
+ let text,action;
+ if(receipt){
+  text=item&&first?gameText('Примерить','Try on'):gameText('Новый рейс','New voyage');
+  action=item&&first?()=>openCampPanel('campShop',route):()=>showRoutes(true,route);
+ }else if(!offer.open){
+  text=gameText('Улучшить маяк','Upgrade lighthouse')+' · '+['','I','II','III'][route];
+  action=()=>select('beacon');
+ }else if(phase==='ready'){
+  text=gameText('Забрать сундук','Collect chest');
+  action=()=>{
+   const reward=collectVoyage(trip);
+   if(reward){state.receipt=reward;state.route=reward.route;state.lockUntil=performance.now()+400;SFX.chest?.();}
+   refreshCampMenu();document.getElementById('voyageAction')?.focus({preventScroll:true});
+  };
+ }else if(trip){
+  text=gameText('Вернуться в лагерь','Back to camp');action=closeCampPanel;
+ }else{
+  text=gameText('Отправить корабль','Set sail');
+  action=()=>{
+   if(dispatchVoyage(route)){
+    state.departedAt=state.time;state.lockUntil=performance.now()+400;SFX.build?.();
+   }
+   refreshCampMenu();document.getElementById('voyageAction')?.focus({preventScroll:true});
+  };
+ }
+ const b=control('voyageAction','site-buy',null,()=>{
+  if(performance.now()>=state.lockUntil)action();
+ });
+ b.textContent=text;b.disabled=(!trip&&offer.open&&!receipt||phase==='ready')&&(campReadOnly||campSaveError);
+ if(trip&&phase==='sailing')b.classList.add('at-sea');
+ ticket.appendChild(b);
 }
 
 /* ===== camp-builder.js ===== */
@@ -14118,17 +15228,22 @@ function campBuildingAt(x,y){
 }
 function campBuilderVisible(){return !!campBuilder&&campPanelActive&&campActiveSection==='campBuildings';}
 function beginCampBuilder(id){
- const levels=campProfile.buildings;
- if(!Object.hasOwn(CAMP_BUILDINGS,id)){
-  const order=['keep','armoury','forge'];
-  id=order.find(k=>CAMP_BUILDINGS[k].costs[levels[k]]<=campProfile.parts)||order.find(k=>levels[k]<3)||'keep';
+ const port=id==='harbour'||Object.hasOwn(HARBOUR_SITES,id);
+ const sites=port?HARBOUR_SITES:CAMP_BUILDINGS;
+ const levels=port?campProfile.harbour.levels:campProfile.buildings;
+ const sailing=port&&id==='harbour'&&!!campProfile.harbour.voyage;
+ if(!Object.hasOwn(sites,id)){
+  const order=port?['yard','beacon','market']:['keep','armoury','forge'];
+  id=order.find(k=>sites[k].costs[levels[k]]<=campProfile.parts)||order.find(k=>levels[k]<3)||order[0];
  }
- campBuilder={id,preview:false,canvas:null,animation:null,last:-Infinity,time:0,lockUntil:0};
+ campBuilder={id,port,routes:sailing,route:campProfile.harbour.voyage?.route??campProfile.harbour.levels.beacon,
+  preview:false,canvas:null,animation:null,last:-Infinity,time:0,lockUntil:0};
 }
 function endCampBuilder(){campBuilder=null;menuScenePainted=false;}
 function drawBuildingIcon(g,id){
  g.save();g.scale(2,2);g.strokeStyle='#493622';g.lineWidth=2;g.lineJoin='round';g.lineCap='round';
- if(id==='keep'){
+ if(typeof HARBOUR_SITES!=='undefined'&&Object.hasOwn(HARBOUR_SITES,id))drawHarbourIcon(g,id);
+ else if(id==='keep'){
   g.fillStyle='#c9a270';g.fillRect(6,15,28,18);g.strokeRect(6,15,28,18);
   for(const x of [3,26])spoly(g,[[x,32],[x,9],[x+3,9],[x+3,13],[x+8,13],[x+8,9],[x+11,9],[x+11,32]],'#e3c18c');
   g.beginPath();g.moveTo(16,33);g.lineTo(16,26);g.arc(20,26,4,Math.PI,0);g.lineTo(24,33);g.fillStyle='#76533c';g.fill();g.stroke();
@@ -14192,9 +15307,11 @@ function buildingBenefitRow(control,id,level,step){
  return button;
 }
 function renderCampBuilder(content){
- const state=campBuilder,id=state.id,building=CAMP_BUILDINGS[id],levels=campProfile.buildings;
- const total=campBuilt(levels),lv=levels[id],cost=building.costs[lv],max=lv===3;
+ const state=campBuilder,id=state.id,port=state.port;
+ const sites=port?HARBOUR_SITES:CAMP_BUILDINGS,levels=port?campProfile.harbour.levels:campProfile.buildings;
+ const building=sites[id],total=campDevelopment(campProfile),lv=levels[id],cost=building.costs[lv],max=lv===building.costs.length;
  const parent=campNode('div',undefined,'site-plan');content.appendChild(parent);
+ if(port)parent.classList.add('port-plan');
  const redraw=focus=>{renderCampPanel();document.getElementById(focus)?.focus({preventScroll:true});};
  const control=(name,cls,pressed,action)=>{
   const b=campNode('button',undefined,cls);b.id=name;b.type='button';
@@ -14206,19 +15323,29 @@ function renderCampBuilder(content){
   return b;
  };
  const select=k=>{
-  if(k===state.id)return;
-  state.id=k;state.preview=false;state.animation=null;redraw('site-'+k);
+  if(k===state.id&&!state.routes)return;
+  state.id=k;state.preview=false;state.animation=null;state.routes=false;state.receipt=null;redraw('site-'+k);
  };
+ const showRoutes=(active,route)=>{
+  state.routes=active;state.preview=false;state.animation=null;state.receipt=null;
+  const trip=campProfile.harbour.voyage;
+  state.route=trip?.route??route??state.route;
+  redraw(active?(trip?'voyageAction':'voyage-'+state.route):'site-'+state.id);
+ };
+ renderDistricts(state,control);
  const view=campNode('div',undefined,'site-view');parent.appendChild(view);
  const image=campNode('canvas');image.width=900;image.height=620;image.id='siteScene';state.canvas=image;
  image.setAttribute('aria-hidden','true');view.appendChild(image);
  image.onclick=e=>{
   if(!campBuilderVisible()||state.canvas!==image||Playables.blocked)return;
-  const p=menuPoint(e,image.getBoundingClientRect()),key=campBuildingAt(p.x,p.y);
+  const p=menuPoint(e,image.getBoundingClientRect()),key=port?harbourSiteAt(p.x,p.y):campBuildingAt(p.x,p.y);
+  if(key==='voyage'){showRoutes(true);return;}
   if(key)select(key);
  };
+ if(port)renderHarbourStrip(view,state,control,showRoutes,redraw);
+ else{
  const strip=campNode('div',undefined,'site-skies');view.appendChild(strip);
- const count=campNode('span',total+'/9','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/9');strip.appendChild(count);
+ const count=campNode('span',total+'/18','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/18');strip.appendChild(count);
  CAMP_SKIES.forEach((names,i)=>{
   const locked=i*3>total,label=gameText(...names);
   const b=control('siteSky-'+i,'site-sky',i===campProfile.sky,()=>{
@@ -14232,10 +15359,15 @@ function renderCampBuilder(content){
   if(locked)b.appendChild(campNode('small',String(i*3),'site-lock'));
   strip.appendChild(b);
  });
+ }
  const tools=campNode('div',undefined,'site-tools');parent.appendChild(tools);
+ if(port&&state.routes){
+  renderSeaRoutes(tools,state,control,redraw,select,showRoutes);
+  state.last=-Infinity;tickCampBuilder(performance.now(),true);return;
+ }
  const options=campNode('div',undefined,'site-options');tools.appendChild(options);
  options.setAttribute('role','group');options.setAttribute('aria-label',gameText('Выбери постройку','Select a building'));
- for(const [key,def] of Object.entries(CAMP_BUILDINGS)){
+ for(const [key,def] of Object.entries(sites)){
   const b=control('site-'+key,'site-choice',key===id,()=>select(key));
   const icon=campNode('canvas');icon.width=icon.height=80;icon.setAttribute('aria-hidden','true');
   drawBuildingIcon(icon.getContext('2d'),key);b.appendChild(icon);b.appendChild(campNode('strong',gameText(...def.name)));
@@ -14248,7 +15380,7 @@ function renderCampBuilder(content){
  const step=lv+(max?0:1),name=gameText(...building.tiers[step]);
  info.appendChild(campNode('small',max?gameText('Высший уровень','Max level'):gameText('Уровень ','Level ')+lv+' → '+step));
  info.appendChild(campNode('strong',name));
- const perk=buildingBenefitRow(control,id,lv,step);
+ const perk=port?harbourBenefit(control,id,lv,step,showRoutes):buildingBenefitRow(control,id,lv,step);
  if(!max){
   const compare=campNode('div',undefined,'site-compare');compare.setAttribute('role','group');
   for(const [key,preview,label] of [['siteNow',false,gameText('Сейчас','Now')],['siteCompare',true,gameText('После','After')]]){
@@ -14266,10 +15398,11 @@ function renderCampBuilder(content){
   const buy=control('siteBuy','site-buy',null,()=>{
    const now=performance.now();if(now<state.lockUntil)return;
    const before=document.createElement('canvas');before.width=900;before.height=620;
-   if(!builderReducedMotion())paintArenaCamp(before.getContext('2d'),900,620,state.time,campProfile);
+   if(!builderReducedMotion())paintBuildingView(before.getContext('2d'),state,false);
    if(!buyCampBuilding(id,lv)){refreshCampMenu();return;}
+   if(id==='beacon')state.route=lv+1;
    state.lockUntil=now+880;state.preview=false;menuScenePainted=false;
-   state.animation={before,start:now,level:lv+1,id,title:name};
+   state.animation={before,start:now,level:lv+1,id,title:name,unlocked:total+1};
    if(typeof SFX!=='undefined')SFX.build?.();
    refreshCampMenu();document.getElementById('site-'+id)?.focus({preventScroll:true});
   });
@@ -14280,24 +15413,44 @@ function renderCampBuilder(content){
  }else{
   order.appendChild(campNode('span','✓ III','site-complete'));
   order.appendChild(perk);
-  const done=control('siteDone','site-buy',null,closeCampPanel);done.textContent=gameText('В лагерь','Return to camp');order.appendChild(done);
+  const done=control('siteDone','site-buy',null,port?()=>showRoutes(true):closeCampPanel);
+  done.textContent=port?gameText('К рейсам','Voyages'):gameText('В лагерь','Return to camp');order.appendChild(done);
  }
  state.last=-Infinity;tickCampBuilder(performance.now(),true);
+}
+function paintBuildingView(g,state,preview){
+ const {time,id,port}=state;
+ if(port){
+  const h=campProfile.harbour,shown=preview?upgradeHarbour(h,id):h;
+  const sketch=g.vackyStableSketch;g.vackyStableSketch=true;
+  g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,900,620);
+  g.lineJoin=g.lineCap='round';
+  const trip=shown.voyage;
+  const sailed=trip?trip.progress/voyageOffer(shown,trip.route).goal:0;
+  const launch=state.departedAt===undefined||builderReducedMotion()?1:Math.min(1,(time-state.departedAt)/1.65);
+  const distance=(.62+.38*sailed)*launch*launch*(3-2*launch);
+  drawHarbourScene(g,shown.levels,campProfile.sky,time,voyagePhase(shown),distance);
+  g.restore();g.vackyStableSketch=sketch;
+ }else{
+  const levels=campProfile.buildings;
+  const site=preview?{...campProfile,buildings:{...levels,[id]:levels[id]+1}}:campProfile;
+  paintArenaCamp(g,900,620,time,site);
+ }
 }
 function tickCampBuilder(now,force=false){
  const state=campBuilder;
  if(!state?.canvas||!campBuilderVisible()||Playables.blocked)return;
  const reduced=builderReducedMotion(),a=state.animation;
- if(!force&&((reduced&&!a)||now-state.last<(a?32:55)))return;
+ // A save can block the forced first paint. Even a still scene needs that frame on resume.
+ if(!force&&Number.isFinite(state.last)&&((reduced&&!a)||now-state.last<(a?32:55)))return;
  if(Number.isFinite(state.last)&&!reduced)state.time+=Math.min(.1,Math.max(0,now-state.last)/1000);
  state.last=now;
- const g=state.canvas.getContext('2d'),id=state.id,levels=campProfile.buildings;
- const site=state.preview?{...campProfile,buildings:{...levels,[id]:Math.min(3,levels[id]+1)}}:campProfile;
- paintArenaCamp(g,900,620,state.time,site);
+ const g=state.canvas.getContext('2d');
+ paintBuildingView(g,state,state.preview);
  if(!a)return;
  const age=Math.max(0,now-a.start);
  if(age>=1900){state.animation=null;return;}
- const x=CAMP_BUILDINGS[a.id].x,u=Math.min(1,age/800);
+ const x=(state.port?HARBOUR_SITES:CAMP_BUILDINGS)[a.id].x,u=Math.min(1,age/800);
  g.save();g.lineCap='round';
  if(!reduced&&u<1){
   const y=585-585*(1-(1-u)**2);
@@ -14312,8 +15465,10 @@ function tickCampBuilder(now,force=false){
  }
  if(u>.4||reduced){
   g.globalAlpha=reduced?1:Math.min(1,(age-320)/140,(1900-age)/320);
-  const total=campBuilt(levels);
-  const label=total===9?gameText('Лагерь полностью улучшен','Camp fully upgraded'):
+  const total=a.unlocked;
+  const full=state.port?harbourBuilt(campProfile.harbour)===9:campBuilt(campProfile.buildings)===9;
+  const label=total===18?gameText('Все постройки улучшены','All buildings upgraded'):
+   full?(state.port?gameText('Гавань полностью улучшена','Harbour fully upgraded'):gameText('Лагерь полностью улучшен','Camp fully upgraded')):
    total===3||total===6?gameText('Открыто','Unlocked')+' · '+gameText(...CAMP_SKIES[total/3]):a.title+'  ✓';
   g.font='800 31px system-ui';g.textAlign='center';g.textBaseline='middle';
   const w=Math.min(810,g.measureText(label).width+62);
@@ -14480,6 +15635,7 @@ function refreshCampMenu(){
  document.getElementById('campMenuLabel').textContent=campText('tasks');
  const buildLabel=document.getElementById('campBuildLabel');
  if(buildLabel)buildLabel.textContent=gameText('Постройки','Buildings');
+ if(typeof refreshHarbourDock==='function')refreshHarbourDock();
  const complete=CAMP_GOALS.every(g=>campUnlocked(g.id));
  document.getElementById('campDockTitle').textContent=campText(complete?'champion':'title');
  document.getElementById('campDock').classList.toggle('is-complete',complete);
@@ -14507,6 +15663,13 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(campPanelActive&&campActiveSection==='campBuildings')endCampBuilder();
  campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
+ if(section==='campShop'&&Number.isInteger(arsenalView)&&campProfile.harbour?.claimed.includes(arsenalView)){
+  const item=voyageItem(arsenalView);
+  if(item){
+   wardrobeSlot=item.slot;wardrobeSource='quest';
+   wardrobeDraft={...campProfile.wardrobe.look,cape:campProfile.style,[item.slot]:item.id};
+  }
+ }
  if(campRangeOpen()&&typeof leaveCampRange==='function')leaveCampRange();
  campArsenalView=section==='campEquipment'&&['range','roles'].includes(arsenalView)?arsenalView:'weapons';
  if(typeof campGoalView!=='undefined')campGoalView=section==='campGoals'&&arsenalView==='contracts'?'contracts':'journal';
@@ -14568,6 +15731,8 @@ function renderCampPanel(){
  const panel=document.getElementById('campPanel'),scroll=panel?.scrollTop||0,pageScroll=document.getElementById('campPageScroll')?.scrollTop||0;
  const focusedId=document.getElementById('campContent').contains(document.activeElement)?document.activeElement.id:null;
  const building=campActiveSection==='campBuildings';
+ const districts=document.getElementById('campDistricts');
+ if(districts){districts.hidden=!building;districts.replaceChildren();}
  const [,sectionLabel,route]=building?['campBuildings','buildings','buildings']:CAMP_SECTIONS.find(([id])=>id===campActiveSection);
  document.getElementById('campTitle').textContent=building?gameText('Постройки','Buildings'):campText(sectionLabel);
  const funds=document.getElementById('campBuildingFunds');
@@ -14754,6 +15919,7 @@ function initCampUI(){
  },true);
  document.getElementById('btnCamp').onclick=()=>openCampPanel('campGoals');
  const buildings=document.getElementById('btnCampBuild');if(buildings)buildings.onclick=()=>openCampPanel('campBuildings');
+ const harbour=document.getElementById('btnHarbour');if(harbour)harbour.onclick=()=>openCampPanel('campBuildings','harbour');
  document.getElementById('btnCampEquipment').onclick=()=>openCampPanel('campEquipment');
  const shop=document.getElementById('campShopLaunch');if(shop)shop.onclick=()=>openCampPanel('campShop');
  document.getElementById('btnCampTrials').onclick=()=>openCampPanel('campTrials');
@@ -15713,7 +16879,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{
@@ -15786,6 +16952,12 @@ function initAdminUI(){
   const next=campDraft||campProfile,ok=saveCamp({...next,parts:Math.min(1e9,next.parts+600)});
   if(ok)refreshCampMenu();return ok;
  },true)).id='adminBuildingParts';
+ button(grid,'Гавань · вернуть корабль',()=>runSaveAction(()=>{
+  const next=JSON.parse(JSON.stringify(campProfile));
+  progressVoyage(next.harbour,20);
+  if(!saveCamp(next))return false;
+  refreshCampMenu();return true;
+ }),()=>!!campProfile.harbour?.voyage&&canChangeCampSite()&&voyagePhase(campProfile.harbour)==='sailing').id='adminVoyageReturn';
  button(grid,'Выполнить следующее задание → лагерь',adminNextCampGoal,()=>!!campNextGoal());
  adminNodes.reset=button(grid,'Сбросить все задания лагеря',()=>{
   if(!adminResetArmed){adminResetArmed=true;return true;}

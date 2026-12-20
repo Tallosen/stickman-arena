@@ -542,6 +542,31 @@ function drawWardrobeHead(g,id,side=0,rear=0){
     g.quadraticCurveTo(-1,-14,-6,-5);g.closePath();g.fillStyle='#b35344';g.fill();g.stroke();
     g.strokeStyle='#f0bd83';g.lineWidth=1.05;sline(g,-14,-16,-7,-7);
     g.strokeStyle='#56402e';scircle(g,-6.5,-5.5,1.65,'#d7ad64');
+  }else if(id==='bicorne'){
+    // Two long swept points and a raised fore-and-aft crown. The cockade
+    // follows the brow as the hero turns away from the viewer.
+    g.scale(1-Math.abs(side)*.1,1);
+    g.beginPath();g.moveTo(-7,-12);
+    g.quadraticCurveTo(-11,-15,-13,-23);
+    g.lineTo(-8,-20);g.lineTo(-9,-23);
+    g.quadraticCurveTo(-2,-20,-3,-13);g.closePath();
+    g.fillStyle='#387ea6';g.fill();g.stroke();
+    g.lineWidth=1;g.strokeStyle='#a5deee';sline(g,-10.3,-20,-5.7,-14);
+    g.lineWidth=1.4;g.strokeStyle=INK;
+    g.beginPath();g.moveTo(-16,-7);
+    g.bezierCurveTo(-10,-8,-10,-16,-4,-16.5);g.lineTo(3,-16.5);
+    g.bezierCurveTo(10,-16,10,-8,16,-7);
+    g.lineTo(15,-4.5);g.quadraticCurveTo(0,-2.8,-15,-4.5);g.closePath();
+    g.fillStyle='#293e54';g.fill();g.stroke();
+    g.lineWidth=1.3;g.strokeStyle='#e6b559';
+    g.beginPath();g.moveTo(-12.2,-7.2);
+    g.bezierCurveTo(-9,-9,-8,-15,-4,-15);g.lineTo(3,-15);
+    g.bezierCurveTo(8,-15,9,-9,12.2,-7.2);g.stroke();
+    g.lineWidth=.85;g.strokeStyle='#ffe29a';sline(g,-14,-5.8,14,-5.8);
+    g.save();g.globalAlpha*=1-rear;g.translate(-3+side*2,-10);
+    g.lineWidth=.9;g.strokeStyle=INK;
+    spoly(g,[[-2,-3],[2,-3],[1.3,1],[-1.3,1]],'#efd58d');
+    scircle(g,0,1.3,2.4,'#e8ae43');scircle(g,0,1.3,.96,'#659fb6');g.restore();
   }else if(id==='tricorn'){
     spoly(g,[[-9,-7],[-7,-14],[0,-17],[7,-14],[10,-7]],'#425766');
     g.beginPath();g.moveTo(-14,-10);g.quadraticCurveTo(-8,-10,-4,-7);
@@ -595,6 +620,18 @@ function drawWardrobeScarf(g,id,wind=0,rear=0){
     spoly(g,[[-1,1],[4,2],[5,11],[1,9],[-2,11]],'#a54959');
     spoly(g,[[0,0],[-7,-3],[-7,4],[-1,3],[1,3],[7,5],[8,-2],[2,-.5]],'#c97780');
     g.lineWidth=.9;spoly(g,[[-1.8,-.4],[2,-.3],[1.6,3],[-1.7,3]],'#e4b974');g.restore();
+  }else if(id==='storm'){
+    // Waxed canvas collar with a high turned edge and a brass toggle.
+    const tip=wind*.33;
+    spoly(g,[[-8,-2],[7,-2],[13,1],[15,6+tip],[8,5],[1,9],[-8,5],[-15,7+tip],[-13,1]],'#304962');
+    g.strokeStyle='#dda94e';g.lineWidth=1.15;
+    for(const dir of [-1,1])sline(g,dir*8,3,dir*13,4+tip);
+    g.strokeStyle=INK;g.lineWidth=1.2;
+    spoly(g,[[-11,-6+tip],[-5,-4],[0,-1],[6,-4],[11,-6+tip],[9,.4],[1,6],[-8,1]],'#4d83a2');
+    g.beginPath();g.moveTo(-9,-4+tip);g.lineTo(0,1.1);g.lineTo(9,-4+tip);
+    g.strokeStyle='#caebed';g.lineWidth=1.25;g.stroke();
+    g.globalAlpha*=1-rear;g.strokeStyle=INK;g.lineWidth=.9;
+    spoly(g,[[-3,1.5],[3,1.5],[2,4.2],[-2,4.2]],'#f6c867');
   }else if(id==='fur'){
     spoly(g,[[-5,-3],[-9,-2],[-12,0],[-10,1],[-13,4],[-9,4],[-10,7],[-5,5],[-4,8],[0,6],[3,8],[5,4],[9,6],[8,3],[12,3],[10,0],[6,-3],[3,-1],[-1,0]],'#a0b7bc');
     g.strokeStyle='#e2e8de';g.lineWidth=1.35;sline(g,-7,0,-8,2.5);sline(g,4,.2,6,1.8);
@@ -610,6 +647,18 @@ function drawWardrobeEmblem(g,id){
   }else if(id==='bolt'){
     spoly(g,[[-4.5,-3.8],[0,-5],[4.5,-3.8],[4,2],[0,5.4],[-4,2]],'#447b7a');
     g.fillStyle='#ffcf70';g.beginPath();g.moveTo(.4,-3.7);g.lineTo(-2,1);g.lineTo(.1,.8);g.lineTo(-.6,3.9);g.lineTo(2.9,-1);g.lineTo(.9,-.9);g.closePath();g.fill();
+  }else if(id==='wheel'){
+    // Eight gold grips with a darker edge keep the rim distinct on armour.
+    g.lineWidth=1.1;scircle(g,0,0,4.6,'#24445c');
+    for(const [color,width] of [[INK,2.15],['#f5c769',1.05]]){
+      g.strokeStyle=color;g.lineWidth=width;g.beginPath();
+      g.moveTo(0,-5.8);g.lineTo(0,5.8);g.moveTo(-5.8,0);g.lineTo(5.8,0);
+      g.moveTo(-4.1,-4.1);g.lineTo(4.1,4.1);g.moveTo(-4.1,4.1);g.lineTo(4.1,-4.1);
+      g.stroke();
+    }
+    g.lineWidth=1.1;g.strokeStyle='#e9ac45';
+    g.beginPath();g.arc(0,0,3.8,0,2*Math.PI);g.stroke();
+    g.lineWidth=.8;g.strokeStyle=INK;scircle(g,0,0,1.55,'#ffecaa');
   }else if(id==='anchor'){
     g.lineJoin='round';
     scircle(g,0,-4,1.65,'#dcb36e');
@@ -648,7 +697,7 @@ function drawWardrobeEmblem(g,id){
 function drawWardrobeIcon(g,slot,id,x,y,size){
   g.save();g.translate(x,y);g.lineJoin='round';g.lineCap='round';
   if(!id){g.strokeStyle='#a18f74';g.lineWidth=size*.065;sline(g,-size*.16,0,size*.16,0);}
-  else if(slot==='head'){g.scale(size/36,size/36);g.translate(id==='plume'?4:0,id==='laurel'?7:10);drawWardrobeHead(g,id);}
+  else if(slot==='head'){g.scale(size/36,size/36);g.translate(id==='plume'?4:0,id==='laurel'?7:id==='bicorne'?13:10);drawWardrobeHead(g,id);}
   else if(slot==='scarf'){g.scale(size/35,size/35);g.translate(id==='ribbon'?5:0,-3);drawWardrobeScarf(g,id);}
   else if(slot==='emblem'){g.scale(size/15,size/15);drawWardrobeEmblem(g,id);}
   g.restore();
@@ -852,7 +901,11 @@ function drawHero(g, x, y, face, phase, gear, sc, aim, muzzle, pose, bold) {
       g.globalAlpha*=1-Math.min(1,rear/.65);
       g.strokeStyle='#74634b';g.lineWidth=1.2;
       if(!gear.jacket){sline(g,-3,2,offset,depth-2);sline(g,3,2,offset,depth-2);}
-      g.translate(offset,depth);drawWardrobeEmblem(g,look.emblem);
+      // On armour the wheel doubles as a belt buckle below the gauntlets.
+      if(gear.jacket&&look.emblem==='wheel'){
+        g.translate(0,Q.hip-Q.neck-2);g.scale(.79,.79);
+      }else g.translate(offset,depth);
+      drawWardrobeEmblem(g,look.emblem);
     }
     g.restore();
   }
