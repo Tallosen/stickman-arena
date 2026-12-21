@@ -140,6 +140,7 @@ function blankCamp(){
   contracts:emptyContracts(),role:'standard',
   buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
   harbour:typeof newHarbour==='function'?newHarbour():undefined,
+  fishing:typeof newFishing==='function'?newFishing():undefined,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -174,6 +175,7 @@ function loadCamp(){
   }
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
   if(typeof readHarbour==='function')p.harbour=readHarbour(s.harbour);
+  if(typeof readFishing==='function')p.fishing=readFishing(s.fishing,p);
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
   if(s.rangeClaim!=null){
    const {day,paid}=s.rangeClaim;

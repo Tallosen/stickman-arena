@@ -894,6 +894,88 @@
  #start p[data-i18n=tagline]{display:none}
  #start #menuScene{max-height:32dvh}
 }
+.route-fish{background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M7 12Q15 1 23 12Q16 23 7 12L2 17V7ZM16 7Q13 12 16 17'/%3E%3Ccircle cx='18.5' cy='11' r='.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+#districtFishing[aria-pressed=true]{background:#246858}
+.fish-plan{--sea:#235950;--deep:#1b4848}
+.fish-view{border-color:#936b42;background:#254e52}
+#campPanel #fishScene{display:block;width:100%;height:auto;max-height:clamp(146px,100dvh - 398px,39dvh);object-fit:contain;background:#254e52}
+.fish-picker{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;background:linear-gradient(115deg,#24484c,#266566);border-top:2px solid #e4b464;direction:ltr}
+.fish-picker strong{text-align:center;color:#fff4d5;font:800 15px/1.1 system-ui;display:grid;gap:6px;justify-content:center}
+.fish-step,.fish-nav button,.fish-card,.fish-peek{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;touch-action:manipulation;min-width:0}
+.fish-step{font:700 29px/1 system-ui;color:#fff0c4;background:#ffffff09;border:0;border-inline:1px solid #ffffff27}
+.fish-step:disabled,.fish-nav button:disabled{opacity:.68}
+.fish-dots{display:flex;gap:4px;justify-content:center}
+.fish-dots i{width:7px;height:5px;border-radius:4px;background:#12373c;border:1px solid #597b78}
+.fish-dots i.open{background:#ffefd2}.fish-dots i.active{width:17px;background:#ffca65;border-color:#ffc462}
+.fish-nav{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:3px;background:#e7d8b8;border:1px solid #cfb78b;border-radius:13px}
+.fish-nav button,.fish-peek{border:1px solid transparent;color:#67492b;background:none;font:750 13px/1 system-ui;padding:3px;border-radius:10px}
+.fish-nav button[aria-pressed=true],.fish-peek[aria-pressed=true]{background:var(--sea);box-shadow:0 2px 2px #44342136;color:#fff8df}
+.fish-nav button:not(:disabled):active,.fish-step:not(:disabled):active{background:#bd9452}
+.fish-ticket{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;min-height:207px;background:linear-gradient(#fffaf0,#fbefd4);border:1px solid #c5a16e;border-radius:15px;padding:11px 12px 14px}
+.fish-ticket .site-buy{width:100%;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.fish-ticket .site-buy:active{transform:translateY(2px);box-shadow:none}
+.fish-ticket .at-sea{background:linear-gradient(#346c6b,#215452);border-color:#254843;box-shadow:0 3px 0 #17383b}
+.fish-line,.fish-fact,.fish-caught{display:flex;justify-content:space-between;align-items:center;color:#483723;gap:6px;min-width:0;font:750 13px/1.16 system-ui;font-variant-numeric:tabular-nums}
+.fish-line strong{margin-inline-end:auto;font:820 16px/1.14 system-ui}
+.fish-line progress{accent-color:#348775;min-width:50px;width:40%;height:19px}
+.fish-line b,.fish-caught span,.fish-fact span{color:var(--sea);white-space:nowrap}
+.fish-hint{font:620 12px/1.27 system-ui;text-align:center;color:#735534}
+.fish-fact{font-size:12px}.fish-fact strong{font-weight:620}
+.fish-caught{font-size:14px}.fish-caught canvas{width:22%;height:auto}
+.fish-track{position:relative;direction:ltr;background:#b9d1c8;height:58px;border:2px solid #44675c;border-radius:11px;margin:3px 2px;box-shadow:inset 0 3px 0 #0001}
+.fish-lanes{display:grid;grid-template-columns:47fr 33fr 20fr;border-radius:9px;overflow:hidden;height:100%}
+.fish-lanes canvas{height:100%;width:100%;object-fit:contain;min-width:0;min-height:0;background:#cbe1c8;padding:4px}
+.fish-lanes canvas:nth-child(2){background:#a7d6df;border-left:2px solid #47685d}
+.fish-lanes canvas:last-child{background:#f7d17f;border-left:2px solid #806735}
+.fish-pin{position:absolute;top:-3px;bottom:-3px;width:5px;transform:translateX(-50%);border-radius:8px;background:#35291d;box-shadow:0 0 0 1px #fff3d4}
+.fish-pin:before{content:'';position:absolute;left:50%;top:-4px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;border-radius:2px;background:#f39532;border:2px solid #35291d}
+.fish-track:not(.reeling) .fish-band,.fish-track.reeling .fish-lanes{display:none}
+.fish-track.reeling{background:linear-gradient(to right,#db9564,#f3d9a8 28%,#f3d9a8 72%,#db9564)}
+.fish-band{position:absolute;inset-block:0;border-inline:3px solid #256147;background:repeating-linear-gradient(120deg,#5fa571 0 7px,#6eb781 7px 14px)}
+.fish-track.reeling:after{content:'';position:absolute;bottom:1px;left:2%;width:min(var(--risk),96%);height:5px;background:#b43224;border-radius:6px}
+.fish-track.danger{border-color:#ab3825;box-shadow:0 0 0 3px #be42232d}
+.fish-shadows,.fish-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:6px}
+.fish-shadows canvas,.fish-card canvas{width:100%;height:auto;max-height:59px;object-fit:contain}
+.fish-card{position:relative;flex-direction:column;background:#f7edda;border:1px solid #cbad78;border-radius:11px;padding:3px 3px 6px;gap:3px;font:750 11px/1.15 system-ui;color:#624a31}
+.fish-card i{position:absolute;top:2px;right:4px;color:#a56314;font:900 14px system-ui}
+.fish-card.unknown canvas,.fish-shadows canvas{filter:brightness(.32) sepia(.7);opacity:.57}
+.fish-card[aria-pressed=true]{background:#d7e8d9;border:2px solid #316459;padding:2px 2px 5px}
+.fish-peek{border-color:#b08f62;padding:4px 11px;background:#f4dfb9}
+@media(max-width:550px),(max-height:500px){
+ #campPanel:has(.site-plan)>header{gap:4px;padding-inline:6px}
+ .district-tab{font-size:12px;gap:3px;padding-inline:7px}
+ #campDistricts:not([hidden]){gap:1px}
+ .fish-tools{gap:7px}
+ .fish-ticket{min-height:186px;gap:7px;padding:9px 10px 12px}
+ .fish-line strong{font-size:15px}
+}
+@media(max-width:452px){
+ .district-tab .camp-route-icon{display:none}
+ #campBuildingFunds .parts-badge{font-size:12px;padding:3px}
+ #campBuildingFunds .parts-badge svg{width:16px;height:16px}
+}
+@media(max-width:355px),(max-height:500px){
+ .district-tab{font-size:11px;padding-inline:4px}
+ .fish-plan,.fish-tools{gap:5px}
+ .fish-nav button,.fish-hint,.fish-fact,.fish-caught{font-size:11px}
+ .fish-line strong{font-size:13px}
+ .fish-ticket{min-height:159px;padding:6px 7px 9px;gap:5px}
+ .fish-track{height:45px}
+ .fish-step{font-size:23px}
+ .fish-card{font-size:10px}
+ .fish-card canvas{max-height:38px}
+ .fish-ticket .site-buy{font-size:15px;min-height:44px;padding:6px}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel #fishScene{max-height:calc(100dvh - 129px)}
+ .fish-view{align-self:center}
+}
+@media(max-width:355px){
+ #campPanel:has(.site-plan)>header{padding-inline:3px;gap:2px}
+}
+.sea-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sea-actions .site-buy{grid-column:auto;min-width:0;font-size:13px;padding:4px}
+.sea-actions #fishHere{background:#286059;box-shadow:0 3px 0 #154a42;border-color:#1b544a}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -3208,7 +3290,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.222";
+const VERSION = "0.223";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -4143,7 +4225,7 @@ function campBuildingBenefit(id,level){
 }
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
 function campDevelopment(profile){
- return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0);
+ return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0)+(profile.fishing?.level||0);
 }
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');
@@ -4258,6 +4340,93 @@ function collectVoyage(expected){
  const first=!h.claimed.includes(route),claimed=first?[...h.claimed,route]:h.claimed;
  const next={...profile,parts:profile.parts+amount,harbour:{...h,claimed,voyage:null}};
  return saveCamp(next)?{route,amount,first}:null;
+}
+
+/* ===== fishing.js ===== */
+"use strict";
+// Three species per fishing spot, ordered by rarity. Store exact weights in grams.
+const FISH_TYPES=[
+ {name:['Окунь','Perch'],min:150,max:2100},
+ {name:['Щука','Pike'],min:1000,max:12600},
+ {name:['Золотой карп','Golden carp'],min:2600,max:22400},
+ {name:['Скумбрия','Mackerel'],min:240,max:1800},
+ {name:['Красный луциан','Red snapper'],min:900,max:12400},
+ {name:['Крылатка','Lionfish'],min:200,max:1500},
+ {name:['Сельдь','Herring'],min:120,max:760},
+ {name:['Лосось','Salmon'],min:1300,max:18500},
+ {name:['Арктический голец','Arctic char'],min:850,max:9700},
+ {name:['Тунец','Tuna'],min:6500,max:102000},
+ {name:['Сибас','Sea bass'],min:950,max:11800},
+ {name:['Синий марлин','Blue marlin'],min:32000,max:352000}
+];
+const FISH_LODGE_COSTS=[20,55,95],FISH_FIRST_BONUS=[3,5,8],FISH_DAILY_LIMIT=3;
+const settledCatches=new WeakSet();
+function fishName(id){return gameText(...FISH_TYPES[id].name);}
+function fishWeight(grams){
+ const kg=String(grams/1000);
+ return gameText(kg.replace('.',',')+' кг',kg+' kg');
+}
+function newFishing(){
+ return {level:0,records:Array(FISH_TYPES.length).fill(0),trophy:-1,day:0,paid:0};
+}
+function fishingSpotOpen(route,profile=campProfile){
+ return route===0||Number.isInteger(route)&&route>0&&route<FISH_TYPES.length/3&&!!profile.harbour?.claimed.includes(route);
+}
+function validFish(id,grams,profile){
+ if(!contractCount(id,FISH_TYPES.length-1)||!Number.isInteger(grams))return false;
+ const species=FISH_TYPES[id];
+ return grams>=species.min&&grams<=species.max&&fishingSpotOpen(Math.floor(id/3),profile);
+}
+function readFishing(raw,profile){
+ if(raw===undefined)return newFishing();
+ const {level,records,trophy,day,paid}=raw||{};
+ if(!contractCount(level,FISH_LODGE_COSTS.length)||!contractCount(day,1e8)||!contractCount(paid,FISH_DAILY_LIMIT)||
+    !Array.isArray(records)||records.length!==FISH_TYPES.length||
+    !FISH_TYPES.every((_,i)=>records[i]===0||validFish(i,records[i],profile))||
+    trophy!==-1&&(!contractCount(trophy,records.length-1)||!records[trophy])||
+    paid&&!records.some(Boolean))throw Error('Invalid fishing record');
+ return {level,records:[...records],trophy,day,paid};
+}
+function fishingDaily(profile=campProfile,day=contractDay()){
+ const f=profile.fishing;
+ // A clock rollback must not refill yesterday's bonus or erase today's count.
+ return {paid:f.day>day?FISH_DAILY_LIMIT:f.day===day?f.paid:0,bonus:2+f.level};
+}
+function upgradeFishingLodge(expectedLevel){
+ if(!canChangeCampSite())return false;
+ const profile=campDraft||campProfile,f=profile.fishing,cost=FISH_LODGE_COSTS[f.level];
+ if(expectedLevel!==f.level||cost===undefined||profile.parts<cost)return false;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>upgradeFishingLodge(expectedLevel));
+ return saveCamp({...profile,parts:profile.parts-cost,fishing:{...f,level:f.level+1}});
+}
+function setFishingTrophy(id){
+ if(!canChangeCampSite())return false;
+ const profile=campDraft||campProfile,f=profile.fishing;
+ if(id!==-1&&(!contractCount(id,FISH_TYPES.length-1)||!f.records[id]))return false;
+ if(id===f.trophy)return true;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>setFishingTrophy(id));
+ return saveCamp({...profile,fishing:{...f,trophy:id}});
+}
+function awardCatch(token){
+ if(!canChangeCampSite()||!token||typeof token!=='object'||Array.isArray(token)||settledCatches.has(token))return null;
+ const profile=campDraft||campProfile,f=profile.fishing,{id,grams}=token;
+ if(!validFish(id,grams,profile))return null;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>awardCatch(token));
+ const day=contractDay(),{paid,bonus}=fishingDaily(profile,day),eligible=paid<FISH_DAILY_LIMIT;
+ const first=!f.records[id],record=grams>f.records[id];
+ const daily=eligible?Math.min(bonus,1e9-profile.parts):0;
+ const amount=Math.min(1e9-profile.parts,daily+(first?FISH_FIRST_BONUS[id%3]:0));
+ if(record||eligible){
+  const next={...f};
+  if(eligible){next.day=day;next.paid=paid+1;}
+  if(record){
+   next.records=[...f.records];next.records[id]=grams;
+   if(!f.records.some(Boolean))next.trophy=id;
+  }
+  if(!saveCamp({...profile,parts:profile.parts+amount,fishing:next}))return null;
+ }
+ settledCatches.add(token);
+ return {id,grams,amount,first,record,daily};
 }
 
 /* ===== camp-progress.js ===== */
@@ -4403,6 +4572,7 @@ function blankCamp(){
   contracts:emptyContracts(),role:'standard',
   buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
   harbour:typeof newHarbour==='function'?newHarbour():undefined,
+  fishing:typeof newFishing==='function'?newFishing():undefined,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -4437,6 +4607,7 @@ function loadCamp(){
   }
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
   if(typeof readHarbour==='function')p.harbour=readHarbour(s.harbour);
+  if(typeof readFishing==='function')p.fishing=readFishing(s.fishing,p);
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
   if(s.rangeClaim!=null){
    const {day,paid}=s.rangeClaim;
@@ -14013,6 +14184,507 @@ function drawHarbourScene(g,levels,sky=0,time=0,phase='idle',distance=.62){
   g.save();g.translate(539,501);g.scale(1.48,1.48);
   drawPet(g,0,0,'dog',1,-1,0,{state:'up',menuTime:t,menuScene:true,menuHappy:phase==='ready'?.8:0});g.restore();
  }
+ if(typeof drawCatchFish==='function'){
+  const spot=campProfile.harbour.claimed.at(-1)??0;
+  const u=(t+.8)%6.4,x=671+23*Math.sin(t*.9);
+  const arc=Math.min(1,u/1.6),height=Math.sin(arc*Math.PI);
+  g.save();shoreClip();oval(x,487,47,7,'#102b4055');
+  g.save();g.translate(x,493-height*36);g.rotate(-.43*Math.sin(arc*Math.PI*2));
+  g.globalAlpha=.47+.53*height;
+  drawCatchFish(g,spot*3,0,0,80,t,1);g.restore();
+  for(let i=0;i<5;i++){
+   const k=(i-2)*15;
+   if(u<1.6)disc(x+k*1.35,486-height*(10+Math.abs(k)*.76),3,'#ecffffbf',null);
+  }
+  wave(x-18,489,24,'#c7f5ea');wave(x+21,494,19,'#c7f5ea');
+  g.restore();
+ }
+ g.restore();
+}
+
+/* ===== fishing-fish.js ===== */
+"use strict";
+// Each plate spans 100 × 58 units. The tail and paired fins hinge at their
+// attachment points so that the same artwork works on the pier and in the log.
+function drawCatchFish(g,id,x,y,width,time=0,motion=0){
+ if(!Number.isInteger(id)||id<0||id>11||!(width>0))return;
+ const ink='#49392d',ivory='#fff4cc',eyeInk='#2e2925';
+ const moving=Math.max(0,Math.min(1,motion)),beat=time*(4.4+.28*(id%4))+id*1.6;
+ const sweep=moving*Math.sin(beat),fan=moving*Math.sin(beat*.66+.7);
+ const stroke=width<65?2.45:width<95?2:1.55,detail=width>=65;
+ g.save();g.translate(x,y);g.scale(width/100,width/100);
+ g.lineCap='round';g.lineJoin='round';
+ function trace(points,close){
+  g.beginPath();g.moveTo(...points[0]);
+  for(let i=1;i<points.length;i++){
+   const p=points[i];
+   if(p.length===2)g.lineTo(...p);
+   else if(p.length===4)g.quadraticCurveTo(...p);
+   else g.bezierCurveTo(...p);
+  }
+  if(close)g.closePath();
+ }
+ function shape(fill,points,edge=ink,weight=stroke){
+  trace(points,true);g.fillStyle=fill;g.fill();
+  if(edge){g.strokeStyle=edge;g.lineWidth=weight;g.stroke();}
+ }
+ function line(color,w,...points){
+  trace(points,false);g.strokeStyle=color;g.lineWidth=w;g.stroke();
+ }
+ function spot(px,py,r,c){
+  g.beginPath();g.arc(px,py,r,0,Math.PI*2);g.fillStyle=c;g.fill();
+ }
+ function eye(px,py,iris,r=3.45){
+  spot(px,py,r+.7,ink);spot(px,py,r,iris);spot(px+.4,py+.15,r*.67,eyeInk);
+  spot(px+1.25,py-.95,.77,'#fffbea');
+ }
+ function hinge(px,py,angle,scale=1){
+  g.save();g.translate(px,py);g.rotate(angle);g.scale(scale,1);g.translate(-px,-py);
+ }
+ function tail(px,points,color,highlight,tips){
+  hinge(px,0,sweep*.075,1-.21*sweep*sweep);
+  shape(color,points);
+  if(detail)for(const [tx,ty] of tips)line(highlight,1.3,[px-1,ty*.14],[tx,ty]);
+  g.restore();
+ }
+ function body(side,points){
+  g.save();shape(side,points,null);g.clip();
+ }
+ function finish(points){
+  g.restore();trace(points,true);g.strokeStyle=ink;g.lineWidth=stroke;g.stroke();
+ }
+ function scales(px,py,n,step,c){
+  if(!detail)return;
+  for(let i=0;i<n;i++){
+   const xx=px+i*step;
+   line(c,1,[xx,py-2],[xx-3,py,xx,py+2]);
+  }
+ }
+ function fin(px,py,points,color,ray,tips,angle=.1){
+  hinge(px,py,fan*angle);
+  shape(color,points,ink,stroke*.82);
+  if(detail)for(const [tx,ty] of tips)line(ray,1,[px-2,py+1],[tx,ty]);
+  g.restore();
+ }
+ if(id===0){ // Perch
+  tail(-29,[[-27,-3],[-46,-14],[-42,-2,-47,13],[-27,3]],'#d27238','#ffbd5b',[[-42,-9],[-41,0],[-43,9]]);
+  shape('#798351',[[-24,-6],[-24,-13],[-16,-16],[-13,-11],[-12,-20],[-7,-18],[-3,-23],[1,-19],[7,-25],[9,-20],[16,-23],[21,-12],[4,-9]]);
+  line('#c1b86d',1.25,[-4,-13],[6,-21]);line('#c1b86d',1.25,[5,-13],[13,-20]);
+  shape('#df7134',[[-20,6],[-23,16],[-10,14],[-4,10]]);
+  shape('#ed863f',[[4,12],[0,23],[10,21],[16,12]]);
+  const outline=[[-32,-3],[-15,-7,0,-18,17,-15],[30,-14,37,-10,47,0],[44,3],[46,5],[34,15,16,16],[-4,18,-15,7,-32,3]];
+  body('#bbba5c',outline);
+  shape('#72834e',[[-33,-18],[45,-21],[45,-4],[17,-12,-12,-2,-32,0]],null);
+  shape('#f4d993',[[-33,0],[0,10,26,10,49,1],[50,21],[-34,21]],null);
+  for(const [xx,hh] of [[-21,3],[-12,6],[-2,9],[9,9],[20,5]]){
+   shape('#405947',[[xx-4,-16],[xx+4,-18],[xx+2,-4,xx-2,hh],[xx-1,-1,xx-4,-16]],null);
+  }
+  scales(-14,4,4,8,'#fff5b0aa');
+  line('#f4cf67',1,[-24,0],[3,-4,24,-4]);
+  finish(outline);
+  fin(22,4,[[22,4],[12,3,7,9],[10,15],[24,8]],'#ed843a','#ffe994',[[12,9],[13,12]]);
+  line(ink,1.35,[27,-7],[21,3,28,10]);line(ink,1.25,[35,2],[40,4,45,2]);eye(35,-3,'#fbd461');
+ }else if(id===1){ // Pike
+  tail(-30,[[-28,-3],[-46,-11],[-41,-2],[-47,12],[-28,3]],'#9b8940','#ebcc73',[[-42,-7],[-40,0],[-43,8]]);
+  shape('#85944b',[[-26,-4],[-28,-14],[-17,-15,-10,-10],[-6,-6]]);
+  shape('#b4873d',[[-23,4],[-28,13],[-15,12],[-8,6]]);
+  shape('#b4873d',[[-3,7],[-9,15],[0,14],[9,7]]);
+  const outline=[[-32,-2],[-20,-6,-5,-11,16,-10],[24,-10,29,-6,32,-4],[45,-2],[46,0],[34,2],[48,2],[44,6],[24,8],[6,13,-13,6,-32,2]];
+  body('#789455',outline);
+  shape('#456652',[[-33,-17],[29,-17],[35,-4],[-6,-7,-32,0]],null);
+  shape('#efe2ac',[[-32,1],[0,6,9,6,46,2],[50,13],[-32,15]],null);
+  for(let i=0;i<8;i++){
+   const px=-23+i*5.7;
+   line('#d6d77b',1.9,[px,-1-i%3],[px+2.7,-2-i%3]);
+   if(i>1)line('#dbd985',1.65,[px-2,3],[px+.3,2]);
+  }
+  finish(outline);
+  fin(19,3,[[19,3],[7,4],[5,11],[21,7]],'#a39649','#ffe08a',[[9,8],[13,8]]);
+  line(ink,1.4,[21,-6],[18,1,24,6]);line(ink,1.3,[27,0],[31,3,40,2]);
+  eye(28,-3,'#f7cf4d',2.8);
+ }else if(id===2){ // Golden carp
+  tail(-29,[[-26,-3],[-35,-15,-47,-15],[-47,-6,-41,0],[-47,7,-46,16],[-36,15,-26,4]],'#d06a27','#ffca62',[[-43,-12],[-41,-7],[-41,6],[-42,12]]);
+  shape('#e78927',[[-23,-8],[-19,-18],[10,-25],[17,-24],[22,-14]]);
+  for(let i=0;i<5;i++)line('#ffc565',1.1,[-14+6*i,-13],[-10+6*i,-18-i]);
+  shape('#d56d23',[[-17,10],[-21,20],[-11,19],[-5,13]]);
+  shape('#e78927',[[5,15],[-1,25],[10,24],[16,15]]);
+  const outline=[[-31,-4],[-18,-9,-11,-20,11,-19],[31,-19,36,-10,44,-2],[47,-1],[44,2],[46,5],[39,6],[28,19,9,19],[-8,18,-18,9,-31,4]];
+  body('#f1b338',outline);
+  shape('#d68027',[[-33,-23],[40,-24],[42,-4],[22,-13,1,-14,-30,1]],null);
+  shape('#ffe591',[[-32,2],[0,8,7,18,42,1],[46,22],[-33,23]],null);
+  for(let j=0;j<4;j++)scales(-15+(j%2)*4,-7+4.4*j,5,7.8,'#ae6321');
+  for(let j=0;j<3;j++)scales(-14+(j%2)*4,-7+4.4*j,5,7.8,'#ffe889');
+  line('#ffef98',1.8,[-9,-10],[6,-17,18,-14]);
+  finish(outline);
+  line('#9a591f',1.5,[24,-10],[17,0,25,11]);
+  fin(24,5,[[24,5],[12,4,4,10],[11,17,22,12],[25,8]],'#e98722','#ffdc6b',[[10,11],[16,13]]);
+  line(ink,1.4,[39,1],[45,3,42,11]);line(ink,1.1,[43,2],[49,4,47,9]);
+  eye(33,-4,'#ffec8c',3.65);
+ }else if(id===3){ // Mackerel
+  tail(-31,[[-29,-2],[-46,-15],[-40,0],[-46,15],[-29,2]],'#3b6a79','#8cd7cb',[[-42,-9],[-42,9]]);
+  shape('#467787',[[-1,-10],[10,-20],[14,-10]]);
+  shape('#447982',[[-22,-5],[-13,-11],[-8,-7]]);
+  shape('#76908a',[[-21,4],[-16,11],[-8,7]]);
+  const outline=[[-33,-2],[-19,-6,0,-13,14,-12],[31,-11,40,-5,48,1],[36,9,21,11],[1,15,-16,5,-33,2]];
+  body('#61a7aa',outline);
+  shape('#245571',[[-35,-15],[47,-17],[50,-1],[24,-9,-4,-10,-33,1]],null);
+  for(let i=0;i<10;i++){
+   const xx=-21+i*4.8;
+   line('#204f63',1.9,[xx+3,-13],[xx-3,-7,xx+5,-6,xx,.4]);
+  }
+  shape('#dbedda',[[-36,0],[0,-1,27,-4,50,2],[49,19],[-32,15]],null);
+  line('#ffe999',1.35,[-26,.6],[10,-2,32,1]);scales(-10,5,6,6,'#92c4c0');
+  finish(outline);
+  fin(24,2,[[24,2],[12,3,5,8],[20,7],[25,5]],'#51828a','#82cac1',[[13,6]]);
+  line(ink,1.4,[27,-6],[23,1,28,7]);line(ink,1.25,[37,1],[42,3,46,2]);eye(34,-2,ivory,3.55);
+ }else if(id===4){ // Red snapper
+  tail(-28,[[-26,-4],[-46,-16],[-42,0],[-46,16],[-26,4]],'#c44938','#ff8870',[[-42,-11],[-39,-5],[-39,4],[-42,10]]);
+  shape('#d55738',[[-24,-7],[-25,-15],[-13,-17],[-14,-21],[-6,-18],[-3,-24],[4,-20],[9,-26],[13,-20],[19,-23],[20,-12]]);
+  shape('#ca4a32',[[-20,6],[-24,17],[-13,17],[-4,10]]);
+  shape('#ed7050',[[3,12],[-1,24],[8,22],[16,13]]);
+  const outline=[[-31,-4],[-12,-9,-6,-18,14,-17],[31,-16,35,-8,46,0],[35,2],[46,5],[40,9],[31,10,26,17,10,17],[-8,17,-17,9,-31,4]];
+  body('#ec7650',outline);
+  shape('#bd4437',[[-32,-20],[45,-19],[45,-1],[21,-16,1,-5,-32,0]],null);
+  shape('#ffd092',[[-32,3],[4,9,21,14,43,3],[44,23],[-32,22]],null);
+  for(let i=0;i<3;i++)line('#ffac66',1.35,[-22+i*4,-1+i*3],[7,-10+i*5,21,-8+i*5]);
+  spot(-4,-7,2.4,'#8f392d');scales(-8,6,5,6,'#ffdc9c');
+  finish(outline);
+  fin(23,3,[[23,3],[9,3,2,11],[20,9],[24,7]],'#d34d37','#ff9860',[[10,9],[17,8]]);
+  line('#87352b',1.5,[26,-9],[21,1,29,10]);line(ink,1.25,[33,2],[39,2]);
+  eye(34,-3,'#ffb85a',3.6);
+ }else if(id===5){ // Lionfish
+  tail(-26,[[-23,-4],[-36,-17,-45,-14],[-49,-5,-49,7,-44,14],[-34,15,-24,4]],'#e6a970','#98432a',[[-44,-10],[-44,0],[-44,10]]);
+  for(let i=0;i<10;i++){
+   const px=-25+5.25*i,tip=px-9+i*.6,h=-18-7*Math.sin(.28*i);
+   shape(i%2?'#9d422e':'#d78248',[[px,-6],[tip,h],[px+8,-10]],ink,1.2);
+   line(ink,1.45,[px,-6],[tip,h-1]);
+  }
+  shape('#c05236',[[-19,7],[-27,20],[-16,17],[-21,24],[-4,17],[11,14]]);
+  const outline=[[-29,-4],[-10,-9,4,-16,17,-14],[27,-14],[27,-21],[34,-14],[38,-7],[46,2],[39,2],[45,7],[29,14,10,14],[-8,14,-15,8,-29,4]];
+  body('#f6d69d',outline);
+  for(let i=0;i<7;i++){
+   const px=-32+i*11;
+   shape('#98402a',[[px,-23],[px+7,-23],[px+5,0,px+14,21],[px+6,21],[px-1,-1,px,-23]],null);
+   if(detail)line('#c25b37',1.4,[px+8,-17],[px+8,3,px+14,15]);
+  }
+  finish(outline);
+  hinge(20,4,fan*.11);
+  shape('#c86540',[[21,3],[2,-3,-14,1],[-6,5],[-18,9],[-8,12],[-13,18],[-1,17],[-2,23],[10,21],[16,25],[22,9]]);
+  for(const [xx,yy] of [[-9,2],[-12,9],[-8,16],[1,20],[15,21]]){
+   line('#ffe4a8',1.85,[18,6],[xx,yy]);spot(xx+2,yy-1,1.5,ink);
+  }
+  g.restore();
+  line(ink,1.45,[24,-8],[20,1,27,9]);line(ink,1.45,[31,10],[32,19]);eye(32,-6,'#eca951',3.7);
+ }else if(id===6){ // Herring
+  tail(-30,[[-28,-2],[-46,-13],[-40,0],[-46,13],[-28,2]],'#7c9a9a','#f7edd1',[[-41,-7],[-41,7]]);
+  shape('#668c99',[[-10,-9],[1,-19],[5,-10]]);
+  shape('#8ea9a3',[[-24,6],[-21,11],[-6,9]]);
+  shape('#759097',[[1,9],[-2,15],[10,11]]);
+  const outline=[[-33,-2],[-12,-7,3,-12,15,-11],[34,-10,38,-5,47,0],[32,12,16,13],[-6,13,-13,5,-33,2]];
+  body('#a7cccd',outline);
+  shape('#486c83',[[-34,-16],[49,-15],[46,1],[29,-6,8,-7,-33,1]],null);
+  shape('#fff2cf',[[-34,2],[6,-1,28,4,49,0],[46,16],[-34,16]],null);
+  for(let i=0;i<6;i++)spot(21-i*6,-2.5+i*.35,1.85-i*.16,'#3c5a6e');
+  scales(-8,5,5,7,'#a4c7c3');scales(-4,8,4,7,'#a4c7c3');
+  finish(outline);
+  fin(26,3,[[26,3],[10,5],[18,8],[24,7]],'#839c98','#ecefcd',[[16,6]]);
+  line(ink,1.3,[28,-5],[24,1,30,8]);line(ink,1.2,[39,0],[44,1]);eye(35,-2,'#efca61',3.8);
+ }else if(id===7){ // Spawning salmon
+  tail(-28,[[-26,-3],[-45,-13],[-43,-1],[-46,13],[-26,3]],'#5a6250','#c89e59',[[-41,-9],[-40,-3],[-40,4],[-42,9]]);
+  shape('#784737',[[-10,-11],[4,-22],[10,-14]]);shape('#784737',[[-25,-5],[-24,-10],[-16,-8],[-14,-4]]);
+  shape('#87543e',[[-20,4],[-24,13],[-14,12],[-8,6]]);
+  shape('#9d5539',[[3,8],[-3,17],[8,17],[13,10]]);
+  const outline=[[-32,-3],[-8,-7,-4,-16,12,-16],[23,-16,26,-9,31,-7],[42,-3,44,-7],[48,0,44,2],[33,1],[37,5,46,4],[42,9,27,8],[19,12,5,12],[-13,11,-20,4,-32,3]];
+  body('#d65b42',outline);
+  shape('#8d4036',[[-33,-21],[33,-19],[33,-5],[4,-11,-10,-4,-33,1]],null);
+  shape('#f6b978',[[-33,1],[7,7,21,11,45,3],[47,20],[-34,19]],null);
+  shape('#889454',[[21,-19],[53,-14],[53,12],[26,12],[19,5,21,-19]],null);
+  line('#e8965e',1.5,[-22,0],[-2,-1,14,0]);
+  for(const [xx,yy] of [[-11,-5],[-7,-3],[0,-9],[6,-12],[8,-6],[14,-10],[17,-5],[21,-7]])spot(xx,yy,1.1,'#563731');
+  finish(outline);
+  fin(21,3,[[21,3],[9,3,4,11],[19,9],[22,6]],'#914533','#ec9d68',[[12,8]]);
+  line(ink,1.4,[24,-7],[20,-1,26,7]);line(ink,1.25,[32,1],[40,2]);eye(31,-3,'#ffc54f',2.95);
+ }else if(id===8){ // Arctic char
+  tail(-30,[[-28,-3],[-46,-13],[-43,0],[-46,13],[-28,3]],'#485957','#e38340',[[-42,-8],[-41,-3],[-42,7]]);
+  shape('#3a5b5c',[[-11,-10],[-15,-17],[-2,-19],[6,-10]]);
+  shape('#3a5b5c',[[-25,-4],[-24,-9],[-17,-5]]);
+  shape('#dc6030',[[-20,5],[-23,14],[-14,13],[-10,8]]);
+  shape('#e47835',[[5,10],[0,18],[8,18],[14,10]]);
+  line('#fff0cb',2.1,[1,17],[7,17],[12,11]);line('#fff0cb',1.6,[-21,13],[-14,12],[-11,8]);
+  const outline=[[-32,-3],[-10,-8,0,-14,18,-12],[32,-11,40,-5,46,-1],[40,2],[46,3],[37,9,27,10],[17,14,-3,14,-13,8],[-24,4,-32,3]];
+  body('#396b6b',outline);
+  shape('#214651',[[-32,-17],[43,-15],[43,0],[27,-8,13,-11,-32,1]],null);
+  shape('#ee7437',[[-33,2],[5,2,21,7,45,0],[47,18],[-34,18]],null);
+  line('#ffba62',1.6,[-23,3],[4,4,18,8]);
+  for(let j=0;j<2;j++)for(let i=0;i<6;i++){
+   const xx=-19+7*i+4*j;
+   spot(xx,-.5+j*3-i*.43-4*Math.sin(i*.65),1.35+j*.21,j?'#f7ab56':'#f6d88c');
+  }
+  finish(outline);
+  fin(23,4,[[23,4],[10,4,5,13],[15,13],[24,8]],'#db6e32','#ffecbc',[[10,11]]);
+  line('#fff1ca',1.7,[9,12],[15,12],[22,8]);
+  line(ink,1.45,[26,-7],[22,2,29,8]);line(ink,1.35,[33,2],[40,2]);eye(34,-2,'#ffc96c',3);
+ }else if(id===9){ // Yellowfin tuna
+  tail(-31,[[-28,-2],[-40,-13,-45,-23],[-44,-8,-38,0],[-44,10,-45,23],[-40,13,-28,2]],'#264f6e','#6fc2be',[[-42,-14],[-42,14]]);
+  shape('#315979',[[4,-12],[13,-22],[16,-11]]);
+  for(const sign of [-1,1]){
+   shape('#f3b92f',[[-8,sign*10],[-18,sign*19,-24,sign*20],[-18,sign*20,-1,sign*18,3,sign*11]]);
+   for(let i=0;i<4;i++){
+    const px=-28+4*i,yy=sign*(3+i*1.35);
+    shape('#ffcb43',[[px,yy-sign],[px-1.5,yy+sign*3.2],[px+4,yy]],ink,1);
+   }
+  }
+  const outline=[[-34,-1.7],[-18,-4,0,-16,14,-14],[30,-12,38,-4,47,1],[36,6,26,15,10,14],[-5,15,-17,4,-34,1.7]];
+  body('#367b99',outline);
+  shape('#203f63',[[-36,-19],[49,-19],[46,1],[16,-14,2,-6,-35,1]],null);
+  shape('#c0dbd9',[[-34,0],[1,-2,26,-1,47,2],[47,17],[-34,17]],null);
+  shape('#fff0ce',[[-27,3],[6,10,23,10,42,3],[46,18],[-29,18]],null);
+  line('#ffd557',1.65,[-27,0],[4,-3,20,0]);
+  if(detail)for(let i=0;i<7;i++)line('#6ca3b1',1,[-14+i*4,2],[-13+i*4,4+i*.7]);
+  finish(outline);
+  fin(21,2,[[21,2],[2,5,-7,11],[7,11,22,6]],'#254c67','#79b6ba',[[6,9]],.08);
+  line(ink,1.45,[24,-8],[19,2,28,9]);line(ink,1.35,[34,2],[43,2]);eye(33,-2,ivory,3.45);
+ }else if(id===10){ // Sea bass
+  tail(-27,[[-25,-3],[-44,-15],[-45,-5,-42,0],[-46,5,-44,14],[-25,3]],'#54786c','#91ba91',[[-41,-10],[-39,-5],[-39,5],[-41,10]]);
+  shape('#668360',[[-21,-7],[-23,-17],[-14,-21,-7,-16],[-3,-11],[1,-22],[5,-18],[10,-25],[13,-19],[18,-22],[21,-12]]);
+  shape('#758756',[[-20,7],[-23,17],[-9,16],[-2,10]]);
+  shape('#81985f',[[5,10],[-1,20],[10,20],[16,11]]);
+  const outline=[[-30,-4],[-11,-9,0,-17,15,-15],[26,-14,35,-10,44,-4],[45,-2],[34,3],[47,1],[44,7],[36,10],[21,18,7,15],[-7,13,-18,7,-30,4]];
+  body('#9ca95d',outline);
+  shape('#617b52',[[-33,-20],[48,-20],[47,-2],[23,-13,9,-8,-34,1]],null);
+  shape('#efe5bc',[[-32,1],[12,10,24,10,50,0],[47,19],[-33,19]],null);
+  for(let i=0;i<9;i++){
+   const px=-29+i*6;
+   shape('#35564c',[[px,-2],[px+3,-3-i%2],[px+6,-2],[px+5,2+i%2],[px,1]],null);
+  }
+  scales(-12,-6,5,7,'#ded173');scales(-3,6,4,6,'#b3b272');
+  finish(outline);
+  fin(20,3,[[20,3],[5,2,2,9],[10,13,20,8]],'#708254','#cbca76',[[8,7],[11,10]]);
+  line(ink,1.4,[24,-7],[18,1,25,9]);line(ink,1.7,[29,0],[31,5,38,4]);eye(32,-5,'#e7c55d',3);
+ }else{ // Blue marlin
+  tail(-34,[[-32,-1],[-42,-11,-46,-22],[-45,-6,-40,0],[-45,9,-46,22],[-41,12,-32,1]],'#294d73','#519ab1',[[-44,-11],[-43,11]]);
+  shape('#21537e',[[-28,-4],[-9,-8,-10,-21,2,-26],[6,-22,5,-13,12,-8]]);
+  for(let i=0;i<4;i++)line('#429ab4',1.25,[-15+6*i,-9],[-9+4*i,-13-3*i]);
+  shape('#295171',[[-27,3],[-31,10],[-18,5]]);
+  shape('#28567c',[[-11,6],[-18,14],[-3,11],[3,7]]);
+  const outline=[[-36,-1.65],[-16,-5,-9,-12,6,-10],[14,-9,22,-4,24,-3],[48,-6],[24,0],[20,2],[27,2],[17,10,2,10],[-11,10,-20,4,-36,1.65]];
+  body('#337fa8',outline);
+  shape('#203e69',[[-36,-16],[31,-16],[25,-2],[2,-8,-13,-1,-36,1]],null);
+  shape('#e8e7c9',[[-39,0],[2,0,15,3,27,-1],[26,13],[-35,13]],null);
+  for(let i=0;i<8;i++)line('#72d4d7',1.4,[-26+i*4.4,-8],[-23+i*4.4,2]);
+  line('#ffd353',1.35,[-29,0],[-2,-1,9,1]);finish(outline);
+  fin(7,3,[[7,3],[-6,11,-18,20],[-5,18,6,9,8,6]],'#21486b','#599eae',[[-7,14]]);
+  line(ink,1.5,[9,-6],[5,1,12,7]);line(ink,1.1,[15,2],[22,2]);eye(16,-2,'#f5cb5b',2.75);
+ }
+ g.restore();
+}
+
+/* ===== fishing-scene.js ===== */
+"use strict";
+function drawFishingTrophy(g,f,t){
+ const {box,disc,line,poly}=campWorkshopTools(g);
+ const gold=f.level>=2?'#f8cb67':'#dac796',border=f.level>=2?'#81592a':'#6d4c2b';
+ g.save();g.translate(587,391);g.lineJoin=g.lineCap='round';
+ g.beginPath();g.ellipse(0,42,45,7,0,0,7);g.fillStyle='#77552e38';g.fill();
+ for(const x of [-35,35])box(x-4,10,9,33,'#b17f4b');
+ box(-54,-30,108,61,gold,border,10,3);
+ box(-49,-25,98,51,['#d5bb87','#92b69e','#387078','#263d58'][f.level],border,7,2);
+ for(const x of [-44,44])for(const y of [-20,20])disc(x,y,2,gold,border,1);
+ if(f.level===3||f.records.every(Boolean)){
+  poly([-18,-29,-22,-48,-8,-39,0,-53,8,-39,22,-48,18,-29],'#edb746');
+  disc(0,-39,4,'#fff5b0',border);
+ }
+ drawCatchFish(g,f.trophy,0,0,87);
+ if(f.records.every(Boolean)){
+  const s=6+Math.sin(t*3)*3;
+  line(50-s,-23,50+s,-23,'#fff9c6',3);line(50,-23-s,50,-23+s,'#fff9c6',3);
+ }
+ g.restore();
+}
+function drawFishingPier(g,{time:t,sky,route,level,phase,cast,depth,fish,still,launch=1}){
+ const {box,disc,line,shape,poly,ink}=campWorkshopTools(g);
+ const dusk=sky===1,night=sky===2,brass='#edb85b',cream='#fff0cb',wood='#ae7040';
+ const water=['#66bdb5','#2eb9b8','#689cb6','#508dc2'][route];
+ const roof=['#835636','#b85738','#276670','#253f57'][level];
+ const lit=night?'#ffe386':'#fff2bb';
+ function gradient(y,end,startColor,endColor){
+  const c=g.createLinearGradient(0,y,0,end);c.addColorStop(0,startColor);c.addColorStop(1,endColor);return c;
+ }
+ function oval(x,y,w,h,c,edge,width=2){
+  g.beginPath();g.ellipse(x,y,w,h,0,0,7);shape(c,edge,width);
+ }
+ function glow(x,y,r){
+  const c=g.createRadialGradient(x,y,0,x,y,r);c.addColorStop(0,'#ffec9daf');c.addColorStop(1,'#ffb44d00');
+  g.fillStyle=c;g.fillRect(x-r,y-r,2*r,2*r);
+ }
+ function light(x,y){
+  box(x-11,y-16,22,32,'#d59d51',ink,4,3);
+  box(x-7,y-12,14,24,lit,null,2);line(x-13,y-17,x+13,y-17,ink,5);
+  if(sky)glow(x,y,55);
+ }
+ function flag(x,y){
+  line(x,y,x,y+76,ink,5);disc(x,y,5,brass);
+  const a=6*Math.sin(3*t+x);
+  poly([x,y+4,x+32,y+9,x+68,y+3+a,x+50,y+22,x+67,y+37+a,x+31,y+40,x,y+34],'#b64f34');
+  poly([x+8,y+18,x+20,y+10,x+31,y+21,x+20,y+28],cream,null);
+ }
+ g.save();g.lineCap='round';g.lineJoin='round';
+ g.beginPath();g.rect(0,0,900,620);g.clip();
+ g.fillStyle=gradient(0,280,night?'#212747':dusk?'#805978':route===2?'#91b9cc':'#86cce0',night?'#747ba6':dusk?'#ffc784':'#fff4d8');g.fillRect(0,0,900,290);
+ const sun=night?674:582,sy=night?81:dusk?180:111;
+ if(night)for(let i=0;i<55;i++)disc((i*1297)%900,(i*i*13+11)%230,i%4?1.6:2.7,'#fff8dd',null);
+ glow(sun,sy,140);disc(sun,sy,44,night?'#fff5da':'#ffdf89',null);
+ if(night)disc(sun+16,sy-12,40,'#313958',null);
+ for(let i=0;i<5;i++){
+  const x=50+187*i+Math.sin(t*.23+i)*27,y=[117,63,153,95,52][i];
+  oval(x,y,63,6,'#fff9e943');oval(x-5,y-7,35,10,'#fff9e943');
+ }
+ const hill=night?'#444e74':dusk?'#bb7470':route===2?'#7295ae':'#93b7a2';
+ const shore=night?'#283954':dusk?'#865463':route===2?'#496d82':'#4a827b';
+ poly([0,154,90,116,170,182,244,99,405,232,500,165,621,234,766,118,900,208,900,281,0,281],hill,null);
+ if(route===2){
+  poly([221,70,369,208,477,79,634,238,758,57,970,223,966,271,20,270],hill,null);
+  for(const [x,y] of [[221,70],[477,79],[758,57]])poly([x-51,y+52,x,y,x+68,y+70,x+25,y+42,x+8,y+61,x-23,y+37],night?'#aab5cd':'#fffaf0',null);
+ }
+ poly([0,193,118,147,262,243,346,218,468,257,617,265,730,229,821,213,908,162,936,298,0,290],shore,null);
+ if(route===3){
+  for(const [x,y] of [[733,148],[789,111],[846,150]]){
+   box(x-22,y,44,91,'#b69579',ink,1,3);
+   poly([x-31,y,x,y-46,x+31,y],night?'#253448':'#386172');box(x-6,y+12,12,24,lit);
+  }
+  box(708,200,163,43,'#cea87d');box(772,197,35,50,ink,ink,15);
+ }else if(route===1){
+  for(const [x,side] of [[785,-1],[808,1]]){
+   const a=x+side*35;
+   line(x,252,a,143,'#6f5030',10);
+   for(const dx of [-69,-35,12,60])poly([a,145,a+dx*.6,110+dx*.2,a+dx,140+dx*.25,a+dx*.61,135+dx*.2],shore,null);
+   disc(a,147,8,wood);
+  }
+  oval(820,258,128,24,night?'#a5947a':'#eec78d');
+ }else{
+  for(let i=0;i<9;i++){
+   const x=720+i*26,y=244-i*4,h=42+(i*29)%50;
+   poly([x-23,y,x,y-h,x+23,y],shore,null);
+  }
+ }
+ for(let i=0;i<3;i++){
+  const x=360+64*i+Math.sin(t*.5+i)*19,y=68+Math.sin(t*1.6+i)*7+i%2*34,h=9+Math.sin(4*t+i)*5;
+  g.beginPath();g.moveTo(x-17,y-h);g.quadraticCurveTo(x-5,y-h+1,x,y);g.quadraticCurveTo(x+6,y-h,x+16,y-h+1);
+  g.lineWidth=3.6;g.strokeStyle=night?cream:'#4a5a58';g.stroke();
+ }
+ g.fillStyle=gradient(269,620,night?'#405576':dusk?'#edac81':water,night?'#122c45':dusk?'#4b546b':'#1a586b');g.fillRect(0,269,900,354);
+ line(0,270,900,270,'#fffbdd99',4);
+ for(let i=0;i<21;i++){
+  const x=sun+Math.cos(i*13+t)*21,y=277+i*10,w=8+Math.sin(t*1.6+i)*7+i*.84;
+  line(x-w,y,x+w,y,night?'#ffe4b058':'#ffdf8690',4);
+ }
+ for(let i=0;i<69;i++){
+  const x=i*571%900+Math.sin(i+t*1.2)*9,y=280+i*137%340;
+  line(x-8-i%15,y,x+14+i%19,y,i%3?'#fbffe83f':'#193d5633',2+i%3);
+ }
+ for(let i=0;i<4;i++){
+  const x=80+((t*(16+i*4)+263*i)%1020)-105,y=477+i*37+7*Math.sin(t+i);
+  g.save();g.globalAlpha=.22;g.translate(x,y);
+  oval(0,0,36,10,'#102e41');poly([-25,0,-51,-13,-48,12],'#102e41',null);g.restore();
+ }
+ // Moorings and reflections sit under the jetty.
+ oval(150,451,316,52,'#172a3963');
+ for(const x of [37,201,383]){
+  box(x-13,385,26,93,'#75472f');line(x-2,393,x-2,471,'#b78d61',6);
+  oval(x,483,37,5,'#c4f6e768');line(x-12,493,x+23,493,'#fdfde366',3);
+ }
+ for(let i=0;i<9;i++)box(i*49-36,349,49,47,i%2?'#dfb378':'#efc485');
+ box(-18,390,436,35,'#b27b46');line(2,397,407,397,'#f3c885',4);
+ for(let i=0;i<8;i++)disc(29+i*53,411,4,ink);
+ // Evolving fishing lodge and trophy bracket.
+ if(level){
+  const y=202-35*level;
+  box(0,y,218,205+35*level,'#ce9157');
+  for(let i=y+12;i<355;i+=22)line(0,i,213,i,'#9b663e',3);
+  if(level>1){
+   line(35,104,35,140,ink,21);flag(149,Math.max(9,y-109));
+   box(21,46,32,93,'#ab6851');box(13,40,47,19,'#794d39');
+   for(let i=0;i<3;i++)oval(37+Math.sin(t+i)*10,32-i*22,12+i*4,11,'#ffffff70');
+  }
+  box(118,y+48,73,345-y-38,roof,ink,8,5);disc(172,307,5,brass);
+  box(18,y+47,78,76,'#804732',ink,6,4);box(25,y+53,64,62,lit);
+  line(57,y+52,57,y+116,ink,5);line(23,y+84,91,y+84,ink,5);
+  poly([-33,y+18,100,y-81,245,y+18],roof,ink,5);
+  for(let i=0;i<3;i++)line(40-i*24,y-31+i*19,164+i*24,y-31+i*19,level===3?'#527984':'#f0c98368',4);
+  line(-20,y+14,97,y-77,brass,7);line(97,y-77,245,y+14,brass,7);
+  box(-10,y+16,253,17,level===3?brass:'#986035');
+  if(level===3){
+   disc(100,y-19,32,brass,ink,4);disc(100,y-19,26,roof);
+   drawCatchFish(g,2,100,y-19,48);
+   for(const x of [8,217])light(x,y+48);
+  }
+  if(level>1){
+   box(31,294,103,54,roof);disc(80,316,36,wood,ink,6);
+   for(let i=0;i<6;i++)line(80,316,80+40*Math.cos(i*Math.PI/3),316+40*Math.sin(i*Math.PI/3),brass,6);
+   disc(80,316,12,roof);
+  }
+ }else{
+  line(35,361,35,205,ink,12);flag(35,155);
+  line(35,228,166,224,wood,9);line(142,224,142,250,ink,3);light(142,260);
+ }
+ for(const x of [46,187]){
+  box(x-8,342,17,65,wood);box(x-12,331,25,18,brass);
+ }
+ if(level<2){
+  box(52,296,95,74,'#c99458',ink,6,4);box(59,303,81,60,'#dfa865');line(62,360,138,307,'#704226',9);
+  line(62,360,138,307,'#fcd496',5);
+ }
+ const fighting=phase==='fight',won=phase==='won',casting=phase==='cast';
+ const lift=won?.95:fighting?.29+.12*Math.sin(5*t):casting?Math.sin(launch*Math.PI):0;
+ const grip=[354,284-lift*19],tip=[530-51*lift,169-47*lift+(fighting?Math.sin(t*8)*7:0)];
+ const bend=fighting?46:10;
+ const toX=558+cast*238,fx=won?566:fighting?516+(toX-516)*depth+Math.sin(5*t)*17:toX;
+ const fy=won?255:420+Math.sin(t*4)*6;
+ const throwT=casting?launch:1;
+ const bx=tip[0]+(fx-tip[0])*throwT,by=tip[1]+(fy-tip[1])*throwT-109*Math.sin(Math.PI*throwT);
+ g.beginPath();g.moveTo(...tip);g.quadraticCurveTo((bx+tip[0])/2+7,by-65*throwT,bx+(won?79:0),by-(won?11:0));g.strokeStyle='#483625';g.lineWidth=2.6;g.stroke();
+ if(!won&&throwT>.88){
+  for(let i=0;i<3;i++){
+   const u=(t*1.3+i/3)%1;
+   g.beginPath();g.ellipse(fx,fy+8,19+u*44,6+u*9,0,0,7);
+   g.strokeStyle='rgba(236,255,235,'+(1-u)*.74+')';g.lineWidth=3;g.stroke();
+  }
+ }
+ if(fighting||won){
+  const size=won?230:150;
+  if(fighting){
+   line(fx,fy,fx,fy+60,'#d6f7ed8a',2);
+   for(let i=0;i<7;i++)disc(fx+Math.sin(t+i)*41,fy+70-(i*11+t*45)%62,2+i%3,'#dafff4a8',null);
+  }
+  g.save();g.translate(fx,won?fy+20:fy+70);g.rotate(won?-.34+Math.sin(t*2)*.04:Math.sin(t*7)*.09);
+  if(fighting){g.globalAlpha=.76;g.scale(-1,1);}
+  if(won)glow(0,0,145);
+  drawCatchFish(g,fish,0,0,size,t,still?0:1);g.restore();
+ }else if(phase!=='lost'){
+  line(bx,by-25,bx,by,ink,4);oval(bx,by,10,16,'#fff3d4',ink,3);oval(bx,by-7,9,9,'#e8623e',ink,2);
+ }
+ // The rod and both wrists share the same grip coordinates.
+ const cx=318,cy=374,k=2.19;
+ const q={yaw:.92,headYaw:.9,turn:1,hip:-35,neck:-57,head:[2,-72],lf:[16,0],lb:[-14,0],sf:[-5,-54],sb:[6,-54],phase:t};
+ const legs=menuLegRig(q,q.yaw);
+ for(const [s,i] of [['f',0],['b',1]]){
+  const leg=legs[i],off=i?8:-2;
+  q['l'+s]=leg.end;q['h'+s]=leg.root;q['k'+s]=leg.joint;
+  const arm=menuLimb(q['s'+s],[(grip[0]-cx)/k+off,(grip[1]-cy)/k-off*.88],14,15,-1);
+  q['e'+s]=arm.joint;q['a'+s]=arm.end;
+ }
+ oval(cx,376,65,10,'#311f164d');
+ for(const [w,c] of [[10,ink],[5,level>=2?brass:'#c68b51']]){
+  g.beginPath();g.moveTo(grip[0]-29,grip[1]+25);g.lineTo(...grip);g.quadraticCurveTo(450,147-bend, ...tip);
+  g.lineWidth=w;g.strokeStyle=c;g.stroke();
+ }
+ disc(grip[0]+14,grip[1]+11,13,brass,ink,4);disc(grip[0]+14,grip[1]+11,6,roof);
+ drawHero(g,cx,cy,1,t,{...MENU_HERO_GEAR,_campStyle:campProfile.style},k,0,0,q,1);
+ for(let i=0;i<14;i++){
+  const x=19+i*12,h=42+36*Math.sin(73*i);
+  line(x,635,x-8+Math.sin(t+i)*5,596-h,'#204b4c',8);
+  line(x,635,x+22,611-h*.5,'#3b7564',7);
+ }
  g.restore();
 }
 
@@ -14318,6 +14990,7 @@ function menuHit(x,y,time=menuSceneTime){
  if(x>hero.x-scale*27&&x<hero.x+scale*31&&y>root+(hero.head[1]-12)*scale&&y<root+Math.max(...[hero.lf[1],hero.lb[1]])*scale+8)return 'hero';
  if(x>=140&&x<=278&&y>=228&&y<=401)return 'rack';
  if(x>=650&&x<=773&&y>=323&&y<=420)return 'chest';
+ if(typeof campProfile!=='undefined'&&campProfile.fishing?.trophy>=0&&x>=531&&x<=646&&y>=340&&y<=439)return 'fishing';
  if(typeof campBuildingAt==='function')return campBuildingAt(x,y);
  return null;
 }
@@ -14334,7 +15007,7 @@ if(typeof document!=='undefined'){
   if(!menuCanReact(true))return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
   // Opening a sheet on touch release would send the following click to its buttons.
-  if(kind==='contracts'||kind==='workshop'||(kind&&typeof CAMP_BUILDINGS!=='undefined'&&Object.hasOwn(CAMP_BUILDINGS,kind))){route=kind;return;}
+  if(kind==='contracts'||kind==='workshop'||kind==='fishing'||(kind&&typeof CAMP_BUILDINGS!=='undefined'&&Object.hasOwn(CAMP_BUILDINGS,kind))){route=kind;return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
  });
  canvas?.addEventListener('click',e=>{
@@ -14603,6 +15276,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  for(const x of [671,749]){box(x,368,7,34,'#b58d50');ellipse(x+3,377,1.4,1.4,'#fff0bc');}
  g.strokeStyle='#f3d893';sline(g,678,397,739,397);
  if(buildings?.forge)drawCampVaultTrim(g,buildings.forge,open);
+ if(settlement?.fishing?.trophy>=0)drawFishingTrophy(g,settlement.fishing,time);
  // Keep the seat surface at y=363: both the seated pelvis and visiting cat use it.
  if(buildings?.keep>=2)drawCampSeat(g,campRewards);
  else{
@@ -15057,6 +15731,7 @@ function renderRunReceipt(root){
 "use strict";
 function voyageItem(n){return n?WARDROBE_ITEMS.find(item=>item.quest==='voyage'+n):null;}
 function harbourSiteAt(x,y){
+ if(x>=614&&x<=769&&y>=429&&y<519)return 'fishing';
  if(x>=30&&x<336&&y>=72&&y<=534)return 'yard';
  if(x>=336&&x<594&&y>=12&&y<=440)return 'beacon';
  if(x>=594&&x<=878&&y>=95&&y<=506)return 'market';
@@ -15078,10 +15753,12 @@ function renderDistricts(state,control){
  nav.setAttribute('aria-label',gameText('Район лагеря','Camp district'));
  for(const [id,port,name,icon] of [
   ['districtCamp',false,gameText('Лагерь','Camp'),'buildings'],
-  ['districtHarbour',true,gameText('Гавань','Harbour'),'harbour']]){
-  const b=control(id,'district-tab',port===state.port,()=>{
-   if(port===state.port)return;
-   beginCampBuilder(port?'harbour':'keep');renderCampPanel();resetCampScroll();
+  ['districtHarbour',true,gameText('Гавань','Harbour'),'harbour'],
+  ['districtFishing','fish',gameText('Рыбалка','Fishing'),'fish']]){
+  const current=state.angling?'fish':state.port;
+  const b=control(id,'district-tab',port===current,()=>{
+   if(port===current)return;
+   beginCampBuilder(port==='fish'?'fishing':port?'harbour':'keep');renderCampPanel();resetCampScroll();
    document.getElementById(id)?.focus({preventScroll:true});
   });
   const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');
@@ -15152,8 +15829,8 @@ function renderHarbourStrip(view,state,control,showRoutes,redraw){
   refreshCampMenu();document.getElementById('siteHarbourSky')?.focus({preventScroll:true});
  });
  sky.disabled=total<3||campReadOnly||campSaveError;
- sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/18'));
- sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/18');
+ sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/21'));
+ sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/21');
  strip.appendChild(sky);
 }
 function drawSeaDestination(g,route){
@@ -15265,7 +15942,306 @@ function renderSeaRoutes(tools,state,control,redraw,select,showRoutes){
  });
  b.textContent=text;b.disabled=(!trip&&offer.open&&!receipt||phase==='ready')&&(campReadOnly||campSaveError);
  if(trip&&phase==='sailing')b.classList.add('at-sea');
- ticket.appendChild(b);
+ if(receipt&&route>0){
+  const row=campNode('div',undefined,'sea-actions');
+  const go=control('fishHere','site-buy',null,()=>{
+   if(performance.now()<state.lockUntil)return;
+   beginCampBuilder('fishing');campBuilder.angling.route=route;
+   renderCampPanel();resetCampScroll();document.getElementById('fishCast')?.focus({preventScroll:true});
+  });
+  go.textContent=gameText('Рыбалка','Fishing');row.appendChild(b);row.appendChild(go);ticket.appendChild(row);
+ }else ticket.appendChild(b);
+}
+
+/* ===== fishing-game.js ===== */
+"use strict";
+// Simulation uses seconds and the last on-screen cast position, never wall-clock rewards.
+function newFishingGame(route=0){
+ return {route,tab:'play',phase:'idle',age:0,cast:.12,fish:-1,pressure:.5,progress:0,strain:0,
+  held:false,pointer:null,receipt:null,token:null,preview:false,selected:-1,lock:0};
+}
+function fishingSkill(level,forge,rarity){
+ return {band:.39+.04*level-.045*rarity,grace:1.55+.15*forge,duration:3.3+rarity*.8};
+}
+function fishingLane(value){return value<.47?0:value<.8?1:2;}
+function castFishingLine(q,level,forge,roll=Math.random()){
+ if(q.phase!=='idle')return;
+ q.fish=q.route*3+fishingLane(q.cast);
+ const spec=FISH_TYPES[q.fish];
+ q.skill=fishingSkill(level,forge,q.fish%3);
+ q.token={id:q.fish,grams:spec.min+Math.round((spec.max-spec.min)*roll*roll)};
+ q.phase='cast';q.age=0;
+}
+function fishingTarget(q){
+ return .5+(.105+.035*(q.fish%3))*Math.sin(q.age*1.72)+.047*Math.sin(q.age*3.4);
+}
+function advanceFishing(q,dt){
+ q.age+=dt;
+ if(q.phase==='idle'){
+  q.cast=.5-.48*Math.cos(q.age*1.62+.66);
+  return;
+ }
+ if(q.phase==='cast'){
+  if(q.age>=.72){q.phase='fight';q.age=0;}
+  return;
+ }
+ if(q.phase!=='fight')return;
+ const {band,grace,duration}=q.skill;
+ const delta=(q.held?.48:-.37)+.07*Math.sin(q.age*5+q.fish);
+ q.pressure=Math.max(0,Math.min(1,q.pressure+delta*dt));
+ q.inside=Math.abs(q.pressure-fishingTarget(q))<=band/2;
+ if(q.inside){
+  q.progress=Math.min(1,q.progress+dt/duration);q.strain=Math.max(0,q.strain-dt/grace);
+ }else{
+  q.strain=Math.min(1,q.strain+dt/grace);
+ }
+ if(q.progress>=1||q.strain>=1){
+  q.phase=q.progress>=1?'won':'lost';q.age=0;q.held=false;q.pointer=null;
+ }
+}
+function fishingSfx(cue){
+ if(typeof playSound!=='function')return;
+ if(cue==='won'){soundCue('chest',null,.65);return;}
+ const layers=cue==='splash'?[soundTone(230,540,.11,.14),soundTone(385,678,.09,.11,.082),soundNoise(1450,440,.17,.07)]:
+  cue==='cast'?[soundNoise(820,1850,.19,.075),soundTone(420,211,.1,.036)]:
+  cue==='lost'?[soundTone(360,192,.19,.1),soundTone(258,125,.21,.08,.08)]:
+  [soundTone(438,328,.045,.065),soundTone(535,464,.036,.048,.045)];
+ playSound('fish-'+cue,null,{gap:.12,layers},.5,false);
+}
+function fishingBusy(q){return q.phase==='cast'||q.phase==='fight';}
+function finishCatch(state){
+ const q=state.angling;
+ q.receipt=awardCatch(q.token);
+ if(q.receipt){
+  q.selected=q.fish;menuScenePainted=false;fishingSfx('won');
+ }
+ q.lock=performance.now()+360;refreshCampMenu();
+}
+function tickFishing(state,now,force){
+ const q=state.angling,still=builderReducedMotion();
+ const active=q.tab==='play'&&fishingSpotOpen(q.route)&&(q.phase==='idle'||fishingBusy(q));
+ if(!force&&Number.isFinite(state.last)&&((still&&!active)||now-state.last<(active?16:56)))return;
+ const dt=Number.isFinite(state.last)?Math.min(.075,Math.max(0,now-state.last)/1000):0;
+ state.last=now;state.time+=dt;
+ if(active&&dt){
+  const before=q.phase;
+  advanceFishing(q,dt);
+  if(before!==q.phase){
+   if(q.phase==='won'){finishCatch(state);return;}
+   if(q.phase==='lost'){fishingSfx('lost');q.lock=now+360;refreshCampMenu();return;}
+   fishingSfx('splash');
+  }
+  syncFishingMeter(q);
+ }
+ // Keep the responsive meter separate from detailed scenery.
+ if(!force&&q.painted===q.phase&&(still||now-q.lastScene<48))return;
+ q.painted=q.phase;q.lastScene=now;
+ const g=state.canvas.getContext('2d');
+ g.save();g.setTransform(1,0,0,1,0,0);
+ const sketch=g.vackyStableSketch;g.vackyStableSketch=true;
+ const log=q.tab==='log'&&q.selected>=0&&campProfile.fishing.records[q.selected];
+ drawFishingPier(g,{time:still?0:state.time,sky:campProfile.sky,route:q.route,
+  level:campProfile.fishing.level+(q.preview?1:0),phase:log?'won':q.phase,cast:q.phase==='idle'?.52:q.cast,
+  depth:1-q.progress,fish:log?q.selected:q.fish,still,launch:still?1:Math.min(1,q.age/.72)});
+ g.restore();g.vackyStableSketch=sketch;
+}
+
+/* ===== fishing-ui.js ===== */
+"use strict";
+function fishingPicture(id){
+ const c=campNode('canvas');c.width=180;c.height=100;c.setAttribute('aria-hidden','true');
+ drawCatchFish(c.getContext('2d'),id,90,50,157);
+ return c;
+}
+function fishingLine(parent,title,sub,cls='fish-line'){
+ const line=campNode('div',undefined,cls);
+ line.appendChild(campNode('strong',title));
+ if(sub!==undefined)line.appendChild(campNode('span',sub));
+ parent.appendChild(line);return line;
+}
+function renderFishingPanel(parent,state,control,redraw){
+ const q=state.angling,f=campProfile.fishing,lv=f.level,open=fishingSpotOpen(q.route),busy=fishingBusy(q);
+ const total=f.records.filter(Boolean).length,log=q.tab==='log',house=q.tab==='house';
+ parent.classList.add('fish-plan');
+ const view=campNode('div',undefined,'site-view fish-view');parent.appendChild(view);
+ const image=campNode('canvas');image.width=900;image.height=620;image.id='fishScene';state.canvas=image;
+ image.setAttribute('aria-hidden','true');view.appendChild(image);
+ const picker=campNode('div',undefined,'fish-picker');view.appendChild(picker);
+ const reset=(route,tab,focus)=>{
+  if(fishingBusy(q))return;
+  const next=state.angling=newFishingGame(route);
+  next.tab=tab;next.selected=f.trophy>=0&&Math.floor(f.trophy/3)===route?f.trophy:route*3;
+  redraw(focus);
+ };
+ for(const step of [-1,1]){
+  const id=step===1?'fishNext':'fishPrev';
+  const b=control(id,'fish-step',null,()=>reset((4+q.route+step)%4,q.tab,id));
+  b.textContent=step===1?'›':'‹';b.disabled=busy;
+  b.setAttribute('aria-label',step===1?gameText('Следующее место','Next spot'):gameText('Предыдущее место','Previous spot'));
+  picker.appendChild(b);
+  if(step===-1){
+   const name=campNode('strong',voyageName(q.route));
+   const dots=campNode('span',undefined,'fish-dots');
+   for(let i=0;i<4;i++)dots.appendChild(campNode('i',undefined,i===q.route?'active':fishingSpotOpen(i)?'open':''));
+   name.appendChild(dots);picker.appendChild(name);
+  }
+ }
+ const tools=campNode('div',undefined,'site-tools fish-tools');parent.appendChild(tools);
+ const nav=campNode('div',undefined,'fish-nav');tools.appendChild(nav);
+ for(const [key,name] of [['play',gameText('Ловля','Fish')],['log',gameText('Улов ','Log ')+total+'/12'],['house',gameText('Домик','Lodge')]]){
+  const b=control('fish-'+key,'',q.tab===key,()=>{
+   if(q.tab===key||fishingBusy(q))return;
+   reset(q.route,key,'fish-'+key);
+   if(key==='log'&&q.receipt){state.angling.selected=q.fish;redraw('fish-log');}
+  });
+  b.textContent=name;b.disabled=busy;nav.appendChild(b);
+ }
+ const ticket=campNode('div',undefined,'fish-ticket');tools.appendChild(ticket);
+ const button=(id,label,fn,cls='site-buy')=>{
+  const b=control(id,cls,null,fn);b.textContent=label;ticket.appendChild(b);return b;
+ };
+ const noSave=campReadOnly||campSaveError;
+ if(house){
+  const cost=FISH_LODGE_COSTS[lv],next=lv+(cost?1:0);
+  const title=gameText(...[['Причал','Jetty'],['Хижина рыбака','Fishing hut'],['Дом рыбака','Fishing lodge'],['Дом капитана','Captain’s lodge']][next]);
+  const head=fishingLine(ticket,title);
+  if(cost){
+   const peek=control('fishPreview','fish-peek',q.preview,()=>{q.preview=!q.preview;redraw('fishPreview');});
+   peek.textContent=q.preview?gameText('Сейчас','Now'):gameText('После','After');head.appendChild(peek);
+  }else head.appendChild(campNode('b','✓ III'));
+  const bonus=n=>'+'+(2+n);
+  fishingLine(ticket,gameText('Первые 3 улова в день','First 3 catches daily'),(cost?bonus(lv)+' → ':'')+bonus(next),'fish-fact');
+  fishingLine(ticket,gameText('Ширина зоны','Zone width'),(cost?39+lv*4+' → ':'')+(39+next*4)+'%','fish-fact');
+  const grace=fishingSkill(lv,campProfile.buildings.forge,0).grace.toFixed(2);
+  fishingLine(ticket,gameText('До срыва · кузница','Line limit · Forge'),gameText(grace.replace('.',',')+' с',grace+' s'),'fish-fact');
+  if(cost){
+   const b=button('fishBuy',campProfile.parts<cost?gameText('Не хватает','Need more'):lv?gameText('Улучшить','Upgrade'):gameText('Построить','Build'),()=>{
+    if(performance.now()<state.lockUntil)return;
+    if(upgradeFishingLodge(lv)){
+     q.preview=false;state.lockUntil=performance.now()+700;menuScenePainted=false;SFX.build?.();
+    }
+    refreshCampMenu();
+   });
+   b.appendChild(createPartsBadge(campProfile.parts<cost?cost-campProfile.parts:cost));b.disabled=noSave||campProfile.parts<cost;
+  }else button('fishNow',gameText('На рыбалку','Go fishing'),()=>reset(q.route,'play','fishCast'));
+ }else if(!open){
+  fishingLine(ticket,gameText('Место закрыто','Spot locked'));
+  const row=campNode('div',undefined,'fish-shadows');ticket.appendChild(row);
+  for(let i=0;i<3;i++)row.appendChild(fishingPicture(q.route*3+i));
+  ticket.appendChild(campNode('span',gameText('Забери сундук за рейс «','Collect the chest from ')+voyageName(q.route)+gameText('»',''),'fish-hint'));
+  button('fishVoyage',gameText('К рейсам','Voyages'),()=>{
+   beginCampBuilder('harbour');campBuilder.routes=true;campBuilder.route=q.route;
+   redraw('voyageAction');resetCampScroll();
+  });
+ }else if(log){
+  const row=campNode('div',undefined,'fish-album');ticket.appendChild(row);
+  for(let i=0;i<3;i++){
+   const id=q.route*3+i,k='fishCard'+id;
+   const b=control(k,'fish-card',q.selected===id,()=>{q.selected=id;redraw(k);});
+   b.appendChild(fishingPicture(id));b.appendChild(campNode('span',f.records[id]?fishWeight(f.records[id]):'—'));
+   if(!f.records[id])b.classList.add('unknown');
+   if(id===f.trophy)b.appendChild(campNode('i','★'));
+   b.setAttribute('aria-label',fishName(id));row.appendChild(b);
+  }
+  const id=q.selected;
+  if(f.records[id]){
+   fishingLine(ticket,fishName(id),fishWeight(f.records[id]));
+   const mounted=f.trophy===id;
+   const b=button('fishMount',mounted?gameText('Снять со стенда','Remove trophy'):gameText('На стенд лагеря','Display in camp'),()=>{
+    if(performance.now()<state.lockUntil)return;
+    if(setFishingTrophy(mounted?-1:id)){state.lockUntil=performance.now()+400;menuScenePainted=false;soundCue('click');}
+    refreshCampMenu();
+   },'site-buy'+(mounted?' at-sea':''));
+   b.disabled=noSave;
+  }else{
+   const info=fishingLine(ticket,fishName(id));info.appendChild(createPartsBadge(FISH_FIRST_BONUS[id%3],true));
+   button('fishTry',gameText('Поймать','Go fishing'),()=>reset(q.route,'play','fishCast'));
+  }
+ }else if(q.phase==='won'||q.phase==='lost'){
+  const r=q.receipt;
+  ticket.setAttribute('role','status');
+  if(r){
+   const headline=fishingLine(ticket,r.first?gameText('Новый вид!','New species!'):r.record?gameText('Новый рекорд!','New record!'):gameText('Поймана!','Landed!'));
+   if(r.amount)headline.appendChild(createPartsBadge(r.amount,true));
+   const line=fishingLine(ticket,fishName(r.id),fishWeight(r.grams),'fish-caught');
+   line.insertBefore(fishingPicture(r.id),line.firstChild);
+   ticket.appendChild(campNode('small',f.trophy===r.id?gameText('★ Рекорд на стенде лагеря','★ Record displayed in camp'):gameText('Выбери трофей во вкладке «Улов»','Pick a trophy in the log'),'fish-hint'));
+  }else if(q.phase==='lost'){
+   fishingLine(ticket,gameText('Рыба сорвалась','It got away'));
+   ticket.appendChild(campNode('span',gameText('Зажми, чтобы тянуть. Отпусти, чтобы ослабить леску.','Hold to reel in. Release to ease the line.'),'fish-hint'));
+  }else{
+   fishingLine(ticket,fishName(q.fish),fishWeight(q.token.grams));
+   const retry=button('fishSave',gameText('Сохранить улов','Save catch'),()=>finishCatch(state));
+   retry.disabled=noSave;
+  }
+  if(r||q.phase==='lost')button('fishAgain',gameText('Ещё заброс','Fish again'),()=>{
+   if(performance.now()>=q.lock)reset(q.route,'play','fishCast');
+  });
+ }else{
+  renderFishingPlay(q,ticket,button,nav,picker,noSave);
+ }
+ state.last=-Infinity;tickCampBuilder(performance.now(),true);
+}
+function renderFishingPlay(q,ticket,button,nav,picker,noSave){
+ const {bonus,paid}=fishingDaily();
+ const daily=fishingLine(ticket,gameText('Улов дня','Daily catch'),paid+'/3');
+ daily.appendChild(paid<3?createPartsBadge(bonus,true):campNode('b','✓'));
+ const hint=campNode('span',gameText('Забрось, когда метка над нужной рыбой','Cast when the marker is over your fish'),'fish-hint');
+ const track=campNode('div',undefined,'fish-track');
+ ticket.appendChild(track);
+ const lanes=campNode('div',undefined,'fish-lanes');track.appendChild(lanes);
+ for(let i=0;i<3;i++)lanes.appendChild(fishingPicture(q.route*3+i));
+ const band=campNode('div',undefined,'fish-band'),pin=campNode('div',undefined,'fish-pin');track.appendChild(band);track.appendChild(pin);
+ ticket.appendChild(hint);
+ const b=button('fishCast',gameText('Забросить','Cast'),()=>{
+  if(q.phase!=='idle')return;
+  castFishingLine(q,campProfile.fishing.level,campProfile.buildings.forge);
+  fishingSfx('cast');
+  for(const area of [nav,picker])for(const el of area.querySelectorAll('button'))el.disabled=true;
+  syncFishingMeter(q);
+ });
+ b.disabled=noSave;b.setAttribute('aria-describedby','fishHint');hint.id='fishHint';
+ const hold=e=>{
+  if(!fishingBusy(q)||q.held||Playables.blocked||campBuilder?.angling!==q)return;
+  if(e.type==='pointerdown'){
+   if(e.isPrimary===false||e.button!==0)return;
+   b.setPointerCapture?.(e.pointerId);q.pointer=e.pointerId;
+  }
+  e.preventDefault();q.held=true;fishingSfx('reel');
+ };
+ const release=e=>{
+  if(e.pointerId!=null&&q.pointer!==e.pointerId)return;
+  q.held=false;q.pointer=null;
+ };
+ b.onpointerdown=hold;b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;
+ b.onkeydown=e=>{if(fishingBusy(q)&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)hold(e);}};
+ b.onkeyup=e=>{if(e.key===' '||e.key==='Enter')release(e);};
+ b.onblur=release;b.oncontextmenu=e=>e.preventDefault();
+ q.ui={b,daily,track,band,pin,hint};
+ syncFishingMeter(q);
+}
+function syncFishingMeter(q){
+ const {b,daily,track,band,pin,hint}=q.ui;
+ const busy=fishingBusy(q);
+ pin.style.left=(busy?q.pressure:q.cast)*100+'%';
+ if(!busy)return;
+ if(!q.ui.gauge){
+  track.classList.add('reeling');
+  daily.replaceChildren(campNode('strong',fishName(q.fish)));
+  const gauge=campNode('progress');gauge.max=1;gauge.setAttribute('aria-label',gameText('Улов','Catch'));
+  q.ui.gauge=gauge;daily.appendChild(gauge);
+  band.style.width=q.skill.band*100+'%';
+  hint.textContent=gameText('Удерживай метку в зелёной зоне','Keep the marker in the green zone');
+ }
+ q.ui.gauge.value=q.progress;
+ band.style.left=(fishingTarget(q)-q.skill.band/2)*100+'%';
+ track.style.setProperty('--risk',q.strain*100+'%');
+ track.classList.toggle('danger',q.strain>.38);
+ const target=fishingTarget(q),label=q.phase==='cast'?gameText('Клюёт…','Biting…'):
+  q.held?(q.pressure>=target?gameText('Отпусти','Release'):gameText('Тяни…','Reeling…')):
+  q.pressure<target?gameText('Зажми','Hold'):gameText('Подожди…','Wait…');
+ if(b.textContent!==label)b.textContent=label;
+ b.classList.toggle('at-sea',q.held);
 }
 
 /* ===== camp-builder.js ===== */
@@ -15279,6 +16255,10 @@ function campBuildingAt(x,y){
 }
 function campBuilderVisible(){return !!campBuilder&&campPanelActive&&campActiveSection==='campBuildings';}
 function beginCampBuilder(id){
+ if(id==='fishing'){
+  campBuilder={id:'keep',angling:newFishingGame(),time:0,last:-Infinity,lockUntil:0,canvas:null};
+  return;
+ }
  const port=id==='harbour'||Object.hasOwn(HARBOUR_SITES,id);
  const sites=port?HARBOUR_SITES:CAMP_BUILDINGS;
  const levels=port?campProfile.harbour.levels:campProfile.buildings;
@@ -15384,19 +16364,24 @@ function renderCampBuilder(content){
   redraw(active?(trip?'voyageAction':'voyage-'+state.route):'site-'+state.id);
  };
  renderDistricts(state,control);
+ if(state.angling){renderFishingPanel(parent,state,control,redraw);return;}
  const view=campNode('div',undefined,'site-view');parent.appendChild(view);
  const image=campNode('canvas');image.width=900;image.height=620;image.id='siteScene';state.canvas=image;
  image.setAttribute('aria-hidden','true');view.appendChild(image);
  image.onclick=e=>{
   if(!campBuilderVisible()||state.canvas!==image||Playables.blocked)return;
   const p=menuPoint(e,image.getBoundingClientRect()),key=port?harbourSiteAt(p.x,p.y):campBuildingAt(p.x,p.y);
+  if(key==='fishing'){
+   beginCampBuilder('fishing');campBuilder.angling.route=campProfile.harbour.claimed.at(-1)??0;
+   redraw('fishCast');resetCampScroll();return;
+  }
   if(key==='voyage'){showRoutes(true);return;}
   if(key)select(key);
  };
  if(port)renderHarbourStrip(view,state,control,showRoutes,redraw);
  else{
  const strip=campNode('div',undefined,'site-skies');view.appendChild(strip);
- const count=campNode('span',total+'/18','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/18');strip.appendChild(count);
+ const count=campNode('span',total+'/21','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/21');strip.appendChild(count);
  CAMP_SKIES.forEach((names,i)=>{
   const locked=i*3>total,label=gameText(...names);
   const b=control('siteSky-'+i,'site-sky',i===campProfile.sky,()=>{
@@ -15491,6 +16476,7 @@ function paintBuildingView(g,state,preview){
 function tickCampBuilder(now,force=false){
  const state=campBuilder;
  if(!state?.canvas||!campBuilderVisible()||Playables.blocked)return;
+ if(state.angling){tickFishing(state,now,force);return;}
  const reduced=builderReducedMotion(),a=state.animation;
  // A save can block the forced first paint. Even a still scene needs that frame on resume.
  if(!force&&Number.isFinite(state.last)&&((reduced&&!a)||now-state.last<(a?32:55)))return;
@@ -15518,7 +16504,7 @@ function tickCampBuilder(now,force=false){
   g.globalAlpha=reduced?1:Math.min(1,(age-320)/140,(1900-age)/320);
   const total=a.unlocked;
   const full=state.port?harbourBuilt(campProfile.harbour)===9:campBuilt(campProfile.buildings)===9;
-  const label=total===18?gameText('Все постройки улучшены','All buildings upgraded'):
+  const label=total===21?gameText('Все постройки улучшены','All buildings upgraded'):
    full?(state.port?gameText('Гавань полностью улучшена','Harbour fully upgraded'):gameText('Лагерь полностью улучшен','Camp fully upgraded')):
    total===3||total===6?gameText('Открыто','Unlocked')+' · '+gameText(...CAMP_SKIES[total/3]):a.title+'  ✓';
   g.font='800 31px system-ui';g.textAlign='center';g.textBaseline='middle';
@@ -16930,7 +17916,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour','fishing'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{

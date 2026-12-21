@@ -390,5 +390,20 @@ function drawHarbourScene(g,levels,sky=0,time=0,phase='idle',distance=.62){
   g.save();g.translate(539,501);g.scale(1.48,1.48);
   drawPet(g,0,0,'dog',1,-1,0,{state:'up',menuTime:t,menuScene:true,menuHappy:phase==='ready'?.8:0});g.restore();
  }
+ if(typeof drawCatchFish==='function'){
+  const spot=campProfile.harbour.claimed.at(-1)??0;
+  const u=(t+.8)%6.4,x=671+23*Math.sin(t*.9);
+  const arc=Math.min(1,u/1.6),height=Math.sin(arc*Math.PI);
+  g.save();shoreClip();oval(x,487,47,7,'#102b4055');
+  g.save();g.translate(x,493-height*36);g.rotate(-.43*Math.sin(arc*Math.PI*2));
+  g.globalAlpha=.47+.53*height;
+  drawCatchFish(g,spot*3,0,0,80,t,1);g.restore();
+  for(let i=0;i<5;i++){
+   const k=(i-2)*15;
+   if(u<1.6)disc(x+k*1.35,486-height*(10+Math.abs(k)*.76),3,'#ecffffbf',null);
+  }
+  wave(x-18,489,24,'#c7f5ea');wave(x+21,494,19,'#c7f5ea');
+  g.restore();
+ }
  g.restore();
 }

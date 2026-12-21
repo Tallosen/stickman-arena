@@ -15,7 +15,7 @@ function campBuildingBenefit(id,level){
 }
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
 function campDevelopment(profile){
- return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0);
+ return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0)+(profile.fishing?.level||0);
 }
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');

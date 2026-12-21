@@ -1,14 +1,14 @@
 {
-  "version": "0.222",
+  "version": "0.223",
   "artifactHashes": {
-    "dist/playgama/index.html": "bebbb28ddd5b0cd34d76d5780911d7ac20da94451c85639cf149275a2229eb6e",
+    "dist/playgama/index.html": "9bb287e09c8d1cdf35535637ee5ad3aa6a68b4c635c83227cc73a2e605eac605",
     "dist/playgama/playgama-bridge-config.json": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb",
-    "dist/StickmanArena_v0.222_QA.html": "a1abc7756a5147a8818888a9e395a4f7e3b320d121784deb7a5d130fc48e9ce9"
+    "dist/StickmanArena_v0.223_QA.html": "449318bae2d53f2b0c8d0eb78e4b2730fdc654603cb9d5d5ff218b06b497bd4d"
   },
-  "startedAt": "2026-12-20T23:11:02.566Z",
-  "finishedAt": "2026-12-20T23:11:30.596Z",
+  "startedAt": "2026-12-21T12:11:20.127Z",
+  "finishedAt": "2026-12-21T12:11:42.540Z",
   "node": "v26.13.0",
-  "sourceFingerprint": "f0e36d6ec1dae9d7fcb60d6a24d0f7c3957d9ee309f125d9db6078367f365beb",
+  "sourceFingerprint": "9c0fab2312fcc492f4f5cbebefc8a75859c5baf9254035a562c48cb1da564f5a",
   "sourceUnchanged": true,
   "exitCode": 0,
   "signal": null,
@@ -118,7 +118,10 @@
     "tests/armoury-training.test.cjs",
     "tests/harbour.test.cjs",
     "tests/harbour-outfit.test.cjs",
-    "tests/harbour-scene.test.cjs"
+    "tests/harbour-scene.test.cjs",
+    "tests/fishing.test.cjs",
+    "tests/fishing-game.test.cjs",
+    "tests/fishing-art.test.cjs"
   ],
   "scope": "Automated Node/VM and native Canvas checks; not a browser, device or live platform certification."
 }

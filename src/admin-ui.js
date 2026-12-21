@@ -82,7 +82,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour','fishing'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{

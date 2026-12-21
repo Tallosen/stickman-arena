@@ -20,6 +20,7 @@ const exposed=`window.resumeTest={
  upgrade:buyCampBuilding,sky:setCampSky,prices:id=>CAMP_BUILDINGS[id].costs,readOnly:()=>campReadOnly,
  sail:dispatchVoyage,chest:collectVoyage,phase:()=>voyagePhase(campProfile.harbour),
  sitePainted:()=>Number.isFinite(campBuilder?.last),
+ land:awardCatch,upgradeLodge:upgradeFishingLodge,mount:setFishingTrophy,fishSpot:fishingSpotOpen,
  receipt:()=>{const el=document.createElement('div');renderRunReceipt(el);return el.firstChild.children.map(c=>c.textContent).join(' ');},
  round:settleRangeRound,bounty:rangeBounty,orders:contractBoard,
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
@@ -306,6 +307,32 @@ async function campBenefitJourney(mode){
  h=await reload(h.db,20800);assert.equal(h.api.camp().parts,8);
  console.log('PASS camp benefits '+mode+': atomic payout, upgrade, discount, UTC reset and saved battle');
 }
+async function fishingJourney(mode){
+ const reload=db=>boot(db,mode),key=(mode==='qa'?'vacky_qa_v1:':'')+'vacky_arena_camp_v1';
+ const legacy=copy((await reload(new Map())).api.camp());delete legacy.fishing;
+ legacy.parts=300;legacy.harbour={levels:{yard:1,beacon:2,market:1},claimed:[2],voyage:{route:0,progress:3}};
+ let h=await reload(new Map([[key,JSON.stringify(legacy)]])),a=h.api;
+ assert(!a.readOnly());assert(a.fishSpot(2));assert(!a.fishSpot(1));
+ assert(!a.land({id:3,grams:400}));
+ a.start();a.ready();await tick();assert(!a.upgradeLodge(0));
+ a.crossStage();await tick();assert(!a.land({id:6,grams:400}));
+ h=await reload(h.db);a=h.api;
+ assert(a.active().menuHasRun);
+ const wallet=a.wallet(),before=copy(a.camp().harbour);
+ for(let lv=0;lv<3;lv++){assert(a.upgradeLodge(lv));await tick();}
+ assert(a.sky(2));await tick();
+ const token={id:6,grams:400},balance=a.camp().parts;
+ h.fail(true);a.land(token);await tick();assert(a.blocked());assert(!a.land(token));
+ const previous=(await reload(new Map(h.db))).api.camp();
+ assert.equal(previous.parts,balance);assert.equal(previous.fishing.records[6],0);
+ h.fail(false);await h.retry();h=await reload(h.db);a=h.api;
+ assert.equal(a.camp().parts,balance+8);assert.equal(a.camp().fishing.trophy,6);
+ assert.deepEqual(copy(a.camp().harbour),before);assert.equal(a.camp().sky,2);
+ assert.equal(a.camp().fishing.paid,1);assert.equal(a.camp().fishing.records[6],400);
+ assert(a.mount(-1));await tick();assert.equal(a.wallet(),wallet);
+ await h.continue();assert.equal(a.P.stage,2);assert.equal(a.wallet(),wallet);
+ console.log('PASS fishing save and retry, voyage intact, suspended run preserved',mode);
+}
 async function harbourJourney(mode){
  const reload=db=>boot(db,mode),key=(mode==='qa'?'vacky_qa_v1:':'')+'vacky_arena_camp_v1';
  const fresh=await reload(new Map()),legacy=copy(fresh.api.camp());delete legacy.harbour;
@@ -405,7 +432,7 @@ async function economyJourney(mode){
 (async()=>{
  for(const mode of ['local','qa','playgama']){
   await exercise(mode);await economyJourney(mode);await eventJourney(mode);await roleJourney(mode);
-  await buildingJourney(mode);await campBenefitJourney(mode);await harbourJourney(mode);
+  await buildingJourney(mode);await campBenefitJourney(mode);await harbourJourney(mode);await fishingJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());

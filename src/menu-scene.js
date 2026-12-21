@@ -299,6 +299,7 @@ function menuHit(x,y,time=menuSceneTime){
  if(x>hero.x-scale*27&&x<hero.x+scale*31&&y>root+(hero.head[1]-12)*scale&&y<root+Math.max(...[hero.lf[1],hero.lb[1]])*scale+8)return 'hero';
  if(x>=140&&x<=278&&y>=228&&y<=401)return 'rack';
  if(x>=650&&x<=773&&y>=323&&y<=420)return 'chest';
+ if(typeof campProfile!=='undefined'&&campProfile.fishing?.trophy>=0&&x>=531&&x<=646&&y>=340&&y<=439)return 'fishing';
  if(typeof campBuildingAt==='function')return campBuildingAt(x,y);
  return null;
 }
@@ -315,7 +316,7 @@ if(typeof document!=='undefined'){
   if(!menuCanReact(true))return;
   const p=menuPoint(e,canvas.getBoundingClientRect()),kind=menuHit(p.x,p.y);
   // Opening a sheet on touch release would send the following click to its buttons.
-  if(kind==='contracts'||kind==='workshop'||(kind&&typeof CAMP_BUILDINGS!=='undefined'&&Object.hasOwn(CAMP_BUILDINGS,kind))){route=kind;return;}
+  if(kind==='contracts'||kind==='workshop'||kind==='fishing'||(kind&&typeof CAMP_BUILDINGS!=='undefined'&&Object.hasOwn(CAMP_BUILDINGS,kind))){route=kind;return;}
   if(kind&&menuReact(kind)){e.preventDefault();e.stopPropagation();}
  });
  canvas?.addEventListener('click',e=>{
@@ -584,6 +585,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  for(const x of [671,749]){box(x,368,7,34,'#b58d50');ellipse(x+3,377,1.4,1.4,'#fff0bc');}
  g.strokeStyle='#f3d893';sline(g,678,397,739,397);
  if(buildings?.forge)drawCampVaultTrim(g,buildings.forge,open);
+ if(settlement?.fishing?.trophy>=0)drawFishingTrophy(g,settlement.fishing,time);
  // Keep the seat surface at y=363: both the seated pelvis and visiting cat use it.
  if(buildings?.keep>=2)drawCampSeat(g,campRewards);
  else{

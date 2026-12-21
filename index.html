@@ -893,6 +893,88 @@
  #start p[data-i18n=tagline]{display:none}
  #start #menuScene{max-height:32dvh}
 }
+.route-fish{background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M7 12Q15 1 23 12Q16 23 7 12L2 17V7ZM16 7Q13 12 16 17'/%3E%3Ccircle cx='18.5' cy='11' r='.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+#districtFishing[aria-pressed=true]{background:#246858}
+.fish-plan{--sea:#235950;--deep:#1b4848}
+.fish-view{border-color:#936b42;background:#254e52}
+#campPanel #fishScene{display:block;width:100%;height:auto;max-height:clamp(146px,100dvh - 398px,39dvh);object-fit:contain;background:#254e52}
+.fish-picker{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;background:linear-gradient(115deg,#24484c,#266566);border-top:2px solid #e4b464;direction:ltr}
+.fish-picker strong{text-align:center;color:#fff4d5;font:800 15px/1.1 system-ui;display:grid;gap:6px;justify-content:center}
+.fish-step,.fish-nav button,.fish-card,.fish-peek{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;touch-action:manipulation;min-width:0}
+.fish-step{font:700 29px/1 system-ui;color:#fff0c4;background:#ffffff09;border:0;border-inline:1px solid #ffffff27}
+.fish-step:disabled,.fish-nav button:disabled{opacity:.68}
+.fish-dots{display:flex;gap:4px;justify-content:center}
+.fish-dots i{width:7px;height:5px;border-radius:4px;background:#12373c;border:1px solid #597b78}
+.fish-dots i.open{background:#ffefd2}.fish-dots i.active{width:17px;background:#ffca65;border-color:#ffc462}
+.fish-nav{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:3px;background:#e7d8b8;border:1px solid #cfb78b;border-radius:13px}
+.fish-nav button,.fish-peek{border:1px solid transparent;color:#67492b;background:none;font:750 13px/1 system-ui;padding:3px;border-radius:10px}
+.fish-nav button[aria-pressed=true],.fish-peek[aria-pressed=true]{background:var(--sea);box-shadow:0 2px 2px #44342136;color:#fff8df}
+.fish-nav button:not(:disabled):active,.fish-step:not(:disabled):active{background:#bd9452}
+.fish-ticket{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;min-height:207px;background:linear-gradient(#fffaf0,#fbefd4);border:1px solid #c5a16e;border-radius:15px;padding:11px 12px 14px}
+.fish-ticket .site-buy{width:100%;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.fish-ticket .site-buy:active{transform:translateY(2px);box-shadow:none}
+.fish-ticket .at-sea{background:linear-gradient(#346c6b,#215452);border-color:#254843;box-shadow:0 3px 0 #17383b}
+.fish-line,.fish-fact,.fish-caught{display:flex;justify-content:space-between;align-items:center;color:#483723;gap:6px;min-width:0;font:750 13px/1.16 system-ui;font-variant-numeric:tabular-nums}
+.fish-line strong{margin-inline-end:auto;font:820 16px/1.14 system-ui}
+.fish-line progress{accent-color:#348775;min-width:50px;width:40%;height:19px}
+.fish-line b,.fish-caught span,.fish-fact span{color:var(--sea);white-space:nowrap}
+.fish-hint{font:620 12px/1.27 system-ui;text-align:center;color:#735534}
+.fish-fact{font-size:12px}.fish-fact strong{font-weight:620}
+.fish-caught{font-size:14px}.fish-caught canvas{width:22%;height:auto}
+.fish-track{position:relative;direction:ltr;background:#b9d1c8;height:58px;border:2px solid #44675c;border-radius:11px;margin:3px 2px;box-shadow:inset 0 3px 0 #0001}
+.fish-lanes{display:grid;grid-template-columns:47fr 33fr 20fr;border-radius:9px;overflow:hidden;height:100%}
+.fish-lanes canvas{height:100%;width:100%;object-fit:contain;min-width:0;min-height:0;background:#cbe1c8;padding:4px}
+.fish-lanes canvas:nth-child(2){background:#a7d6df;border-left:2px solid #47685d}
+.fish-lanes canvas:last-child{background:#f7d17f;border-left:2px solid #806735}
+.fish-pin{position:absolute;top:-3px;bottom:-3px;width:5px;transform:translateX(-50%);border-radius:8px;background:#35291d;box-shadow:0 0 0 1px #fff3d4}
+.fish-pin:before{content:'';position:absolute;left:50%;top:-4px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;border-radius:2px;background:#f39532;border:2px solid #35291d}
+.fish-track:not(.reeling) .fish-band,.fish-track.reeling .fish-lanes{display:none}
+.fish-track.reeling{background:linear-gradient(to right,#db9564,#f3d9a8 28%,#f3d9a8 72%,#db9564)}
+.fish-band{position:absolute;inset-block:0;border-inline:3px solid #256147;background:repeating-linear-gradient(120deg,#5fa571 0 7px,#6eb781 7px 14px)}
+.fish-track.reeling:after{content:'';position:absolute;bottom:1px;left:2%;width:min(var(--risk),96%);height:5px;background:#b43224;border-radius:6px}
+.fish-track.danger{border-color:#ab3825;box-shadow:0 0 0 3px #be42232d}
+.fish-shadows,.fish-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:6px}
+.fish-shadows canvas,.fish-card canvas{width:100%;height:auto;max-height:59px;object-fit:contain}
+.fish-card{position:relative;flex-direction:column;background:#f7edda;border:1px solid #cbad78;border-radius:11px;padding:3px 3px 6px;gap:3px;font:750 11px/1.15 system-ui;color:#624a31}
+.fish-card i{position:absolute;top:2px;right:4px;color:#a56314;font:900 14px system-ui}
+.fish-card.unknown canvas,.fish-shadows canvas{filter:brightness(.32) sepia(.7);opacity:.57}
+.fish-card[aria-pressed=true]{background:#d7e8d9;border:2px solid #316459;padding:2px 2px 5px}
+.fish-peek{border-color:#b08f62;padding:4px 11px;background:#f4dfb9}
+@media(max-width:550px),(max-height:500px){
+ #campPanel:has(.site-plan)>header{gap:4px;padding-inline:6px}
+ .district-tab{font-size:12px;gap:3px;padding-inline:7px}
+ #campDistricts:not([hidden]){gap:1px}
+ .fish-tools{gap:7px}
+ .fish-ticket{min-height:186px;gap:7px;padding:9px 10px 12px}
+ .fish-line strong{font-size:15px}
+}
+@media(max-width:452px){
+ .district-tab .camp-route-icon{display:none}
+ #campBuildingFunds .parts-badge{font-size:12px;padding:3px}
+ #campBuildingFunds .parts-badge svg{width:16px;height:16px}
+}
+@media(max-width:355px),(max-height:500px){
+ .district-tab{font-size:11px;padding-inline:4px}
+ .fish-plan,.fish-tools{gap:5px}
+ .fish-nav button,.fish-hint,.fish-fact,.fish-caught{font-size:11px}
+ .fish-line strong{font-size:13px}
+ .fish-ticket{min-height:159px;padding:6px 7px 9px;gap:5px}
+ .fish-track{height:45px}
+ .fish-step{font-size:23px}
+ .fish-card{font-size:10px}
+ .fish-card canvas{max-height:38px}
+ .fish-ticket .site-buy{font-size:15px;min-height:44px;padding:6px}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel #fishScene{max-height:calc(100dvh - 129px)}
+ .fish-view{align-self:center}
+}
+@media(max-width:355px){
+ #campPanel:has(.site-plan)>header{padding-inline:3px;gap:2px}
+}
+.sea-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sea-actions .site-buy{grid-column:auto;min-width:0;font-size:13px;padding:4px}
+.sea-actions #fishHere{background:#286059;box-shadow:0 3px 0 #154a42;border-color:#1b544a}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -1155,6 +1237,7 @@
   <script type="text/vacky-module" src="src/camp-wardrobe.js"></script>
   <script type="text/vacky-module" src="src/camp-buildings.js"></script>
   <script type="text/vacky-module" src="src/harbour.js"></script>
+  <script type="text/vacky-module" src="src/fishing.js"></script>
   <script type="text/vacky-module" src="src/camp-progress.js"></script>
   <script type="text/vacky-module" src="src/economy.js"></script>
   <script type="text/vacky-module" src="src/map-art.js"></script>
@@ -1185,12 +1268,16 @@
   <script type="text/vacky-module" src="src/camp-landscape.js"></script>
   <script type="text/vacky-module" src="src/harbour-ship.js"></script>
   <script type="text/vacky-module" src="src/harbour-scene.js"></script>
+  <script type="text/vacky-module" src="src/fishing-fish.js"></script>
+  <script type="text/vacky-module" src="src/fishing-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-help.js"></script>
   <script type="text/vacky-module" src="src/tutorial.js"></script>
   <script type="text/vacky-module" src="src/role-picker.js"></script>
   <script type="text/vacky-module" src="src/camp-contracts.js"></script>
   <script type="text/vacky-module" src="src/harbour-ui.js"></script>
+  <script type="text/vacky-module" src="src/fishing-game.js"></script>
+  <script type="text/vacky-module" src="src/fishing-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-builder.js"></script>
   <script type="text/vacky-module" src="src/camp-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-range.js"></script>
