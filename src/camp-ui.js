@@ -450,7 +450,10 @@ function initCampUI(){
  document.getElementById('btnVictoryRestart').onclick=()=>retryFinishedRun('dragonVictory');
  // Capture prevents gameplay shortcuts underneath the modal, including ability hotkeys.
  document.addEventListener('keydown',e=>{
-  if(!campPanelActive)return;e.stopPropagation();
+  if(!campPanelActive)return;
+  // Let the focused reel receive press and release. It consumes these keys locally.
+  if(e.target?.id==='fishCast'&&(e.key===' '||e.key==='Enter'))return;
+  e.stopPropagation();
   if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();closeCampPanel();return;}
   if(campRangeOpen()&&typeof handleCampRangeKey==='function'&&handleCampRangeKey(e))return;
   if(e.key!=='Tab')return;

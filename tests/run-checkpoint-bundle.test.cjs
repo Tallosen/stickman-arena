@@ -21,6 +21,7 @@ const exposed=`window.resumeTest={
  sail:dispatchVoyage,chest:collectVoyage,phase:()=>voyagePhase(campProfile.harbour),
  sitePainted:()=>Number.isFinite(campBuilder?.last),
  land:awardCatch,upgradeLodge:upgradeFishingLodge,mount:setFishingTrophy,fishSpot:fishingSpotOpen,
+ fishPanel:()=>openCampPanel('campBuildings','fishing'),reeling:()=>campBuilder.angling.held,
  receipt:()=>{const el=document.createElement('div');renderRunReceipt(el);return el.firstChild.children.map(c=>c.textContent).join(' ');},
  round:settleRangeRound,bounty:rangeBounty,orders:contractBoard,
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
@@ -102,6 +103,13 @@ async function boot(db=new Map(),mode='local',day=20799){
  for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1].replace('return platformGameHooks();',exposed),box);
  const frame=async(ms=16)=>{time+=ms;const jobs=[...raf.values()];raf.clear();jobs.forEach(f=>f(time));await tick();};
  await tick();await frame();await tick();
+ box.resumeTest.pressReel=key=>{
+  const target=el('fishCast');
+  let stopped=false;
+  const event={target,key,code:key===' '?'Space':'Enter',preventDefault:noop,stopPropagation(){stopped=true;},stopImmediatePropagation(){stopped=true;}};
+  for(const handler of events.keydown)handler(event);
+  if(!stopped)target.onkeydown(event);
+ };
  assert(box.resumeTest,'Bundle failed to start: '+el('platformMessage').textContent);assert(el('platformGate').hidden,'Startup gate: '+el('platformMessage').textContent);
  return {api:box.resumeTest,db,mode,el,frame,fail:value=>{fail=value;},writes:()=>writeCount,continue:async()=>{el('btnStart').onclick();await tick();},retry:async()=>{el('platformRetry').onclick();await tick();}};
 }
@@ -309,6 +317,14 @@ async function campBenefitJourney(mode){
 }
 async function fishingJourney(mode){
  const reload=db=>boot(db,mode),key=(mode==='qa'?'vacky_qa_v1:':'')+'vacky_arena_camp_v1';
+ const demo=await reload(new Map());assert(demo.api.fishPanel());
+ demo.el('fishCast').style.setProperty=noop;
+ demo.el('campContent').querySelectorAll('*').forEach(el=>{el.style.setProperty=noop;});
+ demo.el('fishCast').click();
+ for(const key of [' ','Enter']){
+  demo.api.pressReel(key);assert(demo.api.reeling(),'Modal must pass reel presses through to the focused button');
+  demo.el('fishCast').onkeyup({key});assert(!demo.api.reeling());
+ }
  const legacy=copy((await reload(new Map())).api.camp());delete legacy.fishing;
  legacy.parts=300;legacy.harbour={levels:{yard:1,beacon:2,market:1},claimed:[2],voyage:{route:0,progress:3}};
  let h=await reload(new Map([[key,JSON.stringify(legacy)]])),a=h.api;

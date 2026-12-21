@@ -165,7 +165,11 @@ function renderFishingPlay(q,ticket,button,nav,picker,noSave){
   q.held=false;q.pointer=null;
  };
  b.onpointerdown=hold;b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;
- b.onkeydown=e=>{if(fishingBusy(q)&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)hold(e);}};
+ b.onkeydown=e=>{
+  if(e.key!==' '&&e.key!=='Enter')return;
+  e.stopPropagation();
+  if(fishingBusy(q)){e.preventDefault();if(!e.repeat)hold(e);}
+ };
  b.onkeyup=e=>{if(e.key===' '||e.key==='Enter')release(e);};
  b.onblur=release;b.oncontextmenu=e=>e.preventDefault();
  q.ui={b,daily,track,band,pin,hint};
