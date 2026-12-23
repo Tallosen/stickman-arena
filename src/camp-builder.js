@@ -1,6 +1,10 @@
 "use strict";
 let campBuilder=null;
 function campBuildingAt(x,y){
+ if(typeof campProfile!=='undefined'){
+  if(campProfile.buildings?.armoury&&x>=280&&x<=330&&y>=326&&y<=415)return 'armoury';
+  if(campProfile.buildings?.forge&&x>=794&&x<=865&&y>=316&&y<=406)return 'forge';
+ }
  if(x>=284&&x<=616&&y>=18&&y<=332)return 'keep';
  if(x>=102&&x<284&&y>=75&&y<=383)return 'armoury';
  if(x>616&&x<=839&&y>=74&&y<=398)return 'forge';
@@ -8,6 +12,10 @@ function campBuildingAt(x,y){
 }
 function campBuilderVisible(){return !!campBuilder&&campPanelActive&&campActiveSection==='campBuildings';}
 function beginCampBuilder(id){
+ if(id==='kennel'||id?.kennelPet){
+  campBuilder={id:'keep',school:newKennelView(id.kennelPet),time:0,last:-Infinity,lockUntil:0,canvas:null};
+  return;
+ }
  if(id==='fishing'){
   campBuilder={id:'keep',angling:newFishingGame(),time:0,last:-Infinity,lockUntil:0,canvas:null};
   return;
@@ -117,6 +125,7 @@ function renderCampBuilder(content){
   redraw(active?(trip?'voyageAction':'voyage-'+state.route):'site-'+state.id);
  };
  renderDistricts(state,control);
+ if(state.school){renderKennelPanel(parent,state,control,redraw);return;}
  if(state.angling){renderFishingPanel(parent,state,control,redraw);return;}
  const view=campNode('div',undefined,'site-view');parent.appendChild(view);
  const image=campNode('canvas');image.width=900;image.height=620;image.id='siteScene';state.canvas=image;
@@ -134,7 +143,7 @@ function renderCampBuilder(content){
  if(port)renderHarbourStrip(view,state,control,showRoutes,redraw);
  else{
  const strip=campNode('div',undefined,'site-skies');view.appendChild(strip);
- const count=campNode('span',total+'/21','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/21');strip.appendChild(count);
+ const count=campNode('span',total+'/24','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/24');strip.appendChild(count);
  CAMP_SKIES.forEach((names,i)=>{
   const locked=i*3>total,label=gameText(...names);
   const b=control('siteSky-'+i,'site-sky',i===campProfile.sky,()=>{
@@ -229,6 +238,7 @@ function paintBuildingView(g,state,preview){
 function tickCampBuilder(now,force=false){
  const state=campBuilder;
  if(!state?.canvas||!campBuilderVisible()||Playables.blocked)return;
+ if(state.school){tickKennel(state,now,force);return;}
  if(state.angling){tickFishing(state,now,force);return;}
  const reduced=builderReducedMotion(),a=state.animation;
  // A save can block the forced first paint. Even a still scene needs that frame on resume.
@@ -257,7 +267,7 @@ function tickCampBuilder(now,force=false){
   g.globalAlpha=reduced?1:Math.min(1,(age-320)/140,(1900-age)/320);
   const total=a.unlocked;
   const full=state.port?harbourBuilt(campProfile.harbour)===9:campBuilt(campProfile.buildings)===9;
-  const label=total===21?gameText('Все постройки улучшены','All buildings upgraded'):
+  const label=total===24?gameText('Все постройки улучшены','All buildings upgraded'):
    full?(state.port?gameText('Гавань полностью улучшена','Harbour fully upgraded'):gameText('Лагерь полностью улучшен','Camp fully upgraded')):
    total===3||total===6?gameText('Открыто','Unlocked')+' · '+gameText(...CAMP_SKIES[total/3]):a.title+'  ✓';
   g.font='800 31px system-ui';g.textAlign='center';g.textBaseline='middle';

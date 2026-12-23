@@ -625,7 +625,7 @@ function draw() {
     ctx.fillStyle='#ecfff3';ctx.beginPath();ctx.arc(b.ex,b.ey,3+Math.sin(t*.015)*.6,0,7);ctx.fill();ctx.restore();
   }
   for (const s of shots) {
-    if(s.source==='backpack'){
+    if(s.source==='backpack'||s.kind==='dogTracer'){
       ctx.strokeStyle="#d2a23d";ctx.lineWidth=2;ctx.beginPath();
       ctx.moveTo(s.x-Math.cos(s.a)*9,s.y-Math.sin(s.a)*9);ctx.lineTo(s.x,s.y);ctx.stroke();
       ctx.fillStyle="#fff2bb";ctx.beginPath();ctx.arc(s.x,s.y,2.6,0,7);ctx.fill();

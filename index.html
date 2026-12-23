@@ -975,6 +975,92 @@
 .sea-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sea-actions .site-buy{grid-column:auto;min-width:0;font-size:13px;padding:4px}
 .sea-actions #fishHere{background:#286059;box-shadow:0 3px 0 #154a42;border-color:#1b544a}
+.route-pets{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='4' cy='10' rx='2.3' ry='3.2'/%3E%3Cellipse cx='9.2' cy='5.5' rx='2.3' ry='3.5'/%3E%3Cellipse cx='15' cy='5.5' rx='2.3' ry='3.5'/%3E%3Cellipse cx='20' cy='10' rx='2.3' ry='3.2'/%3E%3Cpath d='M6 15Q12 5 18 15C22 23 16 21 12 20C8 21 2 23 6 15'/%3E%3C/svg%3E")}
+#campDistricts:not([hidden]){flex:1;min-width:0}
+.district-tab{padding-inline:4px;flex:auto;gap:4px;font-size:13px}
+#districtKennel[aria-pressed=true]{background:#854526}
+#campPanel #kennelScene{display:block;width:100%;height:auto;max-height:clamp(128px,100dvh - 372px,42dvh);object-fit:contain;background:linear-gradient(90deg,#65442d,#aa7d47 50%,#65442d)}
+.kennel-view{align-self:center;background:#fffaed;border:2px solid #916540}
+.kennel-plan button,.kennel-link{min-height:44px;cursor:pointer;touch-action:manipulation}
+.kennel-plan button:not(:disabled):active,.kennel-link:active{transform:translateY(2px);box-shadow:none}
+.kennel-plan button:disabled{cursor:default}
+.kennel-bar,.kennel-buttons,.kennel-picker,.kennel-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.kennel-bar{gap:4px;padding:4px;border-top:1px solid #b68b56;background:#efe0bf}
+.kennel-tab,.kennel-link,.kennel-secondary,.kennel-key,.kennel-pet{color:#62472d;border:1px solid #bc9964;background:#fffaee;box-shadow:0 2px #c5aa7e;font:760 13px/1.15 system-ui;border-radius:11px;padding:3px;min-width:0}
+.kennel-tab{border-color:transparent;background:none;box-shadow:none}
+.kennel-tab[aria-pressed=true],.kennel-secondary[aria-pressed=true]{background:#335954;color:#fff4d8;box-shadow:inset 0 2px #ffffff18,0 2px #1c3e3a;border-color:#26473e}
+.kennel-link{display:block;width:100%;margin-top:12px;background:#395c51;color:#fff6e3;border-color:#26473e;box-shadow:0 2px #203c34}
+.kennel-tools{align-content:center;grid-template-columns:minmax(0,1fr)}
+.kennel-picker{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.kennel-pet{display:grid;justify-items:center;align-content:center;gap:4px;padding:4px 1px 6px}
+.kennel-pet canvas{display:block;width:100%;max-width:76px;height:auto}
+.kennel-pet[aria-pressed=true],.kennel-secondary.earned{background:linear-gradient(#fff0bd,#f3cb78);border-color:#b16526;box-shadow:inset 0 0 0 1px #c5752f,0 2px #aa5a1f}
+.kennel-dots{display:flex;gap:3px;flex:none}
+.kennel-dots i{width:7px;height:7px;border-radius:50%;background:#cbb990;box-shadow:inset 0 1px 1px #33251147}
+.kennel-dots i.lit{background:#ffbf40;box-shadow:inset 0 0 0 1px #935520}
+.kennel-card{display:grid;gap:7px;padding:12px 14px;border:1px solid #ceb284;border-radius:13px;background:linear-gradient(120deg,#fffcf3,#fff3d4);font:630 13px/1.3 system-ui;color:#60482c}
+.kennel-heading,.kennel-stat{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.kennel-heading strong,.kennel-card strong{font:810 16px/1.15 system-ui;color:#473523}
+.kennel-heading b{border-radius:8px;background:#335954;color:#fff4d8;padding:4px 8px;font-size:12px}
+.kennel-stat b{color:#356354;white-space:nowrap;font-size:14px}
+.kennel-card small{font:570 12px/1.2 system-ui;color:#796044}
+.kennel-card .kennel-receipt{color:#346340;font-weight:780}
+.kennel-buttons:not(.equal){grid-template-columns:1.75fr 1fr}
+.kennel-buttons .site-buy{grid-column:auto;min-width:0;padding:4px}
+.kennel-pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kennel-key{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;height:clamp(62px,11dvh,96px);color:var(--tone);background:#fffaf0;border-color:var(--tone);box-shadow:0 3px var(--tone);--tone:#26615f}
+.kennel-key:disabled{opacity:1}
+@media(hover:hover) and (pointer:fine){
+ .kennel-key{position:relative}
+ .kennel-key::before{content:attr(aria-keyshortcuts);position:absolute;top:6px;left:8px;border:1px solid currentColor;border-radius:4px;padding:1px 4px;opacity:.8;font-size:11px}
+}
+.kennel-key:nth-child(2){--tone:#a4481d}
+.kennel-key:nth-child(3){--tone:#665089}
+.kennel-key .camp-route-icon{height:clamp(26px,5dvh,38px);width:40px}
+.kennel-key.signal{color:white;background:var(--tone);box-shadow:inset 0 0 0 3px #f7cc63,0 3px var(--tone)}
+.kennel-key.miss{background:#ae3530;box-shadow:0 3px #842a24}
+.kennel-heading .kennel-dots i{width:10px;height:10px}
+@media(max-width:620px){
+ .district-tab{font-size:12px;padding-inline:2px}
+ .district-tab .camp-route-icon{width:17px;height:17px}
+}
+@media(max-width:519px){
+ .district-tab .camp-route-icon{display:none}
+}
+@media(max-width:389px),(max-height:500px){
+ .district-tab{font-size:11px;padding-inline:1px}
+ .kennel-view .kennel-tab,.kennel-secondary,.kennel-key{font-size:12px}
+ .kennel-plan .site-buy{font-size:14px;min-height:44px}
+ .kennel-tools,.kennel-plan{gap:7px}
+ .kennel-picker{gap:3px}
+ .kennel-pet{padding:1px 0 4px;gap:2px}
+ .kennel-card{padding:7px 8px;gap:4px;font-size:12px}
+ .kennel-card small{font-size:11px}
+ .kennel-card strong,.kennel-heading strong{font-size:13px}
+ .kennel-stat b{font-size:12px}
+ .kennel-heading .kennel-dots i{width:7px;height:7px}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel #kennelScene{max-height:calc(100dvh - 133px)}
+ .kennel-plan{grid-template-columns:minmax(0,1fr) minmax(280px,1fr)}
+ .kennel-pet canvas{max-height:34px;object-fit:contain}
+}
+@media(max-width:370px){
+ #campPanel:has(.site-plan)>header{flex-wrap:wrap}
+ #campDistricts:not([hidden]){order:3;flex:0 0 100%}
+ #campPanel:has(.site-plan) .camp-page-title{clip-path:none;position:static;width:auto;height:auto}
+ #campPanel:has(.site-plan) .camp-page-title h2{font-size:15px}
+ #campPanel #kennelScene{max-height:clamp(125px,100dvh - 405px,39dvh)}
+ .district-tab{font-size:12px}
+}
+@media(max-width:370px) and (max-height:615px){
+ #campPanel:has(.site-plan)>header{padding-block:2px;row-gap:0}
+ #campPanel:has(.site-plan) .camp-section-content{padding-top:5px}
+ #campPanel:has(.site-plan) .camp-page-scroll{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ #campPanel #siteScene{max-height:clamp(110px,100dvh - 450px,32dvh)}
+ #campPanel #fishScene{max-height:clamp(122px,100dvh - 420px,34dvh)}
+ .site-tools,.site-plan{gap:6px}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -1238,6 +1324,7 @@
   <script type="text/vacky-module" src="src/camp-buildings.js"></script>
   <script type="text/vacky-module" src="src/harbour.js"></script>
   <script type="text/vacky-module" src="src/fishing.js"></script>
+  <script type="text/vacky-module" src="src/kennel.js"></script>
   <script type="text/vacky-module" src="src/camp-progress.js"></script>
   <script type="text/vacky-module" src="src/economy.js"></script>
   <script type="text/vacky-module" src="src/map-art.js"></script>
@@ -1270,6 +1357,8 @@
   <script type="text/vacky-module" src="src/harbour-scene.js"></script>
   <script type="text/vacky-module" src="src/fishing-fish.js"></script>
   <script type="text/vacky-module" src="src/fishing-scene.js"></script>
+  <script type="text/vacky-module" src="src/camp-residents.js"></script>
+  <script type="text/vacky-module" src="src/kennel-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-scene.js"></script>
   <script type="text/vacky-module" src="src/menu-help.js"></script>
   <script type="text/vacky-module" src="src/tutorial.js"></script>
@@ -1278,6 +1367,7 @@
   <script type="text/vacky-module" src="src/harbour-ui.js"></script>
   <script type="text/vacky-module" src="src/fishing-game.js"></script>
   <script type="text/vacky-module" src="src/fishing-ui.js"></script>
+  <script type="text/vacky-module" src="src/kennel-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-builder.js"></script>
   <script type="text/vacky-module" src="src/camp-ui.js"></script>
   <script type="text/vacky-module" src="src/camp-range.js"></script>

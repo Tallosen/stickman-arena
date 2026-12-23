@@ -77,6 +77,7 @@ function validateRunCheckpoint(q){
  if(!Number.isInteger(q.clocks.queuedLevels)||!Number.isInteger(q.clocks.score)||p.redKills>q.clocks.score)bad();
  n(q.camp.kills,0,q.clocks.score);stages(q.camp.bosses);if(q.camp.won!==false||typeof q.camp.shotgunOnly!=='boolean')bad();
  if(typeof validateRunContracts==='function')validateRunContracts(q.camp,p,q.economy);
+ if(typeof kennelTrainingValid==='function'&&!kennelTrainingValid(q.camp,p))bad();
  if(typeof validateArenaEvents==='function')validateArenaEvents(q.arenaEvents,p,q.economy);
  one(q.camp.weapon,ARSENAL_BRANCHES);list(q.camp.unlocks,8).forEach(id=>one(id,CAMP_GOALS.map(g=>g.id)));
  if(q.pet!==null){const pet=q.pet;if(!obj(pet))bad();one(pet.type,Object.keys(PETS));n(pet.lvl,1,PET_MAX);if(!Number.isInteger(pet.lvl))bad();for(const k of ['hp','dead','cd','drop','recall'])n(pet[k],k==='hp'?0:-1e5,1e6);}

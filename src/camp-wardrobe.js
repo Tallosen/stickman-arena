@@ -67,14 +67,14 @@ function readCampWardrobe(raw,profile){
  }
  if(raw.ownedPetSkins!==undefined){
   if(!Array.isArray(raw.ownedPetSkins)||new Set(raw.ownedPetSkins).size!==raw.ownedPetSkins.length||
-     raw.ownedPetSkins.some(id=>!petSkinById.has(id)))throw Error('Invalid pet skin collection');
+     raw.ownedPetSkins.some(id=>!petSkinById.has(id)||petSkinById.get(id).uniform))throw Error('Invalid pet skin collection');
   w.ownedPetSkins=raw.ownedPetSkins.slice();
  }
  if(raw.petLooks!==undefined){
   if(!raw.petLooks||typeof raw.petLooks!=='object'||Array.isArray(raw.petLooks))throw Error('Invalid pet outfits');
   for(const [pet,id] of Object.entries(raw.petLooks)){
    if(petSkinById.get(id)?.pet!==pet)throw Error('Unknown pet outfit');
-   if(w.ownedPetSkins.includes(id))w.petLooks[pet]=id;
+   if(w.ownedPetSkins.includes(id)||petSkinById.get(id).uniform&&kennelUniformOpen(profile,pet))w.petLooks[pet]=id;
   }
  }
  return w;
@@ -305,8 +305,9 @@ function petSkinQuote(pet,id,profile){
  if(!Object.hasOwn(PETS,pet))return null;
  const skin=petSkinById.get(id);
  if(id!==null&&skin?.pet!==pet)return null;
+ if(skin?.uniform&&!kennelUniformOpen(profile,pet))return null;
  const wardrobe=profile.wardrobe||emptyWardrobe(),owned=wardrobe.ownedPetSkins||[];
- return {skin,cost:skin&&!owned.includes(id)?wardrobePrice(skin,profile):0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
+ return {skin,cost:skin&&!skin.uniform&&!owned.includes(id)?wardrobePrice(skin,profile):0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
 }
 function savePetSkin(pet,id,displayedCost){
  if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
@@ -419,7 +420,9 @@ function renderPetBoutique(content){
   tab.setAttribute('aria-pressed',String(key===pet));picker.appendChild(tab);
  }
  const shelf=campNode('div',undefined,'wardrobe-shelf pet-shelf');content.appendChild(shelf);
- for(const skin of [null,...PET_SKINS.filter(item=>item.pet===pet)]){
+ const options=[null,...PET_SKINS.filter(item=>item.pet===pet)];
+ if(typeof kennelUniformOpen==='function'&&kennelUniformOpen(profile,pet))options.push(petSkinById.get(pet+'_honour'));
+ for(const skin of options){
   const id=skin?.id??null,buttonId='petSkin-'+(id||'default');
   const b=shopButton(buttonId,undefined,()=>{petSkinDraft=id;petSkinSaved=false;repaint(buttonId);},'wardrobe-item');
   b.setAttribute('aria-pressed',String(preview===id));
@@ -432,5 +435,6 @@ function renderPetBoutique(content){
   else tag.textContent=equipped===id?gameText('Надето','Worn'):gameText('В коллекции','Owned');
   b.appendChild(tag);shelf.appendChild(b);
  }
- content.appendChild(campNode('p',gameText('Облик появится, когда питомец присоединится в забеге.','The look appears when this pet joins your run.'),'pet-shop-hint camp-footnote'));
+ content.appendChild(shopButton('petKennel',gameText('В питомник','Train at the kennel')+' · '+petName+' ›',
+  ()=>openCampPanel('campBuildings',{kennelPet:pet}),'kennel-link'));
 }

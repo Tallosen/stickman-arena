@@ -31,6 +31,15 @@ function boarAttackPose(p,phase=0){
     headTilt:ready*.13+run*.13+approach*.17,
     earFold:ready*.7+run*.5+approach*.25};
 }
+// Sewn to each pet's moving harness so the badge follows jumps and turns.
+function drawGuardPatch(g,x,y,scale){
+  g.save();g.translate(x,y);g.scale(scale,scale);g.strokeStyle=INK;g.lineWidth=1.35;
+  spoly(g,[[-6,-4],[0,-6],[6,-4],[5,2],[0,6],[-5,2]],'#fbc35a');
+  g.strokeStyle='#704823';g.lineWidth=.55;
+  spoly(g,[[-4.5,-3],[0,-4.5],[4.5,-3],[3.5,1.5],[0,4],[-3.5,1.5]],'#223d56');
+  g.fillStyle='#ffe29b';g.beginPath();g.moveTo(0,-3.6);g.lineTo(2.4,-.6);
+  g.lineTo(0,2.4);g.lineTo(-2.4,-.6);g.closePath();g.fill();g.restore();
+}
 function drawBoarPet(g,lvl,face,phase,p,skin){
   const a=boarAttackPose(p,phase),low=visualFX('lowFX'),soft=visualFX('reduceFlash');
   g.save();g.scale(face<0?-1:1,1);
@@ -86,6 +95,7 @@ function drawBoarPet(g,lvl,face,phase,p,skin){
   }
   if(lvl>=3){g.strokeStyle=PET_TRIM.ivory;g.lineWidth=1.2;sline(g,-12,-18,-9,-16);sline(g,-9,-16,-6,-18);}
   if(lvl>=5){g.strokeStyle=PET_TRIM.brass;sline(g,-12,-15,-9,-13);sline(g,-9,-13,-7,-14);}
+  if(skin?.uniform)drawGuardPatch(g,-9,-16,.87);
   g.lineWidth=2.1;
   for(let i=0;i<4;i++){g.strokeStyle=INK;sline(g,-9+i*4,-23,-11+i*4,-28-a.ready*2-i%2*2);}
   foot(false,false);foot(true,false);
@@ -197,6 +207,7 @@ function drawGunnerDog(g,lvl,face,phase,p,skin){
   spoly(g,[[-13,-18],[-4,-19],[3,-17],[2,-10],[-8,-9],[-13,-12]],trim);
   sline(g,-8,-18,-8,-11);g.fillStyle='#efc06a';g.fillRect(-10,-13,4,2);
   spoly(g,[[5,-20],[10,-23],[16,-19],[14,-10],[11,-12],[8,-10],[7,-15]],cream);
+  if(skin?.uniform)drawGuardPatch(g,-7,-13,.98);
   if(skin?.id==='dog_courier'){
     spoly(g,[[-14,-17],[-3,-16],[-3,-8],[-14,-8]],'#a65e3b');
     spoly(g,[[-13,-16],[-4,-15],[-8,-11]],'#fff0c7');
@@ -269,6 +280,7 @@ function drawClawCat(g,lvl,face,phase,p,skin){
   else petLeg(g,6,-8,2.3*step+leap*2,bib,coat);
   g.strokeStyle=INK;g.lineWidth=1.55;
   spoly(g,[[5,-15],[10,-18],[15,-13],[10,-8],[7,-10]],skin?.trim||(lvl>=4?'#bc7a4c':PET_TRIM.teal));
+  if(skin?.uniform)drawGuardPatch(g,-3,-13,.88);
   if(skin?.id==='cat_scout'){
     g.save();g.lineWidth=1.25;
     spoly(g,[[-6,-18],[4,-19],[9,-14],[4,-8],[-4,-9]],'#6c7d56');
@@ -332,6 +344,7 @@ function drawMineParrot(g,lvl,face,phase,p,skin){
     spoly(g,[[0,-16],[9,-16],[10,-13],[5,-10],[0,-11]],'#c38a53');
   }else spoly(g,[[2,-15],[8,-15],[9,-9],[6,-6],[1,-7],[0,-11]],PET_TRIM.teal);
   g.fillStyle=PET_TRIM.brass;g.fillRect(3,-12,lvl>=3?4:2,2);
+  if(skin?.uniform)drawGuardPatch(g,5,-11,.82);
   g.beginPath();g.moveTo(1,-20);g.quadraticCurveTo(-1,-27,5,-28);
   g.quadraticCurveTo(12,-32,16,-25);g.lineTo(15,-18);g.quadraticCurveTo(10,-14,4,-17);
   g.closePath();g.fillStyle=skin?.coat||'#54817a';g.fill();g.stroke();
@@ -380,6 +393,7 @@ function drawBroodHen(g,lvl,face,phase,skin){
   g.beginPath();g.moveTo(-11,-18);g.quadraticCurveTo(-2,-22,4,-16);
   g.quadraticCurveTo(5,-12,-1,-9);g.lineTo(-2,-11);g.lineTo(-6,-10);g.lineTo(-6,-12);g.lineTo(-11,-12);
   g.closePath();g.fillStyle=skin?.trim||'#cc9867';g.fill();g.stroke();
+  if(skin?.uniform)drawGuardPatch(g,-4,-15,.89);
   if(skin?.id==='chicken_guard'){
     g.save();g.lineWidth=1.35;
     spoly(g,[[-10,-21],[-2,-23],[5,-19],[4,-15],[-3,-13],[-11,-16]],skin.dark);
@@ -436,6 +450,7 @@ function drawMolePet(g,lvl,face,phase,p,skin){
     g.strokeStyle=INK;g.lineWidth=PET_TRIM.line;g.save();g.translate(step*.65,0);
     spoly(g,[[1,-9],[6,-10],[11,-7],[12,-3],[8,-1],[3,-3]],'#8d7663');
     for(let i=0;i<3;i++){g.fillStyle=PET_TRIM.ivory;g.beginPath();g.moveTo(8.2+i,-6+i*1.5);g.lineTo(14.2+i,-6+i*1.7);g.lineTo(10+i,-4.8+i*1.5);g.fill();}g.restore();
+    if(skin?.uniform)drawGuardPatch(g,-10,-14,.85);
     if(skin?.id==='mole_engineer'){
       g.save();g.lineWidth=1.5;
       spoly(g,[[-21,-25],[-11,-28],[-6,-24],[-7,-10],[-19,-9],[-22,-13]],'#935d37');

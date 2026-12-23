@@ -1,14 +1,14 @@
 {
-  "version": "0.223",
+  "version": "0.224",
   "artifactHashes": {
-    "dist/playgama/index.html": "67d736419eae90b9af5a53603c75c571d7b253d01b99ed2f6906fda0d2b27823",
+    "dist/playgama/index.html": "e3bb4af3022bff1d71083347632064ed42634186b9fe8591631d127f4ae1d3c8",
     "dist/playgama/playgama-bridge-config.json": "2fd83cc2d8d1c72fee284045bfc2cd48a9110adcef16674fc77a7dcd72a424bb",
-    "dist/StickmanArena_v0.223_QA.html": "fd8efbf422a2f12d17329d601e05e202a22dc2539c1692268a86f035d7a049d1"
+    "dist/StickmanArena_v0.224_QA.html": "7552aecd25b253cc14957ca0f3d61fa4d2716d7babcf9170051febb028abc909"
   },
-  "startedAt": "2026-12-21T12:16:41.137Z",
-  "finishedAt": "2026-12-21T12:17:03.157Z",
+  "startedAt": "2026-12-23T15:48:01.042Z",
+  "finishedAt": "2026-12-23T15:48:29.792Z",
   "node": "v26.13.0",
-  "sourceFingerprint": "1f10ba948b8d69934956330e605c2a4a943ad2d9ffa0961f4263c39ea8111a74",
+  "sourceFingerprint": "f13725e29fdca6bbe35c7631c94dc183a91260f86cbf9e4aed9888b0b21f3d62",
   "sourceUnchanged": true,
   "exitCode": 0,
   "signal": null,
@@ -121,7 +121,10 @@
     "tests/harbour-scene.test.cjs",
     "tests/fishing.test.cjs",
     "tests/fishing-game.test.cjs",
-    "tests/fishing-art.test.cjs"
+    "tests/fishing-art.test.cjs",
+    "tests/kennel.test.cjs",
+    "tests/kennel-skills.test.cjs",
+    "tests/kennel-art.test.cjs"
   ],
   "scope": "Automated Node/VM and native Canvas checks; not a browser, device or live platform certification."
 }

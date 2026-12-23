@@ -22,6 +22,13 @@ const exposed=`window.resumeTest={
  sitePainted:()=>Number.isFinite(campBuilder?.last),
  land:awardCatch,upgradeLodge:upgradeFishingLodge,mount:setFishingTrophy,fishSpot:fishingSpotOpen,
  fishPanel:()=>openCampPanel('campBuildings','fishing'),reeling:()=>campBuilder.angling.held,
+ kennelPanel:()=>openCampPanel('campBuildings','kennel'),lesson:()=>campBuilder.school.lesson,
+ upgradeKennel:buyKennelLevel,rank:petTrainingRank,train:type=>{
+  const lesson=kennelLesson(type,campProfile.kennel.ranks[type]);
+  lesson.phase='input';
+  for(const command of lesson.steps)matchKennelCommand(lesson,command);
+  return awardKennelLesson(lesson);
+ },
  receipt:()=>{const el=document.createElement('div');renderRunReceipt(el);return el.firstChild.children.map(c=>c.textContent).join(' ');},
  round:settleRangeRound,bounty:rangeBounty,orders:contractBoard,
  wear:saveWardrobeLook,bank:parts=>runSaveAction(()=>saveCamp({...campProfile,parts}),true),
@@ -349,6 +356,46 @@ async function fishingJourney(mode){
  await h.continue();assert.equal(a.P.stage,2);assert.equal(a.wallet(),wallet);
  console.log('PASS fishing save and retry, voyage intact, suspended run preserved',mode);
 }
+async function kennelJourney(mode){
+ const reload=db=>boot(db,mode),prefix=mode==='qa'?'vacky_qa_v1:':'';
+ const demo=await reload(new Map());
+ demo.api.bank(195);await tick();assert(demo.api.kennelPanel());
+ demo.el('kennelTrain').click();
+ const commands=demo.api.lesson().steps;
+ for(let i=0;i<38;i++)await demo.frame(90);
+ assert.equal(demo.api.lesson().phase,'input');
+ for(const i of commands)demo.el('kennelCmd-'+i).click();
+ await tick();assert.equal(demo.api.camp().kennel.ranks.dog,1);
+ await demo.frame(600);demo.el('kennelTrain').click();
+ for(const level of [1,2,3]){
+  assert(!demo.el('kennelBuy').disabled);demo.el('kennelBuy').click();
+  await tick();await demo.frame(650);assert.equal(demo.api.camp().kennel.level,level);
+ }
+ demo.el('kennelBuy').click();assert(!demo.el('kennelTrain').disabled);
+ demo.el('kennelPet-cat').click();demo.el('kennelTrain').click();
+ assert.equal(demo.api.lesson().type,'cat');demo.el('kennelCancel').click();
+ let h=await reload(new Map()),a=h.api;
+ a.bank(195);await tick();assert(a.train('boar'));await tick();
+ a.start();await tick();a.ready();a.seed();await tick();
+ assert(a.returnToMainMenu());await tick();
+ const snapshot=JSON.parse(a.record());
+ for(let lv=0;lv<3;lv++){assert(a.upgradeKennel(lv));await tick();}
+ assert(a.train('boar'));await tick();
+ assert.equal(a.rank('boar'),1);assert.equal(a.P.pet.reviveMs,8500);
+ h=await reload(h.db);a=h.api;
+ assert(a.active().menuHasRun);assert.equal(a.camp().kennel.level,3);assert.equal(a.camp().kennel.ranks.boar,2);
+ await h.continue();
+ assert.equal(a.P.campRun.kennelLevel,0);assert.equal(a.rank('boar'),1);assert.equal(a.P.pet.reviveMs,8500);
+ assert(a.returnToMainMenu());await tick();assert(a.requestRunRestart('menu'));assert(a.confirmRunRestart());await tick();
+ a.seed();await tick();h=await reload(h.db);a=h.api;
+ assert.equal(a.P.campRun.kennelLevel,3);assert.equal(a.rank('boar'),2);assert.equal(a.P.pet.reviveMs,7500);
+ // Checkpoints from before the kennel must stay untrained even if the camp has advanced.
+ delete snapshot.camp.kennelLevel;delete snapshot.camp.training;
+ const imported=await reload(new Map([[prefix+RUN_KEY,JSON.stringify(snapshot)],[prefix+'vacky_arena_camp_v1',JSON.stringify(a.camp())]]));
+ assert(imported.api.active().menuHasRun);await imported.continue();
+ assert.equal(imported.api.rank('boar'),0);assert.equal(imported.api.P.pet.reviveMs,8500);
+ console.log('PASS kennel checkpoints '+mode+': retained skills, next-run revival bonus and legacy saves');
+}
 async function harbourJourney(mode){
  const reload=db=>boot(db,mode),key=(mode==='qa'?'vacky_qa_v1:':'')+'vacky_arena_camp_v1';
  const fresh=await reload(new Map()),legacy=copy(fresh.api.camp());delete legacy.harbour;
@@ -448,7 +495,7 @@ async function economyJourney(mode){
 (async()=>{
  for(const mode of ['local','qa','playgama']){
   await exercise(mode);await economyJourney(mode);await eventJourney(mode);await roleJourney(mode);
-  await buildingJourney(mode);await campBenefitJourney(mode);await harbourJourney(mode);await fishingJourney(mode);
+  await buildingJourney(mode);await campBenefitJourney(mode);await harbourJourney(mode);await fishingJourney(mode);await kennelJourney(mode);
   let h=await boot(new Map(),mode);h.api.bank(100);await tick();const before=new Map(h.db);
   const look={head:'plume',scarf:'ribbon',emblem:'bolt'};
   h.fail(true);h.api.wear(look,44);await tick();assert(h.api.blocked());

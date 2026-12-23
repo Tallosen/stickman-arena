@@ -1,6 +1,7 @@
 "use strict";
 function voyageItem(n){return n?WARDROBE_ITEMS.find(item=>item.quest==='voyage'+n):null;}
 function harbourSiteAt(x,y){
+ if(typeof campProfile!=='undefined'&&campProfile.harbour?.levels?.yard&&x>=338&&x<=402&&y>=373&&y<=457)return 'voyage';
  if(x>=614&&x<=769&&y>=429&&y<519)return 'fishing';
  if(x>=30&&x<336&&y>=72&&y<=534)return 'yard';
  if(x>=336&&x<594&&y>=12&&y<=440)return 'beacon';
@@ -24,11 +25,12 @@ function renderDistricts(state,control){
  for(const [id,port,name,icon] of [
   ['districtCamp',false,gameText('Лагерь','Camp'),'buildings'],
   ['districtHarbour',true,gameText('Гавань','Harbour'),'harbour'],
-  ['districtFishing','fish',gameText('Рыбалка','Fishing'),'fish']]){
-  const current=state.angling?'fish':state.port;
+  ['districtFishing','fish',gameText('Рыбалка','Fishing'),'fish'],
+  ['districtKennel','kennel',gameText('Питомник','Kennel'),'pets']]){
+  const current=state.school?'kennel':state.angling?'fish':state.port;
   const b=control(id,'district-tab',port===current,()=>{
    if(port===current)return;
-   beginCampBuilder(port==='fish'?'fishing':port?'harbour':'keep');renderCampPanel();resetCampScroll();
+   beginCampBuilder(port==='kennel'?'kennel':port==='fish'?'fishing':port?'harbour':'keep');renderCampPanel();resetCampScroll();
    document.getElementById(id)?.focus({preventScroll:true});
   });
   const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');
@@ -99,8 +101,8 @@ function renderHarbourStrip(view,state,control,showRoutes,redraw){
   refreshCampMenu();document.getElementById('siteHarbourSky')?.focus({preventScroll:true});
  });
  sky.disabled=total<3||campReadOnly||campSaveError;
- sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/21'));
- sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/21');
+ sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/24'));
+ sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/24');
  strip.appendChild(sky);
 }
 function drawSeaDestination(g,route){

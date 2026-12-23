@@ -182,6 +182,10 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(campPanelActive&&campActiveSection==='campBuildings')endCampBuilder();
  campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
+ if(section==='campShop'&&arsenalView?.kennelPet&&Object.hasOwn(PETS,arsenalView.kennelPet)){
+  wardrobeDepartment='pets';petShopSpecies=arsenalView.kennelPet;
+  if(kennelUniformOpen(campProfile,petShopSpecies))petSkinDraft=petShopSpecies+'_honour';
+ }
  if(section==='campShop'&&Number.isInteger(arsenalView)&&campProfile.harbour?.claimed.includes(arsenalView)){
   const item=voyageItem(arsenalView);
   if(item){
@@ -456,6 +460,10 @@ function initCampUI(){
   e.stopPropagation();
   if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();closeCampPanel();return;}
   if(campRangeOpen()&&typeof handleCampRangeKey==='function'&&handleCampRangeKey(e))return;
+  if(campActiveSection==='campBuildings'&&/^[123]$/.test(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+   const command=document.getElementById('kennelCmd-'+(Number(e.key)-1));
+   if(command){e.preventDefault();if(!e.repeat&&!command.disabled)command.click();return;}
+  }
   if(e.key!=='Tab')return;
   const dialog=document.getElementById('campDialog'),nodes=[...dialog.querySelectorAll('button:not(:disabled)')],first=nodes[0],last=nodes[nodes.length-1];
   if(!nodes.length)return;

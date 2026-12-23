@@ -405,5 +405,6 @@ function drawHarbourScene(g,levels,sky=0,time=0,phase='idle',distance=.62){
   wave(x-18,489,24,'#c7f5ea');wave(x+21,494,19,'#c7f5ea');
   g.restore();
  }
+ if(typeof drawHarbourCrew==='function')drawHarbourCrew(g,time,levels,phase);
  g.restore();
 }

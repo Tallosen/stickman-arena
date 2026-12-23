@@ -1,6 +1,13 @@
 "use strict";
 /* pets.js — логика питомцев, яиц и цыплят */
 
+// Training is fixed at the start of the run. Old saves and trials use base stats.
+function petTrainingRank(type) {
+  const rank=P.campRun?.training?.[type];
+  if(P.trial&&P.trial!=='normal')return 0;
+  return Number.isInteger(rank)&&rank>=1&&rank<=3?rank:0;
+}
+
 function petEnemyAlive(e) { return e.hp > 0 && !e.rewarded && !e.stormCaught; }
 function petNearest(x,y,range,leash=420) {
   let target=null, best=range;
@@ -74,7 +81,7 @@ function updatePetTurrets(dt,S) {
     if(tu.cd<=0){
       tu.cd=S.turCd;SFX.turret?.(tu.x);
       shots.push({x:tu.x+Math.cos(tu.a)*14,y:tu.y-6+Math.sin(tu.a)*14,
-        vx:Math.cos(tu.a)*7,vy:Math.sin(tu.a)*7,a:tu.a,life:650,dmg:S.turDmg,source:'pet'});
+        vx:Math.cos(tu.a)*7,vy:Math.sin(tu.a)*7,a:tu.a,life:650,dmg:S.turDmg*(1+.05*petTrainingRank('mole')),source:'pet'});
     }
   }
   turrets=turrets.filter(t=>t.life>0);
@@ -93,29 +100,41 @@ function trackBoarMovement(p,x,y,k,anim){
   p.boarAnim=anim==='charge'&&d<.01?'brake':anim;
 }
 function boarDetonate(p,S) {
-  explode(p.x,p.y,S.boarR,S.boarDmg,'petBlast');
+  explode(p.x,p.y,S.boarR+6*petTrainingRank('boar'),S.boarDmg,'petBlast');
   Object.assign(booms[booms.length-1],{style:'boar',duration:720,seed:p.phase,
     boarFace:p.face,boarHeading:Number.isFinite(p.boarHeading)?p.boarHeading:(p.face<0?Math.PI:0)});
   p.hp=0;p.dead=p.reviveMs;p.fuse=0;p.chargeTarget=null;p.nav=null;
   resetBoarAnimation(p);
 }
 
+function cancelDogBurst(p){
+  p.burstPending=false;p.tracerTarget=null;
+}
 function updateGunnerDog(p,S,k){
   const homeX=P.x-P.face*44,homeY=P.y+16;
   if(Math.hypot(homeX-p.x,homeY-p.y)>18)petMove(p,homeX,homeY,3.05,k);
   const target=petNearest(p.x,p.y,255,335);
-  if(!target||Math.hypot(P.x-p.x,P.y-p.y)>205){p.aim=p.face>0?0:Math.PI;p.burstPending=false;return;}
+  if(!target||Math.hypot(P.x-p.x,P.y-p.y)>205){p.aim=p.face>0?0:Math.PI;cancelDogBurst(p);return;}
   if(Math.abs(target.x-p.x)>4)p.face=target.x>p.x?1:-1;
   const pivotX=p.x+DOG_CANNON.x*p.face,pivotY=p.y+DOG_CANNON.y;
   const dx=target.x-pivotX,dy=target.y-5-pivotY;
   p.aim=Math.atan2(dy,dx);
-  // Both rounds share one cooldown. A saved or interrupted burst never banks extra rounds.
+  // All rounds share a cooldown. Only a completed pair can arm one follow-up.
   const secondAt=S.dogCd-DOG_CANNON.burstGap;
-  if(p.cd<=0){p.cd=S.dogCd;p.burstPending=true;}
-  else if(p.burstPending&&p.cd<=secondAt){p.burstPending=false;}
-  else return;
+  let dmg=S.dogDmg,kind='mini';
+  if(p.tracerTarget&&p.tracerTarget!==target)p.tracerTarget=null;
+  if(p.cd<=0){p.cd=S.dogCd;p.burstPending=true;p.tracerTarget=null;}
+  else if(p.burstPending&&p.cd<=secondAt){
+    p.burstPending=false;
+    if(petTrainingRank('dog'))p.tracerTarget=target;
+  }else if(p.tracerTarget&&p.cd<=secondAt-DOG_CANNON.burstGap){
+    p.tracerTarget=null;
+    const rank=petTrainingRank('dog');
+    if(!rank)return;
+    dmg*=.15*rank;kind='dogTracer';
+  }else return;
   const reach=Math.min(DOG_CANNON.length,Math.hypot(dx,dy)),ux=Math.cos(p.aim),uy=Math.sin(p.aim);
-  shots.push({x:pivotX+ux*reach,y:pivotY+uy*reach,vx:ux*7.9,vy:uy*7.9,a:p.aim,life:620,dmg:S.dogDmg,kind:'mini',source:'pet'});
+  shots.push({x:pivotX+ux*reach,y:pivotY+uy*reach,vx:ux*7.9,vy:uy*7.9,a:p.aim,life:620,dmg,kind,source:'pet'});
   p.gunKick=DOG_CANNON.recoilMs;SFX.petShot?.(p.x);
 }
 function updateClawCat(p,S,k){
@@ -145,7 +164,8 @@ function updateClawCat(p,S,k){
     if(d>e.r+22||d>=best||ex*Math.cos(p.aim)+ey*Math.sin(p.aim)<d*.45)continue;
     if(petPathClear(p.x,p.y,e.x,e.y,0)){extra=e;best=d;}
   }
-  hit(target,S.catDmg,p.x,p.y);if(extra)hit(extra,S.catDmg*.45,p.x,p.y);
+  hit(target,S.catDmg,p.x,p.y);
+  if(extra)hit(extra,S.catDmg*(.45+.15*petTrainingRank('cat')),p.x,p.y);
   SFX.slash?.(p.x);
 }
 
@@ -158,6 +178,7 @@ function updatePet(dt, k) {
   }
   updatePetTurrets(dt,S); // Independent lifetime/attacks, including recall and revival.
   if (p.dead > 0) {                       // ждём воскрешения
+    if(p.type==='dog')cancelDogBurst(p);
     p.dead -= dt;
     if (p.dead <= 0) {
       p.hpMax = S.hp; p.hp = p.hpMax;
@@ -184,7 +205,7 @@ function updatePet(dt, k) {
   if (p.recall > 0 && !(p.type==='mole'&&p.state==='down')) { // underground exit stays reserved
     p.recall -= dt;
     if(p.type==='cat'){p.pounce=0;p.swipeT=0;}
-    if(p.type==='dog'){p.burstPending=false;p.gunKick=0;}
+    if(p.type==='dog'){cancelDogBurst(p);p.gunKick=0;}
     const dx = P.x - p.x, dy = P.y - p.y, d = Math.hypot(dx, dy);
     if (d > 40) {
       const oldX=p.x,oldY=p.y;
@@ -211,7 +232,7 @@ function updatePet(dt, k) {
     const mine = mines.filter(m => m.mini).length;
     if (p.drop <= 0 && mine < S.mineCap) {
       p.drop = S.dropCd;
-      mines.push({ x: p.x, y: p.y + 26, arm: 500, mini: true, dmg: S.mineDmg, blastR:S.mineR, ttl:11000 });
+      mines.push({ x: p.x, y: p.y + 26, arm: 500, mini: true, dmg: S.mineDmg, blastR:S.mineR+5*petTrainingRank('parrot'), ttl:11000 });
       SFX.petVoice?.('parrot',p.x);
     }
 
@@ -262,7 +283,7 @@ function updatePet(dt, k) {
       const healer=[...eggs,...chicks].some(c=>c.kind==='green'&&!c.dead&&c.hp!==0);
       p.eggSerial=(p.eggSerial||0)+1;
       const kind=!healer&&p.eggSerial%3===0?'green':p.eggSerial%3===2?'red':'yellow';
-      eggs.push({ x: p.x - p.face * 12, y: p.y + 5, t: 1500, wob: 0, kind });
+      eggs.push({ x: p.x - p.face * 12, y: p.y + 5, t: 1500-150*petTrainingRank('chicken'), wob: 0, kind });
       SFX.petVoice?.('chicken',p.x);
     }
 
@@ -312,7 +333,7 @@ function updatePet(dt, k) {
       pops.push({ x: p.x, y: p.y - 28, txt: "-1", life: .9, col: "#c8402c" });
       if (p.hp <= 0) {
         p.dead = p.reviveMs; SFX.petDown?.(p.x);
-        if(p.type==='dog'){p.burstPending=false;p.gunKick=0;}
+        if(p.type==='dog'){cancelDogBurst(p);p.gunKick=0;}
         if(p.type==='cat'){p.pounce=0;p.swipeT=0;}
         if(p.type==='boar')resetBoarAnimation(p);
         for (let i = 0; i < 14; i++) {

@@ -976,6 +976,92 @@
 .sea-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sea-actions .site-buy{grid-column:auto;min-width:0;font-size:13px;padding:4px}
 .sea-actions #fishHere{background:#286059;box-shadow:0 3px 0 #154a42;border-color:#1b544a}
+.route-pets{--camp-engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='4' cy='10' rx='2.3' ry='3.2'/%3E%3Cellipse cx='9.2' cy='5.5' rx='2.3' ry='3.5'/%3E%3Cellipse cx='15' cy='5.5' rx='2.3' ry='3.5'/%3E%3Cellipse cx='20' cy='10' rx='2.3' ry='3.2'/%3E%3Cpath d='M6 15Q12 5 18 15C22 23 16 21 12 20C8 21 2 23 6 15'/%3E%3C/svg%3E")}
+#campDistricts:not([hidden]){flex:1;min-width:0}
+.district-tab{padding-inline:4px;flex:auto;gap:4px;font-size:13px}
+#districtKennel[aria-pressed=true]{background:#854526}
+#campPanel #kennelScene{display:block;width:100%;height:auto;max-height:clamp(128px,100dvh - 372px,42dvh);object-fit:contain;background:linear-gradient(90deg,#65442d,#aa7d47 50%,#65442d)}
+.kennel-view{align-self:center;background:#fffaed;border:2px solid #916540}
+.kennel-plan button,.kennel-link{min-height:44px;cursor:pointer;touch-action:manipulation}
+.kennel-plan button:not(:disabled):active,.kennel-link:active{transform:translateY(2px);box-shadow:none}
+.kennel-plan button:disabled{cursor:default}
+.kennel-bar,.kennel-buttons,.kennel-picker,.kennel-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.kennel-bar{gap:4px;padding:4px;border-top:1px solid #b68b56;background:#efe0bf}
+.kennel-tab,.kennel-link,.kennel-secondary,.kennel-key,.kennel-pet{color:#62472d;border:1px solid #bc9964;background:#fffaee;box-shadow:0 2px #c5aa7e;font:760 13px/1.15 system-ui;border-radius:11px;padding:3px;min-width:0}
+.kennel-tab{border-color:transparent;background:none;box-shadow:none}
+.kennel-tab[aria-pressed=true],.kennel-secondary[aria-pressed=true]{background:#335954;color:#fff4d8;box-shadow:inset 0 2px #ffffff18,0 2px #1c3e3a;border-color:#26473e}
+.kennel-link{display:block;width:100%;margin-top:12px;background:#395c51;color:#fff6e3;border-color:#26473e;box-shadow:0 2px #203c34}
+.kennel-tools{align-content:center;grid-template-columns:minmax(0,1fr)}
+.kennel-picker{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.kennel-pet{display:grid;justify-items:center;align-content:center;gap:4px;padding:4px 1px 6px}
+.kennel-pet canvas{display:block;width:100%;max-width:76px;height:auto}
+.kennel-pet[aria-pressed=true],.kennel-secondary.earned{background:linear-gradient(#fff0bd,#f3cb78);border-color:#b16526;box-shadow:inset 0 0 0 1px #c5752f,0 2px #aa5a1f}
+.kennel-dots{display:flex;gap:3px;flex:none}
+.kennel-dots i{width:7px;height:7px;border-radius:50%;background:#cbb990;box-shadow:inset 0 1px 1px #33251147}
+.kennel-dots i.lit{background:#ffbf40;box-shadow:inset 0 0 0 1px #935520}
+.kennel-card{display:grid;gap:7px;padding:12px 14px;border:1px solid #ceb284;border-radius:13px;background:linear-gradient(120deg,#fffcf3,#fff3d4);font:630 13px/1.3 system-ui;color:#60482c}
+.kennel-heading,.kennel-stat{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.kennel-heading strong,.kennel-card strong{font:810 16px/1.15 system-ui;color:#473523}
+.kennel-heading b{border-radius:8px;background:#335954;color:#fff4d8;padding:4px 8px;font-size:12px}
+.kennel-stat b{color:#356354;white-space:nowrap;font-size:14px}
+.kennel-card small{font:570 12px/1.2 system-ui;color:#796044}
+.kennel-card .kennel-receipt{color:#346340;font-weight:780}
+.kennel-buttons:not(.equal){grid-template-columns:1.75fr 1fr}
+.kennel-buttons .site-buy{grid-column:auto;min-width:0;padding:4px}
+.kennel-pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kennel-key{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;height:clamp(62px,11dvh,96px);color:var(--tone);background:#fffaf0;border-color:var(--tone);box-shadow:0 3px var(--tone);--tone:#26615f}
+.kennel-key:disabled{opacity:1}
+@media(hover:hover) and (pointer:fine){
+ .kennel-key{position:relative}
+ .kennel-key::before{content:attr(aria-keyshortcuts);position:absolute;top:6px;left:8px;border:1px solid currentColor;border-radius:4px;padding:1px 4px;opacity:.8;font-size:11px}
+}
+.kennel-key:nth-child(2){--tone:#a4481d}
+.kennel-key:nth-child(3){--tone:#665089}
+.kennel-key .camp-route-icon{height:clamp(26px,5dvh,38px);width:40px}
+.kennel-key.signal{color:white;background:var(--tone);box-shadow:inset 0 0 0 3px #f7cc63,0 3px var(--tone)}
+.kennel-key.miss{background:#ae3530;box-shadow:0 3px #842a24}
+.kennel-heading .kennel-dots i{width:10px;height:10px}
+@media(max-width:620px){
+ .district-tab{font-size:12px;padding-inline:2px}
+ .district-tab .camp-route-icon{width:17px;height:17px}
+}
+@media(max-width:519px){
+ .district-tab .camp-route-icon{display:none}
+}
+@media(max-width:389px),(max-height:500px){
+ .district-tab{font-size:11px;padding-inline:1px}
+ .kennel-view .kennel-tab,.kennel-secondary,.kennel-key{font-size:12px}
+ .kennel-plan .site-buy{font-size:14px;min-height:44px}
+ .kennel-tools,.kennel-plan{gap:7px}
+ .kennel-picker{gap:3px}
+ .kennel-pet{padding:1px 0 4px;gap:2px}
+ .kennel-card{padding:7px 8px;gap:4px;font-size:12px}
+ .kennel-card small{font-size:11px}
+ .kennel-card strong,.kennel-heading strong{font-size:13px}
+ .kennel-stat b{font-size:12px}
+ .kennel-heading .kennel-dots i{width:7px;height:7px}
+}
+@media(max-height:500px) and (min-width:501px){
+ #campPanel #kennelScene{max-height:calc(100dvh - 133px)}
+ .kennel-plan{grid-template-columns:minmax(0,1fr) minmax(280px,1fr)}
+ .kennel-pet canvas{max-height:34px;object-fit:contain}
+}
+@media(max-width:370px){
+ #campPanel:has(.site-plan)>header{flex-wrap:wrap}
+ #campDistricts:not([hidden]){order:3;flex:0 0 100%}
+ #campPanel:has(.site-plan) .camp-page-title{clip-path:none;position:static;width:auto;height:auto}
+ #campPanel:has(.site-plan) .camp-page-title h2{font-size:15px}
+ #campPanel #kennelScene{max-height:clamp(125px,100dvh - 405px,39dvh)}
+ .district-tab{font-size:12px}
+}
+@media(max-width:370px) and (max-height:615px){
+ #campPanel:has(.site-plan)>header{padding-block:2px;row-gap:0}
+ #campPanel:has(.site-plan) .camp-section-content{padding-top:5px}
+ #campPanel:has(.site-plan) .camp-page-scroll{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ #campPanel #siteScene{max-height:clamp(110px,100dvh - 450px,32dvh)}
+ #campPanel #fishScene{max-height:clamp(122px,100dvh - 420px,34dvh)}
+ .site-tools,.site-plan{gap:6px}
+}
 .contract-tabs{gap:4px}
 .contract-tabs button{flex:1;min-width:0;padding:4px;gap:6px}
 .contract-count{padding:3px 7px;font:800 11px/1.2 system-ui;background:#ecdbb8;border-radius:20px;color:#684626}
@@ -3290,7 +3376,7 @@ HELP_EN.run.text[4]='Rare chests grant an airstrike, toxic fog or tank charge. T
 "use strict";
 /* Версия проекта. Меняется здесь и только здесь — дальше сама
    расходится в заголовок вкладки, на стартовый экран и в имя сборки. */
-const VERSION = "0.223";
+const VERSION = "0.224";
 function gameText(ru,en){return typeof uiLanguage==='undefined'||uiLanguage==='ru'?ru:en;}
 // Renderer defaults also work in isolated tests without the settings UI module.
 function visualFX(key){return typeof visualSettings==='undefined'?key==='shake':visualSettings[key];}
@@ -3458,7 +3544,7 @@ loadInventory();
 
 /* ── питомцы ──────────────────────────────────────────────── */
 const PETS = {
-  dog:    { get name(){return gameText("Собака","Dog");}, get desc(){return gameText("Прикрывает героя очередями из минипушки","Guards your flank with two-shot cannon bursts");}, revive: 10000 },
+  dog:    { get name(){return gameText("Собака","Dog");}, get desc(){return gameText("Прикрывает героя очередями из минипушки","Guards your flank with cannon bursts");}, revive: 10000 },
   cat:    { get name(){return gameText("Кот","Cat");}, get desc(){return gameText("Прыгает в ближний бой. Когти задевают соседнего врага","Pounces into melee. Claws can clip a second foe");}, revive: 8500 },
   parrot: { get name(){return gameText("Попугай","Parrot");}, get desc(){return gameText("Минирует путь, сдерживает толпу","Lays mines to hold back the crowd");}, revive: 10000 },
   mole:   { get name(){return gameText("Крот","Mole");}, get desc(){return gameText("Закрепляет зону огнём турелей","Holds an area with turret fire");}, revive: 10000 },
@@ -3528,7 +3614,7 @@ function makePet(type) {
   return { type, lvl: 1, x: P.x + 40, y: P.y + 20, a: 0, face: 1, phase: 0,
            cd: 0, drop: 0, state: "up", timer: 1400, aim: 0, recall: 0,
            r: 11, hp, hpMax: hp, hurt: 0, dead: 0,
-           reviveMs: PETS[type].revive || 12000 };
+           reviveMs: (PETS[type].revive || 12000)-(P.campRun?.kennelLevel===3&&P.campRun.training?.[type]?1000:0) };
 }
 
 /* ===== hero-roles.js ===== */
@@ -3839,14 +3925,14 @@ function readCampWardrobe(raw,profile){
  }
  if(raw.ownedPetSkins!==undefined){
   if(!Array.isArray(raw.ownedPetSkins)||new Set(raw.ownedPetSkins).size!==raw.ownedPetSkins.length||
-     raw.ownedPetSkins.some(id=>!petSkinById.has(id)))throw Error('Invalid pet skin collection');
+     raw.ownedPetSkins.some(id=>!petSkinById.has(id)||petSkinById.get(id).uniform))throw Error('Invalid pet skin collection');
   w.ownedPetSkins=raw.ownedPetSkins.slice();
  }
  if(raw.petLooks!==undefined){
   if(!raw.petLooks||typeof raw.petLooks!=='object'||Array.isArray(raw.petLooks))throw Error('Invalid pet outfits');
   for(const [pet,id] of Object.entries(raw.petLooks)){
    if(petSkinById.get(id)?.pet!==pet)throw Error('Unknown pet outfit');
-   if(w.ownedPetSkins.includes(id))w.petLooks[pet]=id;
+   if(w.ownedPetSkins.includes(id)||petSkinById.get(id).uniform&&kennelUniformOpen(profile,pet))w.petLooks[pet]=id;
   }
  }
  return w;
@@ -4077,8 +4163,9 @@ function petSkinQuote(pet,id,profile){
  if(!Object.hasOwn(PETS,pet))return null;
  const skin=petSkinById.get(id);
  if(id!==null&&skin?.pet!==pet)return null;
+ if(skin?.uniform&&!kennelUniformOpen(profile,pet))return null;
  const wardrobe=profile.wardrobe||emptyWardrobe(),owned=wardrobe.ownedPetSkins||[];
- return {skin,cost:skin&&!owned.includes(id)?wardrobePrice(skin,profile):0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
+ return {skin,cost:skin&&!skin.uniform&&!owned.includes(id)?wardrobePrice(skin,profile):0,changed:(wardrobe.petLooks?.[pet]??null)!==id};
 }
 function savePetSkin(pet,id,displayedCost){
  if(campReadOnly||(typeof Playables!=='undefined'&&Playables.blocked))return false;
@@ -4191,7 +4278,9 @@ function renderPetBoutique(content){
   tab.setAttribute('aria-pressed',String(key===pet));picker.appendChild(tab);
  }
  const shelf=campNode('div',undefined,'wardrobe-shelf pet-shelf');content.appendChild(shelf);
- for(const skin of [null,...PET_SKINS.filter(item=>item.pet===pet)]){
+ const options=[null,...PET_SKINS.filter(item=>item.pet===pet)];
+ if(typeof kennelUniformOpen==='function'&&kennelUniformOpen(profile,pet))options.push(petSkinById.get(pet+'_honour'));
+ for(const skin of options){
   const id=skin?.id??null,buttonId='petSkin-'+(id||'default');
   const b=shopButton(buttonId,undefined,()=>{petSkinDraft=id;petSkinSaved=false;repaint(buttonId);},'wardrobe-item');
   b.setAttribute('aria-pressed',String(preview===id));
@@ -4204,7 +4293,8 @@ function renderPetBoutique(content){
   else tag.textContent=equipped===id?gameText('Надето','Worn'):gameText('В коллекции','Owned');
   b.appendChild(tag);shelf.appendChild(b);
  }
- content.appendChild(campNode('p',gameText('Облик появится, когда питомец присоединится в забеге.','The look appears when this pet joins your run.'),'pet-shop-hint camp-footnote'));
+ content.appendChild(shopButton('petKennel',gameText('В питомник','Train at the kennel')+' · '+petName+' ›',
+  ()=>openCampPanel('campBuildings',{kennelPet:pet}),'kennel-link'));
 }
 
 /* ===== camp-buildings.js ===== */
@@ -4225,7 +4315,7 @@ function campBuildingBenefit(id,level){
 }
 function campBuilt(levels){return levels.keep+levels.armoury+levels.forge;}
 function campDevelopment(profile){
- return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0)+(profile.fishing?.level||0);
+ return campBuilt(profile.buildings)+(profile.harbour?harbourBuilt(profile.harbour):0)+(profile.fishing?.level||0)+(profile.kennel?.level||0);
 }
 function readCampBuildings(value){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3)throw Error('Invalid buildings');
@@ -4429,6 +4519,84 @@ function awardCatch(token){
  return {id,grams,amount,first,record,daily};
 }
 
+/* ===== kennel.js ===== */
+"use strict";
+const KENNEL_COSTS=[20,60,115];
+const KENNEL_PETS=['dog','cat','parrot','mole','boar','chicken'];
+const KENNEL_UNIFORMS=KENNEL_PETS.map((pet,i)=>({
+ pet,id:pet+'_honour',name:['Гвардия лагеря','Camp guard'],uniform:true,
+ coat:['#344e68','#465478','#147987','#42576c','#49576c','#f9e3b2'][i],
+ dark:'#192e43',light:['#f2d89e','#e7c98b','#ebe5c7','#dbac7a','#dfb379','#f3be5b'][i],trim:'#f1b94c'
+}));
+for(const uniform of KENNEL_UNIFORMS)petSkinById.set(uniform.id,uniform);
+function newKennel(){
+ return {level:0,ranks:Object.fromEntries(KENNEL_PETS.map(key=>[key,0]))};
+}
+function kennelCap(level){return Math.min(3,level+1);}
+function readKennel(raw){
+ if(raw===undefined)return newKennel();
+ const {level,ranks}=raw||{};
+ if(!Number.isInteger(level)||level<0||level>3||!ranks||Array.isArray(ranks)||Object.keys(ranks).length!==KENNEL_PETS.length||
+  !KENNEL_PETS.every(key=>Number.isInteger(ranks[key])&&ranks[key]>=0&&ranks[key]<=kennelCap(level)))throw Error('Invalid kennel');
+ return {level,ranks:{...ranks}};
+}
+function kennelUniformOpen(profile,type){
+ return profile.kennel?.level===3&&profile.kennel.ranks[type]===3;
+}
+function kennelTrainingValid(run,player){
+ // Runs saved before the kennel was built keep their original skills.
+ if(run.training===undefined&&run.kennelLevel===undefined)return true;
+ if(player.trial!=='normal'||run.training===undefined||run.kennelLevel===undefined)return false;
+ try{readKennel({level:run.kennelLevel,ranks:run.training});return true;}catch(_){return false;}
+}
+function buyKennelLevel(level){
+ if(!canChangeCampSite())return false;
+ const profile=campDraft||campProfile,k=profile.kennel;
+ const cost=KENNEL_COSTS[level];
+ if(!Number.isSafeInteger(cost)||level!==k.level||profile.parts<cost)return false;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>buyKennelLevel(level));
+ return saveCamp({...profile,parts:profile.parts-cost,kennel:{...k,level:level+1}});
+}
+function kennelLesson(type,rank,random=Math.random){
+ if(!KENNEL_PETS.includes(type)||!Number.isInteger(rank)||rank<0||rank>3)return null;
+ const steps=[];
+ for(let i=0;i<3+rank;i++){
+  const last=steps[i-1],choice=Math.floor(random()*(i?2:3));
+  steps.push(i&&choice>=last?choice+1:choice);
+ }
+ return {type,rank,steps,phase:'show',age:0,hits:0,flash:-1,cue:-1};
+}
+function matchKennelCommand(lesson,command){
+ if(lesson.phase!=='input'||!Number.isInteger(command)||command<0||command>2)return false;
+ lesson.flash=command;lesson.age=0;
+ if(command!==lesson.steps[lesson.hits]){lesson.phase='miss';return false;}
+ lesson.hits++;
+ if(lesson.hits===lesson.steps.length)lesson.phase='complete';
+ return true;
+}
+function awardKennelLesson(lesson){
+ if(!canChangeCampSite()||lesson?.phase!=='complete'||!Array.isArray(lesson.steps)||lesson.hits!==lesson.steps.length)return false;
+ for(let i=0;i<lesson.steps.length;i++){
+  const c=lesson.steps[i];
+  if(!Number.isInteger(c)||c<0||c>2||c===lesson.steps[i-1])return false;
+ }
+ const {type,rank}=lesson,profile=campDraft||campProfile,k=profile.kennel;
+ if(!KENNEL_PETS.includes(type)||k.ranks[type]!==rank||rank>=kennelCap(k.level)||lesson.steps.length!==3+rank)return false;
+ if(!runSaveDepth&&Playables.storage.transaction)return runSaveAction(()=>awardKennelLesson(lesson));
+ return saveCamp({...profile,kennel:{...k,ranks:{...k.ranks,[type]:rank+1}}});
+}
+function kennelSkill(type,rank){
+ const describe={
+  dog:['Третий выстрел','Third round','Урон дополнительной пули','Extra round damage',rank*15+'%'],
+  cat:['Взмах когтей','Claw sweep','Урон по второй цели','Second target damage',(45+15*rank)+'%'],
+  boar:['Ударная волна','Shockwave','Радиус взрыва','Blast radius','+'+rank*6],
+  parrot:['Широкое поле','Minefield','Радиус взрыва мин','Mine blast radius','+'+rank*5],
+  mole:['Усиленная турель','Reinforced turret','Урон турели','Turret damage','+'+5*rank+'%'],
+  chicken:['Быстрый выводок','Early hatch','До появления цыплёнка','Hatch time',(1500-150*rank)+gameText(' мс',' ms')]
+ }[type];
+ return {name:gameText(describe[0],describe[1]),stat:gameText(describe[2],describe[3]),value:describe[4]};
+}
+
 /* ===== camp-progress.js ===== */
 "use strict";
 // Separate, versioned profile: no dragon data, inventory or legacy perks are rewritten.
@@ -4573,6 +4741,7 @@ function blankCamp(){
   buildings:{keep:0,armoury:0,forge:0},sky:0,rangeClaim:null,
   harbour:typeof newHarbour==='function'?newHarbour():undefined,
   fishing:typeof newFishing==='function'?newFishing():undefined,
+  kennel:typeof newKennel==='function'?newKennel():undefined,
   parts:0,rangeTier:0,rangeBest:0,rangeScoreBest:0,wardrobe:typeof emptyWardrobe==='function'?emptyWardrobe():undefined};
 }
 // Import only milestones earned under the old rules, never a preferred weapon alone.
@@ -4608,6 +4777,7 @@ function loadCamp(){
   if(Object.hasOwn(s,'buildings')&&typeof readCampBuildings==='function')p.buildings=readCampBuildings(s.buildings);
   if(typeof readHarbour==='function')p.harbour=readHarbour(s.harbour);
   if(typeof readFishing==='function')p.fishing=readFishing(s.fishing,p);
+  if(typeof readKennel==='function')p.kennel=readKennel(s.kennel);
   if(Object.hasOwn(s,'contracts'))p.contracts=readContracts(s.contracts,p.buildings.keep);
   if(s.rangeClaim!=null){
    const {day,paid}=s.rangeClaim;
@@ -4681,6 +4851,10 @@ function beginCampRun(){
  P.campStyle=campStyleOpen(campProfile.style)?campProfile.style:'classic';
  P.trial=campUnlocked('clear')&&CAMP_TRIALS.includes(campProfile.trial)?campProfile.trial:'normal';
  P.campRun={kills:0,bosses:[],won:false,unlocks:[],weapon:P.wtype,shotgunOnly:P.wtype==='shotgun'};
+ if(P.trial==='normal'&&campProfile.kennel){
+  P.campRun.kennelLevel=campProfile.kennel.level;
+  P.campRun.training={...campProfile.kennel.ranks};
+ }
  beginRunContracts(P.campRun);
  P.damageHits=0;
 }
@@ -5672,6 +5846,13 @@ function drawArenaEventVeil(g){
 "use strict";
 /* pets.js — логика питомцев, яиц и цыплят */
 
+// Training is fixed at the start of the run. Old saves and trials use base stats.
+function petTrainingRank(type) {
+  const rank=P.campRun?.training?.[type];
+  if(P.trial&&P.trial!=='normal')return 0;
+  return Number.isInteger(rank)&&rank>=1&&rank<=3?rank:0;
+}
+
 function petEnemyAlive(e) { return e.hp > 0 && !e.rewarded && !e.stormCaught; }
 function petNearest(x,y,range,leash=420) {
   let target=null, best=range;
@@ -5745,7 +5926,7 @@ function updatePetTurrets(dt,S) {
     if(tu.cd<=0){
       tu.cd=S.turCd;SFX.turret?.(tu.x);
       shots.push({x:tu.x+Math.cos(tu.a)*14,y:tu.y-6+Math.sin(tu.a)*14,
-        vx:Math.cos(tu.a)*7,vy:Math.sin(tu.a)*7,a:tu.a,life:650,dmg:S.turDmg,source:'pet'});
+        vx:Math.cos(tu.a)*7,vy:Math.sin(tu.a)*7,a:tu.a,life:650,dmg:S.turDmg*(1+.05*petTrainingRank('mole')),source:'pet'});
     }
   }
   turrets=turrets.filter(t=>t.life>0);
@@ -5764,29 +5945,41 @@ function trackBoarMovement(p,x,y,k,anim){
   p.boarAnim=anim==='charge'&&d<.01?'brake':anim;
 }
 function boarDetonate(p,S) {
-  explode(p.x,p.y,S.boarR,S.boarDmg,'petBlast');
+  explode(p.x,p.y,S.boarR+6*petTrainingRank('boar'),S.boarDmg,'petBlast');
   Object.assign(booms[booms.length-1],{style:'boar',duration:720,seed:p.phase,
     boarFace:p.face,boarHeading:Number.isFinite(p.boarHeading)?p.boarHeading:(p.face<0?Math.PI:0)});
   p.hp=0;p.dead=p.reviveMs;p.fuse=0;p.chargeTarget=null;p.nav=null;
   resetBoarAnimation(p);
 }
 
+function cancelDogBurst(p){
+  p.burstPending=false;p.tracerTarget=null;
+}
 function updateGunnerDog(p,S,k){
   const homeX=P.x-P.face*44,homeY=P.y+16;
   if(Math.hypot(homeX-p.x,homeY-p.y)>18)petMove(p,homeX,homeY,3.05,k);
   const target=petNearest(p.x,p.y,255,335);
-  if(!target||Math.hypot(P.x-p.x,P.y-p.y)>205){p.aim=p.face>0?0:Math.PI;p.burstPending=false;return;}
+  if(!target||Math.hypot(P.x-p.x,P.y-p.y)>205){p.aim=p.face>0?0:Math.PI;cancelDogBurst(p);return;}
   if(Math.abs(target.x-p.x)>4)p.face=target.x>p.x?1:-1;
   const pivotX=p.x+DOG_CANNON.x*p.face,pivotY=p.y+DOG_CANNON.y;
   const dx=target.x-pivotX,dy=target.y-5-pivotY;
   p.aim=Math.atan2(dy,dx);
-  // Both rounds share one cooldown. A saved or interrupted burst never banks extra rounds.
+  // All rounds share a cooldown. Only a completed pair can arm one follow-up.
   const secondAt=S.dogCd-DOG_CANNON.burstGap;
-  if(p.cd<=0){p.cd=S.dogCd;p.burstPending=true;}
-  else if(p.burstPending&&p.cd<=secondAt){p.burstPending=false;}
-  else return;
+  let dmg=S.dogDmg,kind='mini';
+  if(p.tracerTarget&&p.tracerTarget!==target)p.tracerTarget=null;
+  if(p.cd<=0){p.cd=S.dogCd;p.burstPending=true;p.tracerTarget=null;}
+  else if(p.burstPending&&p.cd<=secondAt){
+    p.burstPending=false;
+    if(petTrainingRank('dog'))p.tracerTarget=target;
+  }else if(p.tracerTarget&&p.cd<=secondAt-DOG_CANNON.burstGap){
+    p.tracerTarget=null;
+    const rank=petTrainingRank('dog');
+    if(!rank)return;
+    dmg*=.15*rank;kind='dogTracer';
+  }else return;
   const reach=Math.min(DOG_CANNON.length,Math.hypot(dx,dy)),ux=Math.cos(p.aim),uy=Math.sin(p.aim);
-  shots.push({x:pivotX+ux*reach,y:pivotY+uy*reach,vx:ux*7.9,vy:uy*7.9,a:p.aim,life:620,dmg:S.dogDmg,kind:'mini',source:'pet'});
+  shots.push({x:pivotX+ux*reach,y:pivotY+uy*reach,vx:ux*7.9,vy:uy*7.9,a:p.aim,life:620,dmg,kind,source:'pet'});
   p.gunKick=DOG_CANNON.recoilMs;SFX.petShot?.(p.x);
 }
 function updateClawCat(p,S,k){
@@ -5816,7 +6009,8 @@ function updateClawCat(p,S,k){
     if(d>e.r+22||d>=best||ex*Math.cos(p.aim)+ey*Math.sin(p.aim)<d*.45)continue;
     if(petPathClear(p.x,p.y,e.x,e.y,0)){extra=e;best=d;}
   }
-  hit(target,S.catDmg,p.x,p.y);if(extra)hit(extra,S.catDmg*.45,p.x,p.y);
+  hit(target,S.catDmg,p.x,p.y);
+  if(extra)hit(extra,S.catDmg*(.45+.15*petTrainingRank('cat')),p.x,p.y);
   SFX.slash?.(p.x);
 }
 
@@ -5829,6 +6023,7 @@ function updatePet(dt, k) {
   }
   updatePetTurrets(dt,S); // Independent lifetime/attacks, including recall and revival.
   if (p.dead > 0) {                       // ждём воскрешения
+    if(p.type==='dog')cancelDogBurst(p);
     p.dead -= dt;
     if (p.dead <= 0) {
       p.hpMax = S.hp; p.hp = p.hpMax;
@@ -5855,7 +6050,7 @@ function updatePet(dt, k) {
   if (p.recall > 0 && !(p.type==='mole'&&p.state==='down')) { // underground exit stays reserved
     p.recall -= dt;
     if(p.type==='cat'){p.pounce=0;p.swipeT=0;}
-    if(p.type==='dog'){p.burstPending=false;p.gunKick=0;}
+    if(p.type==='dog'){cancelDogBurst(p);p.gunKick=0;}
     const dx = P.x - p.x, dy = P.y - p.y, d = Math.hypot(dx, dy);
     if (d > 40) {
       const oldX=p.x,oldY=p.y;
@@ -5882,7 +6077,7 @@ function updatePet(dt, k) {
     const mine = mines.filter(m => m.mini).length;
     if (p.drop <= 0 && mine < S.mineCap) {
       p.drop = S.dropCd;
-      mines.push({ x: p.x, y: p.y + 26, arm: 500, mini: true, dmg: S.mineDmg, blastR:S.mineR, ttl:11000 });
+      mines.push({ x: p.x, y: p.y + 26, arm: 500, mini: true, dmg: S.mineDmg, blastR:S.mineR+5*petTrainingRank('parrot'), ttl:11000 });
       SFX.petVoice?.('parrot',p.x);
     }
 
@@ -5933,7 +6128,7 @@ function updatePet(dt, k) {
       const healer=[...eggs,...chicks].some(c=>c.kind==='green'&&!c.dead&&c.hp!==0);
       p.eggSerial=(p.eggSerial||0)+1;
       const kind=!healer&&p.eggSerial%3===0?'green':p.eggSerial%3===2?'red':'yellow';
-      eggs.push({ x: p.x - p.face * 12, y: p.y + 5, t: 1500, wob: 0, kind });
+      eggs.push({ x: p.x - p.face * 12, y: p.y + 5, t: 1500-150*petTrainingRank('chicken'), wob: 0, kind });
       SFX.petVoice?.('chicken',p.x);
     }
 
@@ -5983,7 +6178,7 @@ function updatePet(dt, k) {
       pops.push({ x: p.x, y: p.y - 28, txt: "-1", life: .9, col: "#c8402c" });
       if (p.hp <= 0) {
         p.dead = p.reviveMs; SFX.petDown?.(p.x);
-        if(p.type==='dog'){p.burstPending=false;p.gunKick=0;}
+        if(p.type==='dog'){cancelDogBurst(p);p.gunKick=0;}
         if(p.type==='cat'){p.pounce=0;p.swipeT=0;}
         if(p.type==='boar')resetBoarAnimation(p);
         for (let i = 0; i < 14; i++) {
@@ -6111,6 +6306,15 @@ function boarAttackPose(p,phase=0){
     headTilt:ready*.13+run*.13+approach*.17,
     earFold:ready*.7+run*.5+approach*.25};
 }
+// Sewn to each pet's moving harness so the badge follows jumps and turns.
+function drawGuardPatch(g,x,y,scale){
+  g.save();g.translate(x,y);g.scale(scale,scale);g.strokeStyle=INK;g.lineWidth=1.35;
+  spoly(g,[[-6,-4],[0,-6],[6,-4],[5,2],[0,6],[-5,2]],'#fbc35a');
+  g.strokeStyle='#704823';g.lineWidth=.55;
+  spoly(g,[[-4.5,-3],[0,-4.5],[4.5,-3],[3.5,1.5],[0,4],[-3.5,1.5]],'#223d56');
+  g.fillStyle='#ffe29b';g.beginPath();g.moveTo(0,-3.6);g.lineTo(2.4,-.6);
+  g.lineTo(0,2.4);g.lineTo(-2.4,-.6);g.closePath();g.fill();g.restore();
+}
 function drawBoarPet(g,lvl,face,phase,p,skin){
   const a=boarAttackPose(p,phase),low=visualFX('lowFX'),soft=visualFX('reduceFlash');
   g.save();g.scale(face<0?-1:1,1);
@@ -6166,6 +6370,7 @@ function drawBoarPet(g,lvl,face,phase,p,skin){
   }
   if(lvl>=3){g.strokeStyle=PET_TRIM.ivory;g.lineWidth=1.2;sline(g,-12,-18,-9,-16);sline(g,-9,-16,-6,-18);}
   if(lvl>=5){g.strokeStyle=PET_TRIM.brass;sline(g,-12,-15,-9,-13);sline(g,-9,-13,-7,-14);}
+  if(skin?.uniform)drawGuardPatch(g,-9,-16,.87);
   g.lineWidth=2.1;
   for(let i=0;i<4;i++){g.strokeStyle=INK;sline(g,-9+i*4,-23,-11+i*4,-28-a.ready*2-i%2*2);}
   foot(false,false);foot(true,false);
@@ -6277,6 +6482,7 @@ function drawGunnerDog(g,lvl,face,phase,p,skin){
   spoly(g,[[-13,-18],[-4,-19],[3,-17],[2,-10],[-8,-9],[-13,-12]],trim);
   sline(g,-8,-18,-8,-11);g.fillStyle='#efc06a';g.fillRect(-10,-13,4,2);
   spoly(g,[[5,-20],[10,-23],[16,-19],[14,-10],[11,-12],[8,-10],[7,-15]],cream);
+  if(skin?.uniform)drawGuardPatch(g,-7,-13,.98);
   if(skin?.id==='dog_courier'){
     spoly(g,[[-14,-17],[-3,-16],[-3,-8],[-14,-8]],'#a65e3b');
     spoly(g,[[-13,-16],[-4,-15],[-8,-11]],'#fff0c7');
@@ -6349,6 +6555,7 @@ function drawClawCat(g,lvl,face,phase,p,skin){
   else petLeg(g,6,-8,2.3*step+leap*2,bib,coat);
   g.strokeStyle=INK;g.lineWidth=1.55;
   spoly(g,[[5,-15],[10,-18],[15,-13],[10,-8],[7,-10]],skin?.trim||(lvl>=4?'#bc7a4c':PET_TRIM.teal));
+  if(skin?.uniform)drawGuardPatch(g,-3,-13,.88);
   if(skin?.id==='cat_scout'){
     g.save();g.lineWidth=1.25;
     spoly(g,[[-6,-18],[4,-19],[9,-14],[4,-8],[-4,-9]],'#6c7d56');
@@ -6412,6 +6619,7 @@ function drawMineParrot(g,lvl,face,phase,p,skin){
     spoly(g,[[0,-16],[9,-16],[10,-13],[5,-10],[0,-11]],'#c38a53');
   }else spoly(g,[[2,-15],[8,-15],[9,-9],[6,-6],[1,-7],[0,-11]],PET_TRIM.teal);
   g.fillStyle=PET_TRIM.brass;g.fillRect(3,-12,lvl>=3?4:2,2);
+  if(skin?.uniform)drawGuardPatch(g,5,-11,.82);
   g.beginPath();g.moveTo(1,-20);g.quadraticCurveTo(-1,-27,5,-28);
   g.quadraticCurveTo(12,-32,16,-25);g.lineTo(15,-18);g.quadraticCurveTo(10,-14,4,-17);
   g.closePath();g.fillStyle=skin?.coat||'#54817a';g.fill();g.stroke();
@@ -6460,6 +6668,7 @@ function drawBroodHen(g,lvl,face,phase,skin){
   g.beginPath();g.moveTo(-11,-18);g.quadraticCurveTo(-2,-22,4,-16);
   g.quadraticCurveTo(5,-12,-1,-9);g.lineTo(-2,-11);g.lineTo(-6,-10);g.lineTo(-6,-12);g.lineTo(-11,-12);
   g.closePath();g.fillStyle=skin?.trim||'#cc9867';g.fill();g.stroke();
+  if(skin?.uniform)drawGuardPatch(g,-4,-15,.89);
   if(skin?.id==='chicken_guard'){
     g.save();g.lineWidth=1.35;
     spoly(g,[[-10,-21],[-2,-23],[5,-19],[4,-15],[-3,-13],[-11,-16]],skin.dark);
@@ -6516,6 +6725,7 @@ function drawMolePet(g,lvl,face,phase,p,skin){
     g.strokeStyle=INK;g.lineWidth=PET_TRIM.line;g.save();g.translate(step*.65,0);
     spoly(g,[[1,-9],[6,-10],[11,-7],[12,-3],[8,-1],[3,-3]],'#8d7663');
     for(let i=0;i<3;i++){g.fillStyle=PET_TRIM.ivory;g.beginPath();g.moveTo(8.2+i,-6+i*1.5);g.lineTo(14.2+i,-6+i*1.7);g.lineTo(10+i,-4.8+i*1.5);g.fill();}g.restore();
+    if(skin?.uniform)drawGuardPatch(g,-10,-14,.85);
     if(skin?.id==='mole_engineer'){
       g.save();g.lineWidth=1.5;
       spoly(g,[[-21,-25],[-11,-28],[-6,-24],[-7,-10],[-19,-9],[-22,-13]],'#935d37');
@@ -12668,7 +12878,7 @@ function draw() {
     ctx.fillStyle='#ecfff3';ctx.beginPath();ctx.arc(b.ex,b.ey,3+Math.sin(t*.015)*.6,0,7);ctx.fill();ctx.restore();
   }
   for (const s of shots) {
-    if(s.source==='backpack'){
+    if(s.source==='backpack'||s.kind==='dogTracer'){
       ctx.strokeStyle="#d2a23d";ctx.lineWidth=2;ctx.beginPath();
       ctx.moveTo(s.x-Math.cos(s.a)*9,s.y-Math.sin(s.a)*9);ctx.lineTo(s.x,s.y);ctx.stroke();
       ctx.fillStyle="#fff2bb";ctx.beginPath();ctx.arc(s.x,s.y,2.6,0,7);ctx.fill();
@@ -14199,6 +14409,7 @@ function drawHarbourScene(g,levels,sky=0,time=0,phase='idle',distance=.62){
   wave(x-18,489,24,'#c7f5ea');wave(x+21,494,19,'#c7f5ea');
   g.restore();
  }
+ if(typeof drawHarbourCrew==='function')drawHarbourCrew(g,time,levels,phase);
  g.restore();
 }
 
@@ -14684,6 +14895,412 @@ function drawFishingPier(g,{time:t,sky,route,level,phase,cast,depth,fish,still,l
   const x=19+i*12,h=42+36*Math.sin(73*i);
   line(x,635,x-8+Math.sin(t+i)*5,596-h,'#204b4c',8);
   line(x,635,x+22,611-h*.5,'#3b7564',7);
+ }
+ g.restore();
+}
+
+/* ===== camp-residents.js ===== */
+"use strict";
+// The residents share the camp's 900 × 620 drawing plane. Poses are evaluated
+// from scene time so a paused menu or building preview never advances a task.
+function campResidentRig(g){
+ const {line,disc,box,poly,shape}=campWorkshopTools(g);
+ const ink='#362c24',skin='#ffe0b0',gold='#efb854';
+ function shadow(x,y,w){
+  g.beginPath();g.ellipse(x,y,w,5,0,0,Math.PI*2);shape('#442b1d3d');
+ }
+ function arm(x,y,ex,ey,hx,hy,glove){
+  line(x,y,ex,ey,ink,5);line(ex,ey,hx,hy,ink,5);
+  disc(hx,hy,4.6,glove,ink,2.4);
+ }
+ function body(role,level,lean,dip,step=0,lift=0){
+  const sailor=role==='sailor',smith=role==='smith';
+  const trim=sailor?'#3f6980':smith?'#b54429':'#2a716c';
+  const cloth=sailor?'#fff3d4':smith?'#905434':'#487d71';
+  const x=-lean,y=-46+dip,hip=-21+dip*.6;
+  shadow(0,2,22);
+  for(const s of [-1,1]){
+   const foot=s*(8+step),knee=foot*.48-3-dip*.4,h=Math.max(0,s*lift);
+   line(0,hip,knee,-11-h,ink,5);line(knee,-11-h,foot,-h,ink,5);
+   line(foot,-h,foot-5,-h,'#543825',6);
+  }
+  line(x,y-7,x,y+5,ink,5);
+  poly([x-9,y+3,x,y-2,x+10,y+3,12,hip+3,-12,hip+3],cloth,ink,3);
+  if(sailor){
+   for(const v of [10,17])line(x-8,y+v,x+9,y+v,trim,3.8);
+  }else{
+   line(x+6,y+4,-7,hip-7,'#ebc07b',3);
+   line(-9,hip-4,9,hip-4,ink,4);box(-5,hip-7,7,6,gold,ink,1,1.5);
+  }
+  g.save();g.translate(x-1,y-17);g.rotate(-.08-.025*dip);
+  disc(0,0,14,skin,ink,3);
+  for(const u of [-9,0])disc(u,1,2.1,ink,null);
+  if(smith){
+   poly([10,-9,24,-14,19,-6,25,-1,12,-2],trim,ink,2);
+   poly([-13,-6,-10,-15,2,-18,11,-14,14,-6],trim,ink,2.6);
+   box(-16,-11,31,6,level===3?gold:'#f48140',ink,2,2);
+   poly([-12,7,-4,10,7,7,13,0,12,10,2,18,-9,15],'#714127',ink,2);
+  }else{
+   poly([-14,-8,-10,-18,6,-21,14,-16,15,-8],sailor?'#fff4d8':trim,ink,2.7);
+   box(-19,-11,34,7,sailor?trim:level===3?gold:'#ca904b',ink,2,2);
+   if(level>1)disc(-3,-12,3.6,gold,ink,1.6);
+   line(-6,8,-2,7,'#76442e',1.8);
+  }
+  g.restore();
+ }
+ return {ink,skin,gold,line,disc,box,poly,body,shadow,arm};
+}
+function drawCampResidents(g,time,rewards){
+ const {armoury,forge}=rewards.buildings||{};
+ if(!armoury&&!forge)return;
+ const {ink,gold,line,disc,box,poly,body,shadow,arm}=campResidentRig(g);
+ g.save();g.lineJoin=g.lineCap='round';
+ if(armoury){
+  // Buff the muzzle, pause to inspect it, then repeat.
+  g.save();g.translate(306,413);
+  const t=(time+.16)%3.8,work=Math.min(1,t*4,Math.max(0,(2.5-t)*4));
+  const sweep=Math.sin(t*Math.PI*3.2)*work,lean=1+work*4-sweep*2;
+  const x=-26-14*work+5*sweep,y=-39-17*work+2*sweep;
+  body('armourer',armoury,lean,2+1.5*sweep);
+  poly([x-1,y-9,x+5,y+5,x-3,y+10,x-14,y+3,x-11,y-7],'#ffe19b',ink,2.2);
+  arm(-lean-6,-39,-16-10*work+sweep,-28-11*work,x,y,'#b67339');
+  // A small tin of gun oil stays in the free hand.
+  box(-19,-34,13,16,'#80512f',ink,2,2);
+  box(-20,-37,15,5,gold,ink,1,1.8);
+  arm(8-lean,-40,13,-27,-6,-26,'#bb7946');
+  const shine=Math.sin(Math.PI*Math.min(1,Math.max(0,(t-2.53)/.65)));
+  if(shine>0){
+   const r=shine*11;
+   poly([-53,-59-r,-51,-61,-53+r,-59,-51,-57,-53,-59+r,-55,-57,-53-r,-59,-55,-61],'#fff9c8',null);
+  }
+  g.restore();
+ }
+ if(forge){
+  g.save();g.translate(841,404);
+  // Two quick strikes, then a short rest with the hammer on the billet.
+  const t=(time+.6)%3.45,p=t<1.24?t:t-1.24;
+  const rise=Math.min(1,p/.68),fall=Math.max(0,(p-.73)/.17);
+  const up=Math.sin(rise*Math.PI*.5)*Math.max(0,1-fall*fall);
+  const hit=p-.9,lean=6-5*up,dip=4-4*up;
+  shadow(-45,2,23);
+  box(-58,-23,25,24,'#ad7142',ink,3,2.8);
+  line(-55,-12,-36,-12,'#694829',4);
+  poly([-67,-35,-26,-35,-26,-27,-37,-26,-36,-21,-57,-21,-53,-26,-62,-28],'#56636b',ink,2.8);
+  line(-66,-32,-29,-32,'#a8c0bb',2.8);
+  body('smith',forge,lean,dip);
+  line(-45,-38,-19,-31,ink,4);
+  arm(-lean-6,-42+dip,-11,-27,-23,-32,'#ae6530');
+  box(-60,-40,29,5,'#ffb22e','#a2461c',2,2);
+  line(-55,-38,-39,-38,'#fff6a1',2.5);
+  const hx=-24+6*up,hy=-47-25*up;
+  g.save();g.translate(hx,hy);g.rotate(up*1.14);
+  line(7,0,-23,0,ink,7);line(7,0,-23,0,'#b7793e',3);
+  box(-29,-9,14,18,'#58636b',ink,2,3);
+  line(-26,-6,-18,-6,'#cfddd7',2);
+  if(forge===3)line(-27,4,-17,4,gold,3);
+  g.restore();
+  arm(8-lean,-42+dip,2-12*up,-29-27*up,hx,hy,'#b06736');
+  if(hit>=0&&hit<.36){
+   const u=hit/.36;
+   g.save();g.globalAlpha*=1-u;
+   disc(-47,-40,10*(1-u),'#fff4a8',null);
+   for(let i=0;i<4+forge;i++){
+    const dx=Math.cos(i*2.35)*20,dy=21+(i*11)%25;
+    const x=-47+dx*u,y=-40-dy*u+16*u*u;
+    line(x,y,x+dx*.16,y-dy*.16,i%2?'#ff8b23':'#fff496',3.3);
+   }
+   g.restore();
+  }
+  g.restore();
+ }
+ g.restore();
+}
+function drawHarbourCrew(g,time,levels,phase){
+ if(!levels.yard)return;
+ const {ink,skin,gold,line,box,body,arm}=campResidentRig(g);
+ g.save();g.lineJoin=g.lineCap='round';
+ if(phase==='ready'){
+  const cycle=time*1.32%5.2,walk=1-Math.cos(cycle*Math.PI/2.6);
+  const stride=Math.sin(cycle*Math.PI/2.6),step=cycle*Math.PI*2/.65;
+  const bend=Math.max(0,1-2*Math.abs(stride)),bob=Math.abs(Math.sin(step)*stride);
+  g.translate(354+14*walk,455);
+  const dip=6*bend-2*bob;
+  body('sailor',levels.yard,1+2*bend,dip,Math.sin(step)*stride*5,Math.cos(step)*stride*4);
+  const y=-35+dip+7*bend;
+  box(-14,y-11,34,26,'#d58833',ink,2,2.7);
+  line(-13,y-2,18,y-2,ink,2.3);
+  for(const x of [-10,16])line(x,y-10,x,y+13,gold,3);
+  box(-1,y-5,8,9,gold,ink,1,1.8);
+  for(const s of [-1,1])arm(s*8-1,-42+dip,s*20,-28+dip,s*15+2,y+7,skin);
+ }else if(phase==='sailing'){
+  // Keep the eye on the narrow end as the glass sweeps the horizon.
+  const dip=1+Math.sin(time*1.6),angle=.59+.18*Math.sin(time*.95);
+  g.translate(378,455);
+  body('sailor',levels.yard,3,dip);
+  arm(6,-42+dip,15,-31,10,-23,skin);
+  g.save();g.translate(-12,-63+dip);g.rotate(angle);
+  box(-30,-4,30,8,'#945637',ink,1,2.5);
+  box(-39,-6,20,12,gold,ink,2,2.6);
+  box(-42,-8,6,16,'#95dbdb',ink,1,2.4);
+  g.restore();
+  arm(-9,-42+dip,-25,-47+dip,-12-15*Math.cos(angle),-60+dip-15*Math.sin(angle),skin);
+ }else{
+  const dip=1+Math.sin(time*1.9),wave=(time+.9)%4.8;
+  const greet=Math.min(1,wave*3,Math.max(0,(2.3-wave)*3));
+  const tilt=.54*Math.sin(wave*8);
+  g.translate(364,455);g.scale(-1,1);
+  body('sailor',levels.yard,1,dip);
+  arm(7,-42+dip,17,-32,11,-22,skin);
+  arm(-7,-42+dip,-14-9*greet,-30-14*greet,-11-(14+16*tilt)*greet,-22-(21+17*Math.cos(tilt))*greet,skin);
+ }
+ g.restore();
+}
+
+/* ===== kennel-scene.js ===== */
+"use strict";
+// The paddock is a presentation-only scene. All choreography is keyed to the
+// caller's clock, so replaying a frame never consumes game time or random rolls.
+function drawKennelScene(g,{level=0,sky=0,time=0,type='dog',rank=0,action=0,still=false}={}){
+ const {ink,box,poly,disc,line,shape}=campWorkshopTools(g);
+ const t=still?0:time,a=still?0:action,night=sky===2;
+ const gold='#efbb55',cream='#fff0c1',wood='#b67b47',pine='#3c6463';
+ const roof=['#ab7648','#b35639','#336965','#2d4359'][level];
+ const trim=level===3?gold:'#f3d09a',tau=Math.PI*2;
+ function oval(x,y,w,h,fill,edge,width=3){
+  g.beginPath();g.ellipse(x,y,w,h,0,0,tau);shape(fill,edge,width);
+ }
+ function gradient(y,h,c,d){
+  const grad=g.createLinearGradient(0,y,0,y+h);grad.addColorStop(0,c);grad.addColorStop(1,d);return grad;
+ }
+ function paw(x,y,s,color){
+  oval(x,y+5*s,11*s,8*s,color);
+  for(const k of [-1,1]){oval(x+5*k*s,y-9*s,4*s,5*s,color);oval(x+13*k*s,y-2*s,3.4*s,4.4*s,color);}
+ }
+ function pineTree(x,y,s){
+  g.save();g.translate(x,y);g.scale(s,s);
+  box(-10,-77,20,78,wood);
+  for(let i=0;i<3;i++){
+   const h=-29-i*47,w=78-i*15;
+   poly([-w,h,0,h-106,w,h,26,h-3,0,h+8,-21,h],['#577967','#779564','#99af69'][i],'#465e49',3);
+   poly([-w+7,h-5,0,h-102,-11,h-33,-25,h-37],i===2?'#bcc97d':'#94ad70',null);
+  }
+  g.restore();
+ }
+ function lantern(x,y){
+  line(x,y,x,y+22,ink,4);box(x-12,y+22,24,30,'#ffde84',ink,5);
+  box(x-15,y+17,30,8,pine);line(x-9,y+52,x+9,y+52,ink,5);
+  disc(x,y+37,8,'#fff6b8',null);disc(x,y+37,34,'#ffd0552b',null);
+ }
+ function flag(x,y,side){
+  line(x,y,x,y+142,ink,6);disc(x,y,6,gold);
+  g.save();g.translate(x,y+8);g.scale(side,1);
+  const bob=5*Math.sin(t*2.7+side);
+  poly([0,0,79,6+bob,60,24+bob,74,45+bob,0,41],'#ab4533',ink,3);
+  line(5,35,60,38+bob,gold,4);paw(28,18+bob*.3,.86,cream);g.restore();
+ }
+ function lodge(){
+  // Twin outbuildings and a central timber-framed gable.
+  g.save();g.translate(450,269);
+  const w=[0,139,220,263][level];
+  oval(0,0,w+34,16,'#71452030');
+  if(level>1)for(const side of [-1,1]){
+   const x=(w-53)*side;
+   box(x-58,-131,116,132,'#deb67a',ink,2,4);
+   box(x-61,-22,122,22,'#ac9776',ink,3,3);
+   box(x-28,-100,56,60,night?'#ffd66c':'#4f6056',ink,6,5);
+   line(x,-98,x,-41,wood,5);line(x-28,-72,x+28,-72,wood,5);
+   box(x-34,-40,68,9,trim);
+   if(level===3){
+    flag(x,-245,side);box(x-46,-176,92,55,'#c59b72',ink,2,4);
+    for(const dx of [-28,0,28])box(x+dx-6,-163,12,29,'#5b5146',ink,6);
+    poly([x-59,-173,x,-219,x+59,-173],roof,ink,4);
+    box(x-63,-180,126,11,gold);
+   }
+   poly([x-80,-104,x-48,-138,x+46,-138,x+79,-104],roof,ink,4);
+   box(x-80,-107,160,9,trim);
+  }
+  const peak=level===3?-244:-219;
+  box(-136,-119,272,118,'#e1b572',ink,3,4);
+  for(let j=1;j<5;j++)line(-136,-120+22*j,136,-120+22*j,'#b98553',3);
+  poly([-134,-113,0,peak+14,134,-113],'#e1b572',null);
+  for(const k of [-1,1]){
+   const x=k*118;
+   box(x-11,-129,22,129,wood,ink,2,4);
+   box(x-17,-27,34,27,level>1?'#aca287':'#8c5a35');
+   if(level===2)lantern(k*87,-118);
+   if(level===3)lantern(k*164,-110);
+   if(level===3){
+    poly([x-22,-109,x+22,-109,x+22,-50,x,-33,x-22,-50],'#a94937',gold,4);
+    paw(x,-78,.95,cream);
+   }
+  }
+  box(-64,-94,128,100,wood,ink,33,4);
+  box(-52,-82,104,89,'#534638',ink,25,4);
+  box(-65,-14,130,16,'#cf9d5a',ink,2,4);
+  poly([-172,-107,0,peak,172,-107,137,-99,0,peak+42,-137,-99],roof,ink,5);
+  for(const k of [-1,1]){
+   line(0,peak+6,k*158,-108,trim,6);line(0,peak+39,k*129,-106,'#714831',5);
+  }
+  const py=peak+79;
+  disc(0,py,36,trim,ink,4);disc(0,py,28,roof,ink,3);paw(0,py,1.35,cream);
+  g.restore();
+ }
+ g.save();
+ g.lineCap=g.lineJoin='round';
+ g.beginPath();g.rect(0,0,900,620);g.clip();
+ box(0,0,900,620,gradient(0,285,['#8dcfd7','#e8a277','#273953'][sky],['#fbefc2','#ffeab4','#a3909a'][sky]),null,0);
+ const sun=night?788:129;
+ disc(sun,81,66,'#ffecac33',null);disc(sun,81,46,night?'#fff5ce':'#ffdf89',null);
+ for(let i=0;i<12;i++){
+  const x=(i*371+8*t)%1100-100,y=29+(i*59)%108;
+  if(night)disc(x,y,2+Math.sin(i+t*2),'#fff3cc',null);
+  else {
+   g.save();g.globalAlpha*=.48;
+   const cloud='#fff6df';
+   g.beginPath();g.moveTo(x-54,y+9);g.quadraticCurveTo(x-59,y-10,x-28,y-7);
+   g.bezierCurveTo(x-15,y-38,x+15,y-25,x+20,y-12);
+   g.quadraticCurveTo(x+52,y-16,x+62,y+8);g.closePath();shape(cloud);
+   g.restore();
+  }
+ }
+ for(let i=0;i<8;i++){
+  const x=145*i-33,y=76+(53*i)%106;
+  poly([x-177,274,x,y,x+170,274],i%2?'#93aba0':'#b9bf98',null);
+  poly([x-39,y+(274-y)*.22,x,y,x+39,y+(274-y)*.23,x+8,y+24,x-10,y+35],'#fff4d8b0',null);
+ }
+ box(0,236,900,400,gradient(236,380,'#adc275','#dcd38b'),null,0);
+ for(const [x,s] of [[34,1.13],[149,.67],[775,.62],[866,1.04],[919,1.19]])pineTree(x,268,s);
+ if(level===0){pineTree(292,245,.75);pineTree(360,248,.58);pineTree(633,250,.83);}
+ for(const y of [228,262])box(-4,y,910,17,'#c7985f',ink,2,3);
+ for(let x=14;x<900;x+=109){
+  box(x,207,18,90,wood,ink,3,3);line(x+5,213,x+5,280,'#e3ac6f',3);disc(x+9,236,3,ink,null);
+ }
+ if(level)lodge();
+ else {
+  box(386,155,128,101,'#bc8954',ink,9,4);
+  box(396,164,108,81,'#e0b777');paw(450,206,2.1,ink);
+  for(const x of [405,495])for(const y of [174,236])disc(x,y,3,ink,null);
+ }
+ oval(450,451,486,169,'#a9965a');
+ oval(450,444,486,169,gradient(275,320,'#e2bf7e','#f7dda5'));
+ oval(450,449,405,132,'#fff0c322','#fff0c399',6);
+ oval(450,449,383,120,'#fff3ca22','#cda06188',3);
+ for(let i=0;i<48;i++){
+  const x=(i*137)%900,y=304+(i*i*31)%294;
+  oval(x,y,2+i%4,2,'#94653740');
+  if(Math.abs(x-450)>345&&(y>540||y<360)){
+   for(const k of [-1,0,1])line(x,y,x+7*k,y-16+6*Math.abs(k),'#798846',3);
+  }
+ }
+ // Starting post with brass rank studs.
+ oval(109,481,70,12,'#68432135');
+ box(93,331,31,151,wood,ink,3,5);box(82,464,53,22,'#92846a',ink,4,4);
+ box(63,330,92,79,level?roof:wood,ink,9,5);paw(109,368,1.82,cream);
+ box(61,407,96,35,'#825934',ink,8,4);
+ for(let j=0;j<3;j++){
+  const sx=79+j*30;
+  disc(sx,425,11,j<rank?gold:'#675642',ink,3);
+  if(j<rank)line(sx-4,422,sx+2,419,cream,3);
+ }
+ if(sky){
+  g.fillStyle=night?'#19234672':'#ed764218';g.fillRect(0,0,900,620);
+  if(night)for(const k of [-1,1]){
+   const x=450+k*(level===3?164:87);
+   if(level>=2){
+    const glow=g.createRadialGradient(x,190,2,x,190,85);
+    glow.addColorStop(0,'#ffda82b0');glow.addColorStop(1,'#ffda8200');
+    disc(x,190,85,glow,null);
+   }
+   for(let j=0;j<5;j++){
+    const fx=450+k*(190+52*j)+12*Math.cos(t*1.1+j),fy=298+44*Math.sin(j*4+k+t*.81);
+    disc(fx,fy,9,'#ffdf7940',null);disc(fx,fy,3,'#ffef9f',null);
+   }
+  }
+ }
+ // The same instant drives both contact and the spring under the target.
+ const dog=type==='dog',cat=type==='cat',bird=type==='parrot',hen=type==='chicken',mole=type==='mole';
+ const clamp=n=>Math.max(0,Math.min(1,n));
+ const ease=n=>{const f=clamp(n);return f*f*(3-2*f);};
+ const pulse=(from,until)=>Math.sin(Math.PI*clamp((a-from)/(until-from)));
+ const dash=ease((a-.19)/.29)-ease((a-.53)/.41),impact=.48;
+ const shots=dog?(rank?[.28,impact,.68]:[.28,impact]):[impact],ty=dog?324:380;
+ let bend=0,kick=0;
+ for(const shot of shots){
+  const u=(a-shot)*4;
+  if(u>0&&u<1)bend+=Math.sin(u*9)*(1-u)**2*.36;
+  if(dog)kick=Math.max(kick,clamp(1-(a-shot+.105)*16)*(a>=shot-.105?1:0));
+ }
+ oval(742,494,99,16,'#80542d45');
+ box(684,466,116,29,'#937050',ink,6,5);
+ g.save();g.translate(742,478);g.rotate(bend);
+ box(-13,ty-488,26,487-ty,wood,ink,4,4);
+ for(let j=0;j<3;j++)line(-18,-29+10*j,18,-34+10*j,'#e1ba7a',6);
+ g.translate(0,ty-380);
+ disc(6,-95,79,'#a07041',ink,5);
+ disc(-4,-98,78,'#e7b45d',ink,5);
+ for(let j=0;j<16;j++){
+  const u=j*tau/16;
+  line(-4+63*Math.cos(u),-98+63*Math.sin(u),-4+74*Math.cos(u+.022),-98+74*Math.sin(u+.022),'#a7783f',3);
+ }
+ for(let j=0;j<4;j++)disc(-4,-98,59-j*15,j%2?'#bc5038':cream,ink,2.4);
+ g.restore();
+ const scale=bird?6:hen?5.4:dog?4.95:5.8;
+ const jump=cat?63*pulse(.2,.6):bird?92*pulse(.12,.79):hen?35*pulse(.1,.36):0;
+ const dive=mole?ease((a-.09)/.16)-ease((a-.35)/.13)+ease((a-.61)/.12)-ease((a-.84)/.14):0;
+ const x=390+(dog?-kick*11:hen?0:bird?259*dash:cat?182*dash:205*dash)-pulse(0,.22)*26;
+ const y=(bird?438+Math.sin(t*3)*12:hen?468:491)-jump+260*dive;
+ const aim=Math.atan2(ty-(y+DOG_CANNON.y*scale),738-(x+DOG_CANNON.x*scale))
+  -.26*(1-ease(a/.14)+ease((a-.74)/.26));
+ const phase=t*4+(a>0?Math.sin(a*Math.PI)*9:0);
+ const p={menuScene:true,menuTime:t,walk:dash,aim:dog?aim:0,gunKick:kick*DOG_CANNON.recoilMs,
+  pounce:jump/63,swipeT:a>.39?CAT_SWIPE_MS*clamp((.57-a)/.18):0,swipeSide:1,emergeT:420*clamp((.55-a)/.16)};
+ if(type==='boar'&&a>0){
+  p.menuScene=false;p.boarRun=pulse(.15,.83);p.boarStride=t*17;
+  if(a<.52){p.chargeTarget={x:742,y:480};p.fuse=1500*a;p.x=x;p.y=y;}
+ }
+ oval(x,493,137-jump*.47,23-jump*.08,'#65401b38');
+ if(mole&&dive>0)oval(x,488,130*dive,19,'#785332');
+ const hasSketch=Object.hasOwn(g,'vackyStableSketch'),sketch=g.vackyStableSketch;
+ g.vackyStableSketch=true;
+ g.save();
+ if(mole){g.beginPath();g.rect(0,0,900,500);g.clip();}
+ g.translate(x,y);
+ g.scale(scale,scale*(1+.012*Math.sin(3*t)-pulse(0,.21)*.1));
+ drawPet(g,0,0,type,1+rank,1,phase,p);
+ g.restore();
+ if(mole&&dive>0)for(let j=0;j<8;j++){
+  oval(x+32*j-112,496-Math.sin(j*8+a*30)*13*dive,20*dive,14*dive,'#ac7946',ink,2);
+ }
+ if(hen){
+  const f=pulse(.12,.82),cx=495+172*f,cy=503-98*pulse(.32,.68);
+  oval(cx,516,46,9,'#69411b33');g.save();g.translate(cx,cy);g.scale(4,4);
+  drawChick(g,{x:0,y:0,kind:'yellow',phase:t*(a?12:2),face:a>.55&&a<.84?-1:1});g.restore();
+ }
+ if(hasSketch)g.vackyStableSketch=sketch;else delete g.vackyStableSketch;
+ if(bird&&a>.31&&a<impact){
+  const f=(a-.31)/(impact-.31);
+  disc(534+204*f,335+45*f*f,14,pine,ink,4);
+  disc(530+204*f,331+45*f*f,4,cream,null);
+ }
+ for(const shot of shots){
+  if(dog&&a>shot-.105&&a<shot){
+   const f=(a-shot+.105)/.105;
+   const mx=x+scale*(DOG_CANNON.x+DOG_CANNON.length*Math.cos(aim));
+   const my=y+scale*(DOG_CANNON.y+DOG_CANNON.length*Math.sin(aim));
+   const bx=mx+(738-mx)*f,by=my+(ty-my)*f;
+   line(bx-46,by-46*Math.tan(aim),bx,by,'#fff6b8',8);disc(bx,by,7,gold,ink,3);
+  }
+  const u=(a-shot)/.19;
+  if(u>0&&u<1){
+   g.save();g.translate(722,ty-3);
+   for(let j=0;j<10;j++){
+    g.rotate(tau/10);
+    const r=24+u*(j%2?124:89);
+    line(r,0,r+38*(1-u),0,ink,11*(1-u));
+    line(r,0,r+38*(1-u),0,j%2?gold:cream,7*(1-u));
+   }
+   g.restore();
+  }
  }
  g.restore();
 }
@@ -15289,6 +15906,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  const warmth=g.createRadialGradient(MENU_FIRE.x,MENU_FIRE.y,4,MENU_FIRE.x,MENU_FIRE.y,62);warmth.addColorStop(0,'#efaf4833');warmth.addColorStop(1,'#efaf4800');ellipse(MENU_FIRE.x,MENU_FIRE.y,62,23,warmth);
  drawMenuCampRewardDetails(g,time,campRewards);
  if(typeof drawCampMilestones==='function')drawCampMilestones(g,time);
+ if(typeof drawCampResidents==='function')drawCampResidents(g,time,campRewards);
  drawMenuScorePlaque(g);
  if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
@@ -15731,6 +16349,7 @@ function renderRunReceipt(root){
 "use strict";
 function voyageItem(n){return n?WARDROBE_ITEMS.find(item=>item.quest==='voyage'+n):null;}
 function harbourSiteAt(x,y){
+ if(typeof campProfile!=='undefined'&&campProfile.harbour?.levels?.yard&&x>=338&&x<=402&&y>=373&&y<=457)return 'voyage';
  if(x>=614&&x<=769&&y>=429&&y<519)return 'fishing';
  if(x>=30&&x<336&&y>=72&&y<=534)return 'yard';
  if(x>=336&&x<594&&y>=12&&y<=440)return 'beacon';
@@ -15754,11 +16373,12 @@ function renderDistricts(state,control){
  for(const [id,port,name,icon] of [
   ['districtCamp',false,gameText('Лагерь','Camp'),'buildings'],
   ['districtHarbour',true,gameText('Гавань','Harbour'),'harbour'],
-  ['districtFishing','fish',gameText('Рыбалка','Fishing'),'fish']]){
-  const current=state.angling?'fish':state.port;
+  ['districtFishing','fish',gameText('Рыбалка','Fishing'),'fish'],
+  ['districtKennel','kennel',gameText('Питомник','Kennel'),'pets']]){
+  const current=state.school?'kennel':state.angling?'fish':state.port;
   const b=control(id,'district-tab',port===current,()=>{
    if(port===current)return;
-   beginCampBuilder(port==='fish'?'fishing':port?'harbour':'keep');renderCampPanel();resetCampScroll();
+   beginCampBuilder(port==='kennel'?'kennel':port==='fish'?'fishing':port?'harbour':'keep');renderCampPanel();resetCampScroll();
    document.getElementById(id)?.focus({preventScroll:true});
   });
   const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');
@@ -15829,8 +16449,8 @@ function renderHarbourStrip(view,state,control,showRoutes,redraw){
   refreshCampMenu();document.getElementById('siteHarbourSky')?.focus({preventScroll:true});
  });
  sky.disabled=total<3||campReadOnly||campSaveError;
- sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/21'));
- sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/21');
+ sky.appendChild(builderSkyIcon(campProfile.sky));sky.appendChild(campNode('span',total+'/24'));
+ sky.setAttribute('aria-label',gameText('Смена времени суток','Change lighting')+' · '+gameText(...CAMP_SKIES[campProfile.sky])+' · '+total+'/24');
  strip.appendChild(sky);
 }
 function drawSeaDestination(g,route){
@@ -16248,10 +16868,193 @@ function syncFishingMeter(q){
  b.classList.toggle('at-sea',q.held);
 }
 
+/* ===== kennel-ui.js ===== */
+"use strict";
+function newKennelView(type){
+ return {type:KENNEL_PETS.includes(type)?type:'dog',building:false,preview:false,lesson:null,actionAt:-Infinity,notice:''};
+}
+function kennelNote(index){
+ if(typeof playSound!=='function')return;
+ const f=[330,440,554][index];
+ const layers=index<0?[soundTone(295,220,.19,.12),soundTone(220,165,.18,.09,.08)]:
+  [soundTone(f,f,.24,.14,0,'bell'),soundTone(f/2,f/2,.22,.07)];
+ playSound('kennel'+index,null,{gap:.07,layers},.65,false);
+}
+function kennelProgress(n,total){
+ const dots=campNode('span',undefined,'kennel-dots');dots.setAttribute('aria-hidden','true');
+ for(let i=0;i<total;i++)dots.appendChild(campNode('i',undefined,i<n?'lit':''));
+ return dots;
+}
+function renderKennelPanel(parent,state,control,redraw){
+ const q=state.school,k=campProfile.kennel,type=q.type,rank=k.ranks[type],level=k.level;
+ q.sync=null;
+ const button=(id,label,cls,act,pressed=null)=>{
+  const b=control(id,cls,pressed,act);b.textContent=label;return b;
+ };
+ const switchTab=building=>{
+  q.building=building;q.preview=building&&level<3;q.notice='';q.lesson=null;q.actionAt=-Infinity;
+  redraw(building?'kennelSite':'kennelSkills');
+ };
+ parent.classList.add('kennel-plan');
+ const view=campNode('div',undefined,'site-view kennel-view'),tools=campNode('div',undefined,'site-tools kennel-tools');
+ parent.appendChild(view);parent.appendChild(tools);
+ const canvas=campNode('canvas');canvas.width=900;canvas.height=620;canvas.id='kennelScene';state.canvas=canvas;
+ canvas.setAttribute('aria-hidden','true');view.appendChild(canvas);
+ const bar=campNode('div',undefined,'kennel-bar');view.appendChild(bar);
+ bar.appendChild(button('kennelSkills',gameText('Тренировка','Training'),'kennel-tab',()=>switchTab(false),!q.building));
+ bar.appendChild(button('kennelSite',gameText('Постройка','Building')+' · '+level+'/3','kennel-tab',()=>switchTab(true),q.building));
+ if(q.lesson)renderKennelCommands(state,tools,button,redraw);
+ else if(q.building)renderKennelSite(state,tools,button,redraw,switchTab);
+ else{
+  const picker=campNode('div',undefined,'kennel-picker');picker.setAttribute('role','group');
+  picker.setAttribute('aria-label',gameText('Выбери питомца','Choose a pet'));tools.appendChild(picker);
+  for(const key of KENNEL_PETS){
+   const id='kennelPet-'+key;
+   const b=button(id,'','kennel-pet',()=>{
+    q.type=key;q.notice='';q.actionAt=state.time;redraw(id);
+   },key===type);
+   const icon=campNode('canvas');icon.width=100;icon.height=64;icon.setAttribute('aria-hidden','true');
+   paintPetShop(icon,key,campProfile.wardrobe.petLooks?.[key]??null,false);
+   b.title=PETS[key].name+' · '+k.ranks[key]+'/3';b.setAttribute('aria-label',b.title);
+   b.appendChild(icon);b.appendChild(kennelProgress(k.ranks[key],3));picker.appendChild(b);
+  }
+  const skill=kennelSkill(type,rank),master=rank===3,locked=!master&&rank>=kennelCap(level);
+  const card=campNode('div',undefined,'kennel-card'),title=campNode('div',undefined,'kennel-heading');
+  title.appendChild(campNode('strong',PETS[type].name+' · '+skill.name));
+  title.appendChild(campNode('b',rank+'/3'));card.appendChild(title);
+  const stat=campNode('div',undefined,'kennel-stat');
+  stat.appendChild(campNode('span',skill.stat));
+  stat.appendChild(campNode('b',skill.value+(master?'':' → '+kennelSkill(type,rank+1).value)));card.appendChild(stat);
+  const hint=campNode('small',q.notice||gameText('Со следующего обычного забега','Applies in your next normal run'));
+  hint.setAttribute('role','status');if(q.notice)hint.classList.add('kennel-receipt');card.appendChild(hint);
+  tools.appendChild(card);
+  const row=campNode('div',undefined,'kennel-buttons');tools.appendChild(row);
+  const train=button('kennelTrain',locked?gameText('Улучшить питомник','Upgrade kennel'):master?gameText('Практика','Practice'):gameText('Тренировать','Train'),'site-buy',()=>{
+   if(performance.now()<state.lockUntil)return;
+   if(locked){switchTab(true);return;}
+   q.lesson=kennelLesson(type,rank);q.notice='';q.actionAt=-Infinity;redraw('kennelReplay');
+  });
+  train.disabled=!master&&!locked&&(campReadOnly||campSaveError);row.appendChild(train);
+  const earned=kennelUniformOpen(campProfile,type);
+  row.appendChild(button('kennelLook',earned?gameText('Гвардия','Guard'):gameText('Облики','Outfits'),
+   'kennel-secondary'+(earned?' earned':''),()=>openCampPanel('campShop',{kennelPet:type})));
+ }
+ state.last=-Infinity;tickCampBuilder(performance.now(),true);
+}
+function renderKennelSite(state,tools,button,redraw,switchTab){
+ const q=state.school,level=campProfile.kennel.level,max=level===3,cost=KENNEL_COSTS[level];
+ const to=Math.min(3,level+1);
+ if(!max){
+  const pair=campNode('div',undefined,'kennel-buttons equal');
+  for(const preview of [false,true]){
+   const id=preview?'kennelAfter':'kennelBefore';
+   pair.appendChild(button(id,preview?gameText('После','After'):gameText('Сейчас','Now'),'kennel-secondary',
+    ()=>{q.preview=preview;redraw(id);},q.preview===preview));
+  }
+  tools.appendChild(pair);
+ }
+ const card=campNode('div',undefined,'kennel-card');
+ const name=[null,['Домик','Lodge'],['Учебный двор','Training yard'],['Гвардейский двор','Guard yard']][to];
+ card.appendChild(campNode('strong',gameText(...name)+' · '+['','I','II','III'][to]));
+ card.appendChild(campNode('span',to===3?gameText('Обученные питомцы оживают на 1 с быстрее','Trained pets revive 1 s faster'):
+  (to===1?gameText('Откроет II ранг для всех питомцев','Unlocks rank II for every pet'):
+   gameText('Откроет III ранг для всех питомцев','Unlocks rank III for every pet'))));
+ const perk=to===3?gameText('На III ранге — облик «Гвардия лагеря»','Rank III earns a Camp guard outfit'):
+  gameText('Тренировки бесплатны','Training is free');
+ const short=!max&&cost>campProfile.parts;
+ const sub=campNode('small',q.notice||(short?gameText('Не хватает деталей · ','More parts needed · ')+(cost-campProfile.parts):perk));
+ sub.setAttribute('role','status');card.appendChild(sub);tools.appendChild(card);
+ const buy=button('kennelBuy',max?gameText('К тренировкам','Back to training'):level?gameText('Улучшить','Upgrade'):gameText('Построить','Build'),'site-buy',()=>{
+  if(performance.now()<state.lockUntil)return;
+  if(max){switchTab(false);return;}
+  if(buyKennelLevel(level)){
+   q.preview=false;q.notice=to===3?'':gameText('Готово! ','Built! ')+gameText(...name);
+   state.lockUntil=performance.now()+550;menuScenePainted=false;soundCue('build',null,.6);
+  }
+  refreshCampMenu();
+ });
+ if(!max){buy.appendChild(createPartsBadge(cost));buy.disabled=short||campReadOnly||campSaveError;}
+ tools.appendChild(buy);
+}
+function renderKennelCommands(state,tools,button,redraw){
+ const q=state.school,l=q.lesson;
+ const row=campNode('div',undefined,'kennel-heading'),prompt=campNode('strong');
+ prompt.id='kennelPrompt';prompt.setAttribute('role','status');row.appendChild(prompt);
+ const dots=kennelProgress(l.hits,l.steps.length);row.appendChild(dots);tools.appendChild(row);
+ const pad=campNode('div',undefined,'kennel-pad');tools.appendChild(pad);
+ const commands=[['Щит','Guard','trial'],['Цель','Aim','workshop'],['Рывок','Dash','roles']];
+ const keys=commands.map(([ru,en,icon],i)=>{
+  const b=button('kennelCmd-'+i,'','kennel-key',()=>{
+   if(l.phase!=='input')return;
+   const ok=matchKennelCommand(l,i);kennelNote(ok?i:-1);
+   if(l.phase==='complete'){
+    const saved=l.rank===3||awardKennelLesson(l);
+    if(saved){
+     q.lesson=null;q.actionAt=state.time;state.lockUntil=performance.now()+500;
+     q.notice=l.rank===3?gameText('Отлично! Все команды выполнены','Perfect! All commands matched'):
+      gameText('Навык улучшен','Skill upgraded')+' · '+kennelSkill(q.type,l.rank+1).value+
+       (kennelUniformOpen(campProfile,q.type)?gameText(' · Гвардия открыта',' · Guard unlocked'):'');
+     soundCue('chest',null,.48);
+    }
+    refreshCampMenu();return;
+   }
+   q.sync();
+  });
+  const symbol=campNode('span',undefined,'camp-route-icon route-'+icon);symbol.setAttribute('aria-hidden','true');
+  b.setAttribute('aria-keyshortcuts',String(i+1));
+  b.appendChild(symbol);b.appendChild(campNode('span',gameText(ru,en)));pad.appendChild(b);
+  return b;
+ });
+ const actions=campNode('div',undefined,'kennel-buttons equal');tools.appendChild(actions);
+ actions.appendChild(button('kennelCancel',gameText('Назад','Back'),'kennel-secondary',()=>{q.lesson=null;redraw('kennelTrain');}));
+ const replay=button('kennelReplay',gameText('Ещё раз','Replay'),'kennel-secondary',()=>{
+  Object.assign(l,{age:0,hits:0,phase:'show',flash:-1,cue:-1});q.sync();
+ });
+ actions.appendChild(replay);
+ q.sync=()=>{
+  const show=l.phase==='show',miss=l.phase==='miss',done=l.phase==='complete';
+  const label=show?gameText('Запомни команды','Watch the commands'):miss?gameText('Промах! Попробуй ещё','Miss! Try again'):
+   done?gameText('Повтори тренировку','Retry training'):gameText('Повтори по порядку','Repeat in order');
+  const cue=l.flash>=0?' · '+keys[l.flash].textContent:'';
+  prompt.textContent=label+(show?cue:'');
+  keys.forEach((b,i)=>{
+   b.disabled=l.phase!=='input';b.classList.toggle('signal',l.flash===i);b.classList.toggle('miss',miss&&l.flash===i);
+  });
+  Array.from(dots.children).forEach((dot,i)=>dot.classList.toggle('lit',i<(show?l.cue+1:l.hits)));
+  replay.classList.toggle('earned',miss);
+ };
+ q.sync();
+}
+function tickKennel(state,now,force){
+ const q=state.school,l=q.lesson,still=builderReducedMotion();
+ const busy=l&&(l.phase==='show'||l.phase==='input'&&l.flash!==-1);
+ if(!force&&Number.isFinite(state.last)&&((still&&!busy)||now-state.last<(busy?32:52)))return;
+ const dt=Number.isFinite(state.last)?Math.min(.1,Math.max(0,now-state.last)/1000):0;
+ state.last=now;state.time+=dt;
+ if(busy){
+  l.age+=dt;
+  if(l.phase==='show'){
+   const t=l.age-.4,index=Math.floor(t/.76);
+   if(index>=l.steps.length){l.phase='input';l.flash=-1;l.age=0;q.sync();}
+   else if(index>=0&&l.cue!==index){l.cue=index;l.flash=l.steps[index];kennelNote(l.flash);q.sync();}
+   else if(l.flash!==-1&&t-index*.76>.59){l.flash=-1;q.sync();}
+  }else if(l.age>.23){l.flash=-1;q.sync();}
+ }
+ if(still&&!force&&dt)return;
+ const k=campProfile.kennel,level=Math.min(3,k.level+(q.building&&q.preview?1:0));
+ const age=(state.time-q.actionAt)/1.8;
+ drawKennelScene(state.canvas.getContext('2d'),{level,sky:campProfile.sky,time:state.time,
+  type:q.type,rank:k.ranks[q.type],action:age>0&&age<1?age:0,still});
+}
+
 /* ===== camp-builder.js ===== */
 "use strict";
 let campBuilder=null;
 function campBuildingAt(x,y){
+ if(typeof campProfile!=='undefined'){
+  if(campProfile.buildings?.armoury&&x>=280&&x<=330&&y>=326&&y<=415)return 'armoury';
+  if(campProfile.buildings?.forge&&x>=794&&x<=865&&y>=316&&y<=406)return 'forge';
+ }
  if(x>=284&&x<=616&&y>=18&&y<=332)return 'keep';
  if(x>=102&&x<284&&y>=75&&y<=383)return 'armoury';
  if(x>616&&x<=839&&y>=74&&y<=398)return 'forge';
@@ -16259,6 +17062,10 @@ function campBuildingAt(x,y){
 }
 function campBuilderVisible(){return !!campBuilder&&campPanelActive&&campActiveSection==='campBuildings';}
 function beginCampBuilder(id){
+ if(id==='kennel'||id?.kennelPet){
+  campBuilder={id:'keep',school:newKennelView(id.kennelPet),time:0,last:-Infinity,lockUntil:0,canvas:null};
+  return;
+ }
  if(id==='fishing'){
   campBuilder={id:'keep',angling:newFishingGame(),time:0,last:-Infinity,lockUntil:0,canvas:null};
   return;
@@ -16368,6 +17175,7 @@ function renderCampBuilder(content){
   redraw(active?(trip?'voyageAction':'voyage-'+state.route):'site-'+state.id);
  };
  renderDistricts(state,control);
+ if(state.school){renderKennelPanel(parent,state,control,redraw);return;}
  if(state.angling){renderFishingPanel(parent,state,control,redraw);return;}
  const view=campNode('div',undefined,'site-view');parent.appendChild(view);
  const image=campNode('canvas');image.width=900;image.height=620;image.id='siteScene';state.canvas=image;
@@ -16385,7 +17193,7 @@ function renderCampBuilder(content){
  if(port)renderHarbourStrip(view,state,control,showRoutes,redraw);
  else{
  const strip=campNode('div',undefined,'site-skies');view.appendChild(strip);
- const count=campNode('span',total+'/21','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/21');strip.appendChild(count);
+ const count=campNode('span',total+'/24','site-total');count.setAttribute('aria-label',gameText('Улучшения ','Upgrades ')+total+'/24');strip.appendChild(count);
  CAMP_SKIES.forEach((names,i)=>{
   const locked=i*3>total,label=gameText(...names);
   const b=control('siteSky-'+i,'site-sky',i===campProfile.sky,()=>{
@@ -16480,6 +17288,7 @@ function paintBuildingView(g,state,preview){
 function tickCampBuilder(now,force=false){
  const state=campBuilder;
  if(!state?.canvas||!campBuilderVisible()||Playables.blocked)return;
+ if(state.school){tickKennel(state,now,force);return;}
  if(state.angling){tickFishing(state,now,force);return;}
  const reduced=builderReducedMotion(),a=state.animation;
  // A save can block the forced first paint. Even a still scene needs that frame on resume.
@@ -16508,7 +17317,7 @@ function tickCampBuilder(now,force=false){
   g.globalAlpha=reduced?1:Math.min(1,(age-320)/140,(1900-age)/320);
   const total=a.unlocked;
   const full=state.port?harbourBuilt(campProfile.harbour)===9:campBuilt(campProfile.buildings)===9;
-  const label=total===21?gameText('Все постройки улучшены','All buildings upgraded'):
+  const label=total===24?gameText('Все постройки улучшены','All buildings upgraded'):
    full?(state.port?gameText('Гавань полностью улучшена','Harbour fully upgraded'):gameText('Лагерь полностью улучшен','Camp fully upgraded')):
    total===3||total===6?gameText('Открыто','Unlocked')+' · '+gameText(...CAMP_SKIES[total/3]):a.title+'  ✓';
   g.font='800 31px system-ui';g.textAlign='center';g.textBaseline='middle';
@@ -16704,6 +17513,10 @@ function openCampPanel(section='campGoals',arsenalView='weapons'){
  if(campPanelActive&&campActiveSection==='campBuildings')endCampBuilder();
  campPanelActive=true;pointer.active=false;
  if(typeof resetFittingRoom==='function')resetFittingRoom();
+ if(section==='campShop'&&arsenalView?.kennelPet&&Object.hasOwn(PETS,arsenalView.kennelPet)){
+  wardrobeDepartment='pets';petShopSpecies=arsenalView.kennelPet;
+  if(kennelUniformOpen(campProfile,petShopSpecies))petSkinDraft=petShopSpecies+'_honour';
+ }
  if(section==='campShop'&&Number.isInteger(arsenalView)&&campProfile.harbour?.claimed.includes(arsenalView)){
   const item=voyageItem(arsenalView);
   if(item){
@@ -16978,6 +17791,10 @@ function initCampUI(){
   e.stopPropagation();
   if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();closeCampPanel();return;}
   if(campRangeOpen()&&typeof handleCampRangeKey==='function'&&handleCampRangeKey(e))return;
+  if(campActiveSection==='campBuildings'&&/^[123]$/.test(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+   const command=document.getElementById('kennelCmd-'+(Number(e.key)-1));
+   if(command){e.preventDefault();if(!e.repeat&&!command.disabled)command.click();return;}
+  }
   if(e.key!=='Tab')return;
   const dialog=document.getElementById('campDialog'),nodes=[...dialog.querySelectorAll('button:not(:disabled)')],first=nodes[0],last=nodes[nodes.length-1];
   if(!nodes.length)return;
@@ -17769,6 +18586,7 @@ function validateRunCheckpoint(q){
  if(!Number.isInteger(q.clocks.queuedLevels)||!Number.isInteger(q.clocks.score)||p.redKills>q.clocks.score)bad();
  n(q.camp.kills,0,q.clocks.score);stages(q.camp.bosses);if(q.camp.won!==false||typeof q.camp.shotgunOnly!=='boolean')bad();
  if(typeof validateRunContracts==='function')validateRunContracts(q.camp,p,q.economy);
+ if(typeof kennelTrainingValid==='function'&&!kennelTrainingValid(q.camp,p))bad();
  if(typeof validateArenaEvents==='function')validateArenaEvents(q.arenaEvents,p,q.economy);
  one(q.camp.weapon,ARSENAL_BRANCHES);list(q.camp.unlocks,8).forEach(id=>one(id,CAMP_GOALS.map(g=>g.id)));
  if(q.pet!==null){const pet=q.pet;if(!obj(pet))bad();one(pet.type,Object.keys(PETS));n(pet.lvl,1,PET_MAX);if(!Number.isInteger(pet.lvl))bad();for(const k of ['hp','dead','cd','drop','recall'])n(pet[k],k==='hp'?0:-1e5,1e6);}
@@ -17923,7 +18741,7 @@ function adminCampFixture(id){
  if(campDraft||campReadOnly)return false;
  const next=id==='reset'?blankCamp():JSON.parse(JSON.stringify(campProfile));
  if(id==='reset'){
-  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour','fishing'])next[key]=campProfile[key];
+  for(const key of ['parts','rangeTier','rangeBest','rangeScoreBest','buildings','sky','contracts','rangeClaim','harbour','fishing','kennel'])next[key]=campProfile[key];
   if(typeof readCampWardrobe==='function')next.wardrobe=readCampWardrobe(campProfile.wardrobe,next);
  }
  const fill=key=>{

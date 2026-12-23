@@ -598,6 +598,7 @@ function paintArenaCamp(g,w,h,time=0,site=null){
  const warmth=g.createRadialGradient(MENU_FIRE.x,MENU_FIRE.y,4,MENU_FIRE.x,MENU_FIRE.y,62);warmth.addColorStop(0,'#efaf4833');warmth.addColorStop(1,'#efaf4800');ellipse(MENU_FIRE.x,MENU_FIRE.y,62,23,warmth);
  drawMenuCampRewardDetails(g,time,campRewards);
  if(typeof drawCampMilestones==='function')drawCampMilestones(g,time);
+ if(typeof drawCampResidents==='function')drawCampResidents(g,time,campRewards);
  drawMenuScorePlaque(g);
  if(typeof drawContractStand==='function')drawContractStand(g);
  if(typeof drawCampRangeStand==='function')drawCampRangeStand(g,785,484,economyRangeTier(),time);
